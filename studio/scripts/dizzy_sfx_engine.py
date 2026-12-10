@@ -201,10 +201,10 @@ def build_dizzy_match_sfx(duration_s: float = 13.2) -> np.ndarray:
     add_stereo(buf, 0.02, synth_photon_ignite(0.95), pan=-0.28, gain=0.055)
 
     # 2. f=121..148 (4.03s..4.93s): Minimalist gold clock materializes + 1 crisp tick -> freeze!
-    add_stereo(buf, 4.10, synth_clock_materialize_tick(0.75), pan=-0.28, gain=0.135)
+    add_stereo(buf, 4.25, synth_clock_materialize_tick(0.75), pan=-0.28, gain=0.11)
 
     # 3. f=211 (7.03s): Crisp dusty-rose strikethrough zip across "Not slowly." (lands cleanly in pause!)
-    add_stereo(buf, 7.01, synth_strike_zip(0.24), pan=0.25, gain=0.135)
+    add_stereo(buf, 7.01, synth_strike_zip(0.22), pan=0.25, gain=0.125)
 
     # 4. f=214 (7.13s): Deep cinematic sub-bass drop beneath "Not at all." (zero speech clash!)
     add_stereo(buf, 7.13, synth_sub_drop(0.55), pan=0.0, gain=0.175)
@@ -212,17 +212,16 @@ def build_dizzy_match_sfx(duration_s: float = 13.2) -> np.ndarray:
     # 5. f=248..348 (8.27s..11.60s): Delicate accelerating telemetry ticks synced to 0.0 -> 93.0B ly!
     tick_times = [
         8.35, 8.65, 8.92, 9.15, 9.36, 9.54, 9.70, 9.85,
-        10.00, 10.15, 10.30, 10.46, 10.64, 10.84, 11.08, 11.36,
+        10.00, 10.15, 10.30, 10.46, 10.64, 10.84, 11.08, 11.30,
     ]
     for idx_t, ts in enumerate(tick_times):
         prog = idx_t / max(1, len(tick_times) - 1)
-        # Rising pitch shimmer 1180Hz -> 1960Hz, audible yet crystal-clear behind voice
         freq = 1180.0 + 780.0 * prog
-        add_stereo(buf, ts, synth_counter_tick(freq, 0.04), pan=0.28, gain=0.044)
+        add_stereo(buf, ts, synth_counter_tick(freq, 0.04), pan=0.28, gain=0.038)
 
-    # 6. f=348 (11.60s): Soft glassy resolution chime + gentle sub anchor as 93.0 locks & "No time whatsoever." enters
-    add_stereo(buf, 11.50, synth_lock_chime(0.85), pan=0.22, gain=0.088)
-    add_stereo(buf, 11.60, synth_sub_drop(0.65), pan=0.0, gain=0.145)
+    # 6. f=341 (11.37s): Soft glassy resolution chime placed in breath gap + sub anchor on "No time whatsoever."
+    add_stereo(buf, 11.36, synth_lock_chime(0.65), pan=0.22, gain=0.046)
+    add_stereo(buf, 11.60, synth_sub_drop(0.65), pan=0.0, gain=0.155)
 
     return np.clip(buf, -0.98, 0.98)
 
