@@ -5,6 +5,9 @@ description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channel
 
 # `skill-script-humanizer` — Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
 
+> ### **LAW #0 — THE MARKET DECIDES WHAT WORKS (ZERO GUESSING)**
+> **Never guess what is entertaining or interesting in your own head.** We ONLY know what viewers actually click, enjoy, and stay to watch by studying **real viral outlier videos** in our niche and neighboring niches — then verifying with our own **CTR, 30s Hold, and AVD**. Every hook, explanation beat, and visual payoff must match proven market retention patterns while delivering real verified facts.
+
 > **Grounded in live forensic transcript audits (`08/12/2026`):**
 > - **`Miko` (`i6uMvou3VYI` · 1.68M views/48h · `~$3.18` RPM est.):** `2,526 words` (`14:52`, `170 WPM`), avg `8.9 w/sent`, `32.3% <= 5 words`, `56` concrete numbers, `144` second-person `"you/your"`, **`0` AI clichés**.
 > - **`Fasted Fred` (`Dr2B_DMznfQ` & `s_PNk_v9a9k` · `~$4.10` RPM est.):** `2,061–2,316 words` (`12–13.6m`, `171 WPM`), avg `11.4 w/sent`, `70` concrete numbers, **real journal citations spoken naturally**, recurring physical prop (`gap meter`, `dinner bell`, `cleaning crew`), silent visual organ gags instead of screaming office dialogue, **`0` AI clichés**.

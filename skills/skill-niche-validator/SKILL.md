@@ -36,3 +36,15 @@ Chấm lạnh từng ngách ứng viên trên đúng **8 Tiêu Chí Cứng (`MOD
 ### Bước 3 — Xuất Bảng Xếp Hạng Lạnh & Khóa Định Nghĩa Ngách
 - Chỉ đề xuất **1 ngách số 1 duy nhất** cho Kênh tiếp theo (và tối đa 1 ngách phụ cho nhánh song song).
 - Định nghĩa rõ thành 1 câu: **`1 Tệp khán giả + 1 Góc kể chuyện + 1 Định dạng hình ảnh cố định + Danh sách ranh giới CẤM làm`** rồi chạy `scripts/new-niche.ps1` (hoặc `.sh`) để tách nhánh Git riêng và chuyển sang `skill-topic-hunter` + `recreate-animation-style`.
+
+---
+
+## 2. Radar Bão Hòa & Cảnh Báo Sóng Tắt Kiếm Tiền (Chạy Định Kỳ Hàng Tháng)
+Không bao giờ đoán ngách có đang bị bão hòa hay sắp bị YouTube quét *Inauthentic Content* hay không — đo thẳng bằng NexLev MCP:
+1. **Đo độ bão hòa clone `< 90 ngày` (`search_niche_finder_channels`, `minScore: 0.73`, `limit: 100`):**
+   - **XANH (`3–10` kênh `<90d` đạt `>=100K/tháng`):** Cầu mở rộng, vào thẳng.
+   - **VÀNG (`15–35` kênh `<90d`):** Sóng đang lên, clone bắt đầu đông — **BẮT BUỘC nâng hạng đồ họa/3D/SFX lên 1 đời cao hơn đối thủ (`Originality == 5/5`)**, cấm vào bằng bản clone 2D rẻ.
+   - **ĐỎ (`50–100+` kênh `<90d`, hoặc kênh mới đăng `20+` tập kẹt `<2K` views):** Cung đã đè chết cầu → **DỪNG / ĐỔI NGÁCH NGAY**.
+2. **Đo sóng tắt kiếm tiền đối thủ (`check_channel_monetization` trên top `5–8` kênh dẫn đầu):**
+   - `5/5` kênh dẫn đầu `isMonetized: true` → **XANH**.
+   - Nếu `>= 2` kênh lớn cùng format bất ngờ đổi thành `isMonetized: false` hoặc ngưng đăng đột ngột giữa chuỗi view cao → **BÁO ĐỘNG ĐỎ** (YouTube đang quét format đó theo luật *Inauthentic Content* — lập tức nâng cấp định dạng hoặc kích hoạt sớm lộ trình đổi giọng người thật trong `skill-brand-armor`).
