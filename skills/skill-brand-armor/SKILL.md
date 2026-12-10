@@ -1,0 +1,86 @@
+---
+name: skill-brand-armor
+description: Shared YouTube Brand Armor, Anti-Clone Defense, Copyright/DMCA Proof & Phased Human-Handoff Skill (v1.0) applied across all 5 US faceless channels (Sapienify, BodyBunch, Dizzy Cosmos, Subminded, Field Courier).
+---
+
+# `skill-brand-armor` — Giáp Bảo Vệ Thương Hiệu, Chống Clone & Lộ Trình Thay Người Thật (Dùng Chung 5 Kênh)
+
+> **Vị trí trong bộ máy:** Áp dụng bắt buộc song song với `skill-researcher` và `skill-script-humanizer` ở **Gate 1 (Kịch bản & Kế hoạch cảnh)** và **Gate 4 (Kiểm duyệt trước khi đăng)**. Đảm bảo mọi kênh đều vượt qua đợt quét **Inauthentic Content** của YouTube, đủ tư cách pháp lý đập tụi clone bằng **DMCA / Copyright Match Tool**, và chuyển đổi mượt sang đội ngũ người thật khi có lãi.
+
+---
+
+## 1. Thực Tế 2 Tầng Quét Của YouTube (2025–2026)
+
+Khi mắt thường và tai người không còn dễ phân biệt AI với người thật, YouTube vận hành **2 tầng kiểm soát độc lập**:
+
+### Tầng 1 — Đọc "Giấy khai sinh" kỹ thuật (Provenance)
+- **Google `SynthID`:** Dấu chìm kỹ thuật số vô hình cấy trực tiếp vào điểm ảnh, khung hình và sóng âm ngay lúc tạo bằng công cụ AI (vẫn tồn tại sau khi cắt ghép, nén file).
+- **`C2PA Content Credentials`:** Chuẩn chứng thực nguồn gốc file toàn cầu (Google, Adobe, Microsoft, các hãng AI và máy ảnh phần cứng lớn cùng dùng) ghi lại lịch sử tạo/chỉnh sửa file.
+- **Công cụ đối chiếu công khai (`youtube.com/verify-ai`):** YouTube có thể đọc tín hiệu `SynthID` / `C2PA` trong tích tắc để tự động gắn nhãn nội dung tổng hợp nếu cần.
+
+### Tầng 2 — Quét `Inauthentic Content` & Tín Hiệu Thương Hiệu (Yếu tố quyết định sống còn)
+YouTube không cấm công cụ AI hỗ trợ sáng tạo, nhưng siết mạnh chính sách **`Inauthentic Content`** (nâng cấp từ *Repetitious Content*) nhắm vào các "lò sản xuất công nghiệp vô hồn" trên **cả 2D lẫn 3D**:
+1. **Bài kiểm tra 5 Video (`The 5-Video Test`):** Khi rà soát 5 video bất kỳ trên kênh (top view + mới nhất), nếu thấy đúc cùng 1 khuôn tĩnh, lặp mẫu cấu trúc, chỉ thay mỗi từ khóa → cắt kiếm tiền (YPP), bất kể là 2D hay 3D.
+2. **Quét cụm trùng lặp toàn nền tảng:** Nhiều kênh dùng chung giọng đọc mẫu, chung khuôn nhịp dựng, chung mô-típ kịch bản sẽ bị xếp chung nhóm rác nhân bản.
+3. **Tín hiệu người xem thật (không thể làm giả):** Tỷ lệ khán giả quay lại (`Returning Viewers`), lượt tìm kiếm tên kênh, bình luận tranh luận thật về nhân vật/nội dung, và tỷ lệ bị bấm *"Don't recommend channel"*.
+4. **Dấu vết vận hành & Xác minh khi chạm tiền lớn:** Kênh xả bài bất thường, dính mạng lưới AdSense/GA bẩn, hoặc không chứng minh được file dự án gốc khi bị kiểm tra sẽ bị dừng kiếm tiền.
+
+---
+
+## 2. Luật Bản Quyền Mỹ (`US Copyright Office`) & Kho File Dự Án Gốc
+
+- **Nguyên tắc pháp lý bắt buộc nhớ:** Theo hướng dẫn và báo cáo chính thức của Cục Bản quyền Mỹ (`copyright.gov`), **video tạo thô 100% từ lệnh prompt AI không có quyền tác giả** (coi như tài sản công cộng) → không đủ tư cách pháp lý gửi đơn gỡ bản quyền (DMCA) khi bị người khác cào về đăng lại.
+- **Chỉ phần có dấu ấn sáng tạo rõ ràng của con người mới được bảo hộ bản quyền:** Kịch bản gốc do người biên tập/chọn lọc kỹ, bộ nhân vật & thiết kế riêng, mã nguồn/cảnh dựng 2D-3D độc quyền, timeline biên tập hậu kỳ, giọng đọc người thật hoặc hòa âm dựng tay.
+
+### Luật Lưu Trữ File Gốc Bắt Buộc Cho Mọi Tập (`projects/<ID>/`)
+Trước khi cho qua **Gate 4**, mỗi tập **BẮT BUỘC** phải lưu trọn bộ bằng chứng sáng tạo có dấu thời gian tạo rõ ràng:
+1. Kịch bản gốc + bản chỉnh tay (`00-RESEARCH-PACK`, `01-SCRIPT`, lịch sử sửa đổi).
+2. `Show Bible` / bản thiết kế nhân vật (`T00`) / bảng cảnh (`03-HINH`).
+3. File dự án dựng gốc (file `.blend`, mã nguồn cảnh studio 2D/3D, `shots.json`, timeline phần mềm dựng).
+4. File âm thanh tách lớp (`voice`, `bgm`, `sfx`) và file xuất cuối cùng.
+
+> **Tác dụng khi bị đánh nhầm (`False Positive`):** Tuyệt đối **không xóa video vì hoảng loạn**. Dùng chính kho file gốc này quay **video kháng cáo 5 phút** mở trực tiếp màn hình phần mềm dựng, file gốc, timeline và ngày giờ tạo sớm hơn kênh ăn cắp để gửi cho nhân viên duyệt (nếu bị hệ thống tự động từ chối, leo thang trực tiếp tới `@TeamYouTube` trên X).
+
+---
+
+## 3. Quy Trình Chống Clone & Diệt Kênh Ăn Cắp (`Copyright Match Tool`)
+
+Nguy cơ có thật: khi video nổ view, các kênh cào/re-up đăng lại tràn lan (hoặc đăng chéo sang nền tảng khác trước) có thể khiến thuật toán tự động nhận nhầm kênh gốc thành **`Reused Content`**. Để chặn đứt rủi ro này:
+
+1. **Quy tắc "YouTube Đầu Tiên" (`YouTube-First Publish`):** Luôn đăng tải video lên **YouTube trước tất cả các nền tảng khác** (TikTok, Instagram, Facebook...) để khóa mốc thời gian lập chỉ mục sớm nhất thuộc về kênh gốc.
+2. **Quét `Copyright Match Tool` hàng tuần:** Ngay khi kênh vào YPP (hoặc ngay sau 1 lần gửi yêu cầu gỡ bản quyền hợp lệ), kiểm tra định kỳ mục **`YouTube Studio → Content detection → Matches`**.
+3. **Đập ngay khi thấy bản sao + Tích `Prevent Copies`:** Với mọi kênh re-up toàn phần hoặc gần toàn phần, gửi ngay **Copyright Removal Request (DMCA)** và bắt buộc tích chọn **`Prevent Copies`** (Chặn các bản sao tương lai) để YouTube tự động chặn đường tải lên của các kênh clone kế tiếp.
+
+---
+
+## 4. Bảo Vệ Doanh Thu AdSense / YPP & Quy Tắc Khai Báo AI
+
+- **Rủi ro giữ/thu hồi số dư:** Chính sách YouTube/AdSense cho phép giữ lại hoặc trừ thẳng số dư chưa thanh toán về `$0.00` (hoàn lại nhà quảng cáo) nếu kênh bị đình chỉ YPP vì vi phạm `Inauthentic / Reused Content` hoặc dính mạng lưới tài khoản gian lận.
+- **Kỷ luật hạ tầng tuyệt đối:**
+  - **100% tài khoản AdSense sạch thuộc người nhà thật (`1 người / 1 AdSense`)**, hồ sơ Chrome tách biệt hoàn toàn.
+  - **Cấm tuyệt đối mua bán kênh/GA/AdSense trôi nổi** hoặc dùng chung IP/môi trường bẩn.
+- **Khai báo trung thực `Altered or Synthetic Content`:**
+  - Bắt buộc tích **`Yes` (`Có`)** với mọi video có cảnh hoặc giọng AI mang tính chân thực dễ khiến người xem tưởng là người thật / địa điểm thật / sự kiện thật.
+  - YouTube xác nhận công khai việc tích ô khai báo **không làm giảm đề xuất hay cắt doanh thu**; ngược lại, cố tình giấu khi hệ thống tự phát hiện (`SynthID` / `C2PA`) mới dẫn đến phạt hoặc rút khỏi YPP.
+  - Hoạt hình cách điệu rõ rệt nằm trong diện miễn trừ theo chính sách chung, nhưng vẫn phải kiểm tra chính sách sống tại `support.google.com/youtube` trước ngày đăng (**Live Policy Audit #2**).
+
+---
+
+## 5. Bộ Lọc Bản Sắc Thương Hiệu & Chống Đúc Khuôn (`5-Video Diversity Test`)
+
+Kiểm tra bắt buộc ở **Gate 1** và **Gate 4**:
+- [ ] **Không đúc 1 khuôn trong 5 tập gần nhất:** Khác nhau rõ về bối cảnh, nhịp mở đầu, thí nghiệm/câu chuyện và bố cục cảnh — tuyệt đối không làm kiểu slide ảnh AI trôi nổi hay 2D nét vẽ sơ sài dễ bị farm cào trong 48 giờ.
+- [ ] **Dấu ấn thương hiệu khó sao chép:** Có dàn nhân vật / linh vật cố định có tính cách (`BodyBunch` 5 cơ quan, linh vật `Dizzy` + chiều sâu 3D trên `Dizzy Cosmos`, phong cách tài liệu 3D riêng trên `Field Courier`), tên kênh lồng tự nhiên vào hình/lời, và chiều sâu nghiên cứu thật (`skill-researcher`).
+- [ ] **Tối ưu `Returning Viewers`:** Mỗi tập xây dựng mối gắn kết để khán giả nhớ tên kênh/nhân vật và muốn quay lại xem tập sau (chứ không chỉ ăn view vãng lai 1 lần).
+
+---
+
+## 6. Lộ Trình "Thay Người Thật Theo Tầng" (AI Dò Đường → Người Thật Khóa Bất Tử)
+
+Không đốt tiền thuê đội dựng 3D đắt đỏ từ con số 0 (`$1,000–$3,000/tập` freelancer Blender tầm trung; `$3,000–$15,000/tập` studio độc lập) khi kênh chưa chứng minh được nhu cầu. Thay người thật theo đúng **3 giai đoạn tối ưu vốn**:
+
+| Giai đoạn | Điều kiện kích hoạt | Việc làm cụ thể | Chi phí ước tính / tập | Mục tiêu chiến lược |
+|---|---|---|---|---|
+| **Giai đoạn 0 — Dò đường & Chứng minh nhu cầu** | 5–10 tập đầu của kênh mới | Dùng bộ dựng tự động + kho tài sản riêng của kênh + giọng thư viện tự nhiên (chọn tông phổ biến kiểu người thật, không dị biệt) + lưu đủ kho file gốc. | `~$0` *(trừ phí công cụ nền)* | Tìm chủ đề nổ, vượt mốc bật kiếm tiền YPP với rủi ro vốn thấp nhất. |
+| **Giai đoạn 1 — Khóa bản sắc & Thoát vùng quét AI (Đòn rẻ & mạnh nhất)** | Ngay khi kênh bật kiếm tiền và bắt đầu có lãi dương | **Ưu tiên #1: Thay Giọng Đọc Người Thật** (thuê diễn viên lồng tiếng Mỹ/Anh trên Upwork/Fiverr có tông gần giống giọng khởi động để khán giả chuyển tiếp mượt) + biên tập tay kịch bản. | `$50 – $150` | Lập tức tách khỏi diện quét AI rác, khóa bản quyền giọng người thật, tăng giữ chân và uy tín thương hiệu. |
+| **Giai đoạn 2 — Studio Lai Bất Tử (Hybrid Human Studio)** | Doanh thu kênh ổn định `$5,000 – $20,000/tháng` | Thuê họa sĩ 2D hoặc thợ 3D Blender chỉnh hậu kỳ **trực tiếp trên bộ `Show Bible` & kho bối cảnh/nhân vật có sẵn** của kênh + đăng ký bảo hộ thương hiệu/IP + quét `Copyright Match Tool` hàng tuần. | `$200 – $500` *(thay vì `$3,000–$15,000` dựng trắng)* | Biến kênh thành thương hiệu truyền thông bất tử, chống clone tuyệt đối và có giá trị chuyển nhượng/tài trợ cao. |

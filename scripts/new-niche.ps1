@@ -1,0 +1,77 @@
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$Slug,
+    [string]$RefUrl = "<PASTE_COMPETITOR_CHANNEL_OR_VIDEO_URL>"
+)
+
+$ErrorActionPreference = "Stop"
+$CleanSlug = ($Slug.ToLower() -replace "[^a-z0-9\-]", "-")
+$CodeFolder = ($CleanSlug -replace "-", "_") + "_3d"
+$RepoRoot = Split-Path -Parent $PSScriptRoot
+
+Push-Location $RepoRoot
+try {
+    $BranchName = "niche/$CleanSlug"
+    git checkout -b $BranchName
+
+    # 1. Create niche workspace & Style Sheet from template
+    $NicheDir = Join-Path $RepoRoot "niches\$CleanSlug"
+    New-Item -ItemType Directory -Force -Path (Join-Path $NicheDir "projects") | Out-Null
+    Set-Content -Path (Join-Path $NicheDir "projects\.gitkeep") -Value "" -Encoding UTF8
+
+    $TplPath = Join-Path $RepoRoot "skills\recreate-animation-style\templates\STYLE_SHEET_TEMPLATE.md"
+    $Tpl = Get-Content -Raw -Path $TplPath -Encoding UTF8
+    $Tpl = $Tpl -replace "\[NICHE / CHANNEL NAME\]", $CleanSlug.ToUpper()
+    $Tpl = $Tpl -replace "<VIDEO_ID_1>", $RefUrl
+    Set-Content -Path (Join-Path $NicheDir "STYLE_SHEET.md") -Value $Tpl -Encoding UTF8
+
+    # 2. Scaffold niche script skill & video skill stubs
+    $KbDir = Join-Path $RepoRoot "skills\kich-ban-$CleanSlug"
+    $LvDir = Join-Path $RepoRoot "skills\lam-video-$CleanSlug"
+    New-Item -ItemType Directory -Force -Path (Join-Path $KbDir "references") | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $LvDir "references") | Out-Null
+
+    $KbMd = @"
+---
+name: kich-ban-$CleanSlug
+description: Niche Script & Packaging Skill for $CleanSlug. Built via /recreate-animation-style SOP v3.0 (Outlier Packaging + 320x180 Thumbnail Gate + 6-Column Visual Mapping + script_human_audit.py + 5/5 Originality).
+---
+
+# Kich Ban & Dong Goi Chuan Ngach ``$CleanSlug`` (``/kich-ban-$CleanSlug``)
+
+Reference Channel/Video: $RefUrl
+Style Sheet: ``../../niches/$CleanSlug/STYLE_SHEET.md``
+
+Bat buoc doc truoc khi viet:
+1. ``../recreate-animation-style/SKILL.md``
+2. ``../skill-researcher/SKILL.md``
+3. ``../skill-script-humanizer/SKILL.md`` (chay ``python ../skill-script-humanizer/tools/script_human_audit.py``)
+4. ``../skill-brand-armor/SKILL.md``
+"@
+    Set-Content -Path (Join-Path $KbDir "SKILL.md") -Value $KbMd -Encoding UTF8
+
+    $LvMd = @"
+---
+name: lam-video-$CleanSlug
+description: Niche Video & Animation Engine Skill for $CleanSlug. Enforces 100% Zoom Style Sheet, Empty-Place 4-View Gate, 2-Light Character Sheet Gate, Color + B&W Hardest-Still Gate, Mandatory Match-Test Approval Stop, >250Hz Voice Clarity, and 9 Context-Stripped Blind Checkers.
+---
+
+# Dung Video Chuan Ngach ``$CleanSlug`` (``/lam-video-$CleanSlug``)
+
+Style Sheet: ``../../niches/$CleanSlug/STYLE_SHEET.md``
+Studio Folder: ``../../studio/src/$CodeFolder/``
+Automated Verifier: ``../lam-video-rover/tools/verify_rover_gates.py``
+"@
+    Set-Content -Path (Join-Path $LvDir "SKILL.md") -Value $LvMd -Encoding UTF8
+
+    # 3. Create isolated studio subfolder so branches never collide
+    $StudioNicheDir = Join-Path $RepoRoot "studio\src\$CodeFolder"
+    New-Item -ItemType Directory -Force -Path $StudioNicheDir | Out-Null
+    Set-Content -Path (Join-Path $StudioNicheDir ".gitkeep") -Value "" -Encoding UTF8
+
+    Write-Host "[OK] Created branch '$BranchName' and scaffolded niche '$CleanSlug'!" -ForegroundColor Green
+    Write-Host "Next: Run .\scripts\install-skills.ps1 then ask your AI agent to run /recreate-animation-style on $RefUrl" -ForegroundColor Cyan
+}
+finally {
+    Pop-Location
+}

@@ -1,0 +1,77 @@
+---
+name: skill-script-humanizer
+description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channels (learned forensically from Miko 1.68M/48h, Fasted Fred ~$4.10 RPM, and Organ Drama). Forces the Script Bot to study live top competitor transcripts BEFORE writing, use human narrative tension & visual deadpan humor instead of ChatGPT office clichés, and pass automated anti-AI audit before Gate 1.
+---
+
+# `skill-script-humanizer` — Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
+
+> **Grounded in live forensic transcript audits (`08/12/2026`):**
+> - **`Miko` (`i6uMvou3VYI` · 1.68M views/48h · `~$3.18` RPM est.):** `2,526 words` (`14:52`, `170 WPM`), avg `8.9 w/sent`, `32.3% <= 5 words`, `56` concrete numbers, `144` second-person `"you/your"`, **`0` AI clichés**.
+> - **`Fasted Fred` (`Dr2B_DMznfQ` & `s_PNk_v9a9k` · `~$4.10` RPM est.):** `2,061–2,316 words` (`12–13.6m`, `171 WPM`), avg `11.4 w/sent`, `70` concrete numbers, **real journal citations spoken naturally**, recurring physical prop (`gap meter`, `dinner bell`, `cleaning crew`), silent visual organ gags instead of screaming office dialogue, **`0` AI clichés**.
+> - **Contrast — `Organ Drama` (`YLTig_JHxdk` · `~$1.40` RPM est.):** `1,144 words` (`7:16`), avg `6.6 w/sent`, `51% <= 5 words`, only `7` numbers, repetitive ESL/kiddie phrasing (`"sugar savings are getting low... sugar savings are very low now"`, `"big tummy ache"`). Works on concept, loses 65% RPM because of juvenile writing!
+
+---
+
+## MANDATORY 6-STEP BOT WORKFLOW (ZERO SKIPPING!)
+
+### Step 1 — Mandatory Competitor Transcript Study (Before Drafting 1 Word!)
+Before writing any script for any of the 5 channels, the Script Bot MUST pull the verbatim transcripts of **2–3 winning competitor videos** (published recently or top channel outliers via NexLev `get_video_transcript`) and output a **Competitor Rhythm Card**:
+1. **Opening 15 seconds (`0:00–0:15`):** How did they drop straight into a concrete moment (time, place, physical object, number)?
+2. **Core Tension / Paradox:** What surprising contradiction keeps an adult watching past minute 3?
+3. **Humor Delivery:** How do they earn laughs? (Deadpan understatement? Silent visual gag? Absurd physical contrast? NEVER generic quips!)
+4. **Evidence Style:** How do they weave real studies/numbers without sounding like Wikipedia?
+5. **Pacing Rhythm:** Sentence-length wave (long vivid setup → 2–4 word punchline).
+6. **Plant & Payoff Object:** What single physical prop or visual image is planted in the first 30 seconds and paid off cleanly in the final 60 seconds?
+
+---
+
+### Step 2 — Build the "Real Human Story Spine" (Before Dialogue!)
+Every script MUST lock these 5 concrete ingredients from `skill-researcher` BEFORE writing prose:
+1. **1 Concrete Opening Scene (`Time + Place + Sensory Detail`):**
+   - ✅ *"11:00 a.m. Fred is in a meeting so quiet you can hear the projector fan."* (`Fasted Fred`)
+   - ✅ *"400 pounds of steel... The band on your wrist weighs 1,000 pounds."* (`Miko`)
+   - ❌ *"Have you ever wondered what happens inside your body when..."* (INSTANT AI SLOP!)
+2. **1 Genuine Scientific Paradox (`"Both are true"` Engine):**
+   - Give viewers a contradiction their brain MUST resolve (e.g., *"You're getting less fuel, yet your hunger drops off a cliff. Sounds backwards. Both are true."*).
+3. **1 Physical Running Prop (`Fasted Fred` Secret):**
+   - Anchor abstract biology in ONE memorable physical object carried through the whole video (e.g., a wristwatch stamped with a factory logo, a pocket gap meter, a glowing `$100` bill, a tiny janitor crew on a timer).
+4. **15+ Concrete Numbers & 2+ Spoken Real Studies:**
+   - Never say *"studies show"* or *"a lot of sugar"*. Name the real year/journal/institution cleanly in 1 breath (*"In a 2016 study in the journal Gut, researchers put pressure sensors inside fasting volunteers..."*).
+5. **Show-Don't-Scream Visual Humor (`Deadpan` Law):**
+   - Let the animation/visual carry the joke while the narrator stays calm and sharp (*"Pull-ups? Zero. The bar bends before your arms do."* / *"Inside Fred, the stomach snaps to attention at the whistle and salutes."*).
+   - If organs appear, give them **silent expressive visual acting** or **ultra-rare 1-line deadpan reactions** — NEVER 10 minutes of screaming sitcom office banter!
+
+---
+
+### Step 3 — Anti-AI-Slop Blacklist (ZERO TOLERANCE — AUTO-FAIL!)
+The Script Bot is **STRICTLY FORBIDDEN** from using ANY of these textbook ChatGPT/LLM clichés:
+- **Fake hype openers:** `"Have you ever wondered"`, `"Picture this"`, `"Imagine this"`, `"Buckle up"`, `"Let's dive in"`, `"Dive into"`, `"What if I told you"`, `"Strap in"`, `"Ever notice how"`
+- **Artificial reveal crutches:** `"Here's the twist"`, `"Here's the kicker"`, `"Here's the crazy part"`, `"Spoiler alert"`, `"Plot twist"`, `"The truth is"`, `"The secret is"`, `"Let's break it down"`, `"Mind-blowing"`, `"Game-changer"`
+- **ChatGPT quirky-office comedy clichés:** `"not a tech startup"`, `"Trust the process"`, `"January gym membership"`, `"file a complaint with HR"`, `"rent-free"`, `"billionaire mode"`, `"boss mode"`, `"essential employee"`, `"couch potatoes"`, `"main character energy"`, `"plot armor"`
+- **AI essay filler & contrast crutch:** `"Not just X — it's Y"` / `"It isn't just X; it's Y"` (max 1 per entire script!), `"delve"`, `"unlock"`, `"unleash"`, `"furthermore"`, `"moreover"`, `"in conclusion"`, `"at the end of the day"`, `"it's a testament to"`, `"tapestry"`, `"symphony of"`, `"quietly reshaping"`
+- **Weak YouTube outro begging:** `"Don't forget to like and subscribe"`, `"Hit that bell"`, `"Let me know in the comments below!"` → Instead, end like `Miko` (*sharp cold payoff*) or `Fasted Fred` (*clever 1-line bridge to the next video on screen*).
+
+---
+
+### Step 4 — Human Sentence-Wave Rhythm Law
+AI writes uniform medium-length sentences (`10–13 words` over and over = robotic drone).
+Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
+- **Setup sentence (12–20 words):** Paints a concrete vivid visual or fact.
+- **Punch sentence (2–5 words):** Stops the viewer cold (*"It isn't."* / *"Both are true."* / *"Zero."* / *"Nobody here knows that."* / *"The shift did."*).
+- Target WPM: **`155–170 WPM`** (`~1,600–2,200 words` for `10–13 min` high-RPM adult videos).
+- Target sentence-length standard deviation: **`>= 4.5 words`** (proves varied human rhythm, NOT flat AI monotony!).
+
+---
+
+### Step 5 — Mandatory Automated Cold Audit (`script_human_audit.py`)
+Before ANY script can pass Gate 1 to Elle:
+1. Run `python tools/script_human_audit.py <script.txt>`.
+2. **PASS criteria (ALL required):**
+   - `0` banned AI clichés found
+   - `"not just ... it's"` contrast-crutch occurrences `<= 1`
+   - Concrete numbers density `>= 2.5` per minute of script
+   - Short punch sentences (`<= 5 words`) between `15%` and `38%` of total sentences
+   - Sentence-length standard deviation `>= 4.2`
+   - `0` kiddie words (`"tummy ache"`, `"kids"`, `"hooray"`, `"yay!"`, `"boo-boo"`)
+   - Live YouTube Policy Audit #1 (`support.google.com/youtube`) passed on the exact audit date.
+3. If ANY check fails → **REJECT & REWRITE automatically before Elle ever sees it!**

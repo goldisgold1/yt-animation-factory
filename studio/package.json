@@ -1,0 +1,33 @@
+{
+  "name": "yt-animation-factory-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "bundle": "remotion bundle src/index.ts --out-dir=out/bundle",
+    "still:empty": "remotion still out/bundle RoverProof out/empty_f18.png --frame=18 --props=props/props_empty.json --gl=angle",
+    "still:charsheet": "remotion still out/bundle RoverProof out/charsheet_scene.png --frame=0 --props=props/props_charsheet_scene.json --gl=angle",
+    "render:seq960": "remotion render out/bundle RoverProof960 out/seq_960 --sequence --props=props/props_full.json --concurrency=4 --gl=angle --hardware-acceleration=if-possible",
+    "render:seq1080": "remotion render out/bundle RoverProof out/seq_1080 --sequence --props=props/props_full.json --concurrency=4 --gl=angle --hardware-acceleration=if-possible",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^5.3.0",
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
+    "@remotion/cli": "^4.0.545",
+    "@remotion/three": "^4.0.545",
+    "postprocessing": "^6.39.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.545",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

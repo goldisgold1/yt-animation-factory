@@ -1,0 +1,25 @@
+# Dependencies & build bundles
+node_modules/
+studio/out/
+studio/.remotion/
+
+# Temporary render sequences & intermediate media
+**/seq_*/
+**/_chunks/
+**/renders/*.mp4
+**/renders/*.wav
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key

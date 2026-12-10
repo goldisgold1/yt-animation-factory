@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0",
+  "channel_studied": {
+    "handle": "@roverexplainsthings",
+    "channel_id": "UCGkq4FXex_Rmvdj4dJK1oaA",
+    "videos_audited": ["ZfffqOOlLAY (2.82M, 23:55)", "85cQ-wboBqg (126K, 28:06)"],
+    "peer_channels_audited": ["Historically (11M/10M)", "Animated History (1.4M-678K)"],
+    "total_variables_locked": 75
+  },
+  "group_0_channel_packaging": {
+    "v01_outlier_multiplier_target": { "min": 2.0, "target": 5.0, "max": 100.0 },
+    "v02_topic_pillar": "Public-Domain Single-Protagonist Tragic-Paradox Historical Biographies (Education category, 0% Marvel/Disney IP)",
+    "v03_title_formula": {
+      "primary_T01": "The ENTIRE History Of [ICON IN CAPS]",
+      "secondary_T02": "The ENTIRE Life Of [ICON] Explained in [24] Minutes",
+      "banned": "Why [X] HATES [Y] (-22.35x failure proven on V2)",
+      "char_len": [25, 38, 52]
+    },
+    "v04_thumbnail_focal_count": { "min": 2, "target": 3, "max": 3 },
+    "v05_thumbnail_callout": {
+      "case": "strict_lowercase",
+      "words": [1, 1, 2],
+      "weight": [700, 750, 800],
+      "height_pct_h": [23.0, 25.5, 28.0],
+      "width_pct_w": [40.0, 48.0, 52.0],
+      "polarity": "paradox_contrast_with_title",
+      "banned_words": ["killer", "murderer", "evil", "bloody"]
+    },
+    "v06_thumbnail_320x180_wcag": { "min": 8.0, "target": 12.0, "max": 21.0, "v1_doom_measured": 12.93, "v2_magneto_failed": 3.27 },
+    "v07_ab_variants": ["T01_SplitFace_Paradox", "T02_Emotional_Contrast", "T03_Scale_Era_Split"],
+    "v08_comment_desire_weights": { "deadpan_ego_gag_likes_pct": 32.2, "tragic_humanization_object": true, "anti_ai_prose_sensitive_above_mean_words": 10.5 },
+    "v09_channel_invariants": ["bottom_left_12pct_emblem_watermark", "left_bust_right_disaster_thumb", "muted_luma_0_44_sat_0_36", "apex_cold_open_rewind_circular_return", "zero_sponsor_or_sub_begs"]
+  },
+  "group_1_script_architecture": {
+    "v10_hook_duration_sec": { "min": 25, "target": 33, "max": 38, "max_words": 125, "paradox_question_sec": [25, 28, 32] },
+    "v11_rewind_bridge_sec": { "min": 30, "target": 35, "max": 45 },
+    "v12_eight_act_spine_pct": {
+      "act1_apex_hook": [0, 2.5],
+      "act2_childhood_wound_vow": [2.5, 11.5],
+      "act3_rival_flaw_forged": [11.5, 22.0],
+      "act4_early_kingdom_comedy": [22.0, 45.0],
+      "act5_false_peak_ironic_midpoint": [45.0, 60.0],
+      "act6_virtue_vs_abyss_whiplash": [60.0, 80.0],
+      "act7_full_circle_climax": [80.0, 96.5],
+      "act8_7beat_anaphora_thesis_closer": [96.5, 100.0]
+    },
+    "v13_causal_to_additive_ratio": { "min": 3.5, "target": 4.5, "max": 10.0, "doom_measured": 3.59 },
+    "v14_open_loop_cadence_sec": { "min": 90, "target": 120, "max": 150 },
+    "v15_rule_of_3_and_dual_refrains": { "comedic_ego_refrain_hits": [5, 6, 7], "physical_macro_object_hits": [8, 10, 12], "heartbreak_micro_object_hits": [3, 4, 5] },
+    "v16_deadpan_analogy_cadence_sec": { "min": 60, "target": 95, "max": 120, "per_24m": [12, 16, 20] },
+    "v17_mid_episode_interrupts_pct": [25, 55, 68],
+    "v18_closing_montage_beats": { "count": [6, 7, 8], "duration_sec": [20, 24, 30], "outro_cta_sec": 0 },
+    "v19_sentence_length_words": { "mean": [8.5, 9.2, 9.8], "median": [7.0, 8.0, 9.0], "stddev": [4.5, 5.1, 6.5], "le5w_pct": [22.0, 26.0, 32.0], "ge21w_pct_max": 3.0 },
+    "v20_wpm_and_pauses": { "rover_wpm": 202.2, "field_courier_target_wpm": [168, 182, 202], "max_non_drop_pause_ms": 450 },
+    "v21_primary_source_fact_check": true,
+    "v22_monetization_safe_conflict": true,
+    "v23_three_tier_visual_mix_pct": { "tier_a_acting_3d_sets": [45, 50, 55], "tier_b_maps_globes": [25, 28, 30], "tier_c_bright_explain_diagrams": [18, 22, 25] },
+    "v24_anti_ai_slop_banned_lexicon": ["delve", "tapestry", "testament", "little did he know", "in a world where", "double-edged sword", "relentless pursuit", "etched in history", "seismic shift", "beacon of hope", "crucible", "unravel"]
+  },
+  "group_2_edit_pacing": {
+    "v25_hard_cut_pct": { "min": 96.0, "target": 99.1, "max": 100.0, "dissolve_frames_24fps": [6, 7, 8], "black_dips_max": 0 },
+    "v26_asl_sec": { "hook": [1.20, 1.90, 2.50], "act1": [1.50, 2.05, 2.60], "body": [1.40, 1.85, 2.35], "climax": [1.15, 1.80, 2.30], "epilogue": [1.00, 1.75, 2.20] },
+    "v27_word_precut_delta_ms": { "min": -120, "target": -76, "max": 40, "clause_pause_align_pct": 92.1 },
+    "v28_reaction_cut_lag_frames": { "min": 4, "target": 8, "max": 14, "reaction_dur_sec": [0.85, 1.45, 2.10] },
+    "v29_min_readability_hold_sec": { "word_1": 1.25, "words_2_3": 1.80, "diagram_doc": 2.20 },
+    "v30_frame0_poster": { "min_luma": 0.08, "fade_in_frames": 0, "first_cut_sec": [1.20, 1.95, 2.80] },
+    "v31_act_transitions": { "sky_rewind_sec": [3.5, 6.0, 9.0], "act1_globe_zoom_timestamp_sec": [45, 48, 55], "globe_dur_sec": [1.8, 2.2, 3.0] }
+  },
+  "group_3_camera_framing": {
+    "v32_shot_class_mix_pct": { "wide": 20, "medium_2shot": 24, "mcu": 26, "tight_cu": 12, "ots": 8, "map_insert": 14 },
+    "v33_moving_shots_pct": { "min": 82.0, "target": 87.6, "max": 94.0, "max_consecutive_static": 2 },
+    "v34_camera_drift_per_sec": { "scale_pct": [0.85, 1.50, 3.50], "pan_pct_w": [1.10, 2.25, 4.90], "ambient_cv_max": 0.30 },
+    "v35_easing_peak_pct": { "ambient": "linear", "kinetic_camera": [15, 25, 38], "graphic_pop": [18, 25, 33] },
+    "v36_headroom_and_head_ratio_pct_h": {
+      "wide": { "headroom": [40, 52, 75], "head_ratio": [6, 10, 15] },
+      "medium": { "headroom": [12, 16, 21], "head_ratio": [21, 25, 30] },
+      "ots_target": { "headroom": [13, 16, 22], "head_ratio": [20, 24, 30] },
+      "mcu": { "headroom": [10, 13, 17], "head_ratio": [36, 42, 48], "eye_line": [32, 36, 41] },
+      "tight_cu": { "headroom": [6, 10, 14], "head_ratio": [46, 53, 62], "eye_line": [32, 37, 42] }
+    },
+    "v37_three_plane_depth": { "fg_anchor_coverage_pct": [5, 12, 20], "parallax_bg_mg_fg": [0.4, 1.0, 1.4], "shot_rate_min_pct": 80 },
+    "v38_180_eyeline_match": { "axis_flips_max": 0, "callout_subject_x_pct": [[30, 39], [60, 68]] },
+    "v39_zero_clip_margins_1080p": { "text_lr_px": 96, "text_top_px": 162, "text_bottom_px": 216, "crown_top_px": 54 }
+  },
+  "group_4_character_anatomy": {
+    "v40_head_to_total_height": { "adult": [0.357, 0.400, 0.435], "child": [0.389, 0.426, 0.488] },
+    "v41_bean_head": { "w_to_h": [0.72, 0.80, 0.88], "cheek_flare": [1.06, 1.14, 1.28], "flare_y": 0.68 },
+    "v42_connected_binocular_eyes": { "span_head_w": [0.70, 0.78, 0.86], "eye_h_head_h": [0.22, 0.26, 0.30], "vertical_center_divider_alpha": 0.0, "iris_head_w": [0.13, 0.16, 0.20], "pupil_iris": [0.35, 0.52, 0.65], "specular_offset": [-0.22, -0.24] },
+    "v43_separated_eyebrows": { "center_gap_head_w": [0.08, 0.14, 0.18], "single_w_head_w": [0.30, 0.35, 0.41], "peak_thick_head_h": [0.048, 0.065, 0.092], "taper_outer": 0.38, "headgear_min_clearance_head_h": 0.04, "brows_above_headgear_z": true },
+    "v44_skin_shading_and_chin_shadow": { "cheek_drop_pct": [6, 10, 16], "sub_chin_drop_pct": [10, 22, 34], "sub_chin_depth_head_h": 0.065 },
+    "v45_ears_turn_threshold": { "yaw_ratio_switch": 0.060, "ear_h_head_h": 0.20, "ear_protrude_head_w": 0.095 },
+    "v46_limbs_pure_fk": { "torso_w_head_w": [0.52, 0.64, 0.84], "arm_w_head_w": [0.16, 0.20, 0.24], "leg_w_head_w": [0.19, 0.23, 0.28], "shAng_deg": [-25, 12, 148], "elBend_deg": [5, 18, 138] },
+    "v47_prop_orientation": { "blade_outward_dot_min": 0.25, "grip_z_stack": ["palmBack", "hilt", "fingersFront"], "min_wrist_sep_head_w": 0.18 },
+    "v48_crowd_diversity": { "adult_scale_jitter": [0.88, 1.00, 1.12], "child_scale": 0.71, "guard_min_diff_axes": 3 }
+  },
+  "group_5_micro_actions_24fps": {
+    "v49_hybrid_stepping": { "camera_vfx_fps": 24, "character_rig_fps": 12, "empirical_char_mad_ratio": [4.29, 5.5, 6.44] },
+    "v50_blink_4f": { "closed_frames_24fps": 4, "reopen_overshoot_mult": [1.10, 1.14, 1.18], "cadence_sec": [2.2, 3.4, 5.0] },
+    "v51_eyes_lead_head_frames": { "min": 2, "target": 2, "max": 4 },
+    "v52_anticipation_frames": { "min": 2, "target": 4, "max": 4, "counter_amp_pct": [-12, -18, -28] },
+    "v53_main_snap_frames": { "min": 4, "target": 4, "max": 6, "easing": "cubic_out" },
+    "v54_overshoot_settle": { "overshoot_pct": [8, 12, 16], "settle_frames": [2, 4, 6] },
+    "v55_secondary_lag_frames": { "min": 2, "target": 3, "max": 4, "spring_omega": 12, "spring_zeta": 0.52 },
+    "v56_idle_breathing": { "freq_hz": [0.25, 0.30, 0.35], "amp_head_h": [0.006, 0.012, 0.020], "min_crowd_phase_rad": 1.2 },
+    "v57_lipsync_and_holds": { "rms_smooth_frames": 3, "closed_hold_frames": [12, 18, 24], "open_d_thresh": 0.45, "half_d_thresh": 0.14 }
+  },
+  "group_6_world_lighting_post": {
+    "v58_palette_saturation": { "frame_mean_3d": [0.28, 0.36, 0.42], "bg_mat": [0.14, 0.26, 0.36], "hero_mat": [0.24, 0.38, 0.54], "accent_max_px_pct": 8.0, "sat_p90_max": 0.62, "grade_sat_vec": [0.92, 0.98, 0.94] },
+    "v59_lifted_shadow_floor": {
+      "val_p02": [0.14, 0.18, 0.26],
+      "val_p05": [0.18, 0.22, 0.34],
+      "val_p10": [0.22, 0.275, 0.42],
+      "val_p50": [0.38, 0.50, 0.65],
+      "grade_black_srgb_presets": {
+        "day": [0.125, 0.132, 0.148],
+        "golden": [0.115, 0.105, 0.095],
+        "warm_interior": [0.110, 0.092, 0.082],
+        "twilight_night": [0.088, 0.098, 0.126],
+        "cosmic_space": [0.038, 0.048, 0.092]
+      }
+    },
+    "v60_3point_lighting": { "shadow_area_pct": [14, 22, 30], "key_intensity": [2.1, 2.45, 2.85], "fill_to_key_ratio": [0.32, 0.40, 0.50], "rim_to_key_ratio": [0.32, 0.46, 0.62], "rim_pos": [-5.4, 5.2, -7.4] },
+    "v61_lensblur_dof_cInf": { "wide": [2.5, 4.0, 5.5], "mcu_ots": [9.0, 12.0, 14.5], "tight_cu": [14.0, 17.0, 20.0], "maps_tier_c": [0.0, 1.6, 2.6] },
+    "v62_fog_exp2_and_vignette": { "day_density": 0.032, "golden_density": 0.028, "night_density": 0.038, "interior_density": 0.024, "vig_k_range": [0.10, 0.22, 0.30] },
+    "v63_anti_primitive_bans": ["coneGeometry_fire", "coneGeometry_6seg_sawtooth_mountain", "dodecahedron_smoke_dust", "flat_cone_spotlight_trapezoid", "single_side_circular_wall", "box_horses"],
+    "v64_hygiene": { "z_sep_m_min": 0.045, "cam_near": 0.35, "cam_far": 45.0, "shadow_bias": -0.0004, "shadow_normal_bias": 0.040, "puppet_alpha_test": 0.5, "puppet_transparent": false },
+    "v65_contact_shadows": { "peak_opacity": [0.25, 0.34, 0.40], "footprint_h_mult": [0.72, 0.28], "elev_m": 0.015 }
+  },
+  "group_7_typography_maps_gags": {
+    "v66_in_video_callout": { "case": "lowercase", "map_case": "Title Case", "font_weight": [500, 600], "x_height_pct_h": [5.5, 7.5, 8.5], "outline_px": 0, "color": "#FFFFFF" },
+    "v67_bezier_arrow_1080p": { "stroke_px": [8, 11, 15], "tip_clearance_px": [28, 35, 44], "head_style": "open_chevron_round_cap", "world_space_parented": true, "pop_in_frames": [0, 8, 11] },
+    "v68_globe_map": { "diameter_pct_h": [50, 64, 76], "pin_label_gap_px": [18, 28, 45], "overlap_iou_max": 0.0 },
+    "v69_math_and_date_gate": { "year_arithmetic_exact": true, "ocr_gibberish_max": 0, "occlusion_iou_max": 0.0 },
+    "v70_visual_gags": { "cadence_per_3min": [1.0, 1.8, 3.0], "red_x_span_pct": 68, "red_x_stroke_px_1080p": 48 }
+  },
+  "group_8_audio_sfx_silence_drop": {
+    "v71_loudness": { "target_lufs": -14.0, "tolerance_lu": 0.5, "true_peak_max_dbtp": -1.0, "master_tp_dbtp": -1.5, "lra_lu": [4.0, 6.0, 7.5], "rover_measured_lufs": -10.1 },
+    "v72_continuous_bed": { "pause_under_voice_db": -15.0, "active_speech_under_voice_db": [-20.0, -18.5, -18.0], "sidechain_attack_ms": 20, "sidechain_release_ms": 280, "sidechain_ratio": 3.8, "stem_swap_sec": [60, 90, 120] },
+    "v73_sfx_rules": { "tier1_ui_hook_per_min": [12, 14, 16], "tier1_ui_body_per_min": [4, 6, 8], "tier2_impact_per_min": [4, 5.5, 8], "whoosh_max_per_min": 2.0, "hard_cut_whooshes": 0 },
+    "v74_silence_drop": { "drops_per_24m": [3, 5, 6], "fade_out_ms": 100, "hold_sec": [0.60, 0.80, 1.20], "floor_dbfs_max": -34.0, "min_spacing_sec": 90 },
+    "v75_frame_sync_tolerance": { "max_frames_24fps": 2, "max_ms": 83.3, "ideal_ms": [-42, 0] }
+  }
+}

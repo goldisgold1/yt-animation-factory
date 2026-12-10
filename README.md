@@ -1,0 +1,111 @@
+# YouTube Animation Style Factory (`yt-animation-factory`)
+
+Kho bộ máy **Reverse-Engineer 95–99% bất kỳ kênh hoạt hình 2.5D / 3D YouTube nào** và sản xuất tập gốc 100% chống quét AI (`Inauthentic Content`) & chống bị clone.  
+Tương thích sẵn với cả **Antigravity** (`~/.gemini/config/skills/`) và **Claude Code** (`~/.claude/skills/`) trên **Windows, macOS và Linux**.
+
+---
+
+## 1. Kiến Trúc Kho Dự Án (Thiết kế riêng để nhiều người chia Branch làm nhiều Niche)
+
+```text
+yt-animation-factory/
+├── plugin.json                              # Manifest chuẩn Antigravity Plugin
+├── scripts/
+│   ├── install-skills.ps1 / .sh             # Cài 1 lệnh toàn bộ skills vào Antigravity & Claude Code
+│   └── new-niche.ps1 / .sh                  # Tạo nhánh Git + khung skill & studio riêng cho Niche mới
+├── skills/
+│   ├── recreate-animation-style/            # [CORE] Skill mẹ 12 bước bóc tách bất kỳ kênh đối thủ mới nào
+│   ├── skill-researcher/                    # [CORE] Thợ tra cứu nguồn thật & kiểm tra chính sách YouTube
+│   ├── skill-script-humanizer/              # [CORE] Luật nhịp sóng văn người thật + script_human_audit.py
+│   ├── skill-brand-armor/                   # [CORE] Giáp chống quét AI, lưu file gốc DMCA, lộ trình thay người thật
+│   ├── kich-ban-rover/                      # [NICHE MẪU #1] Kịch bản 8 hồi & bảng 6 cột hình-tiếng chuẩn Rover
+│   └── lam-video-rover/                     # [NICHE MẪU #1] Engine 2.5D-in-3D Matte V6.5 + verify_rover_gates.py + Colab GPU
+├── niches/
+│   └── rover-explains/                      # Hồ sơ Style Sheet & các tập dự án của từng ngách tách biệt
+└── studio/                                  # Khung dựng hình Remotion 4.0 + Three.js r187 chạy GPU thật
+    ├── props/                               # File cấu hình cổng Empty Place / Character Sheet / Full Render
+    └── src/
+        ├── engine/look/ink.ts               # Shader DOF, Tone Mapping & Color Grade dùng chung
+        └── rover3d/                         # Bộ cảnh 3D phẳng + Nhân vật khớp xương FK V6.5 (đã đậu 4/5 Blind Check)
+```
+
+---
+
+## 2. Cài Đặt Lần Đầu Cho Bạn Cùng Nhóm (30 Giây)
+
+### Bước 1: Clone kho về máy
+```bash
+git clone https://github.com/goldisgold1/yt-animation-factory.git
+cd yt-animation-factory
+```
+
+### Bước 2: Cài toàn bộ Skills vào Antigravity / Claude Code
+- **Trên Windows (PowerShell):**
+  ```powershell
+  .\scripts\install-skills.ps1
+  ```
+  *(Chỉ cài riêng Antigravity: `.\scripts\install-skills.ps1 -Target antigravity` | Chỉ Claude Code: `-Target claude`)*
+- **Trên macOS / Linux:**
+  ```bash
+  chmod +x scripts/*.sh
+  ./scripts/install-skills.sh
+  ```
+
+### Bước 3: Cài thư viện Studio 3D (chạy 1 lần)
+```bash
+cd studio
+npm install
+npm run typecheck
+```
+*(Yêu cầu máy có `Node.js >= 20`, `Python >= 3.10` kèm `pip install numpy pillow`, và `FFmpeg` trong PATH hoặc cài qua `winget install Gyan.FFmpeg`).*
+
+---
+
+## 3. Quy Trình Chia Nhánh (`Git Branch`) Phát Triển Nhiều Niche Song Song
+
+Nguyên tắc vàng để 2–3 người làm **nhiều ngách khác nhau mà không bao giờ đè code nhau**:
+- Nhánh **`main`**: Chỉ chứa **4 Core Skills dùng chung**, công cụ kiểm lỗi tự động (`verify_rover_gates.py`, `script_human_audit.py`), shader gốc `studio/src/engine/` và ngách mẫu chuẩn `rover-explains` (`V6.5`).
+- Mỗi ngách/kênh mới chạy trên **1 nhánh riêng** tên là `niche/<ten-ngach>` (ví dụ: `niche/history-rover`, `niche/body-drama`, `niche/crime-diorama`, `niche/cosmos-3d`).
+
+### Tạo nhanh 1 Niche mới bằng 1 lệnh duy nhất:
+- **Windows (PowerShell):**
+  ```powershell
+  git checkout main
+  git pull
+  .\scripts\new-niche.ps1 -Slug "crime-diorama" -RefUrl "https://www.youtube.com/watch?v=XXXX"
+  .\scripts\install-skills.ps1
+  ```
+- **macOS / Linux:**
+  ```bash
+  git checkout main && git pull
+  ./scripts/new-niche.sh crime-diorama "https://www.youtube.com/watch?v=XXXX"
+  ./scripts/install-skills.sh
+  ```
+
+Lệnh trên tự động:
+1. Tách nhánh `niche/crime-diorama`.
+2. Tạo sẵn `niches/crime-diorama/STYLE_SHEET.md`, `skills/kich-ban-crime-diorama/`, `skills/lam-video-crime-diorama/` và thư mục code riêng `studio/src/crime_diorama_3d/` (không chạm vào `rover3d/` hay ngách của người kia!).
+3. Sau đó bạn chỉ cần mở Antigravity / Claude Code tại thư mục repo và nhắn đúng 1 câu:
+   > *"Dùng skill `recreate-animation-style` học kênh đối thủ ở `niches/crime-diorama/STYLE_SHEET.md`, chạy đủ từ bước soi 100% Zoom, Cổng Phòng Trống, Bảng Nhân Vật 2 đèn, Ảnh tĩnh Màu + Đen Trắng đến bài thi 10s Match Test + 3 Giám khảo chấm mù rồi dừng lại chờ mình duyệt!"*
+
+### Đẩy nhánh ngách lên GitHub & Nhận nâng cấp từ `main`:
+```bash
+# Lưu và đẩy nhánh ngách của bạn lên GitHub:
+git add .
+git commit -m "feat(crime-diorama): pass 4/5 blind checkers on match test"
+git push -u origin niche/crime-diorama
+
+# Khi nhánh main có nâng cấp công cụ lõi, kéo về nhánh ngách của bạn cực êm:
+git fetch origin
+git merge origin/main
+```
+
+---
+
+## 4. Kỷ Luật 5 Cổng Không Bao Giờ Được Nhảy Cóc (Chống Làm Ra Rác "Slop")
+
+1. **Soi Phóng To `100%` & Đo Mã Màu Hex Thật:** Không bao giờ đoán nét vẽ qua ảnh thu nhỏ.
+2. **Cổng 1 — Phòng Trống 4 Góc Máy (`0 nhân vật`):** Xong ánh sáng, 10–12 đồ vật có điểm tựa và vật liệu phẳng sạch trước khi đặt người vào.
+3. **Cổng 2 — Tờ Nhân Vật Ở 2 Chế Độ Đèn:** Kiểm dưới đèn trắng phẳng VÀ đèn thật của căn phòng (nhân vật phải nhận sáng của phòng và đổ bóng xuống sàn, không phát sáng như sticker).
+4. **Cổng 3 — Tấm Ảnh Khó Nhất (`Màu + Đen Trắng + Zoom 100%`):** Quá 2 lần chỉnh cùng 1 chỗ không giống → đổi phương pháp ngay.
+5. **Cổng 4 & 5 — Bài Thi `5–12s Match Test` + Giám Khảo Chấm Mù (`>= 4/5`) + DỪNG CHỜ NGƯỜI DÙNG DUYỆT:** Chỉ khi người dùng gật đầu ở bản Match Test mới được bấm máy dựng tập gốc (và tuyệt đối không đăng cảnh Match Test lên kênh).
