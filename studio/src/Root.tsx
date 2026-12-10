@@ -1,6 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { RoverProofVideo } from './rover3d/RoverProofVideo';
+import { DizzyProofVideo } from './dizzy_cosmos_3d/DizzyProofVideo';
+import { DIZZY_LAYOUT } from './dizzy_cosmos_3d/palette';
 
 export const Root: React.FC = () => (
   <>
@@ -19,6 +21,24 @@ export const Root: React.FC = () => (
       fps={24}
       width={960}
       height={540}
+    />
+    <Composition
+      id="DizzyProof"
+      component={DizzyProofVideo}
+      durationInFrames={DIZZY_LAYOUT.durationInFrames}
+      fps={DIZZY_LAYOUT.fps}
+      width={DIZZY_LAYOUT.width}
+      height={DIZZY_LAYOUT.height}
+      defaultProps={{ mode: 'full' as const }}
+    />
+    <Composition
+      id="DizzyProof960"
+      component={DizzyProofVideo}
+      durationInFrames={DIZZY_LAYOUT.durationInFrames}
+      fps={DIZZY_LAYOUT.fps}
+      width={960}
+      height={540}
+      defaultProps={{ mode: 'full' as const }}
     />
   </>
 );
