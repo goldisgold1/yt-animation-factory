@@ -15,6 +15,41 @@ BANNED_AI_CLICHES = [
 
 KID_WORDS = ["tummy ache", "boo-boo", "hooray", "yay!", "hey kids", "little kids", "for kids"]
 
+SPOKEN_NUMBER_RE = re.compile(
+    r"\b(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|million|billion|trillion|zero|half|quarter|"
+    r"first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)"
+    r"(?:[\s-]+(?:and\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|million|billion|trillion))*)\b",
+    re.IGNORECASE,
+)
+
+# Exclude vague single-word filler uses like "one mistake", "one piece", "second" as time filler
+CONCRETE_NUMBER_UNITS = re.compile(
+    r"\b(degrees|celsius|fahrenheit|kelvin|kilometers|meters|centimeters|millimeters|"
+    r"miles|feet|inches|seconds|minutes|hours|days|weeks|months|years|centuries|"
+    r"percent|grams|kilograms|pounds|tons|watts|volts|joules|nanometers|hertz|"
+    r"dollars|thousand|million|billion|trillion|hundred|times|levels|rules|laws)\b",
+    re.IGNORECASE,
+)
+
+def count_concrete_numbers(clean: str) -> int:
+    digit_hits = re.findall(r"\b\d[\d,\.%:]*\b", clean)
+    spoken_hits = []
+    for m in SPOKEN_NUMBER_RE.finditer(clean):
+        phrase = m.group(0).strip()
+        # Look in a 40-char window after the match for a concrete unit or multi-word number
+        after = clean[m.end():m.end() + 40]
+        if (" " in phrase or "-" in phrase or
+            re.search(r"\b(hundred|thousand|million|billion|trillion)\b", phrase, re.I) or
+            CONCRETE_NUMBER_UNITS.search(after)):
+            spoken_hits.append(phrase)
+    return len(digit_hits) + len(spoken_hits)
+
 def audit_text(text: str, target_wpm: float = 160.0):
     clean = re.sub(r"\s+", " ", text).strip()
     low = clean.lower()
@@ -27,8 +62,8 @@ def audit_text(text: str, target_wpm: float = 160.0):
     var = sum((l - avg) ** 2 for l in lens) / max(1, len(lens))
     std = math.sqrt(var)
     short_pct = sum(1 for l in lens if l <= 5) / max(1, len(lens)) * 100.0
-    nums = re.findall(r"\b\d[\d,\.%:]*\b", clean)
-    nums_per_min = len(nums) / max(0.25, est_min)
+    num_cnt = count_concrete_numbers(clean)
+    nums_per_min = num_cnt / max(0.25, est_min)
 
     found_cliches = [c for c in BANNED_AI_CLICHES if c in low]
     found_kids = [k for k in KID_WORDS if k in low]
@@ -48,7 +83,7 @@ def audit_text(text: str, target_wpm: float = 160.0):
     if len(sents) >= 8 and not (12.0 <= short_pct <= 45.0):
         failures.append(f"OFF-BALANCE SHORT PUNCHLINES ({short_pct:.1f}% <=5w; target 15-38%)")
 
-    print(f"Words: {wc} (~{est_min:.2f} min @ {int(target_wpm)} WPM) | Sents: {len(sents)} | Avg: {avg:.1f}w | StdDev: {std:.2f} | <=5w: {short_pct:.1f}% | Numbers: {len(nums)} ({nums_per_min:.1f}/min)")
+    print(f"Words: {wc} (~{est_min:.2f} min @ {int(target_wpm)} WPM) | Sents: {len(sents)} | Avg: {avg:.1f}w | StdDev: {std:.2f} | <=5w: {short_pct:.1f}% | Numbers: {num_cnt} ({nums_per_min:.1f}/min)")
     if failures:
         print("VERDICT: FAIL — REWRITE REQUIRED!")
         for f in failures:
