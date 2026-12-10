@@ -109,8 +109,8 @@ git merge origin/main
 
 ### Phần A — Mở Kênh Mới *(Chỉ làm đúng 1 lần cho mỗi ngách)*
 1. **`skill-niche-validator`** → Quét NexLev `10f10` (kênh `< 90 ngày`, `< 50K sub`, `>= 100K view/tháng`, `3–10` đối thủ trực tiếp ở `minScore 0.73`, né bẫy IP) → tạo nhánh `niche/<slug>`.
-2. **`recreate-animation-style`** → Soi `100% zoom` video viral nhất của đối thủ → khóa `STYLE_SHEET.md` + cặp skill `kich-ban-<slug>` & `lam-video-<slug>` → dựng **clip thử `5–13s` đặt cạnh đối thủ (`Side-by-Side Match Test`)** đậu `>= 4.0 / 5.0` qua 3 Giám khảo mù.
-3. **🛑 Cổng Duyệt #0:** Người vận hành xem Match Test → gật đầu đạt mới bắt đầu sản xuất tập chính thức.
+2. **`recreate-animation-style`** → Soi `100% zoom` video viral nhất của đối thủ → khóa `STYLE_SHEET.md` + dựng **clip thử `5–13s` đặt cạnh đối thủ (`Match Test`)** đậu `>= 4.0 / 5.0` qua 3 Giám khảo mù *(chỉ để khóa độ sắc nét, tuyệt đối không remake cả video 20 phút của đối thủ!)*.
+3. **🛑 Cổng Duyệt #0:** Người vận hành xem Match Test → gật đầu đạt mới bắt đầu đúc **Thư viện `8–10` khuôn cảnh LEGO nguyên bản `5/5`** (quét trọn 20 phút outlier rút đủ các dạng cảnh lặp lại, nâng cấp bản sắc riêng: bảng màu, 3D WebGL, font/HUD, SFX vật lý sạch bản quyền) ngay khi làm Tập #1 — từ **Tập #2 → #100** chỉ cần lắp ghép lại các mảnh LEGO để sản xuất nhanh gấp 10×!
 
 ### Phần B — Dây Chuyền Ra 1 Video Hoàn Chỉnh *(Lặp lại cho mỗi tập — 8 bước)*
 1. **`skill-topic-hunter`:** Săn đề tài từ 4 nguồn NexLev (`40–50%` outlier đối thủ, `20–30%` mượn góc ngách kế bên, `10–20%` bình luận người xem, và **Double Down** khi kênh mình có tập chạm `>= 1K` view) → chốt **1 chủ đề + 3 Tiêu đề + 3 ý tưởng Thumbnail**.
