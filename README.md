@@ -14,10 +14,13 @@ yt-animation-factory/
 │   ├── install-skills.ps1 / .sh             # Cài 1 lệnh toàn bộ skills vào Antigravity & Claude Code
 │   └── new-niche.ps1 / .sh                  # Tạo nhánh Git + khung skill & studio riêng cho Niche mới
 ├── skills/
-│   ├── recreate-animation-style/            # [CORE] Skill mẹ 12 bước bóc tách bất kỳ kênh đối thủ mới nào
-│   ├── skill-researcher/                    # [CORE] Thợ tra cứu nguồn thật & kiểm tra chính sách YouTube
-│   ├── skill-script-humanizer/              # [CORE] Luật nhịp sóng văn người thật + script_human_audit.py
-│   ├── skill-brand-armor/                   # [CORE] Giáp chống quét AI, lưu file gốc DMCA, lộ trình thay người thật
+│   ├── skill-niche-validator/               # [CORE — Khâu E & 1] Quét & thẩm định ngách cứng chuẩn 10f10 trên NexLev
+│   ├── skill-topic-hunter/                  # [CORE — Khâu 2] Săn chủ đề từ 4 nguồn (Outlier / Sweat Steal / Comment / Double Down)
+│   ├── recreate-animation-style/            # [CORE — Khâu 3] Skill mẹ 12 bước bóc tách bất kỳ kênh đối thủ mới nào
+│   ├── skill-researcher/                    # [CORE — Khâu 4a] Thợ tra cứu nguồn thật & kiểm tra chính sách YouTube
+│   ├── skill-script-humanizer/              # [CORE — Khâu 4b] Nhịp sóng văn người thật + Swarm Claude Opus 5.5 + script_human_audit.py
+│   ├── skill-brand-armor/                   # [CORE — Khâu 9] Giáp chống quét AI, lưu file gốc DMCA, lộ trình thay người thật
+│   ├── skill-channel-doctor/                # [CORE — Khâu 11 & 12] Đọc số Studio 48h/7d, bắt bệnh CTR/Retention & phán định 10-15 tập
 │   ├── kich-ban-rover/                      # [NICHE MẪU #1] Kịch bản 8 hồi & bảng 6 cột hình-tiếng chuẩn Rover
 │   └── lam-video-rover/                     # [NICHE MẪU #1] Engine 2.5D-in-3D Matte V6.5 + verify_rover_gates.py + Colab GPU
 ├── niches/
