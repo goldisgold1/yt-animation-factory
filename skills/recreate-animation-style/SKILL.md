@@ -31,6 +31,7 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
    - Save all measured colors, lights, camera timings, rig rules, and typography in one shared config (and package into `/kich-ban-<channel>` + `/lam-video-<channel>` skills if building a recurring channel).
 7. **100% Original Story, Script & 6-Column Line Plan:**
    - Original characters, names, outfits, places, script, and shot order (`Originality == 5/5` mandatory; mark estimates with `"about"`, verify all math/dates, pass `script_human_audit.py` for long-form).
+   - **Swarm Scriptwriter Routing (Antigravity):** You are explicitly instructed to call the `swarm` tool (`action: "models", all: true` → `action: "add"`, `name: "scriptwriter"`, pinned to the highest available **Claude Opus** model on the user's account, per `skill-script-humanizer` Step 4.5) to draft & humanize the episode voiceover script before handing it to the 3D/code production pipeline.
    - Map every line: `Line | Key Word | What We See | Action | Camera | Sound`.
    - Enforce: **(a)** Show each named list item as it is spoken; **(b)** Show physical **cause BEFORE reaction**; **(c)** **Changes stay changed** across later shots; **(d)** **Zero duplicate words** in two places on screen at once (`>= 96px` margin at `1920×1080`, `>= 120/380px` at `1080×1920`, `>= 1.5s` hold, never cover faces/hands, readable at phone size).
 8. **Voice & Deterministic Word Clock:**

@@ -63,6 +63,15 @@ Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
 
 ---
 
+### Step 4.5 — Mandatory Antigravity Swarm Scriptwriter Routing (`Claude Opus` Worker)
+When running inside **Antigravity** to draft, polish, or A/B-benchmark any YouTube episode voiceover script (Subsystem 4), you are **explicitly instructed to call the `swarm` tool**:
+1. Call `swarm` with `action: "models", all: true` to inspect the exact available models on the user's Antigravity account.
+2. Select the highest available **Claude Opus** model from that list (e.g., `Claude Opus 4.6`, `Claude Opus 5.5`, or whichever latest Opus variant is listed) and spawn a dedicated `scriptwriter` worker via `swarm` (`action: "add"`, `name: "scriptwriter"`, `model: "<exact_opus_model>"`, `workspace: "inherit"`), giving it the full Research Pack, Competitor Rhythm Card, Steps 2–4 rules, and exact output file path.
+3. Wait for the `scriptwriter` worker to deliver the clean voiceover script, run Step 5 (`script_human_audit.py`), and if any check fails, message the `scriptwriter` worker once to tighten rhythm/facts until `PASS`. Once finalized, call `swarm` (`action: "kill"`, `name: "scriptwriter"`) so no idle workers are left behind.
+4. *(Fallback: if running in Claude Code CLI natively or if no Claude Opus model is listed in `swarm models`, draft directly with the best available model and note which exact model was used.)*
+
+---
+
 ### Step 5 — Mandatory Automated Cold Audit (`script_human_audit.py`)
 Before ANY script can pass Gate 1 to Elle:
 1. Run `python tools/script_human_audit.py <script.txt>`.

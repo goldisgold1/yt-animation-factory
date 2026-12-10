@@ -44,6 +44,7 @@ Trước khi viết bất kỳ tập mới nào, bắt buộc đọc:
 ---
 
 ## 3. Cổng Khóa Văn Người Thật (Viết Cho Tai Nghe — Bắt Lỗi Mùi AI Bằng Toán Học)
+- **Định tuyến Model Viết Kịch Bản (`Antigravity Swarm`):** Khi chạy trong Antigravity, bắt buộc gọi công cụ `swarm` (`action: "models", all: true` → `action: "add"`, `name: "scriptwriter"`, ghim bản **Claude Opus** cao nhất trên tài khoản theo `../skill-script-humanizer/SKILL.md` Mục 4.5) để viết bản thảo lời thoại trước khi quét qua `script_human_audit.py`.
 - **Độ dài câu trung bình:** **`8.5 – 9.8 từ`** (Median `7–9 từ`, **FAIL nếu `> 10.5 từ`** — mỗi câu chỉ mang 1 ý rõ ràng, đọc to lên câu nào lặp ý hoặc câu giờ phải cắt bỏ ngay!).
 - **Tỷ lệ câu đấm ngắn `<= 5 từ`:** **`22% – 28%`**; **Câu dài `>= 21 từ`:** **`<= 3.0%`**; **`StdDev`:** **`4.5 – 5.5`**.
 - **Viết con số đúng như cách miệng đọc** và chỉ hiện chữ số lên hình khi con số đó mang ý nghĩa so sánh trực quan (luôn giải thích vì sao con số đó lớn/quan trọng!).
