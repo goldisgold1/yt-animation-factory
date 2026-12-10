@@ -36,8 +36,9 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
    - Enforce: **(a)** Show each named list item as it is spoken; **(b)** Show physical **cause BEFORE reaction**; **(c)** **Changes stay changed** across later shots; **(d)** **Zero duplicate words** in two places on screen at once (`>= 96px` margin at `1920×1080`, `>= 120/380px` at `1080×1920`, `>= 1.5s` hold, never cover faces/hands, readable at phone size).
 8. **Voice & Deterministic Word Clock:**
    - Generate consistent voice in one pass (`0.25s` normal pause, `0.5–0.6s` turn pause, `1.0–1.5s` dramatic Silence Drops) and extract exact word timestamps (`words.json`). Drive all Three.js/animation purely from deterministic video `frame` time (zero `Date.now()` or unseeded random).
-9. **GPU-Verified Rendering (Local ANGLE or Cloud Colab NVENC):**
+9. **GPU-Verified Rendering (Local ANGLE or Cloud Colab NVENC + Auto-Shutdown):**
    - Always enable real GPU (`--gl=angle --hardware-acceleration=if-possible` in Remotion; `--browser-gpu --gpu` in HyperFrames), confirm WebGL renderer is NOT `"SwiftShader"`, and use `-b:v 12M` (`1080p`) on hardware encoders (`h264_nvenc` / `videotoolbox` / Colab Tesla T4).
+   - **Mandatory Colab CU Protection:** Whenever Google Colab GPU is used, ALWAYS execute `from google.colab import runtime; runtime.unassign()` (or click `Runtime -> Disconnect and delete runtime`) immediately after output is saved/downloaded so zero Compute Units are ever left burning idle.
 10. **>250 Hz Speech Clarity & 192 kHz True-Peak Mastering:**
     - Measure `voice.wav` vs `other-sound.wav` above `250 Hz` (`highpass=f=250,highpass=f=250`): non-voice audio must stay **`>= 18 dB` below voice per spoken line** AND **`>= 14 dB` below voice in every `0.05s` active speech slice**.
     - Master once from `draft.mp4` to **`-14 LUFS` / `<= -1.0 dBTP`** via `aresample=192000,alimiter=limit=0.82:level=false,aresample=48000` (`-b:a 256k -ar 48000`), holding the final frame `1.2–1.5s` after the last word with smooth music fade-out.

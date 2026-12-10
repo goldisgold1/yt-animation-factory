@@ -1,37 +1,49 @@
 # SOP 18 SUBSYSTEMS — QUY TRÌNH TỪ CHỌN NICHE ĐẾN HỆ THỐNG YOUTUBE $200K
 
-Tài liệu chuẩn hóa toàn bộ **18 phân hệ (13 khâu chính + 5 khâu phụ trợ)** cho nhóm phát triển đa ngách trên kho `yt-animation-factory`.
+Tài liệu chuẩn hóa toàn bộ **18 phân hệ (13 khâu chính + 5 khâu phụ trợ)** cùng **bản đồ 7 Core Skills** cho nhóm phát triển đa ngách song song trên kho `yt-animation-factory`.
 
 ---
 
-## 1. Bốn Phòng Ban Cốt Lõi (Tóm Gọn 18 Subsystems)
+## 1. Bản Đồ 4 Phòng Ban & 7 Core Skills (Khớp 1:1 Với Kho GitHub)
 
-1. **Phòng 1 — Săn Kèo (`Phụ E, Khâu 1, Khâu 2`):**
-   - Dùng **NexLev** tìm các ngách kênh nhỏ/mới (`< 50K sub`, có ít nhất 2–3 kênh `< 3 tháng` đạt `>= 100K view/tháng`, `< 10` đối thủ trực tiếp) đang có nhu cầu thật.
-   - Quét 3–5 kênh đối thủ (`Latest` & `Popular`), bắt video **Outlier** (`10x–50x` mức trung bình kênh), đọc bình luận khán giả và lập file chống trùng + **10 đề tài Đại Dương Xanh `★★★`**.
-   - **Luật cứng:** `1 Kênh YouTube = Đúng 1 Niche` (1 tệp người xem + 1 góc kể + 1 định dạng hình cố định).
-2. **Phòng 2 — Đúc Khuôn Style (`Khâu 3`):**
-   - Tách nhánh `niche/<ten-ngach>` bằng `scripts/new-niche.ps1` (hoặc `.sh`).
-   - Chạy skill `/recreate-animation-style`: Soi phóng to `100%` chốt `STYLE_SHEET.md` → Cổng Phòng Trống 4 góc → Cổng Nhân Vật 2 đèn → Cổng Ảnh Khó Nhất (Màu + Đen Trắng + Zoom 100%) → **Bài thi 5–12s Match Test đậu `>= 4/5` qua 3 Giám khảo chấm mù** → Người dùng duyệt mới khóa thành cặp skill `kich-ban-<ngach>` & `lam-video-<ngach>`.
-3. **Phòng 3 — Sản Xuất Tập Gốc & Kiểm Duyệt (`Khâu 4 → Khâu 9`):**
-   - **`Khâu 4` (Kịch bản gốc 100%):** Trường phái *Nhân bản Khung (Script-Bending)* — giữ khung nhịp thắng của đối thủ nhưng viết **chủ đề mới 100%, nhân vật mới 100%, câu chữ mới 100%**. Kiểm sử liệu thật (`skill-researcher`) + đậu `script_human_audit.py` (`0` từ mùi AI) + lập bảng 6 cột hình-tiếng.
-   - **`Khâu 5` (Giọng đọc):** Khóa 1 giọng cố định xuyên kênh, xuất mốc từng chữ `words.json`, nghe kiểm lỗi đọc sai.
-   - **`Khâu 6 & 7` (Hình 2.5D/3D & Render GPU):** Dựng 60s mở đầu duyệt trước → Render full `1080p @ 24fps` trên GPU thật (`--gl=angle` hoặc Colab Tesla T4 `h264_nvenc -b:v 12M`), chuẩn hóa âm thanh `-14 LUFS` và độ rõ giọng đọc `> 250 Hz` (`>= 18 dB` trên nhạc/SFX).
-   - **`Khâu 8` (Đóng gói Click):** 10 Tiêu đề theo công thức thắng + 3 Thumbnail kiểm đọc rõ trong `0,5s` ở cỡ thu nhỏ `320×180` (`WCAG >= 8:1`) để bật A/B *Test & Compare*.
-   - **`Khâu 9` (Cổng duyệt & Giáp bản quyền):** Chạy `verify_rover_gates.py` (`0 lỗi`) + **9 Giám khảo chấm mù** + Kiểm chính sách YouTube sống trong ngày đăng + Lưu trọn kho file dự án gốc (`skill-brand-armor`).
-4. **Phòng 4 — Nuôi Kênh, Đăng Bài, Đọc Số & Scale Lên $200K (`Phụ A, Khâu 10 → 13, Phụ B, C, D`):**
-   - **`Phụ A` & `Khâu 10`:** Tài khoản sạch (đủ 3 dòng xanh, ngâm ấm xem/like đối thủ cùng ngách trước khi đăng), người thật tự tay đăng **YouTube đầu tiên (`YouTube-First`)**, không đổi format trong 10 tập đầu.
-   - **`Khâu 11` & `Khâu 12`:** Đọc số sau `48h` & `7 ngày` (`CTR` thấp = sửa Thumb/Title ngay trên bài; `Giữ chân 30s` thấp = sửa Hook cho tập tiếp theo, cấm xóa đăng lại). Đủ `10–15` tập mới phán định Giữ / Sửa 1 biến / Đổi ngách.
-   - **`Khâu 13`:** Kênh vừa có lãi dương → **thuê ngay giọng đọc người thật (`$50–$150/tập`)** + quét `Copyright Match Tool` (`Prevent Copies`) hàng tuần + nhân rộng sang kênh/thị trường mới.
+| Phòng Ban | Phân Hệ (`18 Subsystems`) | Skill Lõi Đảm Trách | Đầu Ra Bắt Buộc |
+| :--- | :--- | :--- | :--- |
+| **Phòng 1 — Săn Kèo** | `Phụ E` (Khám phá), `Khâu 1` (Thẩm định ngách), `Khâu 2` (Săn chủ đề) | `skill-niche-validator` + `skill-topic-hunter` | Ngách đậu `10f10` (`3–10` đối thủ `<90d` ở `minScore 0.73`) + 10 đề tài `★★★` từ 4 nguồn NexLev (Outlier / Sweat Steal / Comment / Double Down) |
+| **Phòng 2 — Đúc Khuôn Style** | `Khâu 3` (Reverse-engineer & Match Test) | `recreate-animation-style` | `niches/<slug>/STYLE_SHEET.md` đo tại `100% zoom` + cặp skill `kich-ban-<slug>` & `lam-video-<slug>` + clip **`5–13s Side-by-Side Match Test`** đậu `>= 4.0 / 5.0` qua 3 Giám khảo mù (**🛑 Cổng Duyệt #0**) |
+| **Phòng 3 — Sản Xuất Tập Gốc** | `Khâu 4` (Fact + Kịch bản), `Khâu 5` (Voice), `Khâu 6–7` (Dựng hình + Render + Mix), `Khâu 8` (Title/Thumb), `Khâu 9` (QA & Bản quyền) | `skill-researcher` + `skill-script-humanizer` (**Swarm `Claude Opus 5.5 High`**) + `kich-ban-<slug>` + `lam-video-<slug>` + `skill-brand-armor` | `00-RESEARCH-PACK` → `01-SCRIPT` đậu `script_human_audit.py` (**🛑 Cổng Duyệt #1**) → `voice.wav` + `words.json` → `1080p` GPU render (`-14 LUFS`, `>250Hz` rõ giọng) + 3 Thumbnail `320×180` + Giám khảo mù `>= 4/5` (`Originality 5/5`) (**🛑 Cổng Duyệt #2**) |
+| **Phòng 4 — Đăng Bài, Bắt Bệnh & Scale** | `Phụ A` (Nuôi kênh), `Khâu 10` (Đăng tay), `Khâu 11–12` (Đọc số & Phán định 10–15 tập), `Khâu 13` + `Phụ B–D` (Nhân bản & Giọng thật) | `skill-channel-doctor` + `skill-brand-armor` | Đăng tay `YouTube-First` (A/B 3 Thumbnail) → đọc số `48h / 7d` (`CTR < 4–5%` đổi Thumb/Title tại chỗ; `AVD/30s` thấp sửa vào skill kịch bản, cấm xóa đăng lại) → đủ `10–15` tập phán định **Double Down / Pivot / Drop** → có lãi YPP thuê ngay giọng Mỹ thật (`$50–$150/tập`) |
 
 ---
 
-## 2. Checklist Bắt Buộc Cho Mỗi Nhánh Ngách Mới (`niche/<slug>`)
+## 2. Quy Trình Đầu → Đuôi Ra 1 Video Hoàn Chỉnh (8 Bước + 3 Cổng Người Duyệt)
 
-- [ ] **Bước 1 (`Khâu 1–2`):** Quét 3–5 kênh đối thủ, điền danh sách đề tài cấm trùng & 10 đề tài `★★★`.
-- [ ] **Bước 2 (`Khâu 3`):** Soi `100%` zoom, đo mã màu Hex thật, hoàn thành `niches/<slug>/STYLE_SHEET.md`.
-- [ ] **Bước 3 (`Khâu 3`):** Vượt Cổng 1 (Phòng trống 4 góc) + Cổng 2 (Bảng nhân vật 2 đèn) + Cổng 3 (Màu + Đen Trắng).
-- [ ] **Bước 4 (`Khâu 3`):** Xuất `5–12s Match Test` đậu `>= 4/5` ở cả 3 Giám khảo chấm mù & được người duyệt gật đầu.
-- [ ] **Bước 5 (`Khâu 4–5`):** Viết Tập Gốc #1 đậu `script_human_audit.py` + thu giọng đọc & xuất `words.json`.
-- [ ] **Bước 6 (`Khâu 6–9`):** Duyệt 60s Hồi 1 → Xuất full `1080p` (`-b:v 12M`, `-14 LUFS`) + 3 Thumbnail `320×180` + đậu 9 Giám khảo chấm mù + lưu kho file gốc DMCA.
-- [ ] **Bước 7 (`Khâu 10–12`):** Đăng tay `YouTube-First` (bật A/B 3 Thumbnail), đọc chỉ số `48h` & `7 ngày`, chạy đều nhịp `10–15` tập đầu.
+1. **Bước 1 — Săn đề tài (`skill-topic-hunter`):** Không bao giờ tự bịa chủ đề. Kéo từ 4 nguồn NexLev (`40–50%` outlier đối thủ, `20–30%` mượn góc ngách kế bên, `10–20%` đào câu hỏi từ bình luận, và **Double Down** khi kênh mình có tập chạm `>= 1.000` views). Chốt **1 chủ đề + 3 Tiêu đề + 3 ý tưởng Thumbnail** *trước* khi viết chữ nào.
+2. **Bước 2 — Tra cứu dữ kiện thật (`skill-researcher`):** Gom thí nghiệm, năm, con số đo đạc và link nguồn uy tín vào `00-RESEARCH-PACK.md`.
+3. **Bước 3 — Viết kịch bản như người thật (`kich-ban-<slug>` + `skill-script-humanizer`):** Quét 3–5 transcript đối thủ đang nổ để bắt nhịp thở → mở **Antigravity Swarm (`Claude Opus 5.5 High`)** viết kịch bản gốc `100%` (trường phái *Script-Bending*, không copy 70/30) → qua máy kiểm `script_human_audit.py` (`0` văn mẫu AI).
+   - 👉 **🛑 CỔNG DUYỆT #1 (Người duyệt ~2 phút):** Duyệt **Tiêu đề + Ý tưởng Thumbnail + 30 giây Hook mở đầu**.
+4. **Bước 4 — Thu giọng & đồng hồ từ vựng:** Thu 1 chất giọng ổn định xuyên kênh (`voice.wav`) + chạy Whisper lấy mốc từng mili-giây (`words.json`).
+5. **Bước 5 — Dựng hình thuần code, Render GPU & Mix âm thanh (`lam-video-<slug>`):**
+   - Dựng cảnh tất định 100% theo `frame` trên `Remotion + Canvas 2D / Three.js` (ưu tiên render GPU cục bộ `--gl=angle` trước).
+   - **Luật bảo vệ Colab CU:** Nếu dùng Google Colab GPU cho tập dài `15–25 phút`, **BẮT BUỘC** gọi `from google.colab import runtime; runtime.unassign()` ngay khi chép xong output (hoặc bấm `Runtime → Disconnect and delete runtime` ngay lập tức) — tuyệt đối không bỏ treo đốt Compute Units!
+   - Mix âm thanh chuẩn broadcast: mọi nhạc/SFX phải thấp hơn giọng nói **`>= 18 dB`** mỗi câu và **`>= 14 dB`** trong từng lát `0,05s` trên `250 Hz`; khóa **`-14.0 LUFS / <= -1.0 dBTP`** qua `192 kHz` oversampled limiter, giữ đuôi `1,2–1,5s` sau chữ cuối.
+6. **Bước 6 — Đóng gói 3 Thumbnail `320×180` & Giáp bản quyền (`skill-brand-armor`):** Vẽ 3 phương án Thumbnail đọc rõ trong `0,5s` ở cỡ điện thoại `320×180` (`WCAG >= 8:1`) + lưu kho file dự án gốc chống kiện/clone DMCA.
+7. **Bước 7 — Kiểm lỗi lạnh bởi Giám khảo mù:** Cắt ảnh `100% zoom` + `Màu & Đen Trắng` + dải chuyển động `40 frame` đưa cho các sub-agent chấm mù độc lập (không gửi ghi chú người code) → sửa cho tới khi mọi trục đạt **`>= 4.0 / 5.0`**, riêng tập gốc **`Originality == 5.0 / 5.0`**.
+   - 👉 **🛑 CỔNG DUYỆT #2 (Người duyệt ~5 phút):** Xem video hoàn chỉnh + 3 Thumbnail → gật đầu chốt xuất xưởng.
+8. **Bước 8 — Đăng tay `YouTube-First` & Bắt bệnh sau `48h / 7 ngày` (`skill-channel-doctor`):**
+   - Người thật đăng tay trên YouTube trước (bật A/B *Test & Compare* 3 Thumbnail, tick `Altered/Synthetic Content` nếu dùng giọng AI).
+   - Sau `48h` & `7 ngày` đọc số thật từ YouTube Studio / NexLev OAuth:
+     - **CTR thấp (`< 4–5%`):** Lỗi vỏ ngoài → **chỉ đổi Thumbnail & Tiêu đề tại chỗ**, cấm xóa đăng lại!
+     - **Giữ chân thấp (`30s đầu` hoặc `AVD < 35–40%`):** Lỗi ruột → **cập nhật luật sửa thẳng vào `kich-ban-<slug>`** cho các tập kế tiếp!
+     - **Đủ `10–15` tập:** Có tập nổ `>= 1K` views → **Double Down** 3–5 tập cùng góc; chết hẳn `0` impressions → cắt lỗ quay lại `skill-niche-validator`.
+
+---
+
+## 3. Checklist Bắt Buộc Cho Mỗi Nhánh Ngách Mới (`niche/<slug>`)
+
+- [ ] **Bước 1 (`Phụ E + Khâu 1`):** Chạy `skill-niche-validator` (NexLev `limit: 100, minScore: 0.73`), tách nhánh `niche/<slug>` bằng `scripts/new-niche.ps1` (hoặc `.sh`).
+- [ ] **Bước 2 (`Khâu 2`):** Chạy `skill-topic-hunter`, lập file chống trùng & 10 đề tài `★★★`.
+- [ ] **Bước 3 (`Khâu 3`):** Chạy `recreate-animation-style` soi `100% zoom`, đo mã màu Hex thật, hoàn thành `niches/<slug>/STYLE_SHEET.md`.
+- [ ] **Bước 4 (`Khâu 3`):** Xuất **`5–13s Side-by-Side Match Test`** đậu `>= 4.0 / 5.0` ở cả 3 Giám khảo chấm mù → **🛑 Dừng chờ duyệt Cổng #0**.
+- [ ] **Bước 5 (`Khâu 4–5`):** Viết Tập Gốc #1 bằng **Swarm `Claude Opus 5.5 High`** đậu `script_human_audit.py` (**🛑 Cổng #1**) → thu giọng & xuất `words.json`.
+- [ ] **Bước 6 (`Khâu 6–9`):** Xuất full `1080p` (`-14 LUFS`, tắt Colab runtime nếu dùng) + 3 Thumbnail `320×180` + đậu Giám khảo chấm mù (`Originality 5/5`) + lưu kho file gốc DMCA (**🛑 Cổng #2**).
+- [ ] **Bước 7 (`Khâu 10–12`):** Đăng tay `YouTube-First`, đọc số `48h / 7d` bằng `skill-channel-doctor`, chạy đủ nhịp `10–15` tập đầu.

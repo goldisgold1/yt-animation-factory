@@ -67,8 +67,8 @@ npm run typecheck
 ## 3. Quy Trình Chia Nhánh (`Git Branch`) Phát Triển Nhiều Niche Song Song
 
 Nguyên tắc vàng để 2–3 người làm **nhiều ngách khác nhau mà không bao giờ đè code nhau**:
-- Nhánh **`main`**: Chỉ chứa **4 Core Skills dùng chung**, công cụ kiểm lỗi tự động (`verify_rover_gates.py`, `script_human_audit.py`), shader gốc `studio/src/engine/` và ngách mẫu chuẩn `rover-explains` (`V6.5`).
-- Mỗi ngách/kênh mới chạy trên **1 nhánh riêng** tên là `niche/<ten-ngach>` (ví dụ: `niche/history-rover`, `niche/body-drama`, `niche/crime-diorama`, `niche/cosmos-3d`).
+- Nhánh **`main`**: Chỉ chứa **7 Core Skills dùng chung** (`skill-niche-validator`, `skill-topic-hunter`, `recreate-animation-style`, `skill-researcher`, `skill-script-humanizer`, `skill-brand-armor`, `skill-channel-doctor`), công cụ kiểm lỗi tự động (`verify_rover_gates.py`, `script_human_audit.py`), tài liệu quy trình `docs/SOP-18-SUBSYSTEMS.md`, shader gốc `studio/src/engine/` và ngách mẫu chuẩn `rover-explains` (`V6.5`).
+- Mỗi ngách/kênh mới chạy trên **1 nhánh riêng** tên là `niche/<ten-ngach>` (ví dụ: `niche/dizzy-cosmos`, `niche/history-rover`, `niche/body-drama`, `niche/crime-diorama`).
 
 ### Tạo nhanh 1 Niche mới bằng 1 lệnh duy nhất:
 - **Windows (PowerShell):**
@@ -105,7 +105,26 @@ git merge origin/main
 
 ---
 
-## 4. Kỷ Luật 5 Cổng Không Bao Giờ Được Nhảy Cóc (Chống Làm Ra Rác "Slop")
+## 4. Quy Trình Đầu → Đuôi Ra 1 Video Hoàn Chỉnh (Xem Chi Tiết 18 Subsystems Tại `docs/SOP-18-SUBSYSTEMS.md`)
+
+### Phần A — Mở Kênh Mới *(Chỉ làm đúng 1 lần cho mỗi ngách)*
+1. **`skill-niche-validator`** → Quét NexLev `10f10` (kênh `< 90 ngày`, `< 50K sub`, `>= 100K view/tháng`, `3–10` đối thủ trực tiếp ở `minScore 0.73`, né bẫy IP) → tạo nhánh `niche/<slug>`.
+2. **`recreate-animation-style`** → Soi `100% zoom` video viral nhất của đối thủ → khóa `STYLE_SHEET.md` + cặp skill `kich-ban-<slug>` & `lam-video-<slug>` → dựng **clip thử `5–13s` đặt cạnh đối thủ (`Side-by-Side Match Test`)** đậu `>= 4.0 / 5.0` qua 3 Giám khảo mù.
+3. **🛑 Cổng Duyệt #0:** Người vận hành xem Match Test → gật đầu đạt mới bắt đầu sản xuất tập chính thức.
+
+### Phần B — Dây Chuyền Ra 1 Video Hoàn Chỉnh *(Lặp lại cho mỗi tập — 8 bước)*
+1. **`skill-topic-hunter`:** Săn đề tài từ 4 nguồn NexLev (`40–50%` outlier đối thủ, `20–30%` mượn góc ngách kế bên, `10–20%` bình luận người xem, và **Double Down** khi kênh mình có tập chạm `>= 1K` view) → chốt **1 chủ đề + 3 Tiêu đề + 3 ý tưởng Thumbnail**.
+2. **`skill-researcher`:** Tra cứu dữ kiện/thí nghiệm/năm/số liệu thật vào `00-RESEARCH-PACK.md`.
+3. **`kich-ban-<slug>` + `skill-script-humanizer`:** Mở **Antigravity Swarm (`Claude Opus 5.5 High`)** viết kịch bản gốc `100%` theo khung nhịp thắng → qua máy kiểm `script_human_audit.py` (`0` văn mẫu AI). → **🛑 Cổng Duyệt #1** (duyệt nhanh Title + Thumb + 30s Hook).
+4. **Thu giọng & đồng hồ chữ:** Xuất giọng đọc sạch + Whisper `words.json` lấy mốc từng mili-giây.
+5. **`lam-video-<slug>`:** Dựng hình `100%` thuần code (`Remotion + Canvas 2D / Three.js`) khớp sát `words.json` → render **GPU cục bộ trước** (nếu dùng Colab GPU cho tập dài, **bắt buộc tự ngắt runtime `runtime.unassign()` ngay khi xong để không đốt Compute Units!**) → trộn âm thanh **`> 250 Hz` (`>= 18 dB` trên nhạc/SFX)** & khóa chuẩn **`-14 LUFS / <= -1.0 dBTP`**.
+6. **3 Thumbnail `320×180` + `skill-brand-armor`:** Kiểm đọc rõ trong `0,5s` trên điện thoại + bọc bản quyền / lưu kho file gốc DMCA.
+7. **Kiểm lỗi mù tự động:** `verify_rover_gates.py` + các Giám khảo chấm mù trên ảnh `100%` (mọi trục `>= 4/5`, `Originality == 5/5`). → **🛑 Cổng Duyệt #2** (duyệt video cuối + 3 Thumbnail).
+8. **Đăng tay & `skill-channel-doctor`:** Đăng tay `YouTube-First` (bật A/B 3 Thumbnail). Sau `48h` & `7 ngày` đọc số thật: **CTR thấp** → đổi Thumb/Title tại chỗ (cấm xóa đăng lại); **tụt giữ chân** → sửa thẳng vào skill kịch bản cho tập sau.
+
+---
+
+## 5. Kỷ Luật 5 Cổng Không Bao Giờ Được Nhảy Cóc (Chống Làm Ra Rác "Slop")
 
 1. **Soi Phóng To `100%` & Đo Mã Màu Hex Thật:** Không bao giờ đoán nét vẽ qua ảnh thu nhỏ.
 2. **Cổng 1 — Phòng Trống 4 Góc Máy (`0 nhân vật`):** Xong ánh sáng, 10–12 đồ vật có điểm tựa và vật liệu phẳng sạch trước khi đặt người vào.
