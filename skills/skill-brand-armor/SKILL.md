@@ -72,6 +72,7 @@ Kiểm tra bắt buộc ở **Gate 1** và **Gate 4**:
 - [ ] **Không đúc 1 khuôn trong 5 tập gần nhất:** Khác nhau rõ về bối cảnh, nhịp mở đầu, thí nghiệm/câu chuyện và bố cục cảnh — tuyệt đối không làm kiểu slide ảnh AI trôi nổi hay 2D nét vẽ sơ sài dễ bị farm cào trong 48 giờ.
 - [ ] **Dấu ấn thương hiệu khó sao chép:** Có dàn nhân vật / linh vật cố định có tính cách (`BodyBunch` 5 cơ quan, linh vật `Dizzy` + chiều sâu 3D trên `Dizzy Cosmos`, phong cách tài liệu 3D riêng trên `Field Courier`), tên kênh lồng tự nhiên vào hình/lời, và chiều sâu nghiên cứu thật (`skill-researcher`).
 - [ ] **Tối ưu `Returning Viewers`:** Mỗi tập xây dựng mối gắn kết để khán giả nhớ tên kênh/nhân vật và muốn quay lại xem tập sau (chứ không chỉ ăn view vãng lai 1 lần).
+- [ ] **Radar Quét Kiếm Tiền Hàng Tháng (`check_channel_monetization`):** Mỗi tháng 1 lần chạy NexLev kiểm tra trạng thái kiếm tiền của `5–8` kênh dẫn đầu cùng format; hễ `>= 2` kênh bị tắt kiếm tiền đột ngột thì kích hoạt ngay **Đổi giọng người Mỹ thật (`$50–$150/tập`)** và đẩy mạnh cảnh 3D/CAD độc bản.
 
 ---
 

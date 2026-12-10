@@ -1,0 +1,242 @@
+{
+  "channel": "Dizzy Cosmos",
+  "handle": "@DizzyCosmos",
+  "branch": "niche/dizzy-cosmos",
+  "version": "1.1",
+  "updatedAt": "2026-12-11T05:50:00+07:00",
+  "benchmark": {
+    "channel": "Carter Studios - Physics",
+    "videoId": "8z1WR4b0hJY",
+    "views": "1.22M",
+    "matchTestScore": "4.57 / 5.0 (3/3 Blind Checkers PASS)"
+  },
+  "activeStyle": {
+    "bg": "B",
+    "diag": "B",
+    "hud": "B",
+    "pal": "B",
+    "brand": "B",
+    "sfx": "B",
+    "char": "B",
+    "lockedByDirector": false,
+    "notes": "Recommended 5/5 Originality baseline — awaiting Vincent lock or tweaks"
+  },
+  "tokens": {
+    "palettes": {
+      "A": {
+        "label": "Ice Cyan + Champagne Gold (Carter)",
+        "primary": "#3DE8FE",
+        "secondary": "#F5DA9A",
+        "tertiary": "#8B5CF6",
+        "danger": "#E06C80",
+        "white": "#F5F8FA"
+      },
+      "B": {
+        "label": "Quantum Sky + Star Amber + Nebula Violet",
+        "primary": "#38BDF8",
+        "secondary": "#FBBF24",
+        "tertiary": "#A855F7",
+        "danger": "#F43F5E",
+        "white": "#F8FAFC"
+      },
+      "C": {
+        "label": "Editorial Ivory + Electric Teal + Coral",
+        "primary": "#2DD4BF",
+        "secondary": "#F8F1E1",
+        "tertiary": "#FB923C",
+        "danger": "#FB7185",
+        "white": "#FAF6EE"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "CHR-01",
+      "name": "Minimalist Observer Silhouette",
+      "category": "characters",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/ObserverSilhouette.tsx",
+      "description": "Clean luminous human scale figure (Veritasium/Carter vibe, zero mascot)."
+    },
+    {
+      "id": "CHR-02",
+      "name": "Dizzy Ringed Probe Mascot",
+      "category": "characters",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01", "Thumbnails", "Chapter Cards"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/DizzyProbeMascot.tsx",
+      "description": "Minimalist adult sci-fi Saturn-ringed probe with subtle blinking aperture eyes (Kurzgesagt-level brand armor)."
+    },
+    {
+      "id": "CHR-03",
+      "name": "Matte-3D Faceless Astronaut",
+      "category": "characters",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/AstronautRig3D.tsx",
+      "description": "Sleek faceless reflective-visor 3D astronaut rig for zero-G elevators & orbit scenes (Fern/LEMMiNO vibe)."
+    },
+    {
+      "id": "COS-01",
+      "name": "3D Lit Earth & Atmosphere",
+      "category": "cosmic",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/Planet3D.tsx",
+      "description": "Terminator-shaded rotating 3D sphere with Fresnel atmospheric rim glow & orbit path."
+    },
+    {
+      "id": "COS-02",
+      "name": "3D Curved Spacetime Well",
+      "category": "cosmic",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/SpacetimeWell3D.tsx",
+      "description": "Interactive perspective 3D gravity funnel mesh deforming dynamically around mass."
+    },
+    {
+      "id": "COS-03",
+      "name": "Logarithmic Spiral Galaxy",
+      "category": "cosmic",
+      "status": "built",
+      "version": "v1.0",
+      "usedIn": ["MatchTest", "DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/primitives.ts",
+      "description": "Continuous 2-arm logarithmic spiral with soft radial nucleus (Blind Verified 4.9/5)."
+    },
+    {
+      "id": "COS-04",
+      "name": "Photon Wave-Packet & Beam",
+      "category": "cosmic",
+      "status": "built",
+      "version": "v1.0",
+      "usedIn": ["MatchTest", "DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/primitives.ts",
+      "description": "Multi-layer luminous photon core, cyan ribbon trail, and optional EM oscillation wave."
+    },
+    {
+      "id": "COS-05",
+      "name": "Black Hole Accretion Well",
+      "category": "cosmic",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/BlackHole3D.tsx",
+      "description": "Minimalist gravitational lensing event horizon + glowing amber/cyan photon ring."
+    },
+    {
+      "id": "PRP-01",
+      "name": "Porcelain Coffee Mug",
+      "category": "props",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01 Hook", "DC-01 Finale"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/CoffeeMug.tsx",
+      "description": "Everyday hook prop with rising heat wisps and 9.8 m/s2 free-fall vector readout."
+    },
+    {
+      "id": "PRP-02",
+      "name": "Optical Atomic Clock",
+      "category": "props",
+      "status": "built",
+      "version": "v1.0",
+      "usedIn": ["MatchTest", "DC-01 NIST 33cm"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/primitives.ts",
+      "description": "Precision radial analog dial + time-dilation comparison readout (Blind Verified 4.8/5)."
+    },
+    {
+      "id": "PRP-03",
+      "name": "GPS Orbital Satellite",
+      "category": "props",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01 Level 4"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/GpsSatellite.tsx",
+      "description": "Geometric satellite bus, gridded solar wings, and pulsing +38 us/day radio cone."
+    },
+    {
+      "id": "PRP-04",
+      "name": "Einstein Free-Fall Elevator",
+      "category": "props",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01 Level 2"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/ElevatorCabin.tsx",
+      "description": "Cutaway wireframe elevator shaft showing snap-cable weightlessness vs acceleration."
+    },
+    {
+      "id": "PRP-05",
+      "name": "Apollo 15 Hammer & Feather",
+      "category": "props",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["DC-01 Level 1"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/assets/VacuumDropRig.tsx",
+      "description": "Side-by-side vacuum chamber showing identical gravitational fall curves."
+    },
+    {
+      "id": "HUD-01",
+      "name": "Frosted Telemetry Data Pill",
+      "category": "hud",
+      "status": "prototype",
+      "version": "v1.1",
+      "usedIn": ["All Episodes"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/brand/TelemetryPill.tsx",
+      "description": "Adapts live across Bare Glow / Frosted Glass Pill / CAD Blueprint Callout styles."
+    },
+    {
+      "id": "HUD-02",
+      "name": "Myth Strikethrough Verdict",
+      "category": "hud",
+      "status": "built",
+      "version": "v1.0",
+      "usedIn": ["MatchTest", "All Episodes"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/src/dizzy_cosmos_3d/primitives.ts",
+      "description": "Glowing coral strikethrough animation for myth-busting reveals (Blind Verified 4.7/5)."
+    },
+    {
+      "id": "HUD-03",
+      "name": "7-Level Depth Ladder & SFX Bus",
+      "category": "hud",
+      "status": "built",
+      "version": "v1.1",
+      "usedIn": ["All Episodes"],
+      "states": ["idle", "active", "wireframe"],
+      "codePath": "studio/scripts/dizzy_sfx_engine.py",
+      "description": "Right-edge retention tracker (L0-L7) paired with verified >250Hz / -14 LUFS physics SFX."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "v1.0",
+      "date": "2026-12-10",
+      "summary": "Match Test calibrated against Carter Studios 8z1WR4b0hJY (4.57/5.0 across 3 blind checkers) + royalty-free SFX engine (+31.0 dB speech gap, -14.0 LUFS)."
+    },
+    {
+      "version": "v1.1",
+      "date": "2026-12-11",
+      "summary": "Upgraded to Living Style & Asset Studio synced to studio-bible.json: added Brick 7 (Characters / Mascot / Astronaut), 16-asset interactive Studio Vault with Idle/Active/Wireframe inspector, and asset-flagging feedback copy."
+    }
+  ]
+}

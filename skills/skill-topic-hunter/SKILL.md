@@ -5,6 +5,9 @@ description: Shared 4-Source YouTube Topic & Outlier Hunting Skill (Subsystem 2 
 
 # `skill-topic-hunter` — Săn Chủ Đề Có Nhu Cầu Thật Từ 4 Nguồn (Subsystem 2)
 
+> ### **LAW #0 — THỊ TRƯỜNG QUYẾT ĐỊNH TẤT CẢ (ZERO GUESSING)**
+> **Chúng ta KHÔNG tự đoán khán giả thích gì.** Mọi ý tưởng video chỉ được chọn khi có **bằng chứng từ video viral/outlier thật** trong ngách mình hoặc ngách hàng xóm (hoặc bình luận thật nhiều like) — rồi làm hay hơn, rõ hơn và nguyên bản hơn để giữ chân người xem.
+
 > **Luật sắt (Guru Module 5 + `yt_data.py` Khâu 2):** **TUYỆT ĐỐI KHÔNG tự ngồi bịa ý tưởng từ đầu mình.** Mọi tập phim phải xuất phát từ một tín hiệu nhu cầu thật đo được trên thị trường, sau đó bẻ góc 100% độc bản (0% sao chép 1:1 tiêu đề hay câu chữ đối thủ).
 
 ---
