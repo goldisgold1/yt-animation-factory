@@ -219,9 +219,9 @@ def build_dizzy_match_sfx(duration_s: float = 13.2) -> np.ndarray:
         freq = 1180.0 + 780.0 * prog
         add_stereo(buf, ts, synth_counter_tick(freq, 0.04), pan=0.28, gain=0.038)
 
-    # 6. f=341 (11.37s): Soft glassy resolution chime placed in breath gap + sub anchor on "No time whatsoever."
-    add_stereo(buf, 11.36, synth_lock_chime(0.65), pan=0.22, gain=0.046)
-    add_stereo(buf, 11.60, synth_sub_drop(0.65), pan=0.0, gain=0.155)
+    # 6. f=341 (11.36s): Soft glassy resolution chime placed in breath gap + sub anchor on "No time whatsoever."
+    add_stereo(buf, 11.36, synth_lock_chime(0.65), pan=0.22, gain=0.036)
+    add_stereo(buf, 11.60, synth_sub_drop(0.65), pan=0.0, gain=0.165)
 
     return np.clip(buf, -0.98, 0.98)
 
