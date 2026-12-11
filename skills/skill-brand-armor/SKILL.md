@@ -95,10 +95,15 @@ Không đốt tiền thuê đội dựng 3D đắt đỏ từ con số 0 (`$1,00
 
 Tuyệt đối không đăng Tập #1 lên kênh trắng tinh vừa lập hoặc gom toàn bộ kênh vào 1 AdSense duy nhất:
 
-1. **Chuẩn Bị & Ngâm Kênh Sạch (`3–7 Ngày` Trước Khi Đăng Tập #1):**
-   - Dùng xác kênh cổ (hoặc Gmail sạch lâu năm), xóa/ẩn Private toàn bộ video cũ không liên quan, cài **Quốc gia: Hoa Kỳ (US)**, **Ngôn ngữ video mặc định: English (US)**, **Danh mục: Education / Science & Technology**.
-   - Bật đủ **3 dòng Tính năng nâng cao** (Xác minh SĐT dòng 2 + Xác minh CCCD / lịch sử kênh dòng 3 để mở Thumbnail tùy chỉnh, Test & Compare 3 thumbnail, và Link mô tả).
-   - **Ngâm kênh `3–7` ngày:** Xem `5–10 phút/ngày` đúng các kênh đối thủ Mỹ trong ngách (like/lướt tự nhiên như người xem thật), tránh đăng nhập nhảy IP loạn xạ.
+1. **Chuẩn Bị & Ngâm Kênh Sạch (`3-7 Ngày` Trước Khi Đăng Tập #1 — Chuẩn H2dev Module 1 để kéo view Mỹ 100%):**
+   - **KHÔNG dùng VPN hay Proxy (`M1-9`):** Dùng **1 Chrome Profile riêng cho mỗi Gmail/kênh** trực tiếp trên mạng thật (H2dev chạy 2+ năm nhiều kênh Mỹ từ VN không VPN/proxy; dùng VPN dễ dính cờ bất thường tài khoản).
+   - Dùng xác kênh cổ (hoặc Gmail sạch lâu năm), xóa/ẩn Private toàn bộ video cũ không liên quan, xóa sạch mọi từ khóa kênh tiếng Việt cũ.
+   - Cài **Địa điểm (`Location`): Hoa Kỳ (US)** ở menu YouTube (menu hiển thị giữ Tiếng Việt hay đổi sang `English (US)` đều được theo `M1-3/M1-8`, đổi sang `English (US)` thì feed ngâm sạch hơn).
+   - Trong **YouTube Studio -> Cài đặt -> Kênh -> Quốc gia cư trú:** **`Hoa Kỳ (United States)`** (tiền tệ giữ VND bình thường).
+   - Trong **YouTube Studio -> Mặc định cho video tải lên -> Cài đặt nâng cao:** cài cứng cả **`Ngôn ngữ video = English (United States)`** LẪN **`Ngôn ngữ tiêu đề và mô tả = English (United States)`**, **Danh mục: `Education` / `Science & Technology`**.
+   - Bật đủ **3 dòng Tính năng nâng cao** (Xác minh SĐT dòng 2 + Xác minh CCCD dòng 3 để mở Thumbnail tùy chỉnh, Test & Compare 3 thumbnail, và Link mô tả).
+   - **Ngâm kênh `3-7` ngày đúng tệp Mỹ (`M1-3 / M1-10`):** Mỗi ngày tìm và xem `3-5` video trên `3-5` kênh đối thủ Mỹ cùng ngách (mỗi video xem vài phút), để lại **`4-5` bình luận tiếng Anh tự nhiên/ngày** (bình luận xen kẽ 1 video có 1 video bỏ, không spam). **Tuyệt đối không xem video tiếng Việt** trên Chrome Profile này.
+   - **Giờ đăng chuẩn Mỹ (`M1-2`):** Lên lịch đăng vào khung giờ Mỹ tỉnh táo (`14:00 - 16:00 EST`, tức `02:00 - 04:00` sáng giờ VN, hoặc `10:00 EST` cuối tuần) hoặc soi chính xác giờ đăng của top 3 đối thủ.
    - Chuyển kênh sang **Brand Account (Tài khoản Thương hiệu)** để cấp quyền *Manager / Editor* cho đội ngũ/CTV mà **không bao giờ lộ Gmail chủ sở hữu gốc**.
 2. **Quy Tắc Lập & Cách Ly Tài Khoản AdSense (Chống Chết Chùm Toàn Danh Mục `$200K/Tháng`):**
    - **1 người / 1 pháp nhân (LLC) = tối đa 1 tài khoản AdSense** (tuyệt đối không mở 2 AdSense trùng tên/địa chỉ/thông tin -> YouTube khóa vĩnh viễn lỗi *Duplicate AdSense Account*).
