@@ -71,3 +71,28 @@
    - **Bot Automation & Human Delegation Gate:**
      - **Phase 0–1 (Channels #1–#2):** Run Stations 1–5 via **Antigravity Subagents + `/swarm` + `/schedule`**.
      - **Phase 2 (`$50K → $200K/mo`, Channels #3–#8):** Once Channels #1–#2 prove Polaris fitness across `10–15` videos + unlock YPP, deploy dedicated 24/7 **`YT-Bots`** on an isolated YouTube VPS + assign human channel operators onto frozen, proven SOPs.
+
+
+---
+
+## Addendum V2.2 (2026-12-11) — 4-Track Animation R&D Router & Complete 10-Subsystem Market Validation
+
+Validated against live NexLev `<1-year-old` monetized English long-form winners (`>=$10K/mo` est.), Imperium Guru PDFs (`02-12`, B2B traps stripped), and Top 1% channels:
+
+### The 4 Validated Faceless Visual Tracks (Always Run a Time-Boxed R&D Sprint Before Video #1)
+1. **Track 1 (2D Motion Graphics & Pure-Code Diagrams):** `Carter Studios`, `Mr Space Explainer` (`$29K/mo` est.), `Boring Apocalypse` (`$25K/mo` est.) -> Remotion + Canvas 2D + Three.js (`1-2 days` R&D).
+2. **Track 2 (2.5D Illustrated Stills & Depth-Parallax Documentary — `26/35` = `74%` of tagged `<1-yr` `$10K+/mo` winners!):** `Soren Speaks` (`$60K/mo` est.), `The Cosmographer` (`$38K/mo` est.), `Deep Made Simple` (`$19K/mo` est.) -> `0`-credit Nano Banana Pro + `still-to-film` depth parallax + `Veo 3.1 Lite` hero hooks (`1 day` R&D).
+3. **Track 3 (2D Character Storytelling):** `Apefully` (`$18K/mo` est.), `Owens Bible` (`$14K/mo` est.), `Murph` (`$11K/mo` est.) -> `0`-credit Nano Banana Pro T00 sheets + Remotion 2D/2.5D rooms (`1-2 days` R&D).
+4. **Track 4 (Full 3D Animation — Highest `$100K-$541K/mo` Moat):** `Baseplate` (`$541K/mo` est.), `Sleep On Astrophysics` (`$16K/mo` est.), `Fern` -> Blender 5.2 Python + Three.js (`2-4 days` R&D).
+
+### Complete 10-Subsystem Unabbreviated Map (Phase 1 Setup -> Phase 2 Weekly Factory -> Phase 3 Scale)
+1. **Niche Validator** (`skill-niche-validator`)
+2. **Visual Style, Sound & 4-Track Animation R&D Sprint** (`recreate-animation-style` + `extract_negative_style_budget.py`)
+3. **Script & Hook Reverse-Engineer** (`NICHE_WINNERS_STUDY.md` + `skill-script-humanizer`)
+4. **Topic & Outlier Hunter** (`skill-topic-hunter`)
+5. **Deep Fact Researcher + Human Scriptwriter** (`skill-researcher` + Claude Opus Swarm + `script_human_audit.py`)
+6. **Click Packaging (Title + 3 Volumetric Thumbnails + Test & Compare)**
+7. **Voice, Audio & Reusable Scene/Asset Vault** (`lam-video-<slug>` + `layoutGuards.ts` + `universal_anti_slop_audit.py`)
+8. **4-Gate Market-Relative Quality Filter** (`Gate A` 9-Card Feed, `Gate B` Blind Script, `Gate C` 6-Axis `0:00-0:30` Ring 1 vs 1M+ winners, `Gate D` Full Episode Hold)
+9. **Pure-AdSense Distribution & Brand Armor** (`skill-brand-armor` + End-Screen Highest-RPM Binge Chain + Hour-1 Pinned Curiosity Comment + Max 2 channels per verified entity; `0` B2B/podcast/spam Shorts)
+10. **Continuous Dual-Stream Channel Doctor** (`skill-channel-doctor` + `dna.json` + `experiments.json`, `70/30` 1-variable weekly evolution, Video 10-15 Keep/Scale/Kill across `16-20` launches -> `6-8` winners = `$200K/mo`)
