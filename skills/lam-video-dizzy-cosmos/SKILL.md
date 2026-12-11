@@ -30,7 +30,11 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
    - **Bắt buộc Render Chia Khúc `2 Phút` (`3.600 frame/chunk`):** Tuyệt đối không render liền 1 mạch `40.000+ frame` Three.js WebGL (tránh rò rỉ VRAM Chromium ở phút thứ 10+). Luôn truyền `--frames=0-3599`, `3600-7199`... rồi nối lossless bằng `ffmpeg -f concat -safe 0 -i chunks.txt -c copy`.
    - Bundle 1 lần: `npx remotion bundle src/index.ts --out-dir=out/bundle`
    - Xuất từng khúc & ghép MP4 `1080p 30fps`: `ffmpeg -y -framerate 30 -i element-%04d.png -i master_audio.wav -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -shortest final.mp4`
-   - **Cổng Kiểm Tự Động Toàn Tập (`verify_episode_gates.py`):** Trước khi trình người duyệt, chạy kiểm tự động trên toàn bộ `40.000` frame + file master: `0` khung đen/đứng hình `>3s`, `100%` Whisper đối chiếu không sót/lắp chữ so với `01-SCRIPT`, `>250Hz` rõ giọng `>= +18dB`, `-14.0 ± 0.5 LUFS`.
+   - **Cổng Kiểm Tự Động Toàn Tập Gate D v2.0 (`verify_episode_gates.py --competitor <mp4> --sheet-out <jpg>`):** BẮT BUỘC chạy mã kiểm tự động trên toàn bộ file master trước khi giao người duyệt (lỗi nào rớt là `EXIT 1 = FAIL`, cấm bàn giao):
+     1. `1920x1080`, `H.264` chuẩn `yuv420p` (cấm `yuvj420p`), `AAC 48kHz`, `-14.0 +/- 0.8 LUFS`, `True Peak <= -1.0 dBTP`.
+     2. Quét `1fps` toàn tập: `max_black <= 2s`, `max_freeze <= 4.5s`, nhịp chuyển động thân bài `median_1fps_diff >= 0.65` và nhịp hình phụ `<= 3.5s/beat` (đọ trực tiếp với file đối thủ `--competitor`).
+     3. Kiểm độ ấm nhạc nền nghe rõ trên loa điện thoại giữa các câu thoại: `bed_mid_to_sub_db >= -18.0 dB` (cấm nền chỉ có sub-bass <120Hz nghe bị khô trên điện thoại!), `bed_p15_dbfs` nằm trong `[-46, -22] dBFS`, đồng thời giữ rõ giọng `>250Hz >= +18 dB`.
+     4. Xuất ảnh đối chiếu 6 mốc thân bài (`14%..84%`) đặt cạnh đối thủ (`--sheet-out`) để soi mắt thật trước khi duyệt.
 2. **Luật cứng khi cần dùng Google Colab GPU (chỉ dùng cho tập dài `15–25 phút` có nhiều cảnh 3D nặng):**
    - **BẮT BUỘC** chèn lệnh `from google.colab import runtime; runtime.unassign()` ở cuối cell cuối cùng (sau khi đã chép xong file zip ra Google Drive) HOẶC bấm **`Runtime → Disconnect and delete runtime`** ngay lập tức khi tải xong — tuyệt đối không để runtime treo đốt Compute Units (`CU`) của Vincent!
 3. **Chuẩn âm thanh `> 250 Hz` & `-14.0 LUFS` (`192 kHz` Oversampled Limiter):**
