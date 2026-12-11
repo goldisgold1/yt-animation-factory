@@ -92,3 +92,10 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
       - **Gate D — Full Episode vs. Market (Ring 2-4 Hold & Binge Audit):** Verify `4-7s` visual change cadence across full `15-25 min` runtime, `0` dead/static `>3s` frames, `100%` Whisper accuracy, `-14 LUFS / >= +18 dB >250Hz`, and a strong Outro Binge Bridge returning to the opening prop.
 12. **Final `ffprobe` Verification & Honest Delivery:**
     - Verify `final.mp4` streams, duration, non-blank first frame, uncapped ending, license log, and clearly state what was checked vs what still needs a human headphone/phone listen.
+
+
+---
+
+## 13. Living-Room Smart TV (CTV) & Packaging-First Rules (Top 1% Pure-AdSense Standard)
+- **Packaging-First Law:** Run **Gate A (Title + 3 Volumetric Thumbnails on the 9-Card Dark-Mode Feed)** BEFORE writing the full script. Never invest days writing/animating a topic that cannot win clicks at `0.5s` scroll speed.
+- **Smart TV (`40%+` of US `20-35m` Watch Time & `1.5x-2x` Mobile RPM):** Design every `1920x1080` frame to be effortlessly legible from **3 meters away on a living-room TV** (minimum body label `>= 32px`, zero tiny footnotes, smooth non-startling audio peaks `<= -1.5 dBTP`, and eye-friendly OLED dark canvases wherever the niche allows).

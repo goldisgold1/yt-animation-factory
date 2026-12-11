@@ -128,3 +128,21 @@ Before Phase 1 even uploads Video #1, every channel obeys the clean infrastructu
 1. **Aged/Clean Channel + 3-7 Day Warming:** US country setting, English (US) language, all 3 YouTube verification tiers unlocked (phone + ID for custom thumbnails and Test & Compare), `5-10 min/day` watching real US niche competitors for 3-7 days before uploading Episode #1.
 2. **Brand Account Isolation:** Move every channel to a Brand Account so editors/managers never touch the master owner Gmail.
 3. **AdSense Safety & Tax Setup:** Strict rule of **1 legal person or 1 LLC = 1 AdSense account** (never duplicate info), **max 2 channels per verified AdSense/entity** (separate entity for `$20K+/mo` whale channels so one strike never risks the `$200K/mo` portfolio), submit **W-8BEN / W-9** immediately upon YPP approval to avoid `24%` global tax withholding, verify PIN address early, and connect clean bank payout rails.
+
+
+---
+
+## Addendum V3.0 (Complete 98/100 Architecture Lock — 5 Top-1% Revenue Weapons + 4 Scale-Backend Systems)
+
+### 5 Top-1% Audience & Revenue Weapons Locked Into Our Skills:
+1. **Packaging-First Before Scripting:** Never write a full script until `[Title + 3 Nano Banana 3 Thumbnails]` beats 6 real niche winners in Top 3 of Gate A (9-Card Dark-Mode Feed).
+2. **Manual Cliffhanger Mid-Rolls (`+25% to +40%` RPM):** Place mid-roll cues manually 1 second BEFORE major reveals (around minutes 4, 9, 15) on clean `0.5s` pauses.
+3. **US Smart-TV Living-Room Optimization (`40%+` watch time, `1.5x-2x` RPM):** `>= 32px` legible text from 3 meters, smooth non-startling `<= -1.5 dBTP` peaks, OLED-friendly dark canvas, `20-35 min` runtime.
+4. **Post-Publish Video CPR + `60-90 Min` TV Compilations:** Rescue low-CTR / high-AVD videos at 24-48h with a fresh Title+3-Thumb swap; trim weak 5-15s intros live in YouTube Studio Editor without deleting; stitch `4-5` proven episodes into `$0`-cost `60-90 min` TV compilations.
+5. **Channel Storefront + Weekly Community Polls:** Curated binge Series Playlists on Homepage + weekly Community tab polls so returning viewers vote on upcoming topics before production.
+
+### 4 Scale-Backend Systems Locked Into `skill-brand-armor`:
+1. **Per-Episode Copyright Vault (`06-LICENSE-MANIFEST.json`):** Logs voice, font, SFX, music, map, and Nano Banana 3 provenance for 5-minute Content ID / DMCA dispute defense.
+2. **Unit Economics & Kill-Budget Caps:** `<= $3-$5/ep` pre-monetization, `$100` human voice tests strictly on `$10K+/mo` whales, mandatory credit checks before paid batches.
+3. **Throughput Calendar & `2-4` Episode Content Buffer:** Always keep 2-4 scheduled episodes in reserve + Brand Account Editor-only permissions so CEO exits routine QA after Video #5.
+4. **Multi-Channel Isolation & Pre-Warmed Channel Bench:** Separate clean browser/IP per `<= 2 channels + 1 AdSense` pod, `2-3` pre-warmed aged US channels ready on the bench, and `6-8` winners diversified across 3-4 niches and all 4 visual tracks.

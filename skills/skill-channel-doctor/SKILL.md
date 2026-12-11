@@ -70,3 +70,19 @@ description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSe
   - **Tier 1 (`~$1.50–$3/ep` Expressive Studio TTS / `ElevenLabs` locked niche voice):** Default for full `20–30 min` episodes once cadence locks so flat prosody doesn't bleed `5–10%` AVD past minute 10 (while `stream_a_market` confirms AI-voice peers remain monetized GREEN).
   - **Tier 2 (`$80–$120/ep` Contracted Human Voice):** Test ONLY inside a **30% Petri Dish** on channels already netting `$10K+/mo` (promote only if net AdSense lift > `3x` cost), OR immediately if monthly peer radar detects `>= 2` AI-voice leaders losing monetization.
 - **Dynamic Back-Catalog AdSense Multiplier (Mandatory for `$30K/mo` Per Channel):** Every new upload's End-Screen & Pinned Comment MUST dynamically point to the channel's **highest-`Watch-Minutes/Imp × Real RPM` evergreen video** in the same topic cluster so 1 breakout lifts `2–3` library videos (`50%+` of monthly AdSense at maturity comes from evergreen catalog).
+
+
+---
+
+## 5. Top 1% Revenue & Retention Multipliers (Pure-AdSense Maximizers)
+
+1. **Strategic Manual Mid-Roll Placement (`+25% to +40%` RPM Lift on `20-35m` Videos):**
+   - Never rely purely on random automatic YouTube mid-rolls (which fire during dull transitions and trigger viewer exits).
+   - Place manual mid-roll cues **1 second BEFORE major cliffhanger reveals** (around minutes `4`, `9`, and `15`) right on a clean `0.5s` narrative pause so viewers stay through the ad to hear the answer.
+2. **Post-Publish Video CPR Protocol (Rescue Underperforming Winners):**
+   - **CPR #1 (24-48h Shell Swap):** If `CTR < 5.0%` while `AVD >= 45%` (strong video, weak wrapper), immediately swap Title + 3 brand-new Thumbnail angles in place (NEVER delete & re-upload).
+   - **CPR #2 (Live Intro Trim):** If `0:00-0:30` hold drops `< 55%` while the rest of the retention curve is flat, use **YouTube Studio Editor** directly on the published video to trim 5 to 15 slow opening seconds without losing views or URL history.
+3. **Smart-TV `60-90 Min` Compilation Multiplier (`$0` Production Cost):**
+   - Once a channel has `4` to `5` proven episodes in the same topic cluster (e.g. Gravity + Time + Black Holes + Light), stitch them into one **`60-90 min` Complete Guide compilation** with a fresh 60-second intro to capture high-RPM US Living-Room Smart TV sessions.
+4. **Channel Storefront & Returning-Viewer Architecture:**
+   - Organize the Channel Homepage into curated **binge-order Series Playlists** from Episode #1 onward (paired with End Screens pointing to the highest `Watch-Min/Imp x RPM` library video and an Hour-1 pinned curiosity comment) to maximize **Returning Viewers %**.

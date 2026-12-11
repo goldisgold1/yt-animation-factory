@@ -48,3 +48,14 @@ Chỉ chốt sản xuất ngay các chủ đề đạt **`★★★` (đậu đ�
 - **Đầu ra bắt buộc mỗi phiên săn:** Cập nhật `references/DOI-THU-<NGACH>.txt` + trình bảng **10 đề tài ứng viên** theo đúng 6 cột:
   `# | Nguồn (#1/#2/#3/#4) | Video gốc truyền cảm hứng (Link + Views + Outlier) | Tiêu đề 70/30 cho kênh mình | Chữ Thumbnail (1–3 từ) | Hạng (★–★★★)`
 - Sau khi người duyệt chọn 1 đề tài → chuyển thẳng sang **`skill-researcher`** (lấy nguồn thật) → **`skill-script-humanizer`** (gọi Swarm worker **Claude Opus 5.5 High** viết kịch bản).
+
+
+---
+
+## Mandatory Packaging-First & Community-Poll Gate (Top 1% Rule)
+
+1. **Packaging-First BEFORE Writing Any Script (`Veritasium / MrBeast / Carter` Law):**
+   - **NEVER** hand a topic to `skill-researcher` or Claude Opus to write a 3,500-word script until we first produce **[1 Winning Title + 3 Edge-to-Edge Thumbnails (`Nano Banana 3`)]** and pass **Gate A (Unlabeled 9-Card Dark-Mode Home Feed Test: at least 1 card in Top 3 blind clicks vs. 6 real niche winners)**.
+   - If a topic sounds smart in text but cannot produce an instant 0.5-second scroll-stopping thumbnail, **pivot the angle or kill the topic immediately at `$0` cost**.
+2. **Weekly Community-Tab Poll Pre-Validation (Post-Launch):**
+   - Once the channel is live, post **1 weekly Community Poll** pitching 3 candidate outlier concepts so real returning viewers vote on the highest-curiosity topic before we produce it.
