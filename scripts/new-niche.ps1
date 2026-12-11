@@ -84,21 +84,29 @@ Bat buoc doc truoc khi viet:
     $LvMd = @"
 ---
 name: lam-video-$CleanSlug
-description: Niche Video & Animation Engine Skill for $CleanSlug. Enforces 100% Zoom Style Sheet, Empty-Place 4-View Gate, 2-Light Character Sheet Gate, Color + B&W Hardest-Still Gate, Mandatory Match-Test Approval Stop, >250Hz Voice Clarity, and 9 Context-Stripped Blind Checkers.
+description: Niche Video & Animation Engine Skill for $CleanSlug. Enforces Quantitative Negative Style Budget, Universal Anti-Slop Linter, Runtime >=28px Collision Guards, 4-Gate Market-Relative Rating System (Packaging, Script, 6-Axis Ring 1 0-30s, Full Episode), and >250Hz / -14 LUFS Broadcast Mastering.
 ---
 
-# Dung Video Chuan Ngach ``$CleanSlug`` (``/lam-video-$CleanSlug``)
+# Video Production Engine for ``$CleanSlug`` (``/lam-video-$CleanSlug``)
 
 Style Sheet: ``../../niches/$CleanSlug/STYLE_SHEET.md``
 Studio Folder: ``../../studio/src/$CodeFolder/``
-Automated Verifier: ``../lam-video-rover/tools/verify_rover_gates.py``
+Required Root Gates:
+1. Negative Style Budget: ``python ../recreate-animation-style/tools/extract_negative_style_budget.py``
+2. Universal Anti-Slop Linter: ``python ../recreate-animation-style/tools/universal_anti_slop_audit.py --src ../../studio/src/$CodeFolder --channel-os ../../niches/$CleanSlug/channel-os.json``
+3. Runtime Collision Guard: copy ``layoutGuards.ts`` and call ``assertSceneClearance()`` inside every scene.
+4. 4-Gate Market-Relative Rating: read ``../recreate-animation-style/SKILL.md`` Step 11.
 "@
     Set-Content -Path (Join-Path $LvDir "SKILL.md") -Value $LvMd -Encoding UTF8
 
-    # 3. Create isolated studio subfolder so branches never collide
+    # 3. Create isolated studio subfolder + copy runtime layoutGuards.ts
     $StudioNicheDir = Join-Path $RepoRoot "studio\src\$CodeFolder"
     New-Item -ItemType Directory -Force -Path $StudioNicheDir | Out-Null
     Set-Content -Path (Join-Path $StudioNicheDir ".gitkeep") -Value "" -Encoding UTF8
+    $LayoutSrc = Join-Path $RepoRoot "studio\src\dizzy_cosmos_3d\layoutGuards.ts"
+    if (Test-Path $LayoutSrc) {
+        Copy-Item $LayoutSrc (Join-Path $StudioNicheDir "layoutGuards.ts") -Force
+    }
 
     Write-Host "[OK] Created branch '$BranchName' and scaffolded niche '$CleanSlug'!" -ForegroundColor Green
     Write-Host "Next: Run .\scripts\install-skills.ps1 then ask your AI agent to run /recreate-animation-style on $RefUrl" -ForegroundColor Cyan
