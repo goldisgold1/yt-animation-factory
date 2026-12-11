@@ -116,7 +116,7 @@ Tuyệt đối không đăng Tập #1 lên kênh trắng tinh vừa lập hoặc
    - Pre-monetization (Videos `1` to `10`): hard cap **`<= $3 to $5 / episode`** (`~$2` ElevenLabs voice, `$0` Nano Banana 3, `$0` local GPU or strictly auto-unassigned Colab). Always check `account_get_usage` before running batches.
    - Post-`$10K/mo` Whales ONLY: unlock `$100` human voice tests strictly inside the `30%` test budget.
 3. **Throughput Calendar, `2-4` Episode Content Buffer & Brand-Account Handoff:**
-   - Maintain a **`2` to `4` episode pre-rendered buffer** scheduled on a strict `2x/week` cadence so technical glitches never break algorithmic momentum.
+   - Run the **2-Phase Velocity Ramp**: **Videos `#1` to `#6` every `2` days (`48h`)**, then **Video `#7` onward at `1` video per day (`24h`)** once the reusable scene engine is locked. Maintain a **`2` to `4` episode pre-rendered buffer** ahead of schedule so technical glitches never break momentum and quality gates (Gate A / B / D v2.0) are never skipped.
    - Grant editors/managers Brand Account **Editor / Upload-Draft-Only** permissions (no delete rights, no AdSense visibility, never expose master owner Gmail) so CEO exits routine visual QA after Video #5 per channel.
 4. **Multi-Channel Browser/IP Isolation, Pre-Warmed Channel Bench & Portfolio Diversity:**
    - Isolate each **`<= 2 channels + 1 AdSense`** pod inside its own clean browser profile and clean IP environment (zero cross-account footprint).
