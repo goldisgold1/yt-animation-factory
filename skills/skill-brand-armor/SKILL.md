@@ -122,3 +122,11 @@ Tuyệt đối không đăng Tập #1 lên kênh trắng tinh vừa lập hoặc
    - Isolate each **`<= 2 channels + 1 AdSense`** pod inside its own clean browser profile and clean IP environment (zero cross-account footprint).
    - Keep **`2` to `3` aged US channels continuously pre-warmed** (all 3 verification lines green) on the bench so killing a flat channel at Video #15 lets us launch a fresh niche the next day with zero 7-day wait.
    - Spread the `6` to `8` winning channels across **`3` to `4` distinct niches and all 4 visual tracks** (Track 1 Code, Track 2 2.5D Docs, Track 3 2D Characters, Track 4 Blender 3D) to eliminate single-niche risk.
+
+## 10. Exclusive Channel Voice Mandate (Anti-Fatigue, 100% Commercial Rights & 50% Cost Cut)
+1. **NEVER use Top-50 public ElevenLabs voices** (`sort="usage_character_count_1y"` such as Roger, Charlie, George, Adam, Michael C. Vincent) on any US Tier-1 channel: American viewers recognize overused AI presets in the first 3 seconds, triggering instant 0:00-0:30 retention drop-off.
+2. **Always generate a 100% exclusive channel voice via `Voice Design` (`creative_design_voice` -> `creative_save_designed_voice`)** on an active **paid ElevenLabs plan** (Starter/Creator/PAYG). Benefits locked permanently:
+   - **0% public overuse:** Zero other YouTube channels on Earth share the voice blueprint.
+   - **100% commercial monetization rights:** Full YouTube AdSense rights permanently attached to paid-tier renders (with YouTube Studio `Altered content = Yes` disclosed honestly).
+   - **50% lower character cost:** Custom Voice-Designed voices eliminate third-party marketplace voice-actor royalty markups (~7,250 credits vs ~14,500 credits for a 13.7m episode).
+3. **Never clone a non-native accent for a US Tier-1 channel** and **never clone a real celebrity/public figure** (lawsuit + YouTube impersonation ban). Keep one exclusive Voice-Designed narrator permanently locked in `niches/<slug>/dna.json` across every episode on that channel.

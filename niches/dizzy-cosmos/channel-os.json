@@ -118,8 +118,8 @@
         },
         {
           "id": "p2-4",
-          "text": "ACTIVE NEXT: Vincent approves Gate 1 -> expand to ~20m runtime & chunk-render full DC-01 (3,600f chunks)",
-          "done": false
+          "text": "DONE: Exclusive Voice Design locked (YdX4MuLZR6k2eaF9OH8l, 0% overuse) + full 14:44 DC-01 Master rendered (Gate D PASS) + Reusable 14-Template LEGO Scene Compiler shipped",
+          "done": true
         },
         {
           "id": "p2-5",
@@ -203,12 +203,12 @@
       "code": "DC-01",
       "title": "Gravity Was NEVER a Force. What Is It Actually Made Of?",
       "source": "Competitor Outlier",
-      "stage": "GATE 1 READY (36.3s MP4 + 3 Thumbs)",
+      "stage": "GATE D PASS (14:44 Master + 3 Thumbs + License Vault Ready to Upload)",
       "ctr": null,
       "hook30": null,
       "avd": null,
       "views": 0,
-      "verdict": "WAITING GATE 1 APPROVAL"
+      "verdict": "READY FOR YOUTUBE UPLOAD"
     },
     {
       "code": "DC-02",
@@ -234,7 +234,7 @@
     },
     {
       "code": "DC-04",
-      "title": "Why Nothing Can Travel Faster Than Light \u2014 Not Even Gravity",
+      "title": "Why Nothing Can Travel Faster Than Light (Not Even Gravity)",
       "source": "Comment Mining",
       "stage": "Queued",
       "ctr": null,

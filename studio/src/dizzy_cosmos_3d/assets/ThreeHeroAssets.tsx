@@ -476,7 +476,7 @@ export const HeroGpsSatellite3D: React.FC<{ width: number; height: number; frame
         <pointLight position={[-4, -2, 3]} intensity={0.85} color={theme.satAccent} />
         <SpaceStars3D count={400} seed={55421} />
         <line geometry={orbitArc}><lineBasicMaterial color={theme.orbitColor} transparent opacity={0.28} blending={THREE.AdditiveBlending} /></line>
-        <group position={[0, 1.05, 0]} rotation={[0.28, -0.34 + frame * 0.002, -0.10]} scale={0.72}>
+        <group position={[0, 0.72, 0]} rotation={[0.28, -0.34 + frame * 0.002, -0.10]} scale={0.72}>
           <mesh><cylinderGeometry args={[0.61, 0.67, 0.94, 8]} /><meshStandardMaterial color="#181614" metalness={0.85} roughness={0.26} emissive="#2B1E0E" emissiveIntensity={0.35} /></mesh>
           <lineSegments geometry={busEdges}><lineBasicMaterial color={theme.satAccent} transparent opacity={0.95} /></lineSegments>
           {[0.50, -0.50].map((cy, idx) => (<mesh key={idx} position={[0, cy, 0]}><cylinderGeometry args={[0.48, 0.54, 0.10, 8]} /><meshStandardMaterial color="#2A2826" metalness={0.9} roughness={0.22} /></mesh>))}

@@ -8,6 +8,8 @@ studio/.remotion/
 **/_chunks/
 **/renders/*.mp4
 **/renders/*.wav
+**/projects/**/*.mp4
+**/projects/**/audio/
 *.zip
 
 # Python cache

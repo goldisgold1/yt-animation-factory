@@ -162,10 +162,12 @@ export const GapApollo15Drop: React.FC<{ width: number; height: number; progress
 // ----------------------------------------------------------------------------
 // GAP 2 (GEO-01): THREE.JS r187 CURVED SPHERE GEODESIC PROOF (ZERO HUD BOXES)
 // ----------------------------------------------------------------------------
-export const GapCurvedSphereGeodesic: React.FC<{ width: number; height: number; progress?: number }> = ({
+export const GapCurvedSphereGeodesic: React.FC<{ width: number; height: number; progress?: number; hideLabels?: boolean; animFrame?: number }> = ({
   width,
   height,
   progress = 0.78,
+  hideLabels = false,
+  animFrame = 0,
 }) => {
   const { latLonGeo, eqGeo, path1Geo, path2Geo, p1Pos, p2Pos, polePos } = useMemo(() => {
     const R = 2.05;
@@ -225,7 +227,7 @@ export const GapCurvedSphereGeodesic: React.FC<{ width: number; height: number; 
       <ThreeCanvas width={width} height={height} camera={{ position: [0, 1.35, 7.6], fov: 37 }}>
         <ambientLight intensity={0.28} />
         <directionalLight position={[6, 5, 6]} intensity={1.9} color="#FFF6E5" />
-        <group rotation={[0.18, 0.0, 0]} position={[-1.15, -0.35, 0]}>
+        <group rotation={[0.18 + Math.sin(animFrame * 0.012) * 0.06, animFrame * 0.0075, 0]} position={[-1.15, -0.35, 0]}>
           <mesh>
             <sphereGeometry args={[2.03, 64, 64]} />
             <meshStandardMaterial color="#0A0908" roughness={0.65} metalness={0.22} transparent opacity={0.94} />
@@ -247,6 +249,7 @@ export const GapCurvedSphereGeodesic: React.FC<{ width: number; height: number; 
           <mesh position={polePos}><sphereGeometry args={[0.068, 24, 24]} /><meshBasicMaterial color="#E06458" /></mesh>
         </group>
       </ThreeCanvas>
+      {!hideLabels && (
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', fontFamily: 'Inter, sans-serif' }}>
         <div style={{ position: 'absolute', top: 76, width: '100%', textAlign: 'center', fontSize: 42, fontWeight: 500, color: '#FAF6F0' }}>
           Two parallel straight paths on a curved surface.
@@ -264,6 +267,7 @@ export const GapCurvedSphereGeodesic: React.FC<{ width: number; height: number; 
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 };

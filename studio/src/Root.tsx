@@ -5,6 +5,8 @@ import { DizzyProofVideo } from './dizzy_cosmos_3d/DizzyProofVideo';
 import { DizzyAssetShowcase } from './dizzy_cosmos_3d/assets/DizzyAssetShowcase';
 import { Dc01GapAndThumbs } from './dizzy_cosmos_3d/assets/Dc01GapAndThumbs';
 import { Dc01StressTestVideo } from './dizzy_cosmos_3d/Dc01StressTestVideo';
+import { Dc01FullEpisode } from './dizzy_cosmos_3d/Dc01FullEpisode';
+import { DC01_TIMELINE } from './dizzy_cosmos_3d/dc01Timeline';
 import { DIZZY_LAYOUT } from './dizzy_cosmos_3d/palette';
 
 export const Root: React.FC = () => (
@@ -66,6 +68,14 @@ export const Root: React.FC = () => (
       fps={30}
       width={1920}
       height={1080}
+    />
+    <Composition
+      id="Dc01FullEpisode"
+      component={Dc01FullEpisode}
+      durationInFrames={DC01_TIMELINE.totalFrames}
+      fps={DC01_TIMELINE.fps}
+      width={DC01_TIMELINE.width}
+      height={DC01_TIMELINE.height}
     />
   </>
 );

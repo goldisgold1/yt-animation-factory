@@ -93,7 +93,10 @@
   "active_fused_rules_for_agents": {
     "locked_palette": "Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)",
     "visual_tier": "Three.js r187 WebGL 3D + Optical CAD (Originality == 5/5)",
-    "voice_policy": "$0 AI voice (en-US-AndrewNeural / locked consistent narrator) while stream_a ai_voice_monetized_peers_verified remains GREEN",
+    "voice_policy": "100% Exclusive Voice-Designed ElevenLabs narrator: Dizzy Cosmos Narrator (Exclusive) (voice_id: YdX4MuLZR6k2eaF9OH8l, 0% public overuse, full commercial rights on paid plan) while stream_a ai_voice_monetized_peers_verified remains GREEN",
+    "locked_voice_id": "YdX4MuLZR6k2eaF9OH8l",
+    "locked_voice_name": "Dizzy Cosmos Narrator (Exclusive)",
+    "locked_voice_model": "eleven_v4",
     "target_runtime_min": [18, 26],
     "target_wpm": [180, 195],
     "cadence_target": "4-6 quality-gated videos/month with 2-video safety buffer",

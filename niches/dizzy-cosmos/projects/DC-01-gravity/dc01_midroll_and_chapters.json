@@ -1,0 +1,57 @@
+{
+  "episode_code": "DC-01",
+  "duration_sec": 884.14,
+  "duration_formatted": "14:44",
+  "total_frames": 26525,
+  "youtube_chapters": [
+    {
+      "timestamp": "0:00",
+      "title": "Nothing Pulled Your Mug"
+    },
+    {
+      "timestamp": "0:46",
+      "title": "Level 1: The Pulling Force (Newton)"
+    },
+    {
+      "timestamp": "2:46",
+      "title": "Level 2: The Hammer and the Feather"
+    },
+    {
+      "timestamp": "3:45",
+      "title": "Level 3: Einstein's Happiest Thought"
+    },
+    {
+      "timestamp": "5:50",
+      "title": "Level 4: Spacetime and Bent Time"
+    },
+    {
+      "timestamp": "7:54",
+      "title": "Level 5: The Proof (Harvard, NIST, GPS)"
+    },
+    {
+      "timestamp": "10:14",
+      "title": "Level 6: Spacetime Can Shake (LIGO)"
+    },
+    {
+      "timestamp": "12:17",
+      "title": "Level 7: What Is It Actually Made Of?"
+    }
+  ],
+  "manual_cliffhanger_midrolls": [
+    {
+      "slot": 1,
+      "timestamp": "3:44",
+      "reason": "Right before Level 3 reveal (Einstein's Happiest Thought)"
+    },
+    {
+      "slot": 2,
+      "timestamp": "7:54",
+      "reason": "Right after 'It's a wild claim, so it had better be measured.' before Level 5"
+    },
+    {
+      "slot": 3,
+      "timestamp": "12:17",
+      "reason": "Right before final Level 7 reveal (What is spacetime actually made of?)"
+    }
+  ]
+}
