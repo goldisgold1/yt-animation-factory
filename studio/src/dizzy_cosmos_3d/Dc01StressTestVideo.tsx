@@ -5,6 +5,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import { clamp01, mulberry32, smoothstep } from './primitives';
+import { assertSceneClearance, rotatedPropBox } from './layoutGuards';
 import { HeroSpacetimeWell3D } from './assets/ThreeHeroAssets';
 
 // ============================================================================
@@ -248,30 +249,36 @@ function drawCinemaClock(
   ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
 
   // Crisp glowing outer bezel
-  glowStroke(ctx, () => { ctx.arc(cx, cy, radius, 0, Math.PI * 2); }, accentCol, accentRgb, 2.8, 14, 0.36);
+  glowStroke(ctx, () => { ctx.arc(cx, cy, radius, 0, Math.PI * 2); }, accentCol, accentRgb, 2.6, 13, 0.34);
 
-  // 12 crisp hour indices
+  // 12 crisp hour indices (clean Carter precision ticks, zero double-donut inner ring!)
   ctx.lineCap = 'round';
   for (let i = 0; i < 12; i++) {
     const a = (i * Math.PI) / 6 - Math.PI * 0.5;
     const major = i % 3 === 0;
     const rOut = radius - 6;
-    const rIn = major ? radius - 26 : radius - 16;
+    const rIn = major ? radius - 25 : radius - 14;
     ctx.strokeStyle = major ? P.warmWhite : `rgba(${accentRgb}, 0.55)`;
-    ctx.lineWidth = major ? 2.6 : 1.5;
+    ctx.lineWidth = major ? 2.5 : 1.5;
     ctx.beginPath();
     ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn);
     ctx.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut);
     ctx.stroke();
   }
 
-  // Sweeping glowing elapsed arc + hot needle hand
+  // Subtle translucent elapsed sweep wedge (modulo 2*PI so it never wraps into a heavy solid ring!)
   const startA = -Math.PI * 0.5;
-  glowStroke(ctx, () => { ctx.arc(cx, cy, radius - 34, startA, handAngle, false); }, accentCol, accentRgb, 3.0, 11, 0.30);
+  const modSweep = ((handAngle - startA) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  ctx.fillStyle = `rgba(${accentRgb}, 0.085)`;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, radius - 8, startA, startA + modSweep, false);
+  ctx.closePath();
+  ctx.fill();
 
-  const tipX = cx + Math.cos(handAngle) * (radius - 24);
-  const tipY = cy + Math.sin(handAngle) * (radius - 24);
-  glowStroke(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(tipX, tipY); }, P.warmWhite, accentRgb, 3.2, 13, 0.45);
+  const tipX = cx + Math.cos(handAngle) * (radius - 22);
+  const tipY = cy + Math.sin(handAngle) * (radius - 22);
+  glowStroke(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(tipX, tipY); }, P.warmWhite, accentRgb, 3.0, 12, 0.42);
 
   const slowA = startA + (handAngle - startA) * 0.14;
   ctx.strokeStyle = `rgba(${accentRgb}, 0.72)`;
@@ -487,6 +494,14 @@ export const Dc01StressTestVideo: React.FC = () => {
           const vy0 = mugY + 162;
           const vLen = 84 * (1 - vecKill);
           if (vLen > 4) {
+            // Runtime collision guard: throws immediately if arrow ever enters 24px zone of tilted mug!
+            assertSceneClearance(
+              'Scene1_MugArrow',
+              [rotatedPropBox('mug', mugX, mugY, 64, 82, 1.44, mugTilt, 0)],
+              [{ id: 'gravity_arrow', x0: mugX, y0: vy0, x1: mugX, y1: vy0 + vLen }],
+              28,
+              24
+            );
             ctx.save();
             ctx.globalAlpha = vecAlpha * s1Alpha;
             glowStroke(ctx, () => {
@@ -613,6 +628,18 @@ export const Dc01StressTestVideo: React.FC = () => {
         }
         const w2A = smoothstep(13.88, 14.20, t);
         if (w2A > 0.005) {
+          // Runtime collision guard: throws immediately if 2-line header ever drops within 28px of floating mug/key!
+          assertSceneClearance(
+            'Scene2_Elevator',
+            [
+              { id: 'headline_floor_rush', x0: 660, y0: 235, x1: 1260, y1: 372 },
+              rotatedPropBox('cabin_mug', 815, 658 + floatY, 64, 82, 1.12, -0.14 * snapT, 40),
+              rotatedPropBox('cabin_key', 1145, 636 + floatY * 1.1, 54, 24, 1.12, 0.4, 0),
+            ],
+            [],
+            28,
+            24
+          );
           drawWordReveal(ctx, 'The floor rushes up', 960, 266, '600 58px Inter, sans-serif', P.warmWhite, t, 13.90, 0.85, w2A * s2Alpha, P.platGlow);
           drawWordReveal(ctx, 'at 9.8 m/s²', 960, 336, '700 66px Inter, sans-serif', P.goldHot, t, 14.85, 0.85, w2A * s2Alpha, P.goldGlow);
         }
@@ -652,16 +679,35 @@ export const Dc01StressTestVideo: React.FC = () => {
         const leftX = 545, leftY = 460;
         const rightX = 1375, rightY = 600;
 
-        // Subtle connecting elevation slope line across center
+        // Subtle connecting elevation slope line across center + label cleanly >45px ABOVE line!
         const slopeIn = smoothstep(21.5, 22.2, t);
         if (slopeIn > 0.01) {
+          const sx0 = leftX + 195;
+          const sy0 = leftY + 18;
+          const sx1 = rightX - 195;
+          const sy1 = rightY + 18;
+          const labelY = 424;
+
+          // Runtime collision guard: throws immediately if dashed slope ever enters 24px zone of label!
+          assertSceneClearance(
+            'Scene3_Clocks',
+            [
+              { id: 'clock_left', x0: leftX - 152, y0: leftY - 152, x1: leftX + 152, y1: leftY + 152 },
+              { id: 'clock_right', x0: rightX - 152, y0: rightY - 152, x1: rightX + 152, y1: rightY + 152 },
+              { id: 'label_33cm', x0: 960 - 125, y0: labelY - 22, x1: 960 + 125, y1: labelY + 22 },
+            ],
+            [{ id: 'slope_dashed_line', x0: sx0, y0: sy0, x1: sx1, y1: sy1 }],
+            28,
+            24
+          );
+
           ctx.save();
           ctx.globalAlpha = slopeIn * 0.55 * s3Alpha;
           ctx.setLineDash([7, 9]);
           ctx.strokeStyle = P.gold; ctx.lineWidth = 2.0;
-          ctx.beginPath(); ctx.moveTo(leftX + 195, leftY); ctx.lineTo(rightX - 195, rightY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(sx1, sy1); ctx.stroke();
           ctx.restore();
-          drawWordReveal(ctx, '33 cm higher', 960, 495, '600 38px Inter, sans-serif', P.goldHot, t, 22.0, 0.6, slopeIn * s3Alpha, P.goldGlow);
+          drawWordReveal(ctx, '33 cm higher', 960, labelY, '600 38px Inter, sans-serif', P.goldHot, t, 22.0, 0.6, slopeIn * s3Alpha, P.goldGlow);
         }
 
         drawCinemaClock(ctx, leftX, leftY, 152, fastAngle, P.gold, P.goldGlow, t, 1.45, 1);
