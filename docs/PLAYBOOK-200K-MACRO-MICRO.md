@@ -118,3 +118,13 @@ flowchart TD
       - **Weekly Sunday Timer:** Sync `dna.json` / `experiments.json`; immediately queue `3-5` sequels on any breakout.
       - **Every 4-5 Videos Timer:** Fix the ONE weakest funnel step (`70%` proven winners untouched, `30%` 1-variable test). Promote winners into skills + `genome/winning_genes.json` across sibling channels; **auto-rollback** any drop.
       - **Video 10-15 Hard Gate:** Scale winners to `2-3/wk` (CEO exits routine QA after Video #5); kill flat channels fast.
+
+
+---
+
+## Addendum — Subsystem #0: Channel Warming, Brand Account & AdSense Infrastructure (H2dev Standard)
+
+Before Phase 1 even uploads Video #1, every channel obeys the clean infrastructure checklist (locked in `skills/skill-brand-armor/SKILL.md`):
+1. **Aged/Clean Channel + 3-7 Day Warming:** US country setting, English (US) language, all 3 YouTube verification tiers unlocked (phone + ID for custom thumbnails and Test & Compare), `5-10 min/day` watching real US niche competitors for 3-7 days before uploading Episode #1.
+2. **Brand Account Isolation:** Move every channel to a Brand Account so editors/managers never touch the master owner Gmail.
+3. **AdSense Safety & Tax Setup:** Strict rule of **1 legal person or 1 LLC = 1 AdSense account** (never duplicate info), **max 2 channels per verified AdSense/entity** (separate entity for `$20K+/mo` whale channels so one strike never risks the `$200K/mo` portfolio), submit **W-8BEN / W-9** immediately upon YPP approval to avoid `24%` global tax withholding, verify PIN address early, and connect clean bank payout rails.
