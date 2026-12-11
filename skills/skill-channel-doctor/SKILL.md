@@ -61,7 +61,9 @@ description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSe
 
 ## 4. Hard `10–15` Video Verdict & Cost-Disciplined Voice Policy
 
-- **Videos `1–10`:** Calibrate cleanly with quality-gated uploads (`4–6/mo` + 2-video safety buffer). Do not panic on early algorithm variance.
+- **2-Phase Velocity Ramp (Videos `1` -> `15+`, Gate-Protected):**
+  - **Phase 1 (Videos `#1` -> `#6`):** Upload **every `2` days (`48h` cadence)** over the first `12` days to warm up the channel cleanly, read 48h CTR/hook signals, and lock the US seed audience.
+  - **Phase 2 (Video `#7` onward):** Ramp to **`1` video per day (`24h` daily cadence)** using our Reusable LEGO Scene Compiler + a `2-4` episode buffer ahead of schedule so volume stays high and we reach the `15`-video verdict in **`21` days** (`12d + 9d`). **Hard Rule:** NEVER skip Gate A (Packaging-First), Gate B (`script_human_audit.py`), or Gate D v2.0 (`verify_episode_gates.py --competitor`) to hit 24h!
 - **At `10–15` Videos:**
   - **At least 1 breakout (`>= 1K–10K+` views / `CTR >= 5.5%`):** Scale `70%` Double-Down + `30%` Petri Dish toward YPP & `$30K/mo` channel ceiling.
   - **Dead (`0` Browse traction / `< 100` views across 15 videos despite Shell swaps):** Recommend **CLOSE NICHE** to Vincent and redeploy factory capacity to a newly validated `$25K+/mo`-ceiling niche.

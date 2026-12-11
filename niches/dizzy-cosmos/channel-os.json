@@ -123,7 +123,7 @@
         },
         {
           "id": "p2-5",
-          "text": "Ship Pilot Videos #2 -> #5 on strict 48h (every 2 days) cadence via LEGO Scene Compiler (19-22m @ 185 WPM, 2-video safety buffer)",
+          "text": "Phase 1 (Ep #1-#6): publish every 2 days (48h) -> Phase 2 (Ep #7+): ramp to 1 video/day (24h) via LEGO Scene Compiler (19-22m @ 185 WPM, 2-4 video buffer, Gate A/B/D v2.0 enforced)",
           "done": false
         }
       ]

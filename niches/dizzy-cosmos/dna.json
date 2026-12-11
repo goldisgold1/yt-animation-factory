@@ -99,7 +99,7 @@
     "locked_voice_model": "eleven_v4",
     "target_runtime_min": [18, 26],
     "target_wpm": [180, 195],
-    "cadence_target": "Every 2 days (48h launch sprint during Pilot #1-#15 -> ~15 quality-gated videos/month with 2-video safety buffer ahead)",
+    "cadence_target": "Phase 1 (Videos #1-#6): every 2 days (48h launch warm-up) -> Phase 2 (Video #7+): 1 video/day (24h daily volume via LEGO Scene Compiler + 2-4 video buffer, zero gate skipping)",
     "reproduction_vs_petri_dish_split": "70% proven DNA / 30% single-variable Petri Dish"
   }
 }
