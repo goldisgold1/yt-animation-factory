@@ -11,15 +11,11 @@
     "matchTestScore": "4.57 / 5.0 (3/3 Blind Checkers PASS)"
   },
   "activeStyle": {
-    "bg": "B",
-    "diag": "B",
-    "hud": "B",
-    "pal": "B",
-    "brand": "B",
-    "sfx": "B",
-    "char": "B",
-    "lockedByDirector": false,
-    "notes": "Recommended 5/5 Originality baseline — awaiting Vincent lock or tweaks"
+    "palette": "Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)",
+    "engine": "Three.js r187 WebGL + Surgical 1920x1080 Optical CAD",
+    "sfx": "Surgical Physics SFX + <210Hz Sub-Bed (+31dB >250Hz, -14 LUFS)",
+    "lockedByDirector": true,
+    "notes": "Locked by Vincent on 2026-12-11 — Palette #1 Obsidian & Solar Gold"
   },
   "tokens": {
     "palettes": {

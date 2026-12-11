@@ -66,13 +66,14 @@ Nguy cơ có thật: khi video nổ view, các kênh cào/re-up đăng lại tr�
 
 ---
 
-## 5. Bộ Lọc Bản Sắc Thương Hiệu & Chống Đúc Khuôn (`5-Video Diversity Test`)
+## 5. Bộ Lọc Bản Sắc Thương Hiệu & Chống Đúc Khuôn 2026 (`5-Video Diversity & Mute Test`)
 
-Kiểm tra bắt buộc ở **Gate 1** và **Gate 4**:
-- [ ] **Không đúc 1 khuôn trong 5 tập gần nhất:** Khác nhau rõ về bối cảnh, nhịp mở đầu, thí nghiệm/câu chuyện và bố cục cảnh — tuyệt đối không làm kiểu slide ảnh AI trôi nổi hay 2D nét vẽ sơ sài dễ bị farm cào trong 48 giờ.
-- [ ] **Dấu ấn thương hiệu khó sao chép:** Có dàn nhân vật / linh vật cố định có tính cách (`BodyBunch` 5 cơ quan, linh vật `Dizzy` + chiều sâu 3D trên `Dizzy Cosmos`, phong cách tài liệu 3D riêng trên `Field Courier`), tên kênh lồng tự nhiên vào hình/lời, và chiều sâu nghiên cứu thật (`skill-researcher`).
-- [ ] **Tối ưu `Returning Viewers`:** Mỗi tập xây dựng mối gắn kết để khán giả nhớ tên kênh/nhân vật và muốn quay lại xem tập sau (chứ không chỉ ăn view vãng lai 1 lần).
-- [ ] **Radar Quét Kiếm Tiền Hàng Tháng (`check_channel_monetization`):** Mỗi tháng 1 lần chạy NexLev kiểm tra trạng thái kiếm tiền của `5–8` kênh dẫn đầu cùng format; hễ `>= 2` kênh bị tắt kiếm tiền đột ngột thì kích hoạt ngay **Đổi giọng người Mỹ thật (`$50–$150/tập`)** và đẩy mạnh cảnh 3D/CAD độc bản.
+Kiểm tra bắt buộc ở **Gate 1** và **Gate 4** (chi phí **`$0`**, áp dụng ngay từ Tập #1 — *không nghe hù dọa trên mạng mà đốt tiền thuê giọng người thật sớm khi chưa vào YPP; luôn kiểm chứng sống bằng NexLev `editingVoice: ["ai"]` + `isMonetizationEnabled: true` trên đối thủ cùng ngách!*):
+- [ ] **Vượt Bài Test Tắt Tiếng / Tráo Tiêu Đề (`Mute & Title-Swap Test`):** Nếu tắt tiếng 3 tập gần nhất và tráo tiêu đề cho nhau, người duyệt vẫn thấy ngay 3 câu chuyện hình ảnh khác hẳn nhau — giữ bảng màu thương hiệu khóa, nhưng **CẤM lặp cùng 1 bố cục màn hình** (vd: cùng cột thẻ bên phải hay cùng nền lặp) xuyên nhiều tập.
+- [ ] **CẤM Lặp Khuôn Tiêu Đề & Bố Cục Thumbnail Liên Tiếp (Luật Chống Quét 2026):** Không bao giờ dùng cùng 1 khung tiêu đề (`"X Was NEVER Y"`) 2 tập liền nhau, và đổi góc khung/vật thể chính trên Thumbnail mỗi tập để không lộ dấu vân tay "lò công nghiệp".
+- [ ] **0% Shorts AI Spam Trên Kênh Long-Form:** YouTube chấm ở cấp toàn kênh — tuyệt đối không xả Shorts AI lặp khuôn lên kênh chính kẻo kéo chết toàn bộ video dài. Giữ nhịp đăng `1–2` tập chất lượng/tuần.
+- [ ] **Dấu ấn thương hiệu & Asset Độc Bản Theo Đề Tài:** Mỗi tập xây `2–5` cảnh 3D/Optical riêng phục vụ đúng lời giải thích của đề tài (`Asset Gap Diff`), có chiều sâu nghiên cứu thật (`skill-researcher`) và kho file nguồn `.tsx` + git history sẵn sàng.
+- [ ] **Radar Kiếm Tiền Hàng Tháng Bằng Dữ Liệu Sống (`NexLev`):** Mỗi tháng chạy `check_channel_monetization` + lọc `editingVoice: ["ai"]` trên `5–8` kênh dẫn đầu cùng ngách. Khi đối thủ dùng AI voice vẫn bật kiếm tiền xanh (vd: `9+` kênh vật lý AI-voice đang kiếm tiền bình thường) → **tiếp tục dùng giọng AI tiết kiệm vốn ở Giai đoạn 0**; chỉ khi có lãi YPP ổn định HOẶC `>= 2` kênh lớn đột ngột bị tắt kiếm tiền mới kích hoạt Giai đoạn 1 (đổi giọng người thật `$50–$150/tập`).
 
 ---
 
