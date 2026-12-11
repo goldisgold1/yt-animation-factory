@@ -15,17 +15,23 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 
 ---
 
-## 1. Kiến Trúc Engine Thuần Code v2.0 (`../../studio/src/dizzy_cosmos_3d/`)
-- **`palette.ts` / `cinemaPrimitives.ts` (Palette v2.0 — 5-Color Luminous Optical Spectrum, CẤM 1-Màu Nâu Vàng Đục!):**
-  - Sau khi kiểm tra đầy đủ **6 video danh mục mới nhất + top view của Carter Studios** (`qTIMc3bLP7k` 1.0M, `eGb6lovc1pk` 405K, `hdJ3AYOo_cg` 139K, `bQBUyKcL9ho` 100K — dùng tới 4-5 màu neon ngữ nghĩa: Vàng + Cyan + Hồng/Tím + Xanh lá + Đỏ), **CẤM TUYỆT ĐỐI làm video 1 màu nâu-vàng đơn điệu!**
-  - Bảng màu độc bản 5 màu phát sáng tương phản cao trên nền `#000000` của `Dizzy Cosmos v2`:
-    1. **Solar Gold (`#FFD466`)**: ánh sáng, đồng hồ, con số trọng tâm
-    2. **Electric Mint-Emerald (`#36F5C4`)**: không-thời gian, trường vật lý, sóng/hạt đối chiếu, dấu `VERIFIED` (khác hoàn toàn xanh dương Carter nhưng sáng bật ngang tầm!)
-    3. **Vivid Coral-Crimson (`#FF5468`)**: nghịch lý, sóng xung kích, dấu gạch sai `NOT`, độ trễ/đứt gãy
-    4. **Luminous Violet-Amethyst (`#B983FF`)**: trường lượng tử, chiều ẩn, đối xứng lực thứ hai
-    5. **Pure Optical White (`#FFFFFF`)**: chữ chính, trục tọa độ, ngôi sao parallax
+## 1. Kiến Trúc Engine Moat 3 Lớp v3.0 (`../../studio/src/dizzy_cosmos_3d/v3/` - Carter Precision x The Space Race Moat)
+- **Chiến Lược Moat 3 Lớp Bất Đối Xứng (Cấm Làm Kênh 1 Lớp Nét Đen Dễ Bị AI Clone!):**
+  Sau kiểm định dữ liệu thật giữa `Carter Studios` (`43K` median, 6/10 tập mới tụt `5K-14K`, phải cày 15 tập/tháng) vs `The Space Race` (`1.0M` median, 15/25 tập vượt `1M`, chỉ cần 5 tập/tháng), `Dizzy Cosmos` nâng cấp lên **Engine Moat 3 Lớp** (dựng 1 lần dùng xuyên 100 tập):
+  1. **Lớp 1 - Hành Tinh 3D Ảnh Thật NASA (`NASA Public Domain 4K Textures`):** Thay hành tinh vẽ nét đơn điệu bằng quả cầu 3D ánh sáng thật (Trái Đất, Mặt Trăng, Mặt Trời, Sao Mộc, Europa, Hố Đen) dùng ảnh vệ tinh NASA miễn phí bản quyền (`Public Domain`) có đường ranh ngày-đêm (`terminator`), quầng khí quyển Fresnel và lát cắt địa chất 3D!
+  2. **Lớp 2 - Hệ Đồ Họa Báo Chí Nền Navy Sâu (`#041022` Editorial Infographics) + Không-Thời Gian Đen Tuyền (`#000000`):** Luân phiên mượt giữa nền đen tuyền cho sơ đồ uốn cong không-thời gian / hạt ánh sáng với nền xanh navy sâu chuẩn tài liệu (`#041022`, chữ tiêu đề vàng nổi bật, nhãn năm trắng sắc nét `1687 / 1907 / 1959 / 2015`, biểu đồ so sánh gọn) để xóa sạch cảm giác nhàm chán đơn điệu.
+  3. **Lớp 3 - Bằng Chứng Khoa Học Thật & Video NASA Miễn Phí Bản Quyền:** Chèn trực tiếp trích đoạn tư liệu Public Domain của NASA (như clip Apollo 15 thả búa và lông vũ trên Mặt Trăng, tàu vũ trụ/LIGO) kết hợp cảnh phóng to highlight trang bài báo khoa học thật (`Physical Review Letters 1959`, `Science 2010`, `PRL 2016 LIGO`) để khóa độ tin cậy cấp phim tài liệu truyền hình!
+- **`palette.ts` / `v3Core.ts` (Bảng Màu Đa Sắc Tương Phản Cao - Cấm 1 Màu Đơn Điệu):**
+  - **2 Thế Giới Nền Khóa Cứng:** `#000000` (Không gian sâu / vật lý lý thuyết) & `#041022` (Nền Navy Editorial cho mốc lịch sử, biểu đồ & quy mô).
+  - **5 Màu Nhấn Khóa Cứng:**
+    1. **Solar Gold (`#FFD466`)**: ánh sáng, đồng hồ, tiêu đề trọng tâm
+    2. **Electric Mint-Emerald (`#36F5C4`)**: không-thời gian, trường vật lý, sóng đối chiếu
+    3. **Vivid Coral-Crimson (`#FF6A7D`)**: nghịch lý, độ trễ, va chạm, điểm nhấn cảnh báo
+    4. **Luminous Violet-Amethyst (`#C490FF`)**: chiều ẩn, quỹ đạo lượng tử, so sánh đối lập
+    5. **Pure Optical White (`#FFFFFF`)**: chữ chính, tem mốc năm lịch sử, trục tọa độ, vì sao
 - **Luật Tốc Độ Chuyển Động, Chống Slide PowerPoint & Vòng Lặp Soi Lại `3 Loop` (`10-Point Parity Checklist`):**
-  - **Cấm tuyệt đối giao bản nháp Loop 1 chưa soi lại!** Mọi cảnh tĩnh, Match Test và tập phim đều phải trải qua **tối thiểu `3` vòng kiểm tra đối chiếu trực tiếp** với toàn bộ kho 29 video của đối thủ trên **Bảng 10 Tiêu Chí Chuẩn Studio** (độ mảnh nét vẽ `1.2-1.8px`, cỡ chữ tinh tế không cồng kềnh, `>= 3-4` họ màu sáng tương phản, đa dạng đạo cụ riêng cho từng ý không lặp phòng, tốc độ chuyển động & easing dứt khoát `0.25-0.40s`, `0` đè chữ `>= 28px`, tỷ lệ nền đen thoáng `90-95%`, chiều sâu 3D/hạt/kính lúp phóng đại, âm thanh ấm + rõ giọng `>250Hz`, và đấu mù thắng thị trường). Bất kỳ mục nào `< 8/10` → **tự sửa và lặp lại vòng soi trước khi trình Vincent!**
+  - **Cấm tuyệt đối giao bản nháp Loop 1 chưa soi lại & Cấm so mù chỉ 14 giây của 1 video lẻ!** Mọi cảnh tĩnh, Match Test và tập phim đều phải đối chiếu với **TOÀN BỘ KÊNH ĐỐI THỦ (25-29 video, chỉ số trung bình nhóm Hit `100K-1.2M`, ghép đúng vùng: Hook đọ Hook, Thân bài đọ Thân bài, Cao trào đọ Cao trào trên >= 4 video khác nhau)** qua **tối thiểu `3` vòng kiểm tra** trên **Bảng 10 Tiêu Chí Chuẩn Studio** (độ mảnh nét vẽ `1.2-1.8px`, tiêu đề gọn 2-5 chữ + peak sáng `#FFFFFF`/vàng rõ nét, `>= 3-4` họ màu sáng tương phản, đa dạng đạo cụ riêng cho từng ý không lặp phòng, tốc độ chuyển động & easing dứt khoát `0.25-0.40s`, `0` đè chữ `>= 28px`, tỷ lệ nền đen thoáng `88-92%`, chiều sâu 3D/hạt/kính lúp phóng đại, âm thanh ấm `-10 dB Mid/Sub` + rõ giọng `>250Hz` + SFX dứt khoát, và đấu mù thắng toàn kênh thị trường). Bất kỳ mục nào `< 8/10` thì tự sửa và lặp lại vòng soi trước khi trình Vincent!
+  - **Cổng Kiểm Nhanh Toàn Tập Chuẩn PDF Bước 9 (Cấm Render Mù 5 Phút Tốn 40 Phút Chờ!):** Trước khi render full tập `14-22 phút`, bắt buộc qua 2 cổng nhanh: **(9A) Lưới 12 Ảnh Tĩnh Toàn Tập (~45s render)** đại diện đủ 12 dạng cảnh trải dài từ `0:00` tới phút cuối đặt cạnh đúng từng dạng cảnh của toàn kênh đối thủ (đậu 3 vòng soi mù `>= 8/10` + Vincent duyệt); **(9B) 1 Clip Liền Mạch `60 Giây` Mở Màn (`0:00-1:00`, chuẩn 30-90s của PDF, 5-6 lần chuyển cảnh liên tiếp đủ voice + nhạc ấm + SFX)** đậu Gate D v3.0 & soi mù toàn kênh rồi mới render full tập bằng GPU chunking / Colab T4!
   - **CẤM TUYỆT ĐỐI** bảng gạch đầu dòng cột phải kiểu PowerPoint (`drawSideBulletNotes`), **CẤM thanh bar dashboard to thô kiểu Excel**, **CẤM > 2 thẻ chương nền đen trống**, và **CẤM lặp cùng 1 khuôn cảnh 2 cảnh liền nhau**.
 - **`primitives.ts`:** Các hàm vẽ tất định 100% theo biến `frame` (`mulberry32`, `carterCounterCurve`, `drawWarpStarStreaks`, `drawLogarithmicSpiralGalaxies`, `drawHorizontalAxis`, `drawPhotonBeam`, `drawMinimalistGoldClock`, `drawKineticText` khóa mép trái chống trượt chữ `0px`, `drawAnimatedStrikethrough`).
 - **Quy tắc nguyên bản cho tập chính thức (`DC-01+`, sau khi Vince duyệt Match Test):**

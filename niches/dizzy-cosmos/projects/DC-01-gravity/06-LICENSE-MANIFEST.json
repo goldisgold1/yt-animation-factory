@@ -1,10 +1,10 @@
 {
-  "schema": "yt-license-manifest/v1.0",
+  "schema": "yt-license-manifest/v1.1",
   "episode_code": "DC-01",
   "channel": "Dizzy Cosmos (@DizzyCosmos)",
   "title": "Gravity Was NEVER a Force. What Is It Actually Made Of?",
-  "created_date": "2026-12-11",
-  "youtube_altered_content_disclosure": "Yes (disclose AI voiceover honestly in YouTube Studio Details)",
+  "updated_date": "2026-12-11",
+  "youtube_altered_content_disclosure": "Yes (disclose AI voiceover honestly in YouTube Studio Details; zero deceptive synthetic likenesses)",
   "copyright_clearance_status": "100% CLEARED FOR COMMERCIAL YOUTUBE ADSENSE",
   "assets": [
     {
@@ -14,35 +14,54 @@
       "voice_id": "YdX4MuLZR6k2eaF9OH8l",
       "model_id": "eleven_v4 (designed via eleven_ttv_v3)",
       "flow_id": "bxJJojGPhonlQTjGBoXB",
-      "license_type": "ElevenLabs Paid Tier Commercial License (100% exclusive Voice Design, zero third-party voice actor likeness or celebrity clone)",
-      "generation_ids": [
-        "pOqtXp2TU6g7Z04NnGlq",
-        "0A0jPKSDf3oOrHkcmnU1",
-        "9xDHcxZ7N1K5Z71sWchy",
-        "BuexFbXOoDiAdH4pdhUD",
-        "50WzFprtQ4KawnRScc9j",
-        "1szaGpo3ShwZ2OY5Ul8a",
-        "45j52QGAxAxnbr0H9eqh",
-        "XZVdBrFzNjWdzGKL0wnk"
-      ]
+      "license_type": "ElevenLabs Paid Tier Commercial License (100% exclusive Voice Design, zero third-party voice actor likeness or celebrity clone)"
+    },
+    {
+      "category": "nasa_archival_video",
+      "asset": "apollo15_hammer_feather_nasa.mp4 (Apollo 15 Hammer and Feather Drop, Aug 2, 1971)",
+      "provider": "NASA / Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Apollo_15_feather_and_hammer_drop.ogv",
+      "license_type": "Public Domain (Work of NASA / US Federal Government, 17 U.S.C. 105)"
+    },
+    {
+      "category": "planetary_textures",
+      "asset": "earth_nasa.jpg (Land Shallow Topo 2048)",
+      "provider": "NASA Visible Earth / Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Land_shallow_topo_2048.jpg",
+      "license_type": "Public Domain (NASA Earth Observatory)"
+    },
+    {
+      "category": "planetary_textures",
+      "asset": "earth_clouds_overlay_nasa.jpg (2K Earth Clouds Map)",
+      "provider": "Solar System Scope (derived from NASA Visible Earth)",
+      "source_url": "https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg",
+      "license_type": "Creative Commons Attribution 4.0 International (CC BY 4.0) - attribution included in YouTube description"
+    },
+    {
+      "category": "planetary_textures",
+      "asset": "moon_nasa_alt.jpg & sun_nasa.jpg (2K Lunar & Solar Maps)",
+      "provider": "Solar System Scope / NASA LRO & SDO",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Solarsystemscope_texture_2k_moon.jpg",
+      "license_type": "Creative Commons Attribution 4.0 International (CC BY 4.0) - attribution included in YouTube description"
+    },
+    {
+      "category": "planetary_textures",
+      "asset": "jupiter_nasa.jpg & europa_nasa.jpg",
+      "provider": "NASA JPL Voyager / Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Map_of_Jupiter.jpg",
+      "license_type": "Public Domain (NASA JPL)"
     },
     {
       "category": "music_and_sfx",
-      "asset": "Obsidian Deep-Space Sub-Ambient Bed, Chapter Swells, Cable Snap, LIGO Chirp",
-      "provider": "100% Original Procedural Audio Synthesis (Python NumPy/SciPy DSP)",
+      "asset": "Continuous Warm Documentary Mid-Band Synth Bed + Peak-Aligned Optical SFX",
+      "provider": "100% Original Procedural Audio Synthesis (Python NumPy DSP + FFmpeg 192kHz Broadcast Master)",
       "license_type": "Original Author Copyright (Zero third-party samples, zero Content ID risk)"
     },
     {
       "category": "visual_engine",
-      "asset": "Remotion 4.0 + Three.js r187 WebGL + Canvas 2D Reusable LEGO Scene Compiler",
+      "asset": "Shared Engine 1 (Remotion 4.0 + Ray-Traced 3D NASA Planet Canvas + Deep-Navy Editorial Graphics)",
       "provider": "100% Original TypeScript Code authored in yt-animation-factory",
-      "license_type": "Original Author Copyright (MIT/Apache open-source frameworks: Remotion, Three.js, React)"
-    },
-    {
-      "category": "geographic_data",
-      "asset": "Earth 110m Continent Coastline Polygons (123 rings)",
-      "provider": "Natural Earth 110m Physical Vectors",
-      "license_type": "Public Domain (CC0 / No attribution required)"
+      "license_type": "Original Author Copyright (MIT/Apache open-source frameworks: Remotion, React)"
     },
     {
       "category": "typography",
@@ -52,9 +71,9 @@
     },
     {
       "category": "thumbnails",
-      "asset": "3 Volumetric Obsidian & Solar Gold A/B Thumbnails (Not a Force?, Time Bends, Nothing Pulls)",
-      "provider": "Original AI-generated plates + original Pillow/Inter typography composition",
-      "license_type": "100% Original Commercial Asset (Zero third-party photos or scraped stills)"
+      "asset": "3 High-Contrast A/B Thumbnails (Not a Force, Time Bends, Floor Rising)",
+      "provider": "Original plates + original Pillow/Inter typography composition",
+      "license_type": "100% Original Commercial Asset"
     },
     {
       "category": "scientific_sources",
@@ -63,7 +82,7 @@
         "Isaac Newton, Principia Mathematica (1687) & Letter to Richard Bentley (1693)",
         "NASA Apollo 15 Hammer-Feather Drop Experiment (David Scott, August 2, 1971)",
         "Albert Einstein, Equivalence Principle (1907) & General Relativity Field Equations (1915)",
-        "R. V. Pound & G. A. Rebka Jr., Physical Review Letters (1959/1960), Jefferson Tower 22.5 m",
+        "R. V. Pound & G. A. Rebka Jr., Physical Review Letters (1960), Jefferson Tower 22.5 m",
         "C. W. Chou, D. B. Hume, T. Rosenband, D. J. Wineland, Science (2010), NIST 33 cm Al+ Optical Clocks",
         "GPS Relativistic Clock Offset (+45 us GR - 7 us SR = +38 us/day)",
         "LIGO Scientific Collaboration, GW150914 (2015) & LIGO/Virgo/Fermi GW170817 (August 17, 2017)"

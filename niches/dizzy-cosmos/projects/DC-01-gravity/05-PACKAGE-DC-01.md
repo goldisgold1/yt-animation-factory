@@ -72,7 +72,7 @@ Sources:
 
 Next episode: why time may not actually flow forward the way you think.
 
-All visuals are original code-rendered animation (Three.js and optical CAD). Made with AI assistance; synthetic content disclosure enabled per channel policy.
+All visuals are original code-rendered animation paired with public-domain NASA Apollo 15 archival footage and NASA/Solar System Scope planetary maps (CC BY 4.0, solarsystemscope.com/textures). Made with AI voice assistance; altered or synthetic content disclosure enabled per channel policy.
 
 #gravity #physics #generalrelativity
 

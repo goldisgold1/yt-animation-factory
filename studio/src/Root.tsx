@@ -6,6 +6,11 @@ import { DizzyAssetShowcase } from './dizzy_cosmos_3d/assets/DizzyAssetShowcase'
 import { Dc01GapAndThumbs } from './dizzy_cosmos_3d/assets/Dc01GapAndThumbs';
 import { Dc01StressTestVideo } from './dizzy_cosmos_3d/Dc01StressTestVideo';
 import { Dc01FullEpisode } from './dizzy_cosmos_3d/Dc01FullEpisode';
+import { Dc01HardestStillV3 } from './dizzy_cosmos_3d/Dc01HardestStillV3';
+import { Dc01MatchTestV3 } from './dizzy_cosmos_3d/Dc01MatchTestV3';
+import { Dc01FullEpisodeV3, Dc01V3StillShowcase } from './dizzy_cosmos_3d/v3/Dc01FullEpisodeV3';
+import { SpaceRaceMatchTestV4 } from './dizzy_cosmos_3d/v3/SpaceRaceMatchTestV4';
+import { DC01_V3_META } from './dizzy_cosmos_3d/v3/dc01TimelineV3';
 import { DC01_TIMELINE } from './dizzy_cosmos_3d/dc01Timeline';
 import { DIZZY_LAYOUT } from './dizzy_cosmos_3d/palette';
 
@@ -76,6 +81,46 @@ export const Root: React.FC = () => (
       fps={DC01_TIMELINE.fps}
       width={DC01_TIMELINE.width}
       height={DC01_TIMELINE.height}
+    />
+    <Composition
+      id="Dc01HardestStillV3"
+      component={Dc01HardestStillV3}
+      durationInFrames={90}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Dc01MatchTestV3"
+      component={Dc01MatchTestV3}
+      durationInFrames={420}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Dc01V3StillShowcase"
+      component={Dc01V3StillShowcase}
+      durationInFrames={12}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Dc01FullEpisodeV3"
+      component={Dc01FullEpisodeV3}
+      durationInFrames={DC01_V3_META.totalFrames}
+      fps={DC01_V3_META.fps}
+      width={DC01_V3_META.width}
+      height={DC01_V3_META.height}
+    />
+    <Composition
+      id="SpaceRaceMatchTestV4"
+      component={SpaceRaceMatchTestV4}
+      durationInFrames={240}
+      fps={30}
+      width={1920}
+      height={1080}
     />
   </>
 );
