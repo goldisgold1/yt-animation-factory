@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { ThreeCanvas } from '@remotion/three';
+import { useThree } from '@react-three/fiber';
 
 export type CinemaTheme = 'gold' | 'editorial' | 'violet';
 
@@ -107,14 +108,14 @@ const SpacetimeMetricWell: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({
       const pts: number[] = [];
       const cols: number[] = [];
       const extent = 9.0;
-      const samples = 96;
+      const samples = 200;
       const moonX = 3.55;
       const moonZ = 1.45;
 
       const evalPoint = (x: number, z: number) => {
         const r = Math.hypot(x, z);
         const rm = Math.hypot(x - moonX, z - moonZ);
-        return -2.65 / Math.sqrt(r * r + 0.85) - 0.45 / Math.sqrt(rm * rm + 0.28);
+        return -1.88 / Math.sqrt(r * r + 1.55) - 0.34 / Math.sqrt(rm * rm + 0.42);
       };
 
       const colorFor = (x: number, y: number, z: number, isAxis: boolean) => {
@@ -168,9 +169,9 @@ const SpacetimeMetricWell: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({
     const out: THREE.BufferGeometry[] = [];
     for (const rad of [1.1, 1.85, 2.8, 4.1]) {
       const pts: THREE.Vector3[] = [];
-      const y = -2.65 / Math.sqrt(rad * rad + 0.85) + 0.02;
-      for (let i = 0; i <= 96; i++) {
-        const a = (i / 96) * Math.PI * 2;
+      const y = -1.88 / Math.sqrt(rad * rad + 1.55) + 0.02;
+      for (let i = 0; i <= 128; i++) {
+        const a = (i / 128) * Math.PI * 2;
         pts.push(new THREE.Vector3(Math.cos(a) * rad, y, Math.sin(a) * rad));
       }
       out.push(new THREE.BufferGeometry().setFromPoints(pts));
@@ -179,7 +180,7 @@ const SpacetimeMetricWell: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({
   }, []);
 
   return (
-    <group rotation={[0, rotY, 0]} position={[0, -0.55, 0]}>
+    <group rotation={[0, rotY, 0]} position={[0, -0.22, 0]}>
       <lineSegments geometry={minorGeo}>
         <lineBasicMaterial vertexColors transparent opacity={0.38} blending={THREE.AdditiveBlending} depthWrite={false} />
       </lineSegments>
@@ -254,22 +255,31 @@ const NaturalEarth3D: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({ rotY
             float coast = smoothstep(0.498, 0.525, h) * (1.0 - smoothstep(0.53, 0.558, h));
             float clouds = smoothstep(0.56, 0.72, fbm(normalize(vLocalPos) * 4.4 + vec3(3.1, -1.4, 2.0)));
 
-            // Luxury cinema obsidian-slate oceans + warm sandstone/olive terrain + ivory clouds
-            vec3 oceanCol = vec3(0.055, 0.068, 0.088);
-            vec3 landCol = vec3(0.24, 0.22, 0.18);
+            // Obsidian Technical Observatory oceans + dark basalt continents + crisp golden coast & lat/lon grid
+            vec3 lp = normalize(vLocalPos);
+            vec3 oceanCol = vec3(0.028, 0.032, 0.042);
+            vec3 landCol = vec3(0.12, 0.105, 0.088);
             vec3 base = mix(oceanCol, landCol, land);
-            base += uAtmo * coast * 0.16;
-            base = mix(base, vec3(0.92, 0.90, 0.86), clouds * 0.34);
+            base += uAtmo * coast * 0.42;
+
+            // Subtle precision 18-deg geodesic lat/lon lines on globe surface
+            float lat = asin(clamp(lp.y, -1.0, 1.0));
+            float lon = atan(lp.z, lp.x);
+            float gLat = 1.0 - smoothstep(0.0, 0.022, abs( fract(lat / 0.314159 + 0.5) - 0.5 ));
+            float gLon = 1.0 - smoothstep(0.0, 0.022, abs( fract(lon / 0.314159 + 0.5) - 0.5 ));
+            float geoGrid = max(gLat, gLon) * 0.14;
+            base += uAtmo * geoGrid;
+            base = mix(base, vec3(0.94, 0.91, 0.86), clouds * 0.24);
 
             // Warm golden night-side city lights on dark hemisphere
-            float nightMask = smoothstep(0.14, -0.24, ndl);
-            float city = smoothstep(0.66, 0.74, fbm(normalize(vLocalPos) * 15.0)) * land * nightMask;
+            float nightMask = smoothstep(0.18, -0.22, ndl);
+            float city = smoothstep(0.63, 0.73, fbm(lp * 16.0)) * land * nightMask;
 
             // Subtle warm solar Fresnel rim (zero neon cyan wall)
-            float fresnel = pow(1.0 - max(0.0, dot(n, viewDir)), 3.8);
-            vec3 atmo = uAtmo * fresnel * (0.28 + 0.88 * max(0.0, ndl + 0.2));
+            float fresnel = pow(1.0 - max(0.0, dot(n, viewDir)), 3.6);
+            vec3 atmo = uAtmo * fresnel * (0.34 + 0.88 * max(0.0, ndl + 0.22));
 
-            vec3 col = base * (0.08 + 1.02 * diff) + vec3(1.0, 0.76, 0.32) * city * 1.15 + atmo;
+            vec3 col = base * (0.14 + 0.98 * diff) + vec3(1.0, 0.76, 0.32) * city * 1.35 + atmo;
             gl_FragColor = vec4(col, 1.0);
           }
         `,
@@ -317,23 +327,65 @@ const MoonAndOrbit: React.FC<{ rotY: number; orbitColor: string }> = ({ rotY, or
   const orbitGeo = useMemo(() => {
     const pts: THREE.Vector3[] = [];
     const r = Math.hypot(3.55, 1.45);
-    for (let i = 0; i <= 128; i++) {
-      const a = (i / 128) * Math.PI * 2;
+    for (let i = 0; i <= 160; i++) {
+      const a = (i / 160) * Math.PI * 2;
       pts.push(new THREE.Vector3(Math.cos(a) * r, -0.05, Math.sin(a) * r));
     }
     return new THREE.BufferGeometry().setFromPoints(pts);
   }, []);
 
+  const moonMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: { uLightDir: { value: new THREE.Vector3(0.78, 0.42, 0.52).normalize() } },
+        vertexShader: `
+          varying vec3 vN; varying vec3 vP; varying vec3 vW;
+          void main() { vP = position; vN = normalize(normalMatrix * normal); vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }
+        `,
+        fragmentShader: `
+          uniform vec3 uLightDir; varying vec3 vN; varying vec3 vP; varying vec3 vW;
+          float hash(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+          float noise(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+          void main() {
+            vec3 lp = normalize(vP);
+            float maria = noise(lp * 3.2) * 0.55 + noise(lp * 7.5) * 0.30 + noise(lp * 18.0) * 0.15;
+            float craters = smoothstep(0.62, 0.74, noise(lp * 14.0));
+            vec3 regolith = mix(vec3(0.32, 0.30, 0.27), vec3(0.76, 0.73, 0.68), smoothstep(0.32, 0.72, maria));
+            regolith -= craters * 0.16;
+            vec3 n = normalize(vN);
+            float diff = smoothstep(-0.12, 0.88, dot(n, normalize(uLightDir)));
+            float rim = pow(1.0 - max(0.0, dot(n, normalize(cameraPosition - vW))), 3.0);
+            vec3 col = regolith * (0.10 + 0.96 * diff) + vec3(0.95, 0.78, 0.46) * rim * 0.32;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      }),
+    []
+  );
+
   return (
     <group rotation={[0, rotY, 0]}>
       <line geometry={orbitGeo}>
-        <lineBasicMaterial color={orbitColor} transparent opacity={0.34} />
+        <lineBasicMaterial color={orbitColor} transparent opacity={0.38} />
       </line>
-      <mesh position={[3.55, -0.05, 1.45]}>
-        <sphereGeometry args={[0.26, 32, 32]} />
-        <meshStandardMaterial color="#DCD7CE" roughness={0.88} metalness={0.04} />
+      <mesh position={[3.55, -0.05, 1.45]} material={moonMat}>
+        <sphereGeometry args={[0.28, 48, 48]} />
       </mesh>
     </group>
+  );
+};
+
+const CinemaCameraRig: React.FC<{ frame: number }> = ({ frame }) => {
+  const progress = Math.min(1, Math.max(0, frame / 340));
+  const ease = progress * progress * (3 - 2 * progress);
+  const camX = 0.85 - ease * 1.65;
+  const camY = 3.85 - ease * 0.72;
+  const camZ = 9.05 - ease * 1.55;
+  return (
+    <perspectiveCamera
+      makeDefault={false}
+      position={[camX, camY, camZ]}
+    />
   );
 };
 
@@ -344,10 +396,21 @@ export const HeroSpacetimeWell3D: React.FC<{ width: number; height: number; fram
   themeId = 'gold',
 }) => {
   const theme = THREE_THEMES[themeId];
-  const rotY = 0.42 + frame * 0.008;
+  const rotY = 0.42 + frame * 0.0085;
+  const p = Math.min(1, Math.max(0, frame / 340));
+  const ease = p * p * (3 - 2 * p);
+  const camPos: [number, number, number] = [0.75 - ease * 1.5, 3.72 - ease * 0.62, 8.95 - ease * 1.45];
   return (
     <div style={{ width, height, background: theme.bgCss, position: 'relative' }}>
-      <ThreeCanvas width={width} height={height} camera={{ position: [0, 3.6, 8.6], fov: 36 }}>
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{ position: camPos, fov: 35 }}
+        onCreated={({ camera }) => {
+          camera.lookAt(0, -0.22, 0);
+        }}
+      >
+        <CameraLookAtUpdater camPos={camPos} />
         <ambientLight intensity={0.22} />
         <directionalLight position={[8, 6, 6]} intensity={2.3} color="#FFF6E5" />
         <pointLight position={[-5, 2, -4]} intensity={0.65} color={theme.ringColor} />
@@ -358,6 +421,14 @@ export const HeroSpacetimeWell3D: React.FC<{ width: number; height: number; fram
       </ThreeCanvas>
     </div>
   );
+};
+
+const CameraLookAtUpdater: React.FC<{ camPos: [number, number, number] }> = ({ camPos }) => {
+  const { camera } = useThree();
+  camera.position.set(camPos[0], camPos[1], camPos[2]);
+  camera.lookAt(0, -0.22, 0);
+  camera.updateProjectionMatrix();
+  return null;
 };
 
 // ----------------------------------------------------------------------------

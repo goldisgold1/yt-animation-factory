@@ -55,3 +55,24 @@ Tài liệu chuẩn hóa toàn bộ **18 phân hệ (13 khâu chính + 5 khâu p
 - [ ] **Bước 5 (`Khâu 3–5`):** Quét đa kênh **`8–10` video nổ trong ngách (`NICHE_WINNERS_STUDY.md`)** + lập **Kho Asset Tích Lũy (`Channel OS` — 100% ảnh render `1080p` thật, CẤM vẽ nháp clipart, đúc dần theo kịch bản `Just-In-Time`)** → viết Tập Gốc #1 bằng **Swarm `Claude Opus 5.5 High`** chặt theo `00-RESEARCH-PACK` → **chạy Stress Test sống `35 giây` kịch bản gốc (`3–4` asset chuyển động + giọng thật + SFX + `Originality 5/5`)** → **🛑 Cổng Duyệt #1** (duyệt clip `35s` + Title + 3 Thumb `320×180`) → mới thu trọn giọng & render full.
 - [ ] **Bước 6 (`Khâu 6–9`):** Xuất full `1080p` (`-14 LUFS`, tắt Colab runtime nếu dùng) + 3 Thumbnail `320×180` + đậu Giám khảo chấm mù (`Originality 5/5`) + lưu kho file gốc DMCA (**🛑 Cổng #2**).
 - [ ] **Bước 7 (`Khâu 10–12`):** Đăng tay `YouTube-First`, đọc số `48h / 7d` bằng `skill-channel-doctor`, chạy đủ nhịp `10–15` tập đầu.
+
+---
+
+## 4. Kiến Trúc 8 Phân Hệ Pure-AdSense `$200K/Tháng` & Vòng Lặp Dual-Stream (`Market + Own Data`)
+
+> **Bản thiết kế đầy đủ bằng tiếng Anh:** Xem [`docs/SYSTEM-ARCHITECTURE-200K.md`](./SYSTEM-ARCHITECTURE-200K.md).
+
+Mỗi nhánh ngách (`niche/<slug>`) vận hành như **1 dây chuyền 5 Agent độc lập** (`Station 1: Dual-Stream Radar & Doctor` → `Station 2: Fact Researcher` → `Station 3: Swarm Claude Opus 5.5 Scriptwriter` → `Station 4: Vault Forger & GPU Renderer` → `Station 5: Blind QA & Brand Armor`), học song song liên tục từ **cả 2 luồng dữ liệu suốt đời kênh** (ghi vào `niches/<slug>/dna.json` & `niches/<slug>/experiments.json`):
+
+1. **Stream A — Luồng Thị Trường Sống Hàng Tuần (`Exploration` qua NexLev):**
+   - Mỗi Chủ Nhật quét `youtube_channel_outliers` (`>= 3x`), `get_video_ab_tests` (thu hoạch miễn phí mẫu Thumbnail thắng A/B của đối thủ), transcript + frame `fps=2` của các tập nổ mới, tốc độ mọc clone `<90d` (`minScore: 0.73`) và trạng thái kiếm tiền (`check_channel_monetization` + `editingVoice: ["ai"]`).
+2. **Stream B — Luồng Dữ Liệu Studio Chính Chủ (`Exploitation` qua YouTube Studio OAuth):**
+   - Kéo `Browse CTR`, đường cong giữ chân `0:00–0:30` & toàn bài, **`Video Polaris = Watch Minutes per Impression (CTR × AVD phút)`**, `Returning Viewers %`, **RPM thật theo từng trụ chủ đề & độ dài** (`get_my_revenue_report`), tỷ lệ khán giả Mỹ/Tier-1 (`get_my_geography_report`) và tỷ lệ xem trên Smart TV / Mobile (`get_my_device_report`).
+3. **3 Đồng Hồ Tiến Hóa Darwin (`Ceteris Paribus` — Đổi Đúng 1 Biến / Lần):**
+   - **Fast Clock (`48h–72h`, `>= 2K–5K` imps):** Chốt Thumbnail thắng A/B *Test & Compare*; chỉ đổi Title/Thumb tại chỗ nếu `CTR < 4.5%` (cấm xóa đăng lại).
+   - **Weekly Clock (Chủ Nhật):** Đồng bộ `Stream A + Stream B`, ghi mốc rớt giữ chân `T+7d` vào `experiments.json`, kích hoạt ngay `3–5` tập **Double Down** nếu có tập vượt `>= 2x–3x` median kênh (cấm đập bỏ SOP kịch bản chỉ vì `n = 1` tập lạnh).
+   - **Slow Clock (Mỗi `4–5` tập / Hàng tháng):** Tính phễu chuyển đổi 5 bước → bắt đúng **1 điểm nghẽn hẹp nhất** → đột biến **đúng 1 biến duy nhất (`Ceteris Paribus`)** trong `dna.json` / Skill, giữ tỷ lệ **70% Nhân bản DNA đã thắng / 30% Đĩa thạch thử nghiệm (`Petri Dish`)**, và **tự động lùi về `V(x-1)` (`Auto-Backtrack`)** nếu Polaris tụt.
+4. **Scale Đa Kênh Lên `$200.000/Tháng` Pure AdSense (`6–8` Kênh × `$25K–$35K/Tháng`):**
+   - **Chia Sẻ Gen Thắng Chéo Ngách (`genome/winning_genes.json` trên `main`):** Mọi gen thắng đã kiểm chứng đủ cỡ mẫu (`n >= 4` tập hoặc `>= 5.000` imps) từ nhánh của bạn hoặc nhóm bạn đều được PR về `main/genome/` để cấy sang các kênh khác (**Bacterial Conjugation**).
+   - **Ngăn Khoang AdSense (`Max 2 Kênh / 1 Thực Thể AdSense Sạch + IP/Profile Tách Biệt`):** Chống cháy lan tuyệt đối ở quy mô `$200K/tháng`.
+   - **Cổng Lên Đời Đội Quân Bot 24/7 (`YT-Bots` — VPS Riêng Biệt 100%):** Giai đoạn 0–1 chạy bằng Antigravity Subagents + `/swarm` + `/schedule`; ngay khi Kênh #1–#2 chứng minh được Polaris qua `10–15` tập + bật YPP có lãi ổn định, đóng gói đúng 5 Station Skills lên VPS YouTube riêng để chạy tự động 24/7 xuyên `6–8` kênh.

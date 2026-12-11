@@ -1,0 +1,102 @@
+{
+  "niche_slug": "dizzy-cosmos",
+  "channel_name": "Dizzy Cosmos",
+  "handle": "@DizzyCosmos",
+  "schema_version": "2.0.0",
+  "learning_mode": "CONTINUOUS_DUAL_STREAM",
+  "last_market_sync": "2026-12-11",
+  "last_own_studio_sync": null,
+  "polaris": {
+    "video_polaris": "watch_minutes_per_impression",
+    "video_polaris_formula": "browse_ctr_decimal * avd_minutes",
+    "channel_polaris": "monthly_net_adsense_usd",
+    "target_channel_adsense_usd": 30000
+  },
+  "stream_a_market": {
+    "niche_ceiling_proof": [
+      {
+        "channel": "Mr Space Explainer",
+        "channel_id": "UCc7IMfnTzHqqOAr3VLHVsXw",
+        "subs": 28100,
+        "is_monetized": true,
+        "voice_type": "ai",
+        "avg_runtime_min": 30.7,
+        "est_rpm_usd_claim": 13.07,
+        "est_monthly_adsense_usd_claim": 31132,
+        "top_outlier_views": 1300000
+      },
+      {
+        "channel": "Carter Studios - Physics",
+        "channel_id": "UCLN0l8D-yMtZ_rg7fkRuKmQ",
+        "subs": 39800,
+        "is_monetized": true,
+        "avg_runtime_min": 21.7,
+        "est_rpm_usd_claim": 5.77,
+        "avg_views_per_video": 155887,
+        "top_outlier_views": 1220000
+      }
+    ],
+    "ai_voice_monetized_peers_verified": 9,
+    "newcomer_90d_clone_count_minscore_073": 33,
+    "saturation_status": "YELLOW_UPGRADE_VISUAL_TIER_REQUIRED",
+    "measured_packaging_dna": {
+      "title_char_range": [37, 62],
+      "front_load_punch_chars": 45,
+      "b2b_howto_share": 0.0,
+      "winning_title_archetypes": [
+        "Myth-Break Paradox (X Was NEVER About Y)",
+        "Everyday Invisible Mechanism (Where Do X Actually Go When...)",
+        "Complete-Map Mastery (Every Law/Paradox of X Explained)"
+      ],
+      "thumb_max_words": 3,
+      "thumb_focal_objects": 1
+    },
+    "measured_hook_dna": [
+      {
+        "id": "HOOK-CARTER-4BEAT",
+        "allocation": 0.7,
+        "pattern": "0:00-0:05 Everyday prop/belief -> 0:06-0:15 Instant myth shatter -> 0:16-0:30 3-4 concrete unanswered questions"
+      },
+      {
+        "id": "HOOK-MRSPACE-ZEROINTRO",
+        "allocation": 0.3,
+        "pattern": "0:00 Drop straight into #N physical law/paradox with concrete everyday scale test (0s preamble)"
+      }
+    ],
+    "measured_retention_dna": {
+      "winning_runtime_band_min": [18.5, 36.5],
+      "winning_wpm_band": [184, 198],
+      "avg_words_per_sentence": [12.0, 15.1],
+      "short_punch_le6w_ratio": [0.15, 0.27],
+      "rehook_question_count_per_20m": [14, 20],
+      "concrete_numbers_per_episode": [25, 93]
+    }
+  },
+  "stream_b_own_studio": {
+    "videos_published": 0,
+    "ypp_unlocked": false,
+    "trailing_10_median_views": null,
+    "avg_browse_ctr_pct": null,
+    "avg_30s_hold_pct": null,
+    "avg_avd_minutes": null,
+    "avg_watch_minutes_per_impression": null,
+    "real_rpm_usd": null,
+    "tier1_geo_share_pct": null,
+    "device_split_pct": {
+      "tv": null,
+      "mobile": null,
+      "desktop": null
+    },
+    "observed_retention_cliffs": [],
+    "proven_own_genotypes": []
+  },
+  "active_fused_rules_for_agents": {
+    "locked_palette": "Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)",
+    "visual_tier": "Three.js r187 WebGL 3D + Optical CAD (Originality == 5/5)",
+    "voice_policy": "$0 AI voice (en-US-AndrewNeural / locked consistent narrator) while stream_a ai_voice_monetized_peers_verified remains GREEN",
+    "target_runtime_min": [18, 26],
+    "target_wpm": [180, 195],
+    "cadence_target": "4-6 quality-gated videos/month with 2-video safety buffer",
+    "reproduction_vs_petri_dish_split": "70% proven DNA / 30% single-variable Petri Dish"
+  }
+}

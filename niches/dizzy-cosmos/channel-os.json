@@ -1,104 +1,258 @@
 {
-  "schema": "yt-channel-os/v2.0",
+  "schema": "yt-channel-os/v2.4-pure-adsense",
   "channel": "Dizzy Cosmos",
   "handle": "@DizzyCosmos",
   "branch": "niche/dizzy-cosmos",
-  "version": "2.0",
-  "updatedAt": "2026-12-11T06:05:00+07:00",
+  "version": "2.4",
+  "updatedAt": "2026-12-11T08:52:00+07:00",
+  "dualStreamFiles": {
+    "dna": "niches/dizzy-cosmos/dna.json",
+    "experiments": "niches/dizzy-cosmos/experiments.json",
+    "sharedGenome": "genome/winning_genes.json"
+  },
   "benchmark": {
-    "channel": "Carter Studios - Physics",
-    "videos": ["8z1WR4b0hJY (1.22M)", "qTIMc3bLP7k (1.0M+)"],
-    "matchTestScore": "4.57 / 5.0 (3/3 Blind Checkers PASS)"
+    "channels": [
+      "Carter Studios - Physics (1.22M)",
+      "Mr Space Explainer (1.30M \u00b7 $31.1K/mo est.)"
+    ],
+    "matchTestScore": "4.57 / 5.0 (3/3 Blind Checkers PASS)",
+    "gapAssets5AxisScore": "PRP-05: 4.66/5 \u00b7 GEO-01: 4.74/5 \u00b7 PRP-06: 4.88/5 (Originality 5.0/5.0)",
+    "dc01StressTestScore": "4.75 / 5.0 PASS (Craft 4.5 \u00b7 Typo 4.7 \u00b7 Motion 4.8 \u00b7 Originality 5.0)"
   },
   "kpi": {
+    "businessModel": "100% Pure AdSense (0% sponsor dependency)",
     "monthlyRevenueUsd": 0,
-    "targetRevenueUsd": 20000,
+    "targetChannelRevenueUsd": 30000,
+    "targetPortfolioRevenueUsd": 200000,
     "monthlyViews": 0,
-    "targetMonthlyViews": 2200000,
+    "targetMonthlyViews": 3000000,
     "subs": 0,
     "yppSubsTarget": 1000,
     "watchHours": 0,
     "yppWatchHoursTarget": 4000,
-    "estimatedRpmUsd": 7.0,
-    "sponsorsPerMonthUsd": 0
+    "estimatedRpmUsd": 10.0
   },
   "phases": [
     {
       "id": "P0",
-      "title": "Phase 0 · Market Validation & Channel Shell",
+      "title": "Phase 0 \u00b7 Market Validation & Channel Shell",
       "revBand": "$0",
-      "gate": "3-10 verified young outliers + green aged US shell",
+      "gate": "10f10 + $25K+/mo peer ceiling + green aged US shell",
       "items": [
-        { "id": "p0-1", "text": "NexLev <90d newcomer scan (3-10 clones sweet spot, >=100K mo views, 0 IP traps)", "done": true },
-        { "id": "p0-2", "text": "Channel identity: Avatar V3 + Banner + US Education profile ready", "done": true },
-        { "id": "p0-3", "text": "Aged US channel shell (Oz/Gold 2017) warmed 3+ days & ID Row 3 green", "done": false, "note": "Warming day 2-3" }
+        {
+          "id": "p0-1",
+          "text": "NexLev 10f10 + $25K+/mo peer ceiling verified (Mr Space $31.1K/mo est., 9 AI-voice peers GREEN)",
+          "done": true
+        },
+        {
+          "id": "p0-2",
+          "text": "Channel identity: Avatar V3 + Banner + US Education profile ready",
+          "done": true
+        },
+        {
+          "id": "p0-3",
+          "text": "Aged US channel shell (Oz/Gold 2017) warmed 3+ days & ID Row 3 green",
+          "done": false,
+          "note": "Warming day 2-3"
+        }
       ]
     },
     {
       "id": "P1",
-      "title": "Phase 1 · Competitor Visual DNA & LEGO Asset Vault",
+      "title": "Phase 1 \u00b7 Competitor DNA, Obsidian-Gold Lock & Real 1080p Vault",
       "revBand": "$0",
-      "gate": "Match Test >=4.0/5 + Director locks Living Studio + 5/5 Originality",
+      "gate": "Match Test >=4.0/5 + Cross-Niche Study + Obsidian & Solar Gold Locked",
       "items": [
-        { "id": "p1-1", "text": "Full-video asset dissection of Carter Studios (8z1WR4b0hJY + qTIMc3bLP7k)", "done": true },
-        { "id": "p1-2", "text": "13.2s 100%-zoom Match Test passes 3 independent Blind Checkers (4.57/5.0)", "done": true },
-        { "id": "p1-3", "text": "Royalty-free SFX engine passes >250Hz (+31.0 dB) & -14.0 LUFS / -1.7 dBFS", "done": true },
-        { "id": "p1-4", "text": "Built 7 real 1080p Three.js WebGL + Optical CAD assets across 3 non-blue palettes (0 fake clipart)", "done": true },
-        { "id": "p1-5", "text": "Cross-Niche Winners Study: NexLev monetization GREEN, 33 <90d peers (YELLOW), 6 viral transcripts (308K-1.30M) audited in NICHE_WINNERS_STUDY.md", "done": true },
-        { "id": "p1-6", "text": "Vincent locked Palette #1: Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)", "done": true }
+        {
+          "id": "p1-1",
+          "text": "Full-video asset dissection of Carter Studios (8z1WR4b0hJY + qTIMc3bLP7k)",
+          "done": true
+        },
+        {
+          "id": "p1-2",
+          "text": "13.2s 100%-zoom Match Test passes 3 independent Blind Checkers (4.57/5.0)",
+          "done": true
+        },
+        {
+          "id": "p1-3",
+          "text": "Royalty-free SFX engine passes >250Hz (+31.0 dB) & -14.0 LUFS / -1.7 dBFS",
+          "done": true
+        },
+        {
+          "id": "p1-4",
+          "text": "Built real 1080p Three.js WebGL + Optical CAD Vault (0 fake clipart, 0 tech-blue wash)",
+          "done": true
+        },
+        {
+          "id": "p1-5",
+          "text": "Cross-Niche Study (6 viral transcripts 308K-1.30M) + Dual-Stream dna.json & experiments.json wired",
+          "done": true
+        },
+        {
+          "id": "p1-6",
+          "text": "Vincent locked Palette #1: Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)",
+          "done": true
+        }
       ]
     },
     {
       "id": "P2",
-      "title": "Phase 2 · Pilot Batch (Videos #1 -> #5)",
+      "title": "Phase 2 \u00b7 Pilot Batch (Videos #1 -> #5)",
       "revBand": "$0 - $500/mo",
-      "gate": ">=1 video triggers Browse/Suggested (>=5-10K views, CTR >=5%, 30s >=65%)",
+      "gate": ">=1 video hits Browse (CTR >=6%, 30s >=70%, Watch Min/Imp rising)",
       "items": [
-        { "id": "p2-1", "text": "DC-01 Fact-Check Research Pack + Swarm Claude Opus 5.5 High original script + visual beat map", "done": false },
-        { "id": "p2-2", "text": "35-Second LIVE ORIGINAL STRESS TEST (real DC-01 0:00-0:35 + 4 moving assets + voice + SFX + 5/5 blind QA) + 3 Thumbs -> GATE 1 STOP", "done": false },
-        { "id": "p2-3", "text": "DC-01 full 14-min render, Gate 2 blind QA & upload -> log 48h & 7d metrics", "done": false },
-        { "id": "p2-4", "text": "Ship Pilot Videos #2 -> #5 at steady 1-2 uploads/week cadence (compound Asset Vault)", "done": false }
+        {
+          "id": "p2-1",
+          "text": "DC-01 Research Pack + Swarm Claude Opus 5.5 High 6-file package (script_human_audit.py PASS)",
+          "done": true
+        },
+        {
+          "id": "p2-2",
+          "text": "Auto Asset Gap Diff -> forged 3 missing 1080p props (Apollo 15 4.66/5, Sphere 4.74/5, LIGO 4.88/5 \u00b7 Orig 5/5)",
+          "done": true
+        },
+        {
+          "id": "p2-3",
+          "text": "36.3s LIVE ORIGINAL DC-01 STRESS TEST (1080p 30fps + +53.7dB >250Hz / -14.1 LUFS + Blind QA PASS) + 3 Thumbs -> GATE 1 STOP",
+          "done": true
+        },
+        {
+          "id": "p2-4",
+          "text": "ACTIVE NEXT: Vincent approves Gate 1 -> expand to ~20m runtime & chunk-render full DC-01 (3,600f chunks)",
+          "done": false
+        },
+        {
+          "id": "p2-5",
+          "text": "Ship Pilot Videos #2 -> #5 via timeline.json Scene Compiler (4-6/mo + 2-video safety buffer)",
+          "done": false
+        }
       ]
     },
     {
       "id": "P3",
-      "title": "Phase 3 · Metric Doctor, YPP & First Breakout (Videos #6 -> #15)",
-      "revBand": "$500 - $3K/mo",
-      "gate": "YPP live + 1st 50K-100K+ outlier (else KILL / PIVOT at Vid #15)",
+      "title": "Phase 3 \u00b7 3-Clock Darwinian Doctor, YPP & Breakout (#6 -> #15)",
+      "revBand": "$500 - $5K/mo",
+      "gate": "YPP live + 1st 50K-100K+ outlier (else KILL / REDEPLOY at Vid #15)",
       "items": [
-        { "id": "p3-1", "text": "Run 48h/7d Channel Doctor on every upload (fix Shell vs Hook vs Mid-Pacing)", "done": false },
-        { "id": "p3-2", "text": "Unlock YouTube Partner Program (1,000 subs + 4,000 watch hours)", "done": false },
-        { "id": "p3-3", "text": "10-15 Video Keep / Fix / Drop verdict -> confirm repeatable 50K+ breakout formula", "done": false }
+        {
+          "id": "p3-1",
+          "text": "Run 72h Thumb A/B + Sunday Dual-Stream Radar + 4-5 Video Ceteris Paribus Mutation",
+          "done": false
+        },
+        {
+          "id": "p3-2",
+          "text": "Unlock YouTube Partner Program (1,000 subs + 4,000 watch hours) on isolated AdSense entity",
+          "done": false
+        },
+        {
+          "id": "p3-3",
+          "text": "10-15 Video Keep / Fix / Drop verdict -> lock 70% Proven DNA / 30% Petri Dish",
+          "done": false
+        }
       ]
     },
     {
       "id": "P4",
-      "title": "Phase 4 · Double-Down Flywheel (Videos #16 -> #35)",
-      "revBand": "$3K - $10K/mo",
-      "gate": ">=500K-1M views/mo + >=70% video built from existing LEGO assets",
+      "title": "Phase 4 \u00b7 Double-Down & Back-Catalog Compounding (#16 -> #35)",
+      "revBand": "$5K - $18K/mo",
+      "gate": ">=1.5M views/mo + Dynamic High-RPM End-Screen Chains active",
       "items": [
-        { "id": "p4-1", "text": "Immediately Double Down on 50K+ winner sub-topic & hook frame within 7 days", "done": false },
-        { "id": "p4-2", "text": "Run YouTube Test & Compare 3-thumbnail A/B tests on every upload", "done": false },
-        { "id": "p4-3", "text": "Scale to 2 uploads/week (8/mo) with 2-3 new reusable LEGO props per episode", "done": false }
+        {
+          "id": "p4-1",
+          "text": "Immediately Double Down 3-5 sequels on every 2x-3x breakout topic",
+          "done": false
+        },
+        {
+          "id": "p4-2",
+          "text": "Route End-Screens dynamically to highest Watch-Min/Imp x Real Studio RPM evergreen video",
+          "done": false
+        },
+        {
+          "id": "p4-3",
+          "text": "PR verified winning genes (n>=4 videos) into main/genome/winning_genes.json",
+          "done": false
+        }
       ]
     },
     {
       "id": "P5",
-      "title": "Phase 5 · $20K/mo Scale, Sponsors & Delegation (Videos #36+)",
-      "revBand": "$10K - $20K+/mo",
-      "gate": "$12-14K AdSense + $6-8K direct sponsors -> clone OS to Channel #2/#3",
+      "title": "Phase 5 \u00b7 $30K/mo Pure AdSense & YT-Bots Fleet -> $200K/mo Portfolio",
+      "revBand": "$25K - $35K/mo",
+      "gate": "$30K/mo pure AdSense + Operator/YT-Bots handoff -> scale 6-8 winners",
       "items": [
-        { "id": "p5-1", "text": "Reach 2.0M+ monthly long-form views (new uploads + 40% evergreen backlog)", "done": false },
-        { "id": "p5-2", "text": "Layer 60s mid-roll sponsors ($20-25 CPM: Brilliant, Ground News, Nebula, Incogni)", "done": false },
-        { "id": "p5-3", "text": "Delegate weekly topic/upload/QC loop to Elle; CEO steers KPI anomalies only", "done": false }
+        {
+          "id": "p5-1",
+          "text": "Reach 2.5M-3.5M monthly long-form views (new 18-30m uploads + 50% evergreen catalog)",
+          "done": false
+        },
+        {
+          "id": "p5-2",
+          "text": "Hand routine Gate 1/2 & uploads to Channel Operator; deploy 24/7 YT-Bots VPS",
+          "done": false
+        },
+        {
+          "id": "p5-3",
+          "text": "Replicate across 16-20 quarterly niche launches (max 2 channels/AdSense LLC) -> 6-8 winners = $200K/mo",
+          "done": false
+        }
       ]
     }
   ],
   "episodes": [
-    { "code": "DC-01", "title": "Gravity Was NEVER a Force. What Is It Actually Made Of?", "source": "Competitor Outlier", "stage": "Style Lock -> Script", "ctr": null, "hook30": null, "avd": null, "views": 0, "verdict": "IN PROGRESS" },
-    { "code": "DC-02", "title": "Why Time Doesn't Actually Flow Forward (Entropy Paradox)", "source": "Competitor Outlier", "stage": "Queued", "ctr": null, "hook30": null, "avd": null, "views": 0, "verdict": "QUEUED" },
-    { "code": "DC-03", "title": "What Actually Happens Inside an Atom? (99.9999999% Empty Space Lie)", "source": "Sweat Steal", "stage": "Queued", "ctr": null, "hook30": null, "avd": null, "views": 0, "verdict": "QUEUED" },
-    { "code": "DC-04", "title": "Why Nothing Can Travel Faster Than Light — Not Even Gravity", "source": "Comment Mining", "stage": "Queued", "ctr": null, "hook30": null, "avd": null, "views": 0, "verdict": "QUEUED" },
-    { "code": "DC-05", "title": "What Falls Faster Inside a Black Hole: Space or Time?", "source": "Double Down Seed", "stage": "Queued", "ctr": null, "hook30": null, "avd": null, "views": 0, "verdict": "QUEUED" }
+    {
+      "code": "DC-01",
+      "title": "Gravity Was NEVER a Force. What Is It Actually Made Of?",
+      "source": "Competitor Outlier",
+      "stage": "GATE 1 READY (36.3s MP4 + 3 Thumbs)",
+      "ctr": null,
+      "hook30": null,
+      "avd": null,
+      "views": 0,
+      "verdict": "WAITING GATE 1 APPROVAL"
+    },
+    {
+      "code": "DC-02",
+      "title": "Why Time Doesn't Actually Flow Forward (Entropy Paradox)",
+      "source": "Competitor Outlier",
+      "stage": "Queued (70% Reproduction)",
+      "ctr": null,
+      "hook30": null,
+      "avd": null,
+      "views": 0,
+      "verdict": "QUEUED"
+    },
+    {
+      "code": "DC-03",
+      "title": "Every Paradox of Quantum Physics Explained Without Math",
+      "source": "Mr Space Format B (30% Petri Dish)",
+      "stage": "Queued (30% Petri Dish)",
+      "ctr": null,
+      "hook30": null,
+      "avd": null,
+      "views": 0,
+      "verdict": "QUEUED"
+    },
+    {
+      "code": "DC-04",
+      "title": "Why Nothing Can Travel Faster Than Light \u2014 Not Even Gravity",
+      "source": "Comment Mining",
+      "stage": "Queued",
+      "ctr": null,
+      "hook30": null,
+      "avd": null,
+      "views": 0,
+      "verdict": "QUEUED"
+    },
+    {
+      "code": "DC-05",
+      "title": "What Falls Faster Inside a Black Hole: Space or Time?",
+      "source": "Double Down Seed",
+      "stage": "Queued",
+      "ctr": null,
+      "hook30": null,
+      "avd": null,
+      "views": 0,
+      "verdict": "QUEUED"
+    }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "niche_slug": "dizzy-cosmos",
+  "schema_version": "2.0.0",
+  "ceteris_paribus_protocol": {
+    "fast_clock_shell": "48h-72h at >=2,000-5,000 impressions (Native 3-Thumb Test & Compare; swap Title/Thumb ONLY if CTR < 4.5%)",
+    "weekly_clock_dual_stream": "Every Sunday: pull NexLev 3x+ outliers + get_video_ab_tests + monetization check AND log T+7d Studio retention cliffs (never mutate channel SOP off n=1)",
+    "slow_clock_channel_mutation": "Every 4-5 published videos (28d latency respected): compute 5-stage conversion funnel -> isolate 1 tightest bottleneck -> mutate 1 needle-mover variable (Slight/Moderate/Complete) -> auto-backtrack if Watch Minutes/Imp regresses"
+  },
+  "active_hypothesis": {
+    "version": "V1.0",
+    "status": "PRE_LAUNCH_GATE_1",
+    "constants": [
+      "Palette: Interstellar Obsidian & Solar Gold (#000000/#FAF6F0/#F2B84B/#E06458)",
+      "Visual Engine: Three.js r187 WebGL 3D + Optical CAD @ 1920x1080 30fps",
+      "Audio Spec: >250Hz voice-over-SFX >= +18dB, -14.0 LUFS / <= -1.0 dBTP",
+      "Voice: Consistent Phase-0 AI Narrator ($0)"
+    ],
+    "variable_under_test": "Native 3-Thumbnail Concept Split on DC-01 (Thumb A Myth-Break Apple vs Thumb B Dual Clock 33cm Anomaly vs Thumb C 1-Point Elevator Floor Rush)"
+  },
+  "episodes": [
+    {
+      "episode_id": "DC-01",
+      "slot_type": "SEED_BASELINE",
+      "genotype": {
+        "topic_archetype": "Myth-Break Everyday Physics (Gravity)",
+        "title": "Gravity Was NEVER a Force. What Is It Actually Made Of?",
+        "title_chars": 55,
+        "thumb_variants": [
+          "A: NOT A FORCE (Falling Mug Freeze + Coral Strike)",
+          "B: TIME BENDS (Dual NIST Clocks 33cm Delta)",
+          "C: IT'S THE FLOOR (1-Point Elevator Upward Rush)"
+        ],
+        "hook_gene": "HOOK-CARTER-4BEAT",
+        "script_words_draft": 2540,
+        "recommended_runtime_upgrade_post_gate1": "Expand to ~3,600-4,000 words (~19-21 min) to match Carter 21.7m & Mr Space 30.7m RPM band"
+      },
+      "telemetry": {
+        "published_at": null,
+        "impressions_72h": null,
+        "browse_ctr_72h_pct": null,
+        "winning_thumb": null,
+        "hold_30s_7d_pct": null,
+        "avd_min_7d": null,
+        "watch_minutes_per_imp_28d": null,
+        "rpm_28d_usd": null,
+        "retention_cliffs": []
+      }
+    }
+  ]
+}

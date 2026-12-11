@@ -25,6 +25,37 @@ try {
     $Tpl = $Tpl -replace "<VIDEO_ID_1>", $RefUrl
     Set-Content -Path (Join-Path $NicheDir "STYLE_SHEET.md") -Value $Tpl -Encoding UTF8
 
+    # 1b. Scaffold Dual-Stream dna.json & experiments.json
+    $DnaJson = @"
+{
+  "niche_slug": "$CleanSlug",
+  "schema_version": "2.0.0",
+  "learning_mode": "CONTINUOUS_DUAL_STREAM",
+  "reference_seed": "$RefUrl",
+  "polaris": {
+    "video_polaris": "watch_minutes_per_impression",
+    "channel_polaris": "monthly_net_adsense_usd",
+    "target_channel_adsense_usd": 30000
+  },
+  "stream_a_market": {},
+  "stream_b_own_studio": {},
+  "active_fused_rules_for_agents": {
+    "reproduction_vs_petri_dish_split": "70% proven DNA / 30% single-variable Petri Dish"
+  }
+}
+"@
+    Set-Content -Path (Join-Path $NicheDir "dna.json") -Value $DnaJson -Encoding UTF8
+
+    $ExpJson = @"
+{
+  "niche_slug": "$CleanSlug",
+  "schema_version": "2.0.0",
+  "active_hypothesis": { "version": "V1.0", "constants": [], "variable_under_test": "" },
+  "episodes": []
+}
+"@
+    Set-Content -Path (Join-Path $NicheDir "experiments.json") -Value $ExpJson -Encoding UTF8
+
     # 2. Scaffold niche script skill & video skill stubs
     $KbDir = Join-Path $RepoRoot "skills\kich-ban-$CleanSlug"
     $LvDir = Join-Path $RepoRoot "skills\lam-video-$CleanSlug"

@@ -16,7 +16,7 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 ---
 
 ## 1. Kiến Trúc Engine Thuần Code (`../../studio/src/dizzy_cosmos_3d/`)
-- **`palette.ts`:** Kho màu khóa cứng duy nhất (`#000000` nền đen vũ trụ, `#3DE8FE` / `#8EEBF8` Cyan lượng tử, `#F4CE5E` / `#F5DA9A` Vàng đồng hồ + glow hổ phách `rgb(248,172,0)`, `#EEF3F7` Trắng khoa học, `#D86C86` / `#FFC6D3` Đỏ san hô gạch chéo hiểu lầm, dải sao băng bạc lạnh `ice-silver`, thiên hà xoắn ốc logarit xanh thép/chàm nền sâu).
+- **`palette.ts` / `channel-os.json` (Palette #1 Locked — ZERO Tech-Blue):** `Interstellar Obsidian & Solar Gold` (`#000000` Obsidian void, `#FAF6F0` Warm Ivory optical lines, `#F2B84B` Solar Gold highlights/clocks/wells, `#E06458` Coral strike/pole accent — `0%` cyan/blue SaaS wash).
 - **`primitives.ts`:** Các hàm vẽ tất định 100% theo biến `frame` (`mulberry32`, `carterCounterCurve`, `drawWarpStarStreaks`, `drawLogarithmicSpiralGalaxies`, `drawHorizontalAxis`, `drawPhotonBeam`, `drawMinimalistGoldClock`, `drawKineticText` khóa mép trái chống trượt chữ `0px`, `drawAnimatedStrikethrough`).
 - **Quy tắc nguyên bản cho tập chính thức (`DC-01+`, sau khi Vince duyệt Match Test):**
   - Không bao giờ đăng hoặc tái sử dụng cảnh `DizzyProof` Match Test.
@@ -25,10 +25,12 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 ---
 
 ## 2. Quy Trình Render GPU, Chống Đốt Colab CU & Mix Âm Thanh Chuẩn Broadcast
-1. **Ưu tiên render cục bộ trước (0 đồng, ~15 fps thực tế trên Canvas 2D):**
+1. **Trình Biên Dịch Cảnh Khai Báo `timeline.json` + Render Phân Đoạn `2 Phút` (Chống Sập WebGL & Chống Cháy Quota Ở Quy Mô `60 Tập × 22 Phút/Tháng`):**
+   - **Cấm code tay file `.tsx` khổng lồ `2.500 dòng` cho từng tập dài `20–30 phút`:** Từ Tập #2 → Tập #100, `85–90%` cảnh chạy qua **Declarative Scene Compiler** (`episode-timeline.json` ánh xạ `startWord..endWord` → `12–18` khuôn LEGO có tham số + kiểm tra tràn/đè chữ tự động); chỉ code `.tsx` mới cho `2–4` đạo cụ thiếu thật sự (`Asset Gap Diff`).
+   - **Bắt buộc Render Chia Khúc `2 Phút` (`3.600 frame/chunk`):** Tuyệt đối không render liền 1 mạch `40.000+ frame` Three.js WebGL (tránh rò rỉ VRAM Chromium ở phút thứ 10+). Luôn truyền `--frames=0-3599`, `3600-7199`... rồi nối lossless bằng `ffmpeg -f concat -safe 0 -i chunks.txt -c copy`.
    - Bundle 1 lần: `npx remotion bundle src/index.ts --out-dir=out/bundle`
-   - Xuất chuỗi PNG: `npx remotion render out/bundle <CompId> <out_seq> --sequence --image-format=png --props=<props.json> --concurrency=4 --gl=angle --hardware-acceleration=if-possible`
-   - Ghép MP4 `1080p 30fps`: `ffmpeg -y -framerate 30 -i element-%03d.png -i master_audio.wav -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -shortest final.mp4`
+   - Xuất từng khúc & ghép MP4 `1080p 30fps`: `ffmpeg -y -framerate 30 -i element-%04d.png -i master_audio.wav -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -shortest final.mp4`
+   - **Cổng Kiểm Tự Động Toàn Tập (`verify_episode_gates.py`):** Trước khi trình người duyệt, chạy kiểm tự động trên toàn bộ `40.000` frame + file master: `0` khung đen/đứng hình `>3s`, `100%` Whisper đối chiếu không sót/lắp chữ so với `01-SCRIPT`, `>250Hz` rõ giọng `>= +18dB`, `-14.0 ± 0.5 LUFS`.
 2. **Luật cứng khi cần dùng Google Colab GPU (chỉ dùng cho tập dài `15–25 phút` có nhiều cảnh 3D nặng):**
    - **BẮT BUỘC** chèn lệnh `from google.colab import runtime; runtime.unassign()` ở cuối cell cuối cùng (sau khi đã chép xong file zip ra Google Drive) HOẶC bấm **`Runtime → Disconnect and delete runtime`** ngay lập tức khi tải xong — tuyệt đối không để runtime treo đốt Compute Units (`CU`) của Vincent!
 3. **Chuẩn âm thanh `> 250 Hz` & `-14.0 LUFS` (`192 kHz` Oversampled Limiter):**
