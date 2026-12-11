@@ -81,8 +81,8 @@ Validated against live NexLev `<1-year-old` monetized English long-form winners 
 
 ### The 4 Validated Faceless Visual Tracks (Always Run a Time-Boxed R&D Sprint Before Video #1)
 1. **Track 1 (2D Motion Graphics & Pure-Code Diagrams):** `Carter Studios`, `Mr Space Explainer` (`$29K/mo` est.), `Boring Apocalypse` (`$25K/mo` est.) -> Remotion + Canvas 2D + Three.js (`1-2 days` R&D).
-2. **Track 2 (2.5D Illustrated Stills & Depth-Parallax Documentary — `26/35` = `74%` of tagged `<1-yr` `$10K+/mo` winners!):** `Soren Speaks` (`$60K/mo` est.), `The Cosmographer` (`$38K/mo` est.), `Deep Made Simple` (`$19K/mo` est.) -> `0`-credit Nano Banana Pro + `still-to-film` depth parallax + `Veo 3.1 Lite` hero hooks (`1 day` R&D).
-3. **Track 3 (2D Character Storytelling):** `Apefully` (`$18K/mo` est.), `Owens Bible` (`$14K/mo` est.), `Murph` (`$11K/mo` est.) -> `0`-credit Nano Banana Pro T00 sheets + Remotion 2D/2.5D rooms (`1-2 days` R&D).
+2. **Track 2 (2.5D Illustrated Stills & Depth-Parallax Documentary — `26/35` = `74%` of tagged `<1-yr` `$10K+/mo` winners!):** `Soren Speaks` (`$60K/mo` est.), `The Cosmographer` (`$38K/mo` est.), `Deep Made Simple` (`$19K/mo` est.) -> `0`-credit Nano Banana 3 + `still-to-film` depth parallax + `Veo 3.1 Lite` hero hooks (`1 day` R&D).
+3. **Track 3 (2D Character Storytelling):** `Apefully` (`$18K/mo` est.), `Owens Bible` (`$14K/mo` est.), `Murph` (`$11K/mo` est.) -> `0`-credit Nano Banana 3 T00 sheets + Remotion 2D/2.5D rooms (`1-2 days` R&D).
 4. **Track 4 (Full 3D Animation — Highest `$100K-$541K/mo` Moat):** `Baseplate` (`$541K/mo` est.), `Sleep On Astrophysics` (`$16K/mo` est.), `Fern` -> Blender 5.2 Python + Three.js (`2-4 days` R&D).
 
 ### Complete 10-Subsystem Unabbreviated Map (Phase 1 Setup -> Phase 2 Weekly Factory -> Phase 3 Scale)

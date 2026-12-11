@@ -50,7 +50,7 @@ Mọi video `13–20 phút` của `Dizzy Cosmos` được lắp ghép tự độ
 ---
 
 ## 4. Công Thức 3 Phương Án Thumbnail A/B (`Test & Compare` — Chuẩn `7.6x` CTR)
-Học đúng quy luật thị giác thắng của `8z1WR4b0hJY` (`TIME STOPS?`) & `eGb6lovc1pk` (`What is Electricity?`), vẽ nền bằng **Google Flow — Nano Banana Pro (`0 credit`, không truyền `aspect_ratio`)** + đặt chữ cực sắc bằng code:
+Học đúng quy luật thị giác thắng của `8z1WR4b0hJY` (`TIME STOPS?`) & `eGb6lovc1pk` (`What is Electricity?`), vẽ nền bằng **Google Flow — Nano Banana 3 (`0 credit`, không truyền `aspect_ratio`)** + đặt chữ cực sắc bằng code:
 - **Bố cục khóa cứng:**
   - **25% trên cùng:** Nền đen tuyền `#000000` sạch 100%, đặt **đúng `2 – 3 từ` chữ trắng cực lớn** (font Serif đậm hoặc Grotesk đậm, có thể gạch chân đỏ 1 từ khóa hoặc mũi tên trắng cong chỉ xuống vật thể). **Tuyệt đối không nhồi quá 4 từ, không lặp lại nguyên câu tiêu đề.**
   - **75% bên dưới:** **1 hình ảnh vật lý duy nhất phát sáng cực nét trên nền đen tuyền `#000000`** (tương phản Vàng kim + Xanh điện trên nền đen, nhìn ở kích thước bé `320×180` trên điện thoại vẫn rõ 100%).
