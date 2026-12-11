@@ -15,12 +15,24 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
 
 ## Mandatory 12-Step Execution Order (Never Skip a Gate)
 
-1. **Full-Catalog Multi-Video & Cross-Channel Winners Study (HARD BAN ON 1-VIDEO / 13s SHORTCUTS — NEVER AGAIN!):**
-   - **MANDATORY 6-VIDEO FULL-CATALOG RULE:** NEVER reverse-engineer from 1 single video or 1 opening 13-second clip! Before locking ANY style sheet, you MUST audit **at least `6` videos from the primary benchmark channel (`3 NEWEST` + `3 HIGHEST-VIEW` — because top channels continuously upgrade their visual craft, speed, and colors!)** plus `2–4` winning peer channels (`<90d` breakouts included) via `nexlev_nexlev` (`youtube_channel_videos`, `youtube_channel_outliers`, `watch_youtube_video_and_ask`, `get_bulk_video_transcripts`, `youtube_video_comments`).
-   - **MANDATORY HOOK + MID-BODY AUDIT (`0:00–0:50` AND `3:00–7:00`):** For every audited competitor video, inspect BOTH the opening hook AND the deep mid-body (`3:00–7:00`) so a lively opening never hides how fast the body actually moves! Measure and lock:
-     1. **Distinct Semantic Color Count (`>= 3` vibrant accent hues if competitor is multi-color):** NEVER collapse a 4–5 color competitor (e.g. Gold + Cyan + Magenta + Green + Red) into 1 monochrome dim hue to "differentiate"! Differentiate by rotating the hue palette while keeping the **EXACT SAME count of vibrant, high-contrast semantic colors**.
-     2. **Element Easing & Motion Velocity (`0.20–0.45s` snappy entrances, `<= 3.5s/beat` even at minute 6:00):** Measure how fast icons, particles, counters, timelines, and waves enter/stream/morph — ban sleepy 2-second fades and static 30-second wireframes.
-     3. **Mid-Body Diagram Grammar (ZERO PowerPoint Bullet Slides / Dead Chapter Cards):** If competitors use bespoke live physical analogies, counters, sliders, inset windows, and timelines with zero right-column bullet lists and zero bare chapter cards, **HARD-BAN** right-column bullet lists, `> 2` bare chapter-title cards, and back-to-back repeated templates across the entire episode.
+1. **Full-Channel Multi-Pass Catalog Study (HARD BAN ON 1-VIDEO / 13s SHORTCUTS — NEVER AGAIN!):**
+   - **MANDATORY FULL-CHANNEL CATALOG RULE:** NEVER reverse-engineer from 1 single video or 1 opening 13-second clip! Before locking ANY style sheet, you MUST audit **the entire channel catalog (all videos if `<= 30`, or at least `10-15` full episodes spanning `5 NEWEST` + `5 HIGHEST-VIEW` + `3 MID-CATALOG` — because top channels continuously upgrade their visual craft, assets, speed, and colors!)** plus `2-4` winning peer channels (`<90d` breakouts included). Download full episodes at `360p/480p` + `1080p` frames from the newest/top hits so you inspect BOTH hooks (`0:00-0:50`) AND deep mid-bodies (`1:00-21:00`) across the entire channel!
+   - **MANDATORY 3-LOOP RECHECK DISCIPLINE & 10-POINT PARITY CHECKLIST (NEVER DELIVER PASS 1!):**
+     Every reverse-engineering study AND every asset/still/video we produce MUST pass **at least `3` explicit verification loops** signed off line-by-line against this **10-Point Competitor Parity Checklist** before presenting to the user:
+     - **Loop 1 (Full-Channel Asset & Grammar Extraction):** Map EVERY visual asset archetype across all channel videos (e.g. icons, mind-maps, 3D clouds, magnifying-glass insets, maps, equations, lab setups, timelines, scale lineups), exact background restraint %, and exact color families.
+     - **Loop 2 (`1080p` 100%-Zoom Craft Calibration):** Measure exact stroke widths (`px`), glow blur radii, typography sizes (`px`), font weights, margin air-gaps, easing durations (`0.20-0.45s`), and audio bed warmth (`Mid/Sub dB`, `LUFS`, SFX cues) directly from `1080p` competitor frames.
+     - **Loop 3 (Adversarial Self-Audit & Fix Loop BEFORE User Review):** Put OUR render directly side-by-side against the competitor's REAL `1080p` catalog and cold-grade every one of the **10 Checklist Items (`1-10`)**:
+       1. Stroke thickness & visual delicacy match (zero bulky/chunky programmer lines)
+       2. Typography scale, weight & restraint (zero oversized `60px` walls or PowerPoint bullet columns)
+       3. Distinct vivid semantic color family count (NEVER collapse a 4-color competitor into 1 monochrome hue)
+       4. Bespoke asset variety across the full runtime (zero recycled rooms or repeated templates back-to-back)
+       5. Exact motion velocity, easing snappiness & continuous micro-life (hook AND mid-body)
+       6. Zero overlaps / collisions (`>= 28px` clearance runtime throw + 100% zoom check)
+       7. Background restraint & contrast parity (matching competitor empty-space ratio & B&W value hierarchy)
+       8. Craft & 3D/particle/lighting depth parity (zero pasted AI cutouts, zero cheap Excel bars)
+       9. Audio warmth (`bed_mid_to_sub_db >= -18 dB`), `>250Hz` clarity (`>= +18 dB`), `-14 LUFS`, synced SFX
+       10. Context-stripped Blind Market Test (passes unlabeled head-to-head against real `100K-1M+` frames)
+       **HARD STOP RULE:** If ANY item scores `< 8/10` or fails parity, **FIX IT AND RE-RUN LOOP 3** — NEVER present sloppy Pass-1 drafts to the user!
    - Save `niches/<slug>/NICHE_WINNERS_STUDY.md` separating the **Invisible Virality Skeleton** (paradox framing, 0–30s hook timing, ladder of realization, cognitive restraint — *keep 95%*) from the **Visible Skin & Craft Tier** (*upgrade 1 full generation above competitors — never be a cheap clone!*). Dissect `320×180` (`WCAG >= 8:1`) thumbnails and top viewer comments.
 2. **4-Pass Reference Study, Quantitative Negative Style Budget & Dual-Tier Tech Split (`extract_negative_style_budget.py`):**
    - Never guess from titles/thumbnails. Watch/inspect 4 separate passes: **(1) Viewer feel**, **(2) 100% full-size zoomed crops + exact pixel Hex/RGB/HSV swatches**, **(3) Frame-by-frame motion**, **(4) Sound spectrum, voice speed, SFX & silence drops**.

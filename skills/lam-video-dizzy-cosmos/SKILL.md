@@ -24,10 +24,9 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
     3. **Vivid Coral-Crimson (`#FF5468`)**: nghịch lý, sóng xung kích, dấu gạch sai `NOT`, độ trễ/đứt gãy
     4. **Luminous Violet-Amethyst (`#B983FF`)**: trường lượng tử, chiều ẩn, đối xứng lực thứ hai
     5. **Pure Optical White (`#FFFFFF`)**: chữ chính, trục tọa độ, ngôi sao parallax
-- **Luật Tốc Độ Chuyển Động & Chống Slide PowerPoint (Học từ phút 3:00–7:00 của cả 6 video Carter):**
-  - Mọi thành phần vào/biến hình **dứt khoát trong `0.25–0.40s`** (cấm fade lề mề `1.5–2.5s`!).
-  - Thân bài (`1:00` tới hết tập) bắt buộc có **nhịp chuyển động vật lý sống mỗi `1.5–3.5 giây`** (dòng hạt chảy liên tục, bộ đếm nhảy số thật, sóng giao thoa hai màu, thanh trượt/công tắc, cửa sổ phóng đại inset, trục lịch sử trượt).
-  - **CẤM TUYỆT ĐỐI** bảng gạch đầu dòng cột phải kiểu PowerPoint (`drawSideBulletNotes`), **CẤM > 2 thẻ chương nền đen trống** (`Level 01..07` chỉ được là chuyển cảnh nhanh `<= 1.2s` hoặc tích hợp trực tiếp vào vật thể động!), và **CẤM lặp cùng 1 khuôn cảnh 2 cảnh liền nhau**.
+- **Luật Tốc Độ Chuyển Động, Chống Slide PowerPoint & Vòng Lặp Soi Lại `3 Loop` (`10-Point Parity Checklist`):**
+  - **Cấm tuyệt đối giao bản nháp Loop 1 chưa soi lại!** Mọi cảnh tĩnh, Match Test và tập phim đều phải trải qua **tối thiểu `3` vòng kiểm tra đối chiếu trực tiếp** với toàn bộ kho 29 video của đối thủ trên **Bảng 10 Tiêu Chí Chuẩn Studio** (độ mảnh nét vẽ `1.2-1.8px`, cỡ chữ tinh tế không cồng kềnh, `>= 3-4` họ màu sáng tương phản, đa dạng đạo cụ riêng cho từng ý không lặp phòng, tốc độ chuyển động & easing dứt khoát `0.25-0.40s`, `0` đè chữ `>= 28px`, tỷ lệ nền đen thoáng `90-95%`, chiều sâu 3D/hạt/kính lúp phóng đại, âm thanh ấm + rõ giọng `>250Hz`, và đấu mù thắng thị trường). Bất kỳ mục nào `< 8/10` → **tự sửa và lặp lại vòng soi trước khi trình Vincent!**
+  - **CẤM TUYỆT ĐỐI** bảng gạch đầu dòng cột phải kiểu PowerPoint (`drawSideBulletNotes`), **CẤM thanh bar dashboard to thô kiểu Excel**, **CẤM > 2 thẻ chương nền đen trống**, và **CẤM lặp cùng 1 khuôn cảnh 2 cảnh liền nhau**.
 - **`primitives.ts`:** Các hàm vẽ tất định 100% theo biến `frame` (`mulberry32`, `carterCounterCurve`, `drawWarpStarStreaks`, `drawLogarithmicSpiralGalaxies`, `drawHorizontalAxis`, `drawPhotonBeam`, `drawMinimalistGoldClock`, `drawKineticText` khóa mép trái chống trượt chữ `0px`, `drawAnimatedStrikethrough`).
 - **Quy tắc nguyên bản cho tập chính thức (`DC-01+`, sau khi Vince duyệt Match Test):**
   - Không bao giờ đăng hoặc tái sử dụng cảnh `DizzyProof` Match Test.
