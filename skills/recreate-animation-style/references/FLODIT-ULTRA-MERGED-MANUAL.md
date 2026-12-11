@@ -225,3 +225,12 @@ Nếu video tham chiếu đo được nhịp riêng thì ưu tiên nhịp đo th
   2. **Tầng 2 (`Higgsfield 3D MCP` đang nối sẵn):** `scene_builder_3d_search_assets` / `scene_builder_3d_import_asset` / `generate_3d` để tạo nhanh `.glb`/`.blend` cho đạo cụ hiếm.
   3. **Tầng 3 (Blender Python `bpy` + Skill đã cài `blender` & `finn-x-blender-mcp`):** Chỉ dùng `bpy` để ghép cảnh, chuẩn tỉ lệ thật (`1 unit = 1m`), đặt đèn HDRI + sương mù volumetric + chuẩn màu `AgX`, và diễn hoạt camera theo nhịp **Blocking -> Bezier mượt** (cấm keyframe tuyến tính cứng nhắc).
   4. **Tầng 4 (Cổng QA 3D Tự Động Trước Khi Render Colab GPU):** Luôn qua **1 khung hình duyệt đẹp trước -> Empty-Place 3-4 góc -> `blender-asset-qa`** (soi lỗi chồng mặt z-fighting, vật thể bay lơ lửng, lộn pháp tuyến normal, cháy sáng AgX) rồi mới chạy batch headless `blender -b` bằng **JSON Shot-Spec** trên **Colab GPU** (xong lập tức chạy `runtime.unassign()`). Không cài Blender local nếu chưa hỏi người dùng.
+
+### 4.9 Luật Xem Lại Video Gốc 5 Vòng (`5-Pass Native Video Rewatch` + Soi Ảnh 100% Zoom)
+- Cấm tuyệt đối chỉ xem ảnh tĩnh (vì lưới ảnh tĩnh giấu lỗi cảm giác chuyển động, sai chất liệu 2D vs 3D và lệch nhịp âm thanh) và cũng cấm chỉ xem video 1 lượt qua loa.
+- Trên **cả clip đối thủ lẫn mọi Match Test / 60s / trích đoạn tập phim của mình**, bắt buộc mở xem trực tiếp file `.mp4` (`read_file` / `watch_youtube_video_and_ask`) qua **đúng 5 vòng tập trung riêng biệt** như đạo diễn soi lại hàng trăm lần:
+  1. **Vòng 1 (Cảm giác thật & Đúng chất liệu 3D/Tư liệu hay bị lộ 2D):** Có thật sự giống phim của kênh mục tiêu không?
+  2. **Vòng 2 (Chuyển động, Camera & Chuyển cảnh):** Soi từng giây tốc độ đẩy camera, easing, kiểu cắt cảnh, không để đứng hình chết.
+  3. **Vòng 3 (Độ sắc nét 100% Zoom, Đen-Trắng, Điện thoại 360px & `blender-asset-qa`):** Soi từng pixel ánh sáng, chất liệu, font chữ, không đè chữ.
+  4. **Vòng 4 (Âm thanh, Đỉnh SFX & Nhạc nền ấm):** Soi độ khớp SFX đúng khung hình va chạm, nhịp thở giọng đọc, `-14 LUFS`, `>250Hz` rõ sau limiter.
+  5. **Vòng 5 (Đặt 2 video chạy song song `hstack` `.mp4` đối chiếu lạnh):** Cả Agent chính lẫn Giám khảo mù phải **xem trực tiếp video `.mp4` song song** để bóc sạch mọi điểm yếu trước khi giao Vincent.
