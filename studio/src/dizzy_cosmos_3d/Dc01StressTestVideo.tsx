@@ -464,37 +464,37 @@ export const Dc01StressTestVideo: React.FC = () => {
         const mugX = 960 - shiftLeft * 365;
         const dropFrac = clamp01((t - 0.65) / 2.80);
         const dropEase = dropFrac * dropFrac;
-        const mugY = 395 + dropEase * 190;
+        const mugY = 360 + dropEase * 170;
         const mugTilt = -0.04 - dropEase * 0.14;
 
         // Subtle luminous vertical drop trail behind mug during fall
         const trailA = smoothstep(0.65, 1.35, t) * (1 - smoothstep(5.3, 6.0, t));
         if (trailA > 0.01) {
-          const tg = ctx.createLinearGradient(mugX, 260, mugX, mugY - 70);
+          const tg = ctx.createLinearGradient(mugX, 220, mugX, mugY - 115);
           tg.addColorStop(0, 'rgba(245, 189, 79, 0)');
           tg.addColorStop(1, `rgba(245, 189, 79, ${(0.35 * trailA).toFixed(3)})`);
           ctx.strokeStyle = tg; ctx.lineWidth = 2.0;
-          ctx.beginPath(); ctx.moveTo(mugX, 260); ctx.lineTo(mugX, mugY - 70); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(mugX, 220); ctx.lineTo(mugX, mugY - 115); ctx.stroke();
         }
 
-        drawCinemaMug(ctx, mugX, mugY, 1.48, mugTilt, t < 3.6 ? t : 3.6, 1, 0.85);
+        drawCinemaMug(ctx, mugX, mugY, 1.44, mugTilt, t < 3.6 ? t : 3.6, 1, 0.80);
 
-        // Classical downward force arrow -> dissolves completely when Einstein truth hits
+        // Classical downward force arrow with clean 38px air gap below tilted mug bottom (zero overlap!)
         const vecIn = smoothstep(2.95, 3.40, t);
         const vecKill = smoothstep(6.60, 7.20, t);
         const vecAlpha = vecIn * (1 - vecKill);
         if (vecAlpha > 0.01) {
-          const vy0 = mugY + 122;
-          const vLen = 92 * (1 - vecKill);
+          const vy0 = mugY + 162;
+          const vLen = 84 * (1 - vecKill);
           if (vLen > 4) {
             ctx.save();
             ctx.globalAlpha = vecAlpha * s1Alpha;
             glowStroke(ctx, () => {
               ctx.moveTo(mugX, vy0); ctx.lineTo(mugX, vy0 + vLen);
               if (vLen > 18) {
-                ctx.moveTo(mugX - 11, vy0 + vLen - 15); ctx.lineTo(mugX, vy0 + vLen); ctx.lineTo(mugX + 11, vy0 + vLen - 15);
+                ctx.moveTo(mugX - 10, vy0 + vLen - 14); ctx.lineTo(mugX, vy0 + vLen); ctx.lineTo(mugX + 10, vy0 + vLen - 14);
               }
-            }, P.ember, P.emberGlow, 2.8, 12, 0.42);
+            }, P.ember, P.emberGlow, 2.4, 10, 0.36);
             ctx.restore();
           }
         }
@@ -601,20 +601,20 @@ export const Dc01StressTestVideo: React.FC = () => {
           ctx.restore();
         }
 
-        // Physical weightless objects floating in true 3D room depth (mug + brass key, ZERO stickman!)
-        const floatY = -58 * snapT + Math.sin(t * 2.1) * 12 * snapT;
-        drawCinemaMug(ctx, 825, 595 + floatY, 1.18, -0.14 * snapT + Math.sin(t * 1.4) * 0.04 * snapT, t, 1, 0.55);
-        drawBrassKey(ctx, 1135, 560 + floatY * 1.18, 1.12, -0.35 + snapT * 0.72 + Math.sin(t * 1.7) * 0.08 * snapT, 1);
+        // Physical weightless objects floating cleanly in lower-mid cabin (>130px clear below header text!)
+        const floatY = -42 * snapT + Math.sin(t * 2.1) * 9 * snapT;
+        drawCinemaMug(ctx, 815, 658 + floatY, 1.12, -0.14 * snapT + Math.sin(t * 1.4) * 0.04 * snapT, t, 1, 0.45);
+        drawBrassKey(ctx, 1145, 636 + floatY * 1.1, 1.12, -0.35 + snapT * 0.72 + Math.sin(t * 1.7) * 0.08 * snapT, 1);
 
-        // Bold cinema typography centered cleanly in upper open room backdrop (>110px clear of floating mug!)
+        // Bold cinema typography centered cleanly in upper open room backdrop (>130px clear of mug rim!)
         const w1A = smoothstep(10.05, 10.45, t) * (1 - smoothstep(13.45, 13.80, t));
         if (w1A > 0.005) {
-          drawWordReveal(ctx, 'Weightless.', 960, 295, '700 72px Inter, sans-serif', P.warmWhite, t, 10.10, 0.45, w1A * s2Alpha, P.platGlow);
+          drawWordReveal(ctx, 'Weightless.', 960, 290, '700 72px Inter, sans-serif', P.warmWhite, t, 10.10, 0.45, w1A * s2Alpha, P.platGlow);
         }
         const w2A = smoothstep(13.88, 14.20, t);
         if (w2A > 0.005) {
-          drawWordReveal(ctx, 'The floor rushes up', 960, 272, '600 58px Inter, sans-serif', P.warmWhite, t, 13.90, 0.85, w2A * s2Alpha, P.platGlow);
-          drawWordReveal(ctx, 'at 9.8 m/s²', 960, 344, '700 68px Inter, sans-serif', P.goldHot, t, 14.85, 0.85, w2A * s2Alpha, P.goldGlow);
+          drawWordReveal(ctx, 'The floor rushes up', 960, 266, '600 58px Inter, sans-serif', P.warmWhite, t, 13.90, 0.85, w2A * s2Alpha, P.platGlow);
+          drawWordReveal(ctx, 'at 9.8 m/s²', 960, 336, '700 66px Inter, sans-serif', P.goldHot, t, 14.85, 0.85, w2A * s2Alpha, P.goldGlow);
         }
 
         ctx.restore();
@@ -649,8 +649,8 @@ export const Dc01StressTestVideo: React.FC = () => {
         const fastAngle = -Math.PI * 0.5 + relT * 1.95;
         const slowAngle = -Math.PI * 0.5 + relT * 0.92;
 
-        const leftX = 600, leftY = 460;
-        const rightX = 1320, rightY = 600;
+        const leftX = 545, leftY = 460;
+        const rightX = 1375, rightY = 600;
 
         // Subtle connecting elevation slope line across center
         const slopeIn = smoothstep(21.5, 22.2, t);
@@ -659,9 +659,9 @@ export const Dc01StressTestVideo: React.FC = () => {
           ctx.globalAlpha = slopeIn * 0.55 * s3Alpha;
           ctx.setLineDash([7, 9]);
           ctx.strokeStyle = P.gold; ctx.lineWidth = 2.0;
-          ctx.beginPath(); ctx.moveTo(leftX + 185, leftY); ctx.lineTo(rightX - 185, rightY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(leftX + 195, leftY); ctx.lineTo(rightX - 195, rightY); ctx.stroke();
           ctx.restore();
-          drawWordReveal(ctx, '33 cm higher', 960, 505, '600 38px Inter, sans-serif', P.goldHot, t, 22.0, 0.6, slopeIn * s3Alpha, P.goldGlow);
+          drawWordReveal(ctx, '33 cm higher', 960, 495, '600 38px Inter, sans-serif', P.goldHot, t, 22.0, 0.6, slopeIn * s3Alpha, P.goldGlow);
         }
 
         drawCinemaClock(ctx, leftX, leftY, 152, fastAngle, P.gold, P.goldGlow, t, 1.45, 1);
