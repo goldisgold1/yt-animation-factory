@@ -104,3 +104,21 @@ Tuyệt đối không đăng Tập #1 lên kênh trắng tinh vừa lập hoặc
    - **1 người / 1 pháp nhân (LLC) = tối đa 1 tài khoản AdSense** (tuyệt đối không mở 2 AdSense trùng tên/địa chỉ/thông tin -> YouTube khóa vĩnh viễn lỗi *Duplicate AdSense Account*).
    - **Cách ly rủi ro:** Khi scale lên `6–8` kênh (`$25K–$35K/tháng`), khóa trần **tối đa `2` kênh / 1 AdSense** (kênh cá voi `>= $20K/tháng` tách riêng 1 pháp nhân/AdSense độc lập) bằng cách dùng các pháp nhân US LLC / người thân đứng tên hợp pháp riêng biệt.
    - **Khai Thuế & Nhận Mã PIN Sớm:** Ngay khi bật kiếm tiền YPP (`1.000` sub + `4.000` giờ xem), nộp ngay mẫu thuế **W-8BEN** (cá nhân ngoài Mỹ) hoặc **W-8BEN-E / W-9** (US LLC) để không bị YouTube khấu trừ phạt `24%` trên toàn bộ doanh thu toàn cầu; xác minh địa chỉ nhận thư **mã PIN AdSense** và liên kết tài khoản ngân hàng nhận USD sạch (Wire / Mercury / Wise / ngân hàng nội địa).
+
+
+---
+
+## 6. 4 Scale-Backend Systems (Protecting `$50K-$200K/Mo` Multi-Channel Operations)
+
+1. **Per-Episode Copyright & Strike Defense Vault (`06-LICENSE-MANIFEST.json`):**
+   - Every shipped episode automatically saves `06-LICENSE-MANIFEST.json` logging exact commercial provenance for: voice (`ElevenLabs` voice ID + commercial tier), fonts (`OFL` Inter/Archivo), SFX & music (procedural code / Epidemic Sound / commercial license IDs), data/maps (Public Domain Natural Earth), and generated plates (`Nano Banana 3`). Enables 5-minute Content ID / false DMCA dispute wins.
+2. **Unit Economics & Kill-Budget Discipline (`P&L Caps`):**
+   - Pre-monetization (Videos `1` to `10`): hard cap **`<= $3 to $5 / episode`** (`~$2` ElevenLabs voice, `$0` Nano Banana 3, `$0` local GPU or strictly auto-unassigned Colab). Always check `account_get_usage` before running batches.
+   - Post-`$10K/mo` Whales ONLY: unlock `$100` human voice tests strictly inside the `30%` test budget.
+3. **Throughput Calendar, `2-4` Episode Content Buffer & Brand-Account Handoff:**
+   - Maintain a **`2` to `4` episode pre-rendered buffer** scheduled on a strict `2x/week` cadence so technical glitches never break algorithmic momentum.
+   - Grant editors/managers Brand Account **Editor / Upload-Draft-Only** permissions (no delete rights, no AdSense visibility, never expose master owner Gmail) so CEO exits routine visual QA after Video #5 per channel.
+4. **Multi-Channel Browser/IP Isolation, Pre-Warmed Channel Bench & Portfolio Diversity:**
+   - Isolate each **`<= 2 channels + 1 AdSense`** pod inside its own clean browser profile and clean IP environment (zero cross-account footprint).
+   - Keep **`2` to `3` aged US channels continuously pre-warmed** (all 3 verification lines green) on the bench so killing a flat channel at Video #15 lets us launch a fresh niche the next day with zero 7-day wait.
+   - Spread the `6` to `8` winning channels across **`3` to `4` distinct niches and all 4 visual tracks** (Track 1 Code, Track 2 2.5D Docs, Track 3 2D Characters, Track 4 Blender 3D) to eliminate single-niche risk.
