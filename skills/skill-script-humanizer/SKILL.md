@@ -5,8 +5,10 @@ description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channel
 
 # `skill-script-humanizer` — Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
 
-> ### **LAW #0 — THE MARKET DECIDES WHAT WORKS (ZERO GUESSING)**
-> **Never guess what is entertaining or interesting in your own head.** We ONLY know what viewers actually click, enjoy, and stay to watch by studying **real viral outlier videos** in our niche and neighboring niches — then verifying with our own **CTR, 30s Hold, and AVD**. Every hook, explanation beat, and visual payoff must match proven market retention patterns while delivering real verified facts.
+> ### **LAW #0 — CONTINUOUS DUAL-STREAM LEARNING (`niches/<slug>/dna.json` DRIVES EVERY PARAMETER)**
+> **Never hardcode generic YouTube formulas and never freeze knowledge.** Every script (Station 3) MUST first load **`niches/<slug>/dna.json`** + **`niches/<slug>/experiments.json`**, fusing:
+> 1. **Stream A (Live Market Outliers):** Exact hook structure (`0:00–0:30`), runtime band, WPM, sentence cadence, and tension resets measured directly from top `3x+` outliers in THAT specific niche.
+> 2. **Stream B (Own Studio Retention Telemetry):** Exact timestamp drop-off cliffs and winning hook/pacing genes recorded from our own published videos (`Watch Minutes / Impression`).
 
 > **Grounded in live forensic transcript audits (`08/12/2026`):**
 > - **`Miko` (`i6uMvou3VYI` · 1.68M views/48h · `~$3.18` RPM est.):** `2,526 words` (`14:52`, `170 WPM`), avg `8.9 w/sent`, `32.3% <= 5 words`, `56` concrete numbers, `144` second-person `"you/your"`, **`0` AI clichés**.
@@ -61,7 +63,9 @@ AI writes uniform medium-length sentences (`10–13 words` over and over = robot
 Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
 - **Setup sentence (12–20 words):** Paints a concrete vivid visual or fact.
 - **Punch sentence (2–5 words):** Stops the viewer cold (*"It isn't."* / *"Both are true."* / *"Zero."* / *"Nobody here knows that."* / *"The shift did."*).
-- Target WPM: **`155–170 WPM`** (`~1,600–2,200 words` for `10–13 min` high-RPM adult videos).
+- **Dynamic Runtime & WPM (Read Strictly From `niches/<slug>/dna.json` — Never Hardcode Globally!):**
+  - Match the exact `target_runtime_min` and `target_wpm` measured for that niche in `dna.json` (e.g., `18–30 min` @ `180–195 WPM` = `3,500–5,500 words` for high-RPM physics/documentary niches like `Dizzy Cosmos`; or `11–15 min` @ `160–170 WPM` if `dna.json` proves a shorter comedy-organ niche wins there).
+- **Modular Mini-Video Causal Stitching:** Build long-form scripts as `10–20` linked `1–2 minute` mini-mysteries joined by explicit causal tension transitions (*"which immediately breaks what we just saw..."*) — zero encyclopedic padding, zero channel self-intro.
 - Target sentence-length standard deviation: **`>= 4.5 words`** (proves varied human rhythm, NOT flat AI monotony!).
 
 ---

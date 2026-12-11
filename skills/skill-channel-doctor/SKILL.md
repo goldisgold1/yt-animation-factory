@@ -1,41 +1,72 @@
 ---
 name: skill-channel-doctor
-description: Shared Post-Publish YouTube Analytics Reader, Retention/CTR Doctor & 10-15 Video Keep/Fix/Drop Verdict Skill (Subsystems 11 & 12 in yt-animation-factory). Uses NexLev's OAuth YouTube Analytics tools (list_my_youtube_channels, get_my_channel_analytics, get_my_top_videos, get_my_video_analytics, get_my_audience_retention, get_my_traffic_sources, get_my_revenue_report) or manual Studio screenshots to run the exact Guru Module 5.8 + KNOWLEDGE.md diagnosis (CTR = Shell -> fix Thumbnail/Title in place; Retention = Inside -> fix Script Skill without re-uploading) and enforce the 10-15 video Push / Pivot / Double-Down rule.
+description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSense Evolution Engine (Station 1 / Sub-System 7 in yt-animation-factory). Continuously fuses Stream A (Live NexLev Market Outliers, get_video_ab_tests, Peer Monetization) + Stream B (Own YouTube Studio OAuth CTR, 0-30s & Full Retention, Watch Minutes/Impression, Real RPM, Geo %, TV/Mobile Split) into niches/<slug>/dna.json & experiments.json. Enforces Ceteris Paribus 1-variable mutations, 70/30 Petri Dish split, Auto-Backtrack on regression, and 10-15 video Keep/Fix/Drop gates.
 ---
 
-# `skill-channel-doctor` — Đọc Số Studio, Bắt Bệnh & Phán Định Kênh (Subsystems 11 & 12)
+# `skill-channel-doctor` — Dual-Stream 3-Clock Darwinian Evolution Engine (`$200K/Mo` Pure AdSense)
 
-> **Vòng phản hồi sống còn (Khâu khóa Guru bỏ sót — `KNOWLEDGE.md` + `MODULE 5.8`):** Làm video mà không đọc số sau `48h` và `7 ngày` là bắn mù. Skill này đọc dữ liệu thật từ YouTube Studio, chỉ đúng **1 chỗ đứt duy nhất** để sửa, và cập nhật luật sửa đó ngược lại vào `skills/kich-ban-<ngach>/` hoặc `skills/lam-video-<ngach>/`.
-
----
-
-## 1. Kéo Số Liệu Thật (Ưu Tiên API Chính Chủ, Cấm Đoán Số `0`)
-
-1. Gọi `list_my_youtube_channels` qua **NexLev MCP** (nếu đã nối OAuth tại `https://dashboard.nexlev.io/analytics`), sau đó kéo:
-   - `get_my_channel_analytics` (`28 ngày`) + `get_my_top_videos` + `get_my_traffic_sources` + `get_my_revenue_report`
-   - Với video mới đăng `48h` hoặc `7 ngày`: gọi `get_my_video_analytics` + `get_my_audience_retention`.
-2. *(Nếu kênh chưa nối OAuth NexLev: yêu cầu người vận hành chụp màn hình 2 tab **Overview/Reach** và **Engagement/Retention Curve** trong YouTube Studio — **thiếu số là ghi "thiếu", tuyệt đối không điền 0!**)*
+> **Core Law:** Never stop learning from the market, and never mutate channel SOPs emotionally off `n = 1` video. Every diagnosis fuses **Stream A (Live Market Outliers & Competitor A/B Tests)** + **Stream B (Own YouTube Studio Telemetry)** inside `niches/<slug>/dna.json` and `niches/<slug>/experiments.json`.
 
 ---
 
-## 2. Quy Trình Bắt Bệnh 2 Số Cốt Lõi (Sửa Đúng Chỗ Hỏng — Đổi Đúng 1 Biến Mỗi Lần!)
+## 1. Polaris Hierarchy (Non-Linear Metric Management)
 
-### Bệnh 1 — **CTR Thấp = Lỗi Vỏ Ngoài (`Thumbnail & Tiêu Đề`)**
-- **Dấu hiệu:** `Impressions` có đẩy (`>= 1.000–2.000/ngày`) nhưng **`CTR < 4–5%`** (hoặc dưới `2%` là báo động đỏ).
-- **Cách xử lý chuẩn:** **KHÔNG xóa video, KHÔNG đăng lại!** Thay ngay **Thumbnail & Tiêu đề** trực tiếp trên video đang đăng (bật A/B *Test & Compare* 3 mẫu kiểm đọc rõ trong `0,5s` ở cỡ `320×180`), đợi `48 giờ` đo lại CTR rồi cập nhật công thức thắng vào `skills/kich-ban-<ngach>/references/phong-cach-va-thumb.md`.
-
-### Bệnh 2 — **Giữ Chân Thấp = Lỗi Ruột (`Kịch Bản & Nhịp Hình`)**
-- **Tuyệt đối CẤM xóa rồi đăng lại video cũ** (dễ dính cờ `Duplicate / Reused Content` chết cả kênh!). Chỉ được dùng Studio **Editor → Trim** nếu cần cắt gấp 1 đoạn chết quá tệ, còn lại **sửa vào Skill cho các tập tiếp theo**:
-  - **Tụt dốc trong `30 giây đầu` (`< 65–75%` ở 30s):** Lỗi Hook mở đầu chậm / không khớp lời hứa tiêu đề → siết chặt luật mở thẳng đỉnh cao ở giây `0:00` trong `kich-ban-<ngach>`.
-  - **Rớt mạnh giữa bài (`AVD < 35–40%`):** Đoạn giữa lan man kiểu Wikipedia hoặc cảnh đứng hình quá lâu → thêm luật *re-hook* mỗi `60–90s` và đổi cảnh mỗi `4–8s` trong `kich-ban-<ngach>` + `lam-video-<ngach>`.
-  - **Rớt đoạn cuối:** Outro dài dòng → cắt sạch outro, giữ đúng `1,2–1,5s` sau chữ cuối cùng.
+- **Video Polaris:** **`Watch Minutes per Impression` = `Browse CTR (decimal) × AVD (in minutes)`** *(NOT raw CTR alone and NOT raw AVD% on short clips — clickbait that spikes CTR while crashing 30s hold destroys Browse reach; `22m × 48% = 10.6m` crushes `10m × 55% = 5.5m` in both Browse push and mid-roll AdSense yield).*
+- **Channel Polaris:** **`Monthly Net AdSense Revenue` (`Views × Real Studio RPM`)**.
+- **Golden Rule:** **If Polaris is in KPI, DO NOT TOUCH THE PROVEN 70% PRODUCTION LINE.** Test new improvements strictly inside the **30% Petri Dish** allocation!
 
 ---
 
-## 3. Bảng Phán Định Cứng Theo Giai Đoạn (`MODULE 2.13` & `MODULE 5.8`)
+## 2. Pull Both Live Data Streams (Zero Guessed Zeros)
 
-| Mốc kênh | Tín hiệu **TIẾP TỤC / ĐẨY MẠNH (`PUSH / DOUBLE DOWN`)** | Tín hiệu **SỬA 1 BIẾN / BỎ NGÁCH (`PIVOT / DROP`)** |
-| :--- | :--- | :--- |
-| **Tập `1 – 10`** *(2–3 tuần đầu)* | Giữ nguyên format, tuyệt đối không bỏ vội trước tập 10–15. Tín hiệu tốt: `>= 2.000` impressions/ngày, `CTR >= 5%`, có bình luận thật. | Đừng hoảng nếu 1–2 bài đầu `0` view. Nếu `CTR < 2%` → đổi ngay Thumb/Title trước khi nghi ngờ chủ đề. |
-| **Đủ `10 – 15` tập** *(Mốc phán định)* | Có ít nhất **1 tập chạm `>= 1.000` views** → **KÍCH HOẠT NGAY `skill-topic-hunter` Nguồn #4 (*Double Down*):** tạm dừng lịch cũ, làm ngay `3–5` tập xoay quanh đúng góc của tập vừa thắng! | **`0` impressions sau 15 tập** HOẶC **mọi tập dưới `100` views sau 3 tuần** (dù đã test đổi Thumb/Title) → **Đề xuất người quyết định (`Vincent / Elle`) ĐÓNG NGÁCH**, quay về `skill-niche-validator`. |
-| **Chạm YPP & Có lãi dương** | Kênh lên đà ổn định, `AVD >= 40%`, `CTR >= 5%` | **Kích hoạt `skill-brand-armor` Giai đoạn 1:** Thuê ngay **giọng đọc người Mỹ/Anh thật (`$50–$150/tập`)** + quét `Copyright Match Tool` (`Prevent Copies`) hàng tuần để khóa kênh bất tử! |
+### Stream A — Live External Market Stream (`NexLev MCP`)
+- `youtube_channel_outliers` (`<14–30d`, `>= 3x`) across top `5–8` niche & adjacent leaders
+- `get_video_ab_tests` on fresh competitor hits (harvest real winning thumbnail/title mutations for free)
+- `check_channel_monetization` + `search_niche_finder_channels(editingVoice:["ai"], isMonetizationEnabled:true)` + `<90d` clone count (`minScore: 0.73`, `limit: 100`)
+
+### Stream B — Live Own-Channel Studio Stream (`NexLev OAuth` or Studio Export)
+- `list_my_youtube_channels` → `get_my_channel_analytics` (`28d`), `get_my_top_videos`, `get_my_video_analytics`
+- `get_my_audience_retention` (exact `0:00–0:30` hook hold + mid-video drop-off cliffs)
+- `get_my_traffic_sources` + `get_my_subscriber_status` (Browse % vs Suggested % + Returning Viewers %)
+- **Pure-AdSense Yield Telemetry (Mandatory post-YPP):**
+  - `get_my_revenue_report` → real RPM by topic pillar & video runtime
+  - `get_my_geography_report` → real US/UK/CA/AU Tier-1 share
+  - `get_my_device_report` & `get_my_playback_locations` → real Living-Room Smart-TV vs. Mobile vs. Desktop watch share (updates visual/font scale rules in `dna.json`)
+
+---
+
+## 3. The 3 YouTube Evolution Clocks (Respecting Latency & Sample Size)
+
+### Clock 1 — Fast Clock (`48h–72h` Per Video · Sub-System 2 Shell Only)
+- Wait until **`>= 2,000–5,000` impressions** accumulate on Native YouTube **3-Thumbnail Test & Compare**.
+- Lock the winning thumbnail concept as Common Ancestor in `experiments.json`.
+- **Only if Browse CTR `< 4.5%` across all 3 variants:** Swap Title + Thumbnail **in place** (NEVER delete & re-upload — instant Reused Content flag!).
+
+### Clock 2 — Weekly Clock (Every Sunday · Parallel Dual-Stream Sync)
+1. Update `stream_a_market` in `niches/<slug>/dna.json` with new competitor `3x+` outliers, A/B thumb winners, and clone/monetization status.
+2. Log `T+7d` retention cliff timestamps & `T+28d` Browse/RPM results for recent uploads into `niches/<slug>/experiments.json`.
+3. **Immediate Breakout Trigger:** If any own video hits **`>= 2x–3x` channel median** (or first `>= 1K–10K+` breakout in Phase 0), immediately queue **`3–5` Double-Down sequels** in `skill-topic-hunter`.
+4. *Sample-Size Discipline:* Do **not** rewrite channel script/animation skills off a single (`n = 1`) cold video.
+
+### Clock 3 — Slow Clock (Every `4–5` Published Videos / Monthly · `Ceteris Paribus` Skill Mutation)
+1. Compute the **5-Stage Sub-Conversion Funnel** across the trailing `n >= 4–5` videos (accounting for 7–28d Browse latency):
+   `Impressions → Browse CTR% → 30s Hold% → AVD Minutes (Watch Min/Imp) → Returning Viewers% & Real RPM`
+2. Pinpoint **THE ONE tightest bottleneck**.
+3. **Check Active Hypothesis `V(x)`:**
+   - **Beat KPI?** Promote genotype into `proven_own_genotypes` (`70%` Reproduction) and open a PR to `genome/winning_genes.json` on `main` so every sibling/friend niche branch splices the winning gene (**Bacterial Conjugation**).
+   - **Regressed vs. `V(x-1)`?** **AUTO-BACKTRACK immediately** to `V(x-1)` and mutate in a new direction.
+   - **Below KPI?** Pick **ONE needle-mover variable** inside the tightest bottleneck, lock all other variables as **Constants (`Ceteris Paribus`)**, pick modification level (`Slight` near KPI / `Moderate` half KPI / `Complete` dead), and patch `dna.json` + the target station skill for the next `4`-video batch.
+
+---
+
+## 4. Hard `10–15` Video Verdict & Cost-Disciplined Voice Policy
+
+- **Videos `1–10`:** Calibrate cleanly with quality-gated uploads (`4–6/mo` + 2-video safety buffer). Do not panic on early algorithm variance.
+- **At `10–15` Videos:**
+  - **At least 1 breakout (`>= 1K–10K+` views / `CTR >= 5.5%`):** Scale `70%` Double-Down + `30%` Petri Dish toward YPP & `$30K/mo` channel ceiling.
+  - **Dead (`0` Browse traction / `< 100` views across 15 videos despite Shell swaps):** Recommend **CLOSE NICHE** to Vincent and redeploy factory capacity to a newly validated `$25K+/mo`-ceiling niche.
+- **Voice Cost & Retention Tiering (`20–30m` Long-Form Reality):**
+  - **Tier 0 (`$0` `edge-tts`):** Use for 35s Gate 1 Stress Tests and zero-cost early validation.
+  - **Tier 1 (`~$1.50–$3/ep` Expressive Studio TTS / `ElevenLabs` locked niche voice):** Default for full `20–30 min` episodes once cadence locks so flat prosody doesn't bleed `5–10%` AVD past minute 10 (while `stream_a_market` confirms AI-voice peers remain monetized GREEN).
+  - **Tier 2 (`$80–$120/ep` Contracted Human Voice):** Test ONLY inside a **30% Petri Dish** on channels already netting `$10K+/mo` (promote only if net AdSense lift > `3x` cost), OR immediately if monthly peer radar detects `>= 2` AI-voice leaders losing monetization.
+- **Dynamic Back-Catalog AdSense Multiplier (Mandatory for `$30K/mo` Per Channel):** Every new upload's End-Screen & Pinned Comment MUST dynamically point to the channel's **highest-`Watch-Minutes/Imp × Real RPM` evergreen video** in the same topic cluster so 1 breakout lifts `2–3` library videos (`50%+` of monthly AdSense at maturity comes from evergreen catalog).

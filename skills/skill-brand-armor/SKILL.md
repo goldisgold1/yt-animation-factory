@@ -56,9 +56,10 @@ Nguy cơ có thật: khi video nổ view, các kênh cào/re-up đăng lại tr�
 ## 4. Bảo Vệ Doanh Thu AdSense / YPP & Quy Tắc Khai Báo AI
 
 - **Rủi ro giữ/thu hồi số dư:** Chính sách YouTube/AdSense cho phép giữ lại hoặc trừ thẳng số dư chưa thanh toán về `$0.00` (hoàn lại nhà quảng cáo) nếu kênh bị đình chỉ YPP vì vi phạm `Inauthentic / Reused Content` hoặc dính mạng lưới tài khoản gian lận.
-- **Kỷ luật hạ tầng tuyệt đối:**
-  - **100% tài khoản AdSense sạch thuộc người nhà thật (`1 người / 1 AdSense`)**, hồ sơ Chrome tách biệt hoàn toàn.
-  - **Cấm tuyệt đối mua bán kênh/GA/AdSense trôi nổi** hoặc dùng chung IP/môi trường bẩn.
+- **Kỷ luật hạ tầng & Ngăn Khoang Chống Cháy Lan Ở Quy Mô `$200K/Tháng` (`Multi-Entity AdSense Compartmentalization`):**
+  - **Tối đa `2` kênh bật kiếm tiền trên `1` thực thể AdSense / LLC sạch độc lập** (người nhà thật hoặc pháp nhân riêng + hồ sơ trình duyệt chống vân tay + IP dân cư cố định tách biệt 100%). Tuyệt đối không gom `6–8` kênh (`$200K/tháng`) vào chung 1 tài khoản AdSense duy nhất — đảm bảo nếu 1 kênh bị quét nhầm thì `80–85%` doanh thu toàn hệ thống vẫn an toàn tuyệt đối (Antifragile).
+  - **Cấm tuyệt đối mua bán GA/AdSense trôi nổi** hoặc dùng chung IP/môi trường bẩn; với xác kênh cổ chỉ dùng xác sạch chưa từng dính gậy bản quyền/cộng đồng và đổi sạch dấu vết sang chủ sở hữu thật.
+  - **Tối ưu hiển thị theo thiết bị thật từ `dna.json` (`get_my_device_report`):** Khi tỷ lệ xem trên **Smart TV phòng khách** cao (`30–50%+` ở các ngách tài liệu/vật lý `20–30 phút`), bắt buộc giữ nền tối độ tương phản cao, chữ rõ từ khoảng cách 3 mét và âm thanh `-14 LUFS` êm tai.
 - **Khai báo trung thực `Altered or Synthetic Content`:**
   - Bắt buộc tích **`Yes` (`Có`)** với mọi video có cảnh hoặc giọng AI mang tính chân thực dễ khiến người xem tưởng là người thật / địa điểm thật / sự kiện thật.
   - YouTube xác nhận công khai việc tích ô khai báo **không làm giảm đề xuất hay cắt doanh thu**; ngược lại, cố tình giấu khi hệ thống tự phát hiện (`SynthID` / `C2PA`) mới dẫn đến phạt hoặc rút khỏi YPP.

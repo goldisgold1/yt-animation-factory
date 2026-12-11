@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "purpose": "Shared Cross-Niche Conjugation Genome (main branch). Only genes validated by live multi-channel market datasets (N>=20 outliers) OR own-channel Ceteris Paribus experiments (n>=4 videos or >=5000 impressions with latency respected) may enter this file.",
+  "last_updated": "2026-12-11",
+  "promotion_gate": {
+    "min_own_videos": 4,
+    "min_thumb_impressions": 5000,
+    "latency_window_days": 28,
+    "ceteris_paribus_single_variable": true
+  },
+  "genes": [
+    {
+      "gene_id": "PKG-001",
+      "subsystem": 2,
+      "name": "Visual-Anomaly Thumbnail + Front-Loaded Curiosity/Stakes Title",
+      "source": "Cross-market audit N=59 outliers (100K-106M views across Carter, Mr Space, Kurzgesagt, Veritasium, OverSimplified, Fern, Neo)",
+      "rule": "0% B2B how-to/self-help framing. Thumbnail = 1 high-contrast visual anomaly at 320x180 with 0-3 words MAX that never repeats the title. Title = 32-55 chars (punch front-loaded in first 45c) using Myth-Break, Superlative Stakes, Concrete Curiosity Gap, Hidden Mechanism, or Complete-Map.",
+      "status": "VALIDATED_MARKET_SEED"
+    },
+    {
+      "gene_id": "HOOK-001",
+      "subsystem": 3,
+      "name": "Zero-Intro Frame-1 Promise Proof",
+      "source": "Forensic 0:00-0:30 audit across 6 physics outliers (308K-1.30M) + N=59 cross-niche hits",
+      "rule": "0 seconds of channel/self intro. Frame 1 visually proves the thumbnail object while spoken line 1 either shatters a default belief within 15s + stacks 3 concrete open questions (Format A) or drops straight into item #1 of a high-density map (Format B).",
+      "status": "VALIDATED_MARKET_SEED"
+    },
+    {
+      "gene_id": "RET-001",
+      "subsystem": 4,
+      "name": "Long-Form Watch-Minutes Sweet Spot (>=18-30 min) With Causal Mini-Video Stitching",
+      "source": "53/59 (89.8%) mega-outliers >=15m (avg 27.9m); Mr Space (30.7m) est. $13.07 RPM vs short explainers ~$4 RPM",
+      "rule": "Optimize Watch Minutes per Impression (CTR x AVD_minutes), never raw AVD% on short clips. Structure long-form scripts as linked 1-2 minute mini-mysteries joined by explicit causal-tension transitions, zero encyclopedic padding.",
+      "status": "VALIDATED_MARKET_SEED"
+    },
+    {
+      "gene_id": "YIELD-001",
+      "subsystem": 5,
+      "name": "Compartmentalized Multi-AdSense + Phase-0 AI-Voice Proof + 5-Video Diversity",
+      "source": "Live NexLev monetization scan (9+ AI-voice physics channels verified monetized up to $31.1K/mo est.; 2026 Inauthentic Content policy rules)",
+      "rule": "Max 2 monetized channels per verified clean AdSense entity + isolated browser/IP. Keep $0 AI voice while niche AI-voice peer radar stays GREEN; enforce 100% pure-code 5/5 original visuals, Mute & Title-Swap diversity across consecutive uploads, and 0 spam Shorts on long-form channels.",
+      "status": "VALIDATED_MARKET_SEED"
+    }
+  ]
+}
