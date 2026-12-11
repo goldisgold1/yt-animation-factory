@@ -15,12 +15,23 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 
 ---
 
-## 1. Kiến Trúc Engine Thuần Code (`../../studio/src/dizzy_cosmos_3d/`)
-- **`palette.ts` / `channel-os.json` (Palette #1 Locked — ZERO Tech-Blue):** `Interstellar Obsidian & Solar Gold` (`#000000` Obsidian void, `#FAF6F0` Warm Ivory optical lines, `#F2B84B` Solar Gold highlights/clocks/wells, `#E06458` Coral strike/pole accent — `0%` cyan/blue SaaS wash).
+## 1. Kiến Trúc Engine Thuần Code v2.0 (`../../studio/src/dizzy_cosmos_3d/`)
+- **`palette.ts` / `cinemaPrimitives.ts` (Palette v2.0 — 5-Color Luminous Optical Spectrum, CẤM 1-Màu Nâu Vàng Đục!):**
+  - Sau khi kiểm tra đầy đủ **6 video danh mục mới nhất + top view của Carter Studios** (`qTIMc3bLP7k` 1.0M, `eGb6lovc1pk` 405K, `hdJ3AYOo_cg` 139K, `bQBUyKcL9ho` 100K — dùng tới 4-5 màu neon ngữ nghĩa: Vàng + Cyan + Hồng/Tím + Xanh lá + Đỏ), **CẤM TUYỆT ĐỐI làm video 1 màu nâu-vàng đơn điệu!**
+  - Bảng màu độc bản 5 màu phát sáng tương phản cao trên nền `#000000` của `Dizzy Cosmos v2`:
+    1. **Solar Gold (`#FFD466`)**: ánh sáng, đồng hồ, con số trọng tâm
+    2. **Electric Mint-Emerald (`#36F5C4`)**: không-thời gian, trường vật lý, sóng/hạt đối chiếu, dấu `VERIFIED` (khác hoàn toàn xanh dương Carter nhưng sáng bật ngang tầm!)
+    3. **Vivid Coral-Crimson (`#FF5468`)**: nghịch lý, sóng xung kích, dấu gạch sai `NOT`, độ trễ/đứt gãy
+    4. **Luminous Violet-Amethyst (`#B983FF`)**: trường lượng tử, chiều ẩn, đối xứng lực thứ hai
+    5. **Pure Optical White (`#FFFFFF`)**: chữ chính, trục tọa độ, ngôi sao parallax
+- **Luật Tốc Độ Chuyển Động & Chống Slide PowerPoint (Học từ phút 3:00–7:00 của cả 6 video Carter):**
+  - Mọi thành phần vào/biến hình **dứt khoát trong `0.25–0.40s`** (cấm fade lề mề `1.5–2.5s`!).
+  - Thân bài (`1:00` tới hết tập) bắt buộc có **nhịp chuyển động vật lý sống mỗi `1.5–3.5 giây`** (dòng hạt chảy liên tục, bộ đếm nhảy số thật, sóng giao thoa hai màu, thanh trượt/công tắc, cửa sổ phóng đại inset, trục lịch sử trượt).
+  - **CẤM TUYỆT ĐỐI** bảng gạch đầu dòng cột phải kiểu PowerPoint (`drawSideBulletNotes`), **CẤM > 2 thẻ chương nền đen trống** (`Level 01..07` chỉ được là chuyển cảnh nhanh `<= 1.2s` hoặc tích hợp trực tiếp vào vật thể động!), và **CẤM lặp cùng 1 khuôn cảnh 2 cảnh liền nhau**.
 - **`primitives.ts`:** Các hàm vẽ tất định 100% theo biến `frame` (`mulberry32`, `carterCounterCurve`, `drawWarpStarStreaks`, `drawLogarithmicSpiralGalaxies`, `drawHorizontalAxis`, `drawPhotonBeam`, `drawMinimalistGoldClock`, `drawKineticText` khóa mép trái chống trượt chữ `0px`, `drawAnimatedStrikethrough`).
 - **Quy tắc nguyên bản cho tập chính thức (`DC-01+`, sau khi Vince duyệt Match Test):**
   - Không bao giờ đăng hoặc tái sử dụng cảnh `DizzyProof` Match Test.
-  - Mọi tập gốc (`DC-01` Gravity, `DC-02` Fire, v.v.) mở rộng thêm các khuôn cảnh `Three.js` 3D (lưới không-thời gian uốn cong, hành tinh 3D, trường lượng tử 2.5D, biểu đồ thí nghiệm thật) + dấu ấn riêng `Dizzy` để luôn đạt **`Originality == 5/5`**.
+  - Mọi tập gốc (`DC-01` Gravity, `DC-02` Time, v.v.) mở rộng thêm các khuôn cảnh `Three.js` 3D (lưới không-thời gian uốn cong, hành tinh 3D, trường lượng tử 2.5D, biểu đồ thí nghiệm thật) + dấu ấn riêng `Dizzy` để luôn đạt **`Originality == 5/5`**.
 
 ---
 

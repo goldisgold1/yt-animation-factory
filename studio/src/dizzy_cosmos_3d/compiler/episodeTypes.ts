@@ -31,7 +31,7 @@ export interface BeatCallout {
   subtext?: string;
   /** Semantic placement anchor */
   zone: 'top' | 'bottom' | 'center' | 'right' | 'left';
-  accent?: 'ivory' | 'gold' | 'ember' | 'muted';
+  accent?: 'ivory' | 'gold' | 'ember' | 'mint' | 'violet' | 'muted';
   sizePx?: number;
   /** Optional strike-through reveal time (relative to scene start) */
   strikeAtSec?: number;

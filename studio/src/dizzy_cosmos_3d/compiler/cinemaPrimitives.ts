@@ -1,40 +1,53 @@
 import { clamp01, mulberry32, smoothstep } from '../primitives';
 
 // ============================================================================
-// SHARED OBSIDIAN & SOLAR GOLD CINEMA DRAWING PRIMITIVES (TV-SAFE >= 32px)
-// Reusable across every Dizzy Cosmos episode. Zero HUD boxes, zero em-dashes,
-// zero mid-word slicing, calibrated volumetric lighting & dust atmosphere.
+// SHARED 5-COLOR LUMINOUS OPTICAL CINEMA PRIMITIVES (DIZZY COSMOS v2.0)
+// Upgraded from 6-video Carter Studios full-catalog audit (qTIMc3bLP7k 1.0M,
+// eGb6lovc1pk 405K, hdJ3AYOo_cg 139K, bQBUyKcL9ho 100K):
+//   - 5 vibrant semantic colors on #000000 (ZERO monochrome brown-gold mud!)
+//   - Snappy 0.25-0.40s kinetic pop-ins & continuous fast physics motion
+//   - Live animated meters, counters & oscilloscopes (ZERO PowerPoint bullets!)
 // ============================================================================
 
 export const GOLD_CINEMA = {
   bg: '#000000',
-  ivory: '#FAF6F0',
-  warmWhite: '#FFF8EB',
-  muted: '#B5ABA0',
-  platinum: '#E8DFD1',
-  platGlow: '232, 223, 209',
-  gold: '#F5BD4F',
-  goldHot: '#FFE39E',
-  goldGlow: '245, 189, 79',
-  ember: '#E46658',
-  emberGlow: '228, 102, 88',
+  ivory: '#FFFFFF',
+  warmWhite: '#FFFFFF',
+  muted: '#AEB6C4',
+  platinum: '#E8EFF8',
+  platGlow: '232, 239, 248',
+  gold: '#FFD466',
+  goldHot: '#FFE484',
+  goldGlow: '255, 212, 102',
+  mint: '#36F5C4',
+  mintHot: '#72FFE0',
+  mintGlow: '54, 245, 196',
+  violet: '#B983FF',
+  violetHot: '#D6B0FF',
+  violetGlow: '185, 131, 255',
+  ember: '#FF5468',
+  emberGlow: '255, 84, 104',
 } as const;
 
 const DUST_MOTES = (() => {
   const rng = mulberry32(88421);
-  return Array.from({ length: 84 }, () => ({
+  return Array.from({ length: 120 }, () => ({
     x: rng() * 1920,
     y: rng() * 1080,
-    r: 0.9 + rng() * 2.0,
-    a: 0.10 + rng() * 0.34,
-    vx: (rng() - 0.5) * 11,
-    vy: -4 - rng() * 14,
-    gold: rng() > 0.35,
+    r: 0.9 + rng() * 2.1,
+    a: 0.16 + rng() * 0.42,
+    vx: -18 - rng() * 52,
+    vy: -6 - rng() * 22,
+    hue: rng(),
   }));
 })();
 
-export function accentColor(accent: 'ivory' | 'gold' | 'ember' | 'muted' = 'ivory'): { col: string; rgb?: string } {
+export function accentColor(
+  accent: 'ivory' | 'gold' | 'ember' | 'mint' | 'violet' | 'muted' = 'ivory'
+): { col: string; rgb?: string } {
   if (accent === 'gold') return { col: GOLD_CINEMA.goldHot, rgb: GOLD_CINEMA.goldGlow };
+  if (accent === 'mint') return { col: GOLD_CINEMA.mintHot, rgb: GOLD_CINEMA.mintGlow };
+  if (accent === 'violet') return { col: GOLD_CINEMA.violetHot, rgb: GOLD_CINEMA.violetGlow };
   if (accent === 'ember') return { col: GOLD_CINEMA.ember, rgb: GOLD_CINEMA.emberGlow };
   if (accent === 'muted') return { col: GOLD_CINEMA.muted };
   return { col: GOLD_CINEMA.ivory, rgb: GOLD_CINEMA.platGlow };
@@ -45,15 +58,15 @@ export function glowStroke(
   fn: () => void,
   col: string,
   rgb: string,
-  cw = 2.0,
-  gw = 10,
-  ga = 0.24
+  cw = 2.2,
+  gw = 12,
+  ga = 0.28
 ) {
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath(); fn(); ctx.strokeStyle = `rgba(${rgb}, ${ga})`; ctx.lineWidth = gw; ctx.stroke();
-  ctx.beginPath(); fn(); ctx.strokeStyle = `rgba(${rgb}, ${(ga * 1.45).toFixed(2)})`; ctx.lineWidth = cw * 1.9; ctx.stroke();
+  ctx.beginPath(); fn(); ctx.strokeStyle = `rgba(${rgb}, ${(ga * 1.55).toFixed(2)})`; ctx.lineWidth = cw * 2.0; ctx.stroke();
   ctx.beginPath(); fn(); ctx.strokeStyle = col; ctx.lineWidth = cw; ctx.stroke();
   ctx.restore();
 }
@@ -65,12 +78,96 @@ export function drawDustField(ctx: CanvasRenderingContext2D, t: number, alpha = 
   for (const m of DUST_MOTES) {
     const x = ((m.x + m.vx * t) % 1920 + 1920) % 1920;
     const y = ((m.y + (m.vy - vyBoost) * t) % 1080 + 1080) % 1080;
-    ctx.fillStyle = m.gold
-      ? `rgba(245, 198, 102, ${m.a.toFixed(2)})`
-      : `rgba(245, 240, 230, ${(m.a * 0.72).toFixed(2)})`;
+    if (m.hue < 0.28) {
+      ctx.fillStyle = `rgba(255, 212, 102, ${m.a.toFixed(2)})`;
+    } else if (m.hue < 0.56) {
+      ctx.fillStyle = `rgba(54, 245, 196, ${(m.a * 0.85).toFixed(2)})`;
+    } else if (m.hue < 0.72) {
+      ctx.fillStyle = `rgba(185, 131, 255, ${(m.a * 0.75).toFixed(2)})`;
+    } else {
+      ctx.fillStyle = `rgba(255, 255, 255, ${(m.a * 0.80).toFixed(2)})`;
+    }
     ctx.beginPath();
     ctx.arc(x, y, m.r, 0, Math.PI * 2);
     ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Live animated luminous progress/ratio bar (replaces static PowerPoint bullets!) */
+export function drawLiveBarMeter(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  label: string,
+  valueText: string,
+  fillFrac: number,
+  col: string,
+  rgb: string,
+  alpha = 1
+) {
+  if (alpha <= 0.01) return;
+  const f = clamp01(fillFrac);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = '600 32px Inter, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = GOLD_CINEMA.ivory;
+  ctx.fillText(label, x, y);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = col;
+  ctx.shadowColor = `rgba(${rgb}, 0.50)`;
+  ctx.shadowBlur = 12;
+  ctx.fillText(valueText, x + width, y);
+  ctx.shadowBlur = 0;
+
+  const by = y + 34;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, by);
+  ctx.lineTo(x + width, by);
+  ctx.stroke();
+
+  const fw = Math.max(8, width * f);
+  glowStroke(ctx, () => { ctx.moveTo(x, by); ctx.lineTo(x + fw, by); }, col, rgb, 5.5, 16, 0.36);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(x + fw, by, 5.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Fast live glowing stat counter + 1-line label (borderless, zero SaaS box) */
+export function drawLiveCounter(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  bigVal: string,
+  subLabel: string,
+  col: string,
+  rgb: string,
+  alpha = 1,
+  align: 'left' | 'center' = 'left'
+) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 58px Inter, sans-serif';
+  ctx.fillStyle = col;
+  ctx.shadowColor = `rgba(${rgb}, 0.55)`;
+  ctx.shadowBlur = 18;
+  ctx.fillText(bigVal, x, y);
+  ctx.shadowBlur = 0;
+  if (subLabel) {
+    ctx.font = '500 32px Inter, sans-serif';
+    ctx.fillStyle = GOLD_CINEMA.muted;
+    ctx.fillText(subLabel, x, y + 54);
   }
   ctx.restore();
 }
