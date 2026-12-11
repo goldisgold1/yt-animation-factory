@@ -15,12 +15,12 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 
 ---
 
-## 1. Kiến Trúc Engine Moat 3 Lớp v3.0 (`../../studio/src/dizzy_cosmos_3d/v3/` - Carter Precision x The Space Race Moat)
-- **Chiến Lược Moat 3 Lớp Bất Đối Xứng (Cấm Làm Kênh 1 Lớp Nét Đen Dễ Bị AI Clone!):**
-  Sau kiểm định dữ liệu thật giữa `Carter Studios` (`43K` median, 6/10 tập mới tụt `5K-14K`, phải cày 15 tập/tháng) vs `The Space Race` (`1.0M` median, 15/25 tập vượt `1M`, chỉ cần 5 tập/tháng), `Dizzy Cosmos` nâng cấp lên **Engine Moat 3 Lớp** (dựng 1 lần dùng xuyên 100 tập):
-  1. **Lớp 1 - Hành Tinh 3D Ảnh Thật NASA (`NASA Public Domain 4K Textures`):** Thay hành tinh vẽ nét đơn điệu bằng quả cầu 3D ánh sáng thật (Trái Đất, Mặt Trăng, Mặt Trời, Sao Mộc, Europa, Hố Đen) dùng ảnh vệ tinh NASA miễn phí bản quyền (`Public Domain`) có đường ranh ngày-đêm (`terminator`), quầng khí quyển Fresnel và lát cắt địa chất 3D!
-  2. **Lớp 2 - Hệ Đồ Họa Báo Chí Nền Navy Sâu (`#041022` Editorial Infographics) + Không-Thời Gian Đen Tuyền (`#000000`):** Luân phiên mượt giữa nền đen tuyền cho sơ đồ uốn cong không-thời gian / hạt ánh sáng với nền xanh navy sâu chuẩn tài liệu (`#041022`, chữ tiêu đề vàng nổi bật, nhãn năm trắng sắc nét `1687 / 1907 / 1959 / 2015`, biểu đồ so sánh gọn) để xóa sạch cảm giác nhàm chán đơn điệu.
-  3. **Lớp 3 - Bằng Chứng Khoa Học Thật & Video NASA Miễn Phí Bản Quyền:** Chèn trực tiếp trích đoạn tư liệu Public Domain của NASA (như clip Apollo 15 thả búa và lông vũ trên Mặt Trăng, tàu vũ trụ/LIGO) kết hợp cảnh phóng to highlight trang bài báo khoa học thật (`Physical Review Letters 1959`, `Science 2010`, `PRL 2016 LIGO`) để khóa độ tin cậy cấp phim tài liệu truyền hình!
+## 1. Kiến Trúc Phim Tài Liệu Khoa Học Thuần `@TheSpaceRaceYT` (CẤM TUYỆT ĐỐI TÁI CHẾ CODE CARTER 2D NEON CŨ!)
+- **LUẬT CẤM VĨNH VIỄN (ZERO RECYCLING):** CẤM TUYỆT ĐỐI import, vá, bọc hay "nâng cấp" bất kỳ khuôn cảnh 2D nét neon phát sáng cũ nào từ `v3ArchetypesA.ts` / `v3ArchetypesB.ts` (ly cà phê nét vẽ, thang máy khung dây, đồng hồ neon, biểu đồ nét mỏng kiểu Carter). Khi dựng theo phong cách `@TheSpaceRaceYT`, PHẢI dựng **100% TỪ ĐẦU (`from scratch`)** trong thư mục sạch mới, khớp đúng tỷ lệ hình ảnh thật của `@TheSpaceRaceYT`:
+  1. **~60% Phim 3D Toàn Màn Hình & Tư Liệu Khoa Học 4K Thật (Public Domain NASA SVS / JPL / ESA / NIST / LIGO):** Cảnh bay 3D thật quanh Trái Đất, Mặt Trăng, vệ tinh GPS, hai hố đen va chạm & sóng hấp dẫn từ `svs.gsfc.nasa.gov`, tư liệu tàu Apollo 15, phòng thí nghiệm đồng hồ nguyên tử NIST, đài quan sát LIGO, ảnh lịch sử gốc (Newton, Principia, Einstein).
+  2. **~20% Cảnh 3D / Video Tả Thực Dựng Riêng (Blender 3D / Veo 3.1 Lite):** Dành riêng cho các đạo cụ NASA không quay sẵn (ly sứ rơi chậm, thang máy, bề mặt không-thời gian 3D uốn cong thật có chuyển động camera 3D, cặp đồng hồ nguyên tử lệch 33 cm) — TUYỆT ĐỐI KHÔNG thay bằng hình vẽ nét 2D.
+  3. **~20% Đồ Họa Báo Chí Phẳng Chuẩn `@TheSpaceRaceYT` (Nền Navy Sâu `#000816`, KHÔNG Glow Neon):** Hình khối phẳng sắc nét, ảnh cắt ghép NASA thật, tem năm trắng lớn sắc cạnh (`1687`, `1971`, `2010`, `2015`), sơ đồ quỹ đạo nét đứt mảnh, và thẻ bài báo khoa học phóng to highlight (`Science`, `Physical Review Letters`).
+- **Đối Chiếu Mù Bắt Buộc:** Mọi vòng soi mù đều phải đặt khung hình của mình **trực tiếp cạnh khung hình 1080p thật của `@TheSpaceRaceYT`** (không bao giờ chỉ chấm theo Style Sheet tự viết). Nếu mắt người xem thấy giống video sơ đồ 2D thay vì phim tài liệu 3D/tư liệu thật -> **FAIL NGAY LẬP TỨC**.
 - **`palette.ts` / `v3Core.ts` (Bảng Màu Đa Sắc Tương Phản Cao - Cấm 1 Màu Đơn Điệu):**
   - **2 Thế Giới Nền Khóa Cứng:** `#000000` (Không gian sâu / vật lý lý thuyết) & `#041022` (Nền Navy Editorial cho mốc lịch sử, biểu đồ & quy mô).
   - **5 Màu Nhấn Khóa Cứng:**

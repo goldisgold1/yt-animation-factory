@@ -7,7 +7,13 @@ description: >-
 # Universal Channel & Animation Style Recreator (`recreate-animation-style`)
 
 > ### **LAW #0 — THE MARKET DECIDES WHAT WORKS (ZERO GUESSING)**
-> **Never guess what looks "good" or "entertaining" in a vacuum.** We ONLY know what audiences click and keep watching by auditing **real viral outliers** in our niche and neighboring niches — then upgrading their craft/3D/audio tier one level higher while keeping every frame clear, engaging, and proven by real viewer metrics (`CTR / 30s / AVD`).
+> **Never guess what looks "good" or "entertaining" in a vacuum.** We ONLY know what audiences click and keep watching by auditing **real viral outliers** in our niche and neighboring niches — then matching their real craft/3D/footage/audio tier faithfully while keeping every frame clear, engaging, and proven by real viewer metrics (`CTR / 30s / AVD`).
+>
+> ### **PERMANENT BAN #0.5 — ZERO RECYCLING WHEN REVERSE-ENGINEERING A NEW STYLE (HARD STOP!)**
+> **Whenever the user tells you to model after or reverse-engineer a target creator/style, you are STRICTLY BANNED from recycling, patching, importing, or "upgrading" ANY old style codebase, 2D archetypes, icons, or templates from a previous channel or previous style.**
+> 1. **Clean-Slate Directory Mandatory:** Start 100% from scratch in a brand-new folder (`src/<target_style_slug>/`) with **ZERO imports** from prior styles.
+> 2. **Match the Target's Real Visual Medium & Runtime Ratio:** Measure the target creator's real footage/3D/infographic % split across their catalog (e.g. if the target is 60% full-screen 3D cinema & real NASA/archival video + 25% flat editorial graphics + 15% primary-source proofs, you MUST build that exact ratio from scratch — NEVER fake it by painting a new background color behind old 2D neon-wireframe diagrams!).
+> 3. **Direct Target-Competitor Blind Judging Only:** Blind checkers MUST compare our render directly side-by-side against the **target creator's real 1080p video frames/clips** — NEVER only against our own self-written style sheet! If a cold viewer would not mistake our render's medium and visual grammar for the target creator's tier, it is an automatic **FAIL**.
 
 Communicate with the user in plain, everyday language without technical jargon. Always provide clickable `file:///` links.
 
