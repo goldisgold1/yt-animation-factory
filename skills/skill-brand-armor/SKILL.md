@@ -87,3 +87,20 @@ Không đốt tiền thuê đội dựng 3D đắt đỏ từ con số 0 (`$1,00
 | **Giai đoạn 0 — Dò đường & Chứng minh nhu cầu** | 5–10 tập đầu của kênh mới | Dùng bộ dựng tự động + kho tài sản riêng của kênh + giọng thư viện tự nhiên (chọn tông phổ biến kiểu người thật, không dị biệt) + lưu đủ kho file gốc. | `~$0` *(trừ phí công cụ nền)* | Tìm chủ đề nổ, vượt mốc bật kiếm tiền YPP với rủi ro vốn thấp nhất. |
 | **Giai đoạn 1 — Khóa bản sắc & Thoát vùng quét AI (Đòn rẻ & mạnh nhất)** | Ngay khi kênh bật kiếm tiền và bắt đầu có lãi dương | **Ưu tiên #1: Thay Giọng Đọc Người Thật** (thuê diễn viên lồng tiếng Mỹ/Anh trên Upwork/Fiverr có tông gần giống giọng khởi động để khán giả chuyển tiếp mượt) + biên tập tay kịch bản. | `$50 – $150` | Lập tức tách khỏi diện quét AI rác, khóa bản quyền giọng người thật, tăng giữ chân và uy tín thương hiệu. |
 | **Giai đoạn 2 — Studio Lai Bất Tử (Hybrid Human Studio)** | Doanh thu kênh ổn định `$5,000 – $20,000/tháng` | Thuê họa sĩ 2D hoặc thợ 3D Blender chỉnh hậu kỳ **trực tiếp trên bộ `Show Bible` & kho bối cảnh/nhân vật có sẵn** của kênh + đăng ký bảo hộ thương hiệu/IP + quét `Copyright Match Tool` hàng tuần. | `$200 – $500` *(thay vì `$3,000–$15,000` dựng trắng)* | Biến kênh thành thương hiệu truyền thông bất tử, chống clone tuyệt đối và có giá trị chuyển nhượng/tài trợ cao. |
+
+
+---
+
+## 0. Subsystem #0 — Hạ Tầng Kênh, Ngâm Kênh & Tài Khoản AdSense / Thuế (Chuẩn H2dev)
+
+Tuyệt đối không đăng Tập #1 lên kênh trắng tinh vừa lập hoặc gom toàn bộ kênh vào 1 AdSense duy nhất:
+
+1. **Chuẩn Bị & Ngâm Kênh Sạch (`3–7 Ngày` Trước Khi Đăng Tập #1):**
+   - Dùng xác kênh cổ (hoặc Gmail sạch lâu năm), xóa/ẩn Private toàn bộ video cũ không liên quan, cài **Quốc gia: Hoa Kỳ (US)**, **Ngôn ngữ video mặc định: English (US)**, **Danh mục: Education / Science & Technology**.
+   - Bật đủ **3 dòng Tính năng nâng cao** (Xác minh SĐT dòng 2 + Xác minh CCCD / lịch sử kênh dòng 3 để mở Thumbnail tùy chỉnh, Test & Compare 3 thumbnail, và Link mô tả).
+   - **Ngâm kênh `3–7` ngày:** Xem `5–10 phút/ngày` đúng các kênh đối thủ Mỹ trong ngách (like/lướt tự nhiên như người xem thật), tránh đăng nhập nhảy IP loạn xạ.
+   - Chuyển kênh sang **Brand Account (Tài khoản Thương hiệu)** để cấp quyền *Manager / Editor* cho đội ngũ/CTV mà **không bao giờ lộ Gmail chủ sở hữu gốc**.
+2. **Quy Tắc Lập & Cách Ly Tài Khoản AdSense (Chống Chết Chùm Toàn Danh Mục `$200K/Tháng`):**
+   - **1 người / 1 pháp nhân (LLC) = tối đa 1 tài khoản AdSense** (tuyệt đối không mở 2 AdSense trùng tên/địa chỉ/thông tin -> YouTube khóa vĩnh viễn lỗi *Duplicate AdSense Account*).
+   - **Cách ly rủi ro:** Khi scale lên `6–8` kênh (`$25K–$35K/tháng`), khóa trần **tối đa `2` kênh / 1 AdSense** (kênh cá voi `>= $20K/tháng` tách riêng 1 pháp nhân/AdSense độc lập) bằng cách dùng các pháp nhân US LLC / người thân đứng tên hợp pháp riêng biệt.
+   - **Khai Thuế & Nhận Mã PIN Sớm:** Ngay khi bật kiếm tiền YPP (`1.000` sub + `4.000` giờ xem), nộp ngay mẫu thuế **W-8BEN** (cá nhân ngoài Mỹ) hoặc **W-8BEN-E / W-9** (US LLC) để không bị YouTube khấu trừ phạt `24%` trên toàn bộ doanh thu toàn cầu; xác minh địa chỉ nhận thư **mã PIN AdSense** và liên kết tài khoản ngân hàng nhận USD sạch (Wire / Mercury / Wise / ngân hàng nội địa).
