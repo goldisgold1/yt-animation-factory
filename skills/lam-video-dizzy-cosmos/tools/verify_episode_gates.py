@@ -136,11 +136,58 @@ def check_visual_motion(mp4: str, max_freeze_s: float = 4.5, max_sec: int = 0) -
                 freeze_run = 0
 
     diffs_arr = np.array(diffs, dtype=np.float32) if diffs else np.array([0.0])
+    body_diffs = diffs_arr[60:] if len(diffs_arr) > 90 else diffs_arr
     major_cuts = int(np.sum(diffs_arr > 3.5))
     sub_beats = int(np.sum(diffs_arr > 1.0))
     sec_per_cut = round(n / max(1, major_cuts), 1)
     sec_per_beat = round(n / max(1, sub_beats), 1)
     med_diff = round(float(np.median(diffs_arr)), 2)
+    body_med_diff = round(float(np.median(body_diffs)), 2)
+    body_slow_pct = round(float(np.mean(body_diffs < 0.75) * 100.0), 1)
+
+    # Gate D v3.0 Monochrome Detector: count distinct vivid hue bands (12 x 30-deg HSV buckets)
+    sample_idx = np.linspace(0, max(0, n - 1), min(n, 48), dtype=int)
+    hue_counts = np.zeros(12, dtype=np.int64)
+    total_vivid = 0
+    for si in sample_idx:
+        rgb = frames[si] / 255.0
+        cmax = rgb.max(axis=2)
+        cmin = rgb.min(axis=2)
+        delta = cmax - cmin
+        sat = np.where(cmax > 1e-6, delta / (cmax + 1e-6), 0.0)
+        mask = (sat >= 0.35) & (cmax >= 0.42)
+        if not np.any(mask):
+            continue
+        r, g, b = rgb[:, :, 0][mask], rgb[:, :, 1][mask], rgb[:, :, 2][mask]
+        d_m = delta[mask] + 1e-6
+        cm_m = cmax[mask]
+        h_deg = np.zeros_like(r)
+        mr = cm_m == r
+        mg = (cm_m == g) & (~mr)
+        mb = (~mr) & (~mg)
+        h_deg[mr] = (60.0 * (((g[mr] - b[mr]) / d_m[mr]) % 6.0))
+        h_deg[mg] = (60.0 * (((b[mg] - r[mg]) / d_m[mg]) + 2.0))
+        h_deg[mb] = (60.0 * (((r[mb] - g[mb]) / d_m[mb]) + 4.0))
+        bins = np.clip((h_deg // 30.0).astype(np.int32), 0, 11)
+        for b_i in range(12):
+            hue_counts[b_i] += int(np.sum(bins == b_i))
+        total_vivid += int(len(bins))
+
+    # Distinct active vivid hue bands (>= 3.5% of vivid pixels AND separated by non-adjacent hues)
+    active_bins = [i for i in range(12) if total_vivid > 0 and (hue_counts[i] / total_vivid) >= 0.035]
+    # Merge adjacent 30-deg buckets into distinct color families
+    color_families = 0
+    if active_bins:
+        clusters = [[active_bins[0]]]
+        for b_i in active_bins[1:]:
+            if b_i - clusters[-1][-1] <= 1:
+                clusters[-1].append(b_i)
+            else:
+                clusters.append([b_i])
+        if len(clusters) > 1 and clusters[0][0] == 0 and clusters[-1][-1] == 11:
+            clusters[0] = clusters[-1] + clusters[0]
+            clusters.pop()
+        color_families = len(clusters)
 
     fails = []
     if max_black > 2:
@@ -149,10 +196,16 @@ def check_visual_motion(mp4: str, max_freeze_s: float = 4.5, max_sec: int = 0) -
         fails.append(f"Frozen/static stretch of {max_freeze}s detected (> {max_freeze_s}s)")
     if n > 0 and float(frames[0].mean()) < 0.25:
         fails.append("First frame (0.0s) is pure black")
-    if med_diff < 0.65:
-        fails.append(f"Full-body visual pacing too static (median 1fps diff = {med_diff} < 0.65)")
-    if sec_per_beat > 3.5:
-        fails.append(f"Visual sub-beats too sparse ({sec_per_beat}s/beat > 3.5s/beat)")
+    if med_diff < 0.90:
+        fails.append(f"Overall visual motion too slow (median 1fps diff = {med_diff} < 0.90)")
+    if body_med_diff < 1.15:
+        fails.append(f"Body motion (1:00+) too slow/static (body median 1fps diff = {body_med_diff} < 1.15)")
+    if body_slow_pct > 32.0:
+        fails.append(f"Too many sluggish body seconds ({body_slow_pct}% of body < 0.75 diff; max 32%)")
+    if sec_per_beat > 3.0:
+        fails.append(f"Visual sub-beats too sparse ({sec_per_beat}s/beat > 3.0s/beat)")
+    if color_families < 3:
+        fails.append(f"Monochrome/flat palette detected ({color_families} distinct vivid color families < 3 required; active 30deg hue bins={active_bins})")
 
     return {
         "frames_1fps": n,
@@ -162,6 +215,10 @@ def check_visual_motion(mp4: str, max_freeze_s: float = 4.5, max_sec: int = 0) -
         "sec_per_cut": sec_per_cut,
         "sec_per_sub_beat": sec_per_beat,
         "median_1fps_diff": med_diff,
+        "body_median_1fps_diff": body_med_diff,
+        "body_slow_pct": body_slow_pct,
+        "distinct_vivid_color_families": color_families,
+        "active_hue_bins_30deg": active_bins,
     }, fails
 
 
