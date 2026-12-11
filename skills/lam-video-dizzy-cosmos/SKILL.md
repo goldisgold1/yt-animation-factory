@@ -39,9 +39,17 @@ Bắt buộc đọc trước khi dựng bất kỳ cảnh nào:
 
 ---
 
-## 3. Cổng Kiểm Duyệt Bắt Buộc Trước Khi Giao Vincent / Elle
+## 3. Cổng Kiểm Duyệt Bắt Buộc & Chống "Vibe-Coded AI Slop" Trước Khi Giao Vincent / Elle
+- [ ] **Luật Thẩm Mỹ Tối Giản Chuẩn Điện Ảnh (`visual_anti_slop_audit.py == PASS` — CẤM 100% Rác AI / Dashboard UI):**
+  1. **`0` dấu gạch ngang dài LLM (`—`, `\u2014`) hoặc (`–`, `\u2013`)** ở bất kỳ dòng chữ nào trên màn hình, tiêu đề, thumbnail, kịch bản hay `channel-os.json`. Luôn dùng dấu chấm, dấu phẩy hoặc tách 2 dòng độc lập.
+  2. **`0` pill/watermark tự gắn tên kênh vào thân video** (cấm tuyệt đối kiểu `"DIZZY COSMOS · LEVEL 00 TO LEVEL 07..."` dưới đáy khung hình — không kênh 1M view nào của người thật làm vậy).
+  3. **`0` hộp thẻ SaaS/HUD có viền (`roundRect` telemetry boxes / `[ZERO PULL]` badges):** Giống hệt `Carter Studios`, giữ **`90%` khoảng đen tuyền `#000000`** + chữ `Inter` thả nổi không khung viền.
+  4. **`0` hiệu ứng gõ chữ cắt cụt giữa từ (`text.slice(0, count)` kiểu terminal ChatGPT):** Chữ xuất hiện mượt theo **từng cụm từ / từng chữ nguyên vẹn** khớp `words.json`.
+  5. **`0` nhân vật tay chân xúc xích / que kem và `0` mảng nhiễu FBM loang lổ giả bản đồ Trái Đất:** Nhân vật quan sát phải là nét kiến trúc tối giản chuẩn tỷ lệ người thật (hoặc chỉ quay cận cảnh vật thể vật lý); Trái Đất 3D phải vẽ đúng hình dáng lục địa thật + đường kinh/vĩ tuyến sắc nét.
 - [ ] **Ảnh tĩnh `100% zoom` + `Màu & Đen Trắng`:** 0 chữ bị cắt nửa chữ, 0 chữ đè hình, 0 trượt mép trái khi chạy chữ, lề an toàn `>= 96px`.
-- [ ] **Giám khảo chấm mù (Context-Stripped Blind Checkers):** Chấm độc lập trên ảnh full-res `1920×1080` + dải chuyển động `40 frame` (không đưa ghi chú người code) → mọi trục đạt **`>= 4.0 / 5.0`**, tập gốc bắt buộc **`Originality == 5 / 5`**.
+- [ ] **Cổng Đấu Mù Trực Tiếp Với Thị Trường Thật (Anonymized Live-Market Lineup Audit — BẮT BUỘC ở Gate 1):**
+  - Không bao giờ tự chấm nội bộ rồi kết luận đạt! Phải trộn **ẩn danh không gắn nhãn** (`Channel X / Y / Z` và bảng `9` thẻ YouTube Home Feed `320×180` tối màu không hiện số view) giữa bản render của mình với khung hình `0:00–0:36` & thumbnail thật của các video `1M+` view ngoài thị trường (`Carter Studios`, `Mr Space Explainer`, `Veritasium`, `Kurzgesagt`).
+  - Giao cho subagent `research` độc lập (không hề biết thẻ/kênh nào là của mình) xếp hạng thẳng thắn về: **(a) Độ giống Studio người thật làm vs mùi AI/code rẻ tiền (`1–10`)**, **(b) Tỷ lệ dừng ngón tay bấm xem trên Home Feed**, **(c) Độ cuốn & rõ vật lý trong `36s` đầu**. Nếu bị phát hiện mùi AI slop hoặc thua xa đối thủ → bắt buộc sửa lại trước khi trình Vincent.
 - [ ] **`ffprobe` & `ebur128` kiểm file cuối:** Đúng `1920×1080`, `30 fps`, `aac 48000 Hz`, `-14.0 ± 0.5 LUFS`, `<= -1.0 dBTP`, khung đầu sáng đẹp, đuôi không cụt.
 
 ---

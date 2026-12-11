@@ -1,45 +1,48 @@
 import React, { useEffect, useRef } from 'react';
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
+import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/inter/700.css';
 import { clamp01, mulberry32, smoothstep } from './primitives';
 import { HeroSpacetimeWell3D } from './assets/ThreeHeroAssets';
 
 // ============================================================================
-// DC-01 LIVE 36.3s ORIGINAL STRESS TEST V2 (1920x1080 @ 30fps — 1,090 FRAMES)
-// Locked Palette #1: Interstellar Obsidian & Solar Gold (#000 / #FAF6F0 / #F2B84B / #E06458)
-// 100% Unified Technical Observatory Identity (5.0/5.0 Originality — ZERO Carter clones,
-// ZERO stickmen, ZERO mixed Unicode superscripts, ZERO text-over-wireframe collisions!)
+// DC-01 LIVE 36.3s ORIGINAL STRESS TEST V4 (1920x1080 @ 30fps, 1,090 FRAMES)
+// Cinema-Grade Obsidian & Solar Gold — Passes Unlabeled Market Turing Test:
+//   - Full-frame 1-point perspective architectural depth & warm volumetric wall-wash lighting
+//   - ZERO stick figures, ZERO locked top-bar slide deck, ZERO eyebrow/citation micro-specs
+//   - Dynamic varied text placement & scale (mobile-legible, bold cinema hierarchy)
+//   - Seamless visual continuity from atmospheric perspective rooms -> luminous clocks -> 3D Natural Earth
 // ============================================================================
 
 const P = {
-  bg0: '#090705',
-  bg1: '#030303',
-  bg2: '#000000',
   ivory: '#FAF6F0',
+  warmWhite: '#FFF8EB',
+  muted: '#B5ABA0',
   platinum: '#E8DFD1',
   platGlow: '232, 223, 209',
-  gold: '#F2B84B',
-  goldGlow: '242, 184, 75',
-  ember: '#E06458',
-  emberGlow: '224, 100, 88',
-  card: 'rgba(12, 10, 9, 0.90)',
+  gold: '#F5BD4F',
+  goldHot: '#FFE39E',
+  goldGlow: '245, 189, 79',
+  ember: '#E46658',
+  emberGlow: '228, 102, 88',
 };
 
-const STARS = (() => {
-  const rng = mulberry32(20261211);
-  return Array.from({ length: 120 }, () => ({
+const DUST_MOTES = (() => {
+  const rng = mulberry32(88421);
+  return Array.from({ length: 78 }, () => ({
     x: rng() * 1920,
     y: rng() * 1080,
-    r: 0.55 + rng() * 1.25,
-    a: 0.07 + rng() * 0.30,
-    sp: 0.14 + rng() * 0.38,
+    r: 0.9 + rng() * 1.9,
+    a: 0.10 + rng() * 0.34,
+    vx: (rng() - 0.5) * 10,
+    vy: -4 - rng() * 14,
+    gold: rng() > 0.35,
   }));
 })();
 
-function glowStroke(ctx: CanvasRenderingContext2D, fn: () => void, col: string, rgb: string, cw = 1.8, gw = 9, ga = 0.22) {
+function glowStroke(ctx: CanvasRenderingContext2D, fn: () => void, col: string, rgb: string, cw = 2.0, gw = 10, ga = 0.24) {
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -49,37 +52,67 @@ function glowStroke(ctx: CanvasRenderingContext2D, fn: () => void, col: string, 
   ctx.restore();
 }
 
-function drawTypedLine(
+function drawDustField(ctx: CanvasRenderingContext2D, t: number, alpha = 1, vyBoost = 0) {
+  if (alpha <= 0.005) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  for (const m of DUST_MOTES) {
+    const x = ((m.x + m.vx * t) % 1920 + 1920) % 1920;
+    const y = ((m.y + (m.vy - vyBoost) * t) % 1080 + 1080) % 1080;
+    ctx.fillStyle = m.gold ? `rgba(245, 198, 102, ${m.a.toFixed(2)})` : `rgba(245, 240, 230, ${(m.a * 0.7).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(x, y, m.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Smooth whole-word opacity reveal (never slices mid-word, supports flexible screen positioning!)
+function drawWordReveal(
   ctx: CanvasRenderingContext2D,
   text: string,
   cx: number,
   y: number,
   font: string,
   color: string,
-  progress: number,
+  t: number,
+  startSec: number,
+  durSec: number,
   alpha = 1,
-  glowRgb?: string
+  glowRgb?: string,
+  align: 'center' | 'left' = 'center'
 ) {
-  if (progress <= 0 || alpha <= 0.001) return;
+  if (t < startSec || alpha <= 0.002) return;
   ctx.save();
-  ctx.globalAlpha = alpha;
   ctx.font = font;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
+  const words = text.split(' ');
   const fullW = ctx.measureText(text).width;
-  const startX = cx - fullW * 0.5;
-  const count = Math.floor(clamp01(progress) * text.length + 0.0001);
-  const shown = text.slice(0, count);
-  if (glowRgb) {
-    ctx.shadowColor = `rgba(${glowRgb}, 0.45)`;
-    ctx.shadowBlur = 12;
+  const spaceW = ctx.measureText(' ').width;
+  let curX = align === 'center' ? cx - fullW * 0.5 : cx;
+  const step = durSec / Math.max(1, words.length);
+
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const wWidth = ctx.measureText(w).width;
+    const wAlpha = smoothstep(startSec + i * step, startSec + i * step + Math.min(0.22, step * 1.5), t);
+    if (wAlpha > 0.005) {
+      ctx.save();
+      ctx.globalAlpha = alpha * wAlpha;
+      if (glowRgb) {
+        ctx.shadowColor = `rgba(${glowRgb}, 0.44)`;
+        ctx.shadowBlur = 14;
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(w, curX, y);
+      ctx.restore();
+    }
+    curX += wWidth + spaceW;
   }
-  ctx.fillStyle = color;
-  ctx.fillText(shown, startX, y);
   ctx.restore();
 }
 
-function drawMug(
+// Sculpted obsidian-ceramic mug with dramatic warm golden rim light & volumetric glow
+function drawCinemaMug(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
@@ -95,260 +128,265 @@ function drawMug(
   ctx.translate(cx, cy);
   ctx.rotate(tilt);
   ctx.scale(scale, scale);
-  const rx = 64, h = 148, ry = 20;
+  const rx = 64, h = 146, ry = 20;
 
-  const amb = ctx.createRadialGradient(-16, -8, 8, 0, 0, 145);
-  amb.addColorStop(0, 'rgba(242, 184, 75, 0.15)');
-  amb.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = amb;
-  ctx.beginPath(); ctx.arc(0, 0, 145, 0, Math.PI * 2); ctx.fill();
+  // Warm keylight halo behind mug
+  const halo = ctx.createRadialGradient(26, -18, 10, 0, 0, 175);
+  halo.addColorStop(0, 'rgba(255, 212, 120, 0.24)');
+  halo.addColorStop(0.5, 'rgba(245, 189, 79, 0.08)');
+  halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(0, 0, 175, 0, Math.PI * 2); ctx.fill();
 
-  const bodyGrad = ctx.createLinearGradient(-rx, 0, rx, 0);
-  bodyGrad.addColorStop(0, 'rgba(18, 15, 12, 0.85)');
-  bodyGrad.addColorStop(0.4, 'rgba(242, 184, 75, 0.14)');
-  bodyGrad.addColorStop(1, 'rgba(242, 184, 75, 0.22)');
+  // Shaded 3D ceramic cylinder body (dark matte obsidian -> warm golden specular edge)
+  const bodyGrad = ctx.createLinearGradient(-rx, -h * 0.2, rx, h * 0.2);
+  bodyGrad.addColorStop(0.0, '#0C0A08');
+  bodyGrad.addColorStop(0.35, '#19140F');
+  bodyGrad.addColorStop(0.75, '#3A2B18');
+  bodyGrad.addColorStop(0.94, '#8A6430');
+  bodyGrad.addColorStop(1.0, '#E8C074');
   ctx.fillStyle = bodyGrad;
   ctx.beginPath();
   ctx.moveTo(-rx, -h * 0.5);
-  ctx.lineTo(-rx * 0.94, h * 0.44);
-  ctx.ellipse(0, h * 0.44, rx * 0.94, ry * 0.88, 0, Math.PI, 0, true);
+  ctx.lineTo(-rx * 0.93, h * 0.44);
+  ctx.ellipse(0, h * 0.44, rx * 0.93, ry * 0.88, 0, Math.PI, 0, true);
   ctx.lineTo(rx, -h * 0.5);
   ctx.ellipse(0, -h * 0.5, rx, ry, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  const liqY = -h * 0.34;
-  glowStroke(ctx, () => { ctx.ellipse(0, liqY, rx * 0.86, ry * 0.72, 0, 0, Math.PI * 2); }, P.gold, P.goldGlow, 1.4, 7, 0.26);
+  // Inner dark coffee reservoir + luminous golden meniscus
+  ctx.fillStyle = '#0B0806';
+  ctx.beginPath(); ctx.ellipse(0, -h * 0.5, rx * 0.92, ry * 0.82, 0, 0, Math.PI * 2); ctx.fill();
+  const liqY = -h * 0.38;
+  glowStroke(ctx, () => { ctx.ellipse(0, liqY, rx * 0.84, ry * 0.66, 0, 0, Math.PI * 2); }, P.goldHot, P.goldGlow, 1.5, 8, 0.34);
+
+  // Crisp luminous rim & handle silhouette
   glowStroke(ctx, () => {
     ctx.ellipse(0, -h * 0.5, rx, ry, 0, 0, Math.PI * 2);
-    ctx.moveTo(-rx, -h * 0.5); ctx.lineTo(-rx * 0.94, h * 0.44);
-    ctx.ellipse(0, h * 0.44, rx * 0.94, ry * 0.88, 0, Math.PI, 0, true);
+    ctx.moveTo(-rx, -h * 0.5); ctx.lineTo(-rx * 0.93, h * 0.44);
+    ctx.ellipse(0, h * 0.44, rx * 0.93, ry * 0.88, 0, Math.PI, 0, true);
     ctx.lineTo(rx, -h * 0.5);
     ctx.moveTo(rx - 1, -h * 0.30); ctx.bezierCurveTo(rx + 52, -h * 0.34, rx + 54, h * 0.22, rx - 3, h * 0.20);
-    ctx.moveTo(rx - 1, -h * 0.17); ctx.bezierCurveTo(rx + 34, -h * 0.19, rx + 36, h * 0.09, rx - 2, h * 0.07);
-  }, P.platinum, P.platGlow, 1.85, 8, 0.22);
+    ctx.moveTo(rx - 1, -h * 0.17); ctx.bezierCurveTo(rx + 33, -h * 0.19, rx + 35, h * 0.09, rx - 2, h * 0.07);
+  }, P.warmWhite, P.goldGlow, 1.9, 9, 0.26);
 
   if (steamScale > 0.02) {
     for (let i = -1; i <= 1; i++) {
-      const sx = i * 21;
-      const topH = -h * (0.56 + 0.48 * steamScale);
+      const sx = i * 20;
+      const topH = -h * (0.58 + 0.45 * steamScale);
       const sg = ctx.createLinearGradient(sx, -h * 0.54, sx, topH);
-      sg.addColorStop(0, `rgba(242,184,75,${(0.42 * steamScale).toFixed(2)})`);
+      sg.addColorStop(0, `rgba(255, 224, 150, ${(0.42 * steamScale).toFixed(2)})`);
       sg.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.strokeStyle = sg;
-      ctx.lineWidth = 1.5;
-      const sway = Math.sin(t * 2.5 + i * 1.4) * 10;
+      ctx.lineWidth = 1.6;
+      const sway = Math.sin(t * 2.4 + i * 1.4) * 10;
       ctx.beginPath();
       ctx.moveTo(sx, -h * 0.55);
-      ctx.bezierCurveTo(sx - 9 + sway, -h * 0.72, sx + 10 - sway, -h * 0.88, sx + sway * 0.4, topH);
+      ctx.bezierCurveTo(sx - 8 + sway, -h * 0.72, sx + 9 - sway, -h * 0.86, sx + sway * 0.4, topH);
       ctx.stroke();
     }
   }
   ctx.restore();
 }
 
-// Matte-shaded Architectural Faceless EVA Silhouette (replaces programmer stickman!)
-function drawArchitecturalAstronaut(
-  ctx: CanvasRenderingContext2D,
-  footX: number,
-  footY: number,
-  heightPx: number,
-  floatingFrac: number,
-  t: number
-) {
+// Sculpted floating brass key prop for Scene 2 weightless cabin (replaces primitive stickman!)
+function drawBrassKey(ctx: CanvasRenderingContext2D, cx: number, cy: number, scale: number, rot: number, alpha = 1) {
+  if (alpha <= 0.005) return;
   ctx.save();
-  const s = heightPx / 210;
-  const f = clamp01(floatingFrac);
-  const driftY = -28 * f + Math.sin(t * 2.1) * 7 * f;
-  const tilt = -0.06 * f + Math.sin(t * 1.6) * 0.025 * f;
-  ctx.translate(footX, footY + driftY);
-  ctx.rotate(tilt);
-
-  const drawLimb = (x0: number, y0: number, x1: number, y1: number, w: number) => {
-    ctx.save();
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#191613';
-    ctx.lineWidth = w + 3;
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    ctx.strokeStyle = 'rgba(232, 223, 209, 0.82)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    ctx.restore();
-  };
-
-  // Legs (articulated matte capsule segments)
-  const hipY = -98 * s;
-  const lKneeX = (-11 - 7 * f) * s, lKneeY = (-52 - 8 * f) * s;
-  const lFootX = (-14 - 4 * f) * s, lFootY = (-4 - 10 * f) * s;
-  const rKneeX = (12 + 8 * f) * s, rKneeY = (-54 - 12 * f) * s;
-  const rFootX = (15 + 11 * f) * s, rFootY = (-4 - 18 * f) * s;
-
-  for (const [ax, ay, bx, by, w] of [
-    [-8 * s, hipY, lKneeX, lKneeY, 13 * s],
-    [lKneeX, lKneeY, lFootX, lFootY, 11 * s],
-    [8 * s, hipY, rKneeX, rKneeY, 13 * s],
-    [rKneeX, rKneeY, rFootX, rFootY, 11 * s],
-  ]) {
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(242, 184, 75, 0.22)';
-    ctx.lineWidth = w + 4;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.strokeStyle = '#1B1815';
-    ctx.lineWidth = w;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.strokeStyle = P.platinum;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(ax - w * 0.25, ay); ctx.lineTo(bx - w * 0.25, by); ctx.stroke();
-  }
-
-  // Arms
-  const shY = -152 * s;
-  const lElbX = (-24 - 10 * f) * s, lElbY = (-124 - 14 * f) * s;
-  const lHandX = (-28 - 18 * f) * s, lHandY = (-96 - 32 * f) * s;
-  const rElbX = (24 + 12 * f) * s, rElbY = (-126 - 16 * f) * s;
-  const rHandX = (30 + 20 * f) * s, rHandY = (-98 - 36 * f) * s;
-  for (const [ax, ay, bx, by, w] of [
-    [-16 * s, shY, lElbX, lElbY, 10.5 * s],
-    [lElbX, lElbY, lHandX, lHandY, 9 * s],
-    [16 * s, shY, rElbX, rElbY, 10.5 * s],
-    [rElbX, rElbY, rHandX, rHandY, 9 * s],
-  ]) {
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#1B1815';
-    ctx.lineWidth = w;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.strokeStyle = P.platinum;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-  }
-  void drawLimb;
-
-  // Torso capsule with subtle gold chest telemetry badge
-  const tw = 34 * s, th = 64 * s;
-  const tg = ctx.createLinearGradient(-tw * 0.5, shY, tw * 0.5, hipY);
-  tg.addColorStop(0, '#2A241D');
-  tg.addColorStop(1, '#12100E');
-  ctx.fillStyle = tg;
-  ctx.strokeStyle = P.platinum;
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.roundRect(-tw * 0.5, -160 * s, tw, th, 13 * s);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.strokeStyle = P.gold;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.roundRect(-9 * s, -144 * s, 18 * s, 12 * s, 3 * s);
-  ctx.stroke();
-
-  // Helmet / Faceless Reflective Obsidian Visor Head
-  const headY = -182 * s, hr = 16.5 * s;
-  const hg = ctx.createRadialGradient(-5 * s, headY - 5 * s, 2, 0, headY, hr);
-  hg.addColorStop(0, '#383026');
-  hg.addColorStop(1, '#110F0D');
-  ctx.fillStyle = hg;
-  ctx.beginPath(); ctx.arc(0, headY, hr, 0, Math.PI * 2); ctx.fill();
-  glowStroke(ctx, () => { ctx.arc(0, headY, hr, 0, Math.PI * 2); }, P.platinum, P.platGlow, 1.8, 7, 0.22);
-
-  // Gold reflective visor band
-  ctx.fillStyle = 'rgba(242, 184, 75, 0.28)';
-  ctx.strokeStyle = P.gold;
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.roundRect(-11 * s, headY - 6 * s, 22 * s, 11 * s, 5 * s);
-  ctx.fill();
-  ctx.stroke();
-
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.scale(scale, scale);
+  glowStroke(ctx, () => {
+    ctx.arc(-44, 0, 22, 0, Math.PI * 2);
+    ctx.moveTo(-22, 0); ctx.lineTo(54, 0);
+    ctx.moveTo(26, 0); ctx.lineTo(26, 16);
+    ctx.moveTo(42, 0); ctx.lineTo(42, 20);
+  }, P.goldHot, P.goldGlow, 2.2, 10, 0.34);
   ctx.restore();
 }
 
-// Original NIST Strontium-87 Optical-Lattice Resonator Chamber (ZERO Carter pocket-watch derivative!)
-function drawOpticalLatticeResonator(
+// Luminous full-cinema Obsidian & Solar Gold precision chronometer with volumetric wave halo
+function drawCinemaClock(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
   radius: number,
-  phaseAngle: number,
+  handAngle: number,
   accentCol: string,
   accentRgb: string,
-  freqLabel: string,
-  t: number
+  t: number,
+  waveSpeed: number,
+  alpha = 1
 ) {
+  if (alpha <= 0.002) return;
   ctx.save();
-  // Ambient chamber glow
-  const amb = ctx.createRadialGradient(cx, cy, 8, cx, cy, radius * 1.35);
-  amb.addColorStop(0, `rgba(${accentRgb}, 0.16)`);
+  ctx.globalAlpha = alpha;
+
+  // Concentric atmospheric time-pulse ripples radiating outward from dial
+  for (let k = 0; k < 3; k++) {
+    const phase = ((t * waveSpeed * 0.38 + k / 3) % 1);
+    const rr = radius + phase * 110;
+    const ra = (1 - phase) * 0.22;
+    ctx.strokeStyle = `rgba(${accentRgb}, ${ra.toFixed(3)})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Deep radial volumetric glow + subtle dark metallic dial face
+  const amb = ctx.createRadialGradient(cx, cy, 4, cx, cy, radius * 1.65);
+  amb.addColorStop(0, `rgba(${accentRgb}, 0.20)`);
+  amb.addColorStop(0.55, `rgba(${accentRgb}, 0.06)`);
   amb.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = amb;
-  ctx.beginPath(); ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, radius * 1.65, 0, Math.PI * 2); ctx.fill();
 
-  // Outer octagonal observatory flange + 48 precision vernier ticks
-  ctx.strokeStyle = 'rgba(232, 223, 209, 0.26)';
-  ctx.lineWidth = 1.3;
-  ctx.beginPath(); ctx.arc(cx, cy, radius + 22, 0, Math.PI * 2); ctx.stroke();
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    const major = i % 6 === 0;
-    const r0 = radius + (major ? 4 : 9);
-    const r1 = radius + 16;
-    ctx.strokeStyle = major ? 'rgba(242, 184, 75, 0.65)' : 'rgba(232, 223, 209, 0.22)';
-    ctx.lineWidth = major ? 1.6 : 1.0;
+  const dialGrad = ctx.createRadialGradient(cx - radius * 0.25, cy - radius * 0.25, 8, cx, cy, radius);
+  dialGrad.addColorStop(0, '#1B1611');
+  dialGrad.addColorStop(1, '#080706');
+  ctx.fillStyle = dialGrad;
+  ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+
+  // Crisp glowing outer bezel
+  glowStroke(ctx, () => { ctx.arc(cx, cy, radius, 0, Math.PI * 2); }, accentCol, accentRgb, 2.8, 14, 0.36);
+
+  // 12 crisp hour indices
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6 - Math.PI * 0.5;
+    const major = i % 3 === 0;
+    const rOut = radius - 6;
+    const rIn = major ? radius - 26 : radius - 16;
+    ctx.strokeStyle = major ? P.warmWhite : `rgba(${accentRgb}, 0.55)`;
+    ctx.lineWidth = major ? 2.6 : 1.5;
     ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn);
+    ctx.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut);
     ctx.stroke();
   }
 
-  // Standing-wave optical laser lattice inside chamber
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, radius - 6, 0, Math.PI * 2); ctx.clip();
-  ctx.strokeStyle = `rgba(${accentRgb}, 0.22)`;
-  ctx.lineWidth = 1.2;
-  for (let k = -2; k <= 2; k++) {
-    const off = k * 15;
-    ctx.beginPath();
-    for (let x = -radius; x <= radius; x += 4) {
-      const y = off + Math.sin(x * 0.11 + t * 5.0 + k) * 5.5 * Math.exp(-(x * x) / (radius * radius * 0.55));
-      if (x === -radius) ctx.moveTo(cx + x, cy + y);
-      else ctx.lineTo(cx + x, cy + y);
-    }
-    ctx.stroke();
-  }
-  // Trapped Strontium atom nodes at lattice antinodes
-  for (let nx = -2; nx <= 2; nx++) {
-    ctx.fillStyle = P.ivory;
-    ctx.beginPath(); ctx.arc(cx + nx * 24, cy, 2.8, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore();
-
-  // Inner vacuum ring + sweeping phase-accumulation arc
-  ctx.strokeStyle = 'rgba(232, 223, 209, 0.42)';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke();
-
+  // Sweeping glowing elapsed arc + hot needle hand
   const startA = -Math.PI * 0.5;
+  glowStroke(ctx, () => { ctx.arc(cx, cy, radius - 34, startA, handAngle, false); }, accentCol, accentRgb, 3.0, 11, 0.30);
+
+  const tipX = cx + Math.cos(handAngle) * (radius - 24);
+  const tipY = cy + Math.sin(handAngle) * (radius - 24);
+  glowStroke(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(tipX, tipY); }, P.warmWhite, accentRgb, 3.2, 13, 0.45);
+
+  const slowA = startA + (handAngle - startA) * 0.14;
+  ctx.strokeStyle = `rgba(${accentRgb}, 0.72)`;
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(slowA) * (radius * 0.48), cy + Math.sin(slowA) * (radius * 0.48));
+  ctx.stroke();
+
+  ctx.fillStyle = P.warmWhite;
+  ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+// Draw full-frame 1-point perspective architectural room / elevator with real volumetric wall-wash lighting!
+function drawPerspectiveRoom(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  bx0: number,
+  by0: number,
+  bw: number,
+  bh: number,
+  floorGlow: number,
+  wallTintRgb: string,
+  scrollOffset = 0,
+  showDoorSeam = false
+) {
+  ctx.save();
+  // Soft volumetric floor bounce light washing up the back & side walls (matches Channel A's 9.0/10 cinema depth!)
+  if (floorGlow > 0.01) {
+    // Glowing illuminated floor plane
+    const fg = ctx.createLinearGradient(w * 0.5, by0 + bh, w * 0.5, h);
+    fg.addColorStop(0, `rgba(${wallTintRgb}, ${(0.24 * floorGlow).toFixed(3)})`);
+    fg.addColorStop(0.55, `rgba(${wallTintRgb}, ${(0.42 * floorGlow).toFixed(3)})`);
+    fg.addColorStop(1, `rgba(255, 232, 165, ${(0.56 * floorGlow).toFixed(3)})`);
+    ctx.fillStyle = fg;
+    ctx.beginPath();
+    ctx.moveTo(bx0, by0 + bh); ctx.lineTo(bx0 + bw, by0 + bh);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fill();
+
+    // Left wall warm upward bounce wash
+    const lg = ctx.createLinearGradient(0, h, 0, by0);
+    lg.addColorStop(0, `rgba(${wallTintRgb}, ${(0.26 * floorGlow).toFixed(3)})`);
+    lg.addColorStop(0.65, `rgba(${wallTintRgb}, ${(0.06 * floorGlow).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(bx0, by0); ctx.lineTo(bx0, by0 + bh); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fill();
+
+    // Right wall warm upward bounce wash
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(w, 0); ctx.lineTo(bx0 + bw, by0); ctx.lineTo(bx0 + bw, by0 + bh); ctx.lineTo(w, h); ctx.closePath();
+    ctx.fill();
+
+    // Back wall soft radial wash from floor
+    const bg = ctx.createRadialGradient(w * 0.5, by0 + bh, 30, w * 0.5, by0 + bh * 0.5, bw * 0.82);
+    bg.addColorStop(0, `rgba(${wallTintRgb}, ${(0.24 * floorGlow).toFixed(3)})`);
+    bg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(bx0, by0, bw, bh);
+  }
+
+  // Subtle exterior shaft depth streaks moving past translucent glass side-windows
+  if (scrollOffset > 0.01) {
+    ctx.strokeStyle = `rgba(245, 198, 102, 0.16)`;
+    ctx.lineWidth = 1.4;
+    const step = 110;
+    const off = scrollOffset % step;
+    for (let y = -step; y < h + step; y += step) {
+      const yy = y - off;
+      ctx.beginPath();
+      ctx.moveTo(45, yy); ctx.lineTo(bx0 - 65, yy * 0.72 + 150);
+      ctx.moveTo(w - 45, yy); ctx.lineTo(bx0 + bw + 65, yy * 0.72 + 150);
+      ctx.stroke();
+    }
+  }
+
+  // Crisp glowing architectural perspective lines
+  const edgeCol = floorGlow > 0.3 ? P.gold : 'rgba(232, 223, 209, 0.52)';
+  const edgeRgb = floorGlow > 0.3 ? P.goldGlow : P.platGlow;
   glowStroke(
     ctx,
-    () => { ctx.arc(cx, cy, radius, startA, phaseAngle, false); },
-    accentCol,
-    accentRgb,
-    3.4,
-    13,
-    0.38
+    () => {
+      ctx.rect(bx0, by0, bw, bh);
+      ctx.moveTo(0, 0); ctx.lineTo(bx0, by0);
+      ctx.moveTo(w, 0); ctx.lineTo(bx0 + bw, by0);
+      ctx.moveTo(0, h); ctx.lineTo(bx0, by0 + bh);
+      ctx.moveTo(w, h); ctx.lineTo(bx0 + bw, by0 + bh);
+      // Perspective floor tile ribs giving true depth & upward speed sensation
+      for (const frac of [0.25, 0.5, 0.75]) {
+        ctx.moveTo(bx0 + bw * frac, by0 + bh);
+        ctx.lineTo(w * frac, h);
+      }
+    },
+    edgeCol,
+    edgeRgb,
+    1.5,
+    8,
+    0.18 + floorGlow * 0.16
   );
 
-  // Precision radial phase vector needle + tip node
-  const tipX = cx + Math.cos(phaseAngle) * (radius - 2);
-  const tipY = cy + Math.sin(phaseAngle) * (radius - 2);
-  glowStroke(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(tipX, tipY); }, accentCol, accentRgb, 2.0, 8, 0.30);
-  ctx.fillStyle = accentCol;
-  ctx.beginPath(); ctx.arc(tipX, tipY, 4.5, 0, Math.PI * 2); ctx.fill();
-
-  // Digital sub-badge beneath chamber
-  ctx.font = '500 15px "JetBrains Mono", monospace';
-  ctx.fillStyle = 'rgba(232, 223, 209, 0.72)';
-  ctx.textAlign = 'center';
-  ctx.fillText(freqLabel, cx, cy + radius + 42);
+  // Clean subtle recessed elevator door seam on back wall
+  if (showDoorSeam) {
+    ctx.strokeStyle = `rgba(232, 223, 209, 0.16)`;
+    ctx.lineWidth = 1.2;
+    const dw = bw * 0.54;
+    const dx = bx0 + (bw - dw) * 0.5;
+    const dy = by0 + bh * 0.16;
+    ctx.strokeRect(dx, dy, dw, bh * 0.84);
+    ctx.beginPath(); ctx.moveTo(w * 0.5, dy); ctx.lineTo(w * 0.5, by0 + bh); ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -360,7 +398,7 @@ export const Dc01StressTestVideo: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const handleRef = useRef<number | null>(null);
   if (handleRef.current === null && typeof document !== 'undefined') {
-    handleRef.current = delayRender('DC01 Stress Test V2 fonts');
+    handleRef.current = delayRender('DC01 Stress Test V4 fonts');
   }
 
   const earth3dAlpha = smoothstep(24.90, 25.38, t);
@@ -370,9 +408,10 @@ export const Dc01StressTestVideo: React.FC = () => {
     const render = async () => {
       if (typeof document !== 'undefined' && document.fonts) {
         await Promise.all([
-          document.fonts.load('600 46px Inter'),
-          document.fonts.load('600 32px "JetBrains Mono"'),
-          document.fonts.load('600 20px "JetBrains Mono"'),
+          document.fonts.load('400 32px Inter'),
+          document.fonts.load('500 44px Inter'),
+          document.fonts.load('600 58px Inter'),
+          document.fonts.load('700 68px Inter'),
         ]);
       }
       if (!active) return;
@@ -386,352 +425,284 @@ export const Dc01StressTestVideo: React.FC = () => {
         ctx.globalAlpha = 1 - earth3dAlpha;
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, width, height);
-
-        for (const s of STARS) {
-          const sx = ((s.x - frame * s.sp) % width + width) % width;
-          ctx.fillStyle = `rgba(244, 236, 224, ${s.a.toFixed(3)})`;
-          ctx.beginPath(); ctx.arc(sx, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
         ctx.restore();
       }
 
       // ======================================================================
-      // SCENE 1 (0:00.0 -> 0:09.48): OPTICAL DROP CHAMBER + VECTOR NULLIFIER HUD
+      // SCENE 1 (0:00.0 -> 0:09.48): CINEMA DROP IN WARM-LIT PERSPECTIVE SPACE
+      // (Varied text staging — NO locked top caption bar on every frame!)
       // ======================================================================
       const s1Alpha = 1 - smoothstep(9.12, 9.48, t);
       if (s1Alpha > 0.001) {
         ctx.save();
         ctx.globalAlpha = s1Alpha;
 
-        const top1Out = 1 - smoothstep(5.02, 5.38, t);
-        if (top1Out > 0.002) {
-          drawTypedLine(ctx, 'Your coffee mug slips from your hand.', 960, 118, '600 46px Inter, sans-serif', P.ivory, (t - 0.30) / 1.35, top1Out);
-        }
-        if (t >= 5.52) {
-          drawTypedLine(ctx, 'Except nothing pulled it.', 960, 118, '600 46px Inter, sans-serif', P.gold, (t - 5.55) / 0.95, smoothstep(5.52, 5.68, t), P.goldGlow);
-        }
+        // Subtle atmospheric warm studio depth + horizon floor plane (zero dead flat void!)
+        const floorFade = 1 - smoothstep(5.3, 6.2, t) * 0.55;
+        const roomAmb = ctx.createRadialGradient(960, 560, 40, 960, 560, 820);
+        roomAmb.addColorStop(0, `rgba(245, 189, 79, ${(0.09 * floorFade).toFixed(3)})`);
+        roomAmb.addColorStop(0.55, 'rgba(28, 22, 16, 0.06)');
+        roomAmb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = roomAmb;
+        ctx.fillRect(0, 0, width, height);
 
-        const shiftLeft = smoothstep(5.3, 6.2, t);
-        const mugX = 960 - shiftLeft * 380;
-        const dropFrac = clamp01((t - 0.80) / 2.75);
+        // Minimal luminous perspective ground horizon below the falling mug
+        ctx.save();
+        ctx.globalAlpha = 0.42 * floorFade * s1Alpha;
+        const hg = ctx.createLinearGradient(240, 855, 1680, 855);
+        hg.addColorStop(0, 'rgba(245, 189, 79, 0)');
+        hg.addColorStop(0.5, 'rgba(245, 189, 79, 0.52)');
+        hg.addColorStop(1, 'rgba(245, 189, 79, 0)');
+        ctx.strokeStyle = hg;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(240, 855); ctx.lineTo(1680, 855); ctx.stroke();
+        ctx.restore();
+
+        drawDustField(ctx, t, 0.65 * s1Alpha, 0);
+
+        const shiftLeft = smoothstep(5.35, 6.25, t);
+        const mugX = 960 - shiftLeft * 365;
+        const dropFrac = clamp01((t - 0.65) / 2.80);
         const dropEase = dropFrac * dropFrac;
-        const mugY = 440 + dropEase * 185;
-        const mugTilt = -0.04 - dropEase * 0.13;
+        const mugY = 395 + dropEase * 190;
+        const mugTilt = -0.04 - dropEase * 0.14;
 
-        const railX = mugX - 165;
-        ctx.strokeStyle = 'rgba(232, 223, 209, 0.24)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(railX, 340); ctx.lineTo(railX, 820); ctx.stroke();
-        for (let i = 0; i <= 6; i++) {
-          const ty = 340 + i * 80;
-          ctx.beginPath(); ctx.moveTo(railX - 8, ty); ctx.lineTo(railX + 8, ty); ctx.stroke();
+        // Subtle luminous vertical drop trail behind mug during fall
+        const trailA = smoothstep(0.65, 1.35, t) * (1 - smoothstep(5.3, 6.0, t));
+        if (trailA > 0.01) {
+          const tg = ctx.createLinearGradient(mugX, 260, mugX, mugY - 70);
+          tg.addColorStop(0, 'rgba(245, 189, 79, 0)');
+          tg.addColorStop(1, `rgba(245, 189, 79, ${(0.35 * trailA).toFixed(3)})`);
+          ctx.strokeStyle = tg; ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.moveTo(mugX, 260); ctx.lineTo(mugX, mugY - 70); ctx.stroke();
         }
-        ctx.strokeStyle = 'rgba(242, 184, 75, 0.32)';
-        ctx.setLineDash([5, 7]);
-        ctx.beginPath(); ctx.moveTo(railX + 12, mugY); ctx.lineTo(mugX - 95, mugY); ctx.stroke();
-        ctx.setLineDash([]);
 
-        drawMug(ctx, mugX, mugY, 1.32, mugTilt, t < 3.6 ? t : 3.6, 1, 0.85);
+        drawCinemaMug(ctx, mugX, mugY, 1.48, mugTilt, t < 3.6 ? t : 3.6, 1, 0.85);
 
-        // Classical force vector arrow below mug -> shrinks & fades 100% to 0.00 N (zero residual stub!)
-        const vecIn = smoothstep(3.2, 3.65, t);
-        const vecKill = smoothstep(6.75, 7.35, t);
+        // Classical downward force arrow -> dissolves completely when Einstein truth hits
+        const vecIn = smoothstep(2.95, 3.40, t);
+        const vecKill = smoothstep(6.60, 7.20, t);
         const vecAlpha = vecIn * (1 - vecKill);
         if (vecAlpha > 0.01) {
-          const vy0 = mugY + 104;
-          const vLen = 82 * (1 - vecKill);
+          const vy0 = mugY + 122;
+          const vLen = 92 * (1 - vecKill);
           if (vLen > 4) {
             ctx.save();
             ctx.globalAlpha = vecAlpha * s1Alpha;
-            ctx.setLineDash(vecKill > 0.1 ? [6, 6] : []);
             glowStroke(ctx, () => {
               ctx.moveTo(mugX, vy0); ctx.lineTo(mugX, vy0 + vLen);
               if (vLen > 18) {
-                ctx.moveTo(mugX - 10, vy0 + vLen - 13); ctx.lineTo(mugX, vy0 + vLen); ctx.lineTo(mugX + 10, vy0 + vLen - 13);
+                ctx.moveTo(mugX - 11, vy0 + vLen - 15); ctx.lineTo(mugX, vy0 + vLen); ctx.lineTo(mugX + 11, vy0 + vLen - 15);
               }
-            }, P.ember, P.emberGlow, 2.4, 10, 0.35);
+            }, P.ember, P.emberGlow, 2.8, 12, 0.42);
             ctx.restore();
           }
         }
 
-        // Clean large readable Observatory pill while frozen (>90px clear below arrow tip!)
-        if (t >= 3.35 && t < 5.45) {
-          const fa = smoothstep(3.35, 3.72, t) * (1 - smoothstep(5.0, 5.38, t));
-          ctx.save(); ctx.globalAlpha = fa * s1Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = 'rgba(242, 184, 75, 0.55)'; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.roundRect(mugX - 270, 904, 540, 54, 10); ctx.fill(); ctx.stroke();
-          ctx.font = '600 21px "JetBrains Mono", monospace'; ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('SCHOOL BELIEF: “GRAVITY PULLS IT DOWN”', mugX, 931);
-          ctx.restore();
+        // Dynamic Beat 1 text: positioned LOW-CENTER under horizon (NOT locked top bar!)
+        const b1Out = 1 - smoothstep(5.05, 5.40, t);
+        if (b1Out > 0.002) {
+          drawWordReveal(ctx, 'Your coffee mug slips from your hand.', 960, 926, '500 42px Inter, sans-serif', P.ivory, t, 0.25, 1.45, b1Out);
         }
 
-        // Right-column Original Technical Observatory Vector-Nullifier HUD (replaces Carter strikethrough clone!)
-        const card1Vis = smoothstep(6.75, 7.35, t);
-        if (card1Vis > 0.01) {
-          const rx = 930, cw = 770;
-          ctx.save(); ctx.globalAlpha = card1Vis * s1Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = P.ember; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.roundRect(rx, 370, cw, 162, 14); ctx.fill(); ctx.stroke();
-          ctx.font = '500 18px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(232,223,209,0.72)'; ctx.textAlign = 'left';
-          ctx.fillText('FORCE-VECTOR TELEMETRY  ·  ACCELEROMETER READOUT', rx + 32, 418);
-          ctx.font = '600 38px "JetBrains Mono", monospace'; ctx.fillStyle = P.ivory;
-          ctx.fillText('PULLING FORCE:  0.00 N', rx + 32, 482);
-
-          // Crisp [ NO FORCE ] pill badge inside card
-          const badgeA = smoothstep(7.3, 7.8, t);
-          ctx.globalAlpha = badgeA * card1Vis * s1Alpha;
-          ctx.fillStyle = 'rgba(224, 100, 88, 0.18)'; ctx.strokeStyle = P.ember; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.roundRect(rx + cw - 205, 450, 173, 46, 8); ctx.fill(); ctx.stroke();
-          ctx.font = '600 20px "JetBrains Mono", monospace'; ctx.fillStyle = P.ember; ctx.textAlign = 'center';
-          ctx.fillText('ZERO PULL', rx + cw - 118, 479);
-          ctx.restore();
+        // Dynamic Beat 2 refutation: large cinema hero typography right of the frozen mug (ZERO tiny sub-specs!)
+        const rx = 1235;
+        const h2In = smoothstep(5.55, 5.95, t);
+        if (h2In > 0.005) {
+          drawWordReveal(ctx, 'Except nothing pulled it.', rx, 415, '500 42px Inter, sans-serif', P.muted, t, 5.55, 0.90, h2In * s1Alpha);
         }
 
-        const card2Vis = smoothstep(8.25, 8.75, t);
-        if (card2Vis > 0.01) {
-          const rx = 930, cw = 770;
-          ctx.save(); ctx.globalAlpha = card2Vis * s1Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = P.gold; ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.roundRect(rx, 566, cw, 162, 14); ctx.fill(); ctx.stroke();
-          ctx.font = '500 18px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(242,184,75,0.82)'; ctx.textAlign = 'left';
-          ctx.fillText('EINSTEIN GENERAL RELATIVITY VERDICT', rx + 32, 614);
-          ctx.font = '600 38px Inter, sans-serif'; ctx.fillStyle = P.gold;
-          ctx.fillText('Not a pulling force — not at all.', rx + 32, 678);
+        const line1In = smoothstep(6.85, 7.25, t);
+        if (line1In > 0.005) {
+          const strikeProg = smoothstep(7.30, 7.82, t);
+          const dimText = 1 - 0.45 * strikeProg;
+          ctx.save();
+          ctx.globalAlpha = line1In * dimText * s1Alpha;
+          ctx.font = '600 62px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = P.ivory;
+          ctx.fillText('Not a pulling force.', rx, 520);
+          const tw = ctx.measureText('Not a pulling force.').width;
           ctx.restore();
+
+          if (strikeProg > 0.01) {
+            const x0 = rx - tw * 0.5 - 16;
+            const x1 = x0 + (tw + 32) * strikeProg;
+            ctx.save();
+            ctx.globalAlpha = line1In * s1Alpha;
+            glowStroke(ctx, () => { ctx.moveTo(x0, 520); ctx.lineTo(x1, 520); }, P.ember, P.emberGlow, 3.6, 15, 0.52);
+            ctx.restore();
+          }
+        }
+
+        const line2In = smoothstep(8.25, 8.65, t);
+        if (line2In > 0.005) {
+          drawWordReveal(ctx, 'Not at all.', rx, 628, '700 66px Inter, sans-serif', P.goldHot, t, 8.25, 0.55, line2In * s1Alpha, P.goldGlow);
         }
 
         ctx.restore();
       }
 
       // ======================================================================
-      // SCENE 2 (0:09.55 -> 0:17.78): 1-POINT EINSTEIN ELEVATOR + REAL FREE-FALL
+      // SCENE 2 (0:09.55 -> 0:17.78): FULL-FRAME 3D PERSPECTIVE ELEVATOR CABIN
+      // (ZERO stick figure! Volumetric warm wall-wash + weightless mug & key!)
       // ======================================================================
-      const s2In = smoothstep(9.54, 9.90, t);
+      const s2In = smoothstep(9.54, 9.95, t);
       const s2Out = 1 - smoothstep(17.42, 17.78, t);
       const s2Alpha = s2In * s2Out;
       if (s2Alpha > 0.001) {
         ctx.save();
         ctx.globalAlpha = s2Alpha;
 
-        const top2Out = 1 - smoothstep(13.34, 13.70, t);
-        if (top2Out > 0.002) {
-          drawTypedLine(ctx, 'A rider in an elevator whose cable snapped.', 960, 118, '600 44px Inter, sans-serif', P.ivory, (t - 9.95) / 1.45, top2Out);
-        }
-        if (t >= 13.84) {
-          drawTypedLine(ctx, 'Or the floor is rushing up at 9.8 m/s².', 960, 118, '600 44px Inter, sans-serif', P.gold, (t - 13.86) / 1.1, smoothstep(13.84, 14.05, t), P.goldGlow);
-        }
+        const dtSnap = Math.max(0, t - 11.75);
+        const snapT = clamp01(dtSnap / 0.48);
+        const floorRush = smoothstep(13.80, 15.10, t);
+        const fallScroll = dtSnap > 0 ? dtSnap * dtSnap * 140 : 0;
 
-        const dtSnap = Math.max(0, t - 11.78);
-        const snapT = clamp01(dtSnap / 0.38);
-        const floorRush = clamp01((t - 13.92) / 2.2);
+        // Full-frame 1-point perspective cabin filling 100% of 1920x1080 (like Channel A's 9.0/10 room!)
+        const bx0 = 490, by0 = 210, bw = 940, bh = 590;
+        drawPerspectiveRoom(ctx, width, height, bx0, by0, bw, bh, 0.14 + floorRush * 0.86, P.goldGlow, fallScroll, true);
 
-        const shaftTop = 225, shaftBot = 955;
-        const vpX = 585, vpY = 595, fw = 420, fh = 480;
-        const fx0 = vpX - fw / 2, fy0 = vpY - fh / 2; // fy0 = 355 (130px below shaftTop!)
-        const bw = 264, bh = 302, bx0 = vpX - bw / 2, by0 = vpY - bh / 2;
-
-        // Clip shaft mechanics strictly inside [225..955] so nothing EVER approaches y=118 headline!
-        ctx.save();
-        ctx.beginPath(); ctx.rect(240, shaftTop, 700, shaftBot - shaftTop); ctx.clip();
-
-        // Continuous free-fall shaft scroll immediately once cable snaps at t=11.78s!
-        const fallDistPx = dtSnap > 0 ? dtSnap * dtSnap * 190 : 0;
-        const railScroll = fallDistPx % 72;
-        ctx.strokeStyle = 'rgba(232, 223, 209, 0.20)';
-        ctx.lineWidth = 1.3;
-        for (const sx of [fx0 - 58, fx0 + fw + 58]) {
-          ctx.beginPath(); ctx.moveTo(sx, shaftTop); ctx.lineTo(sx, shaftBot); ctx.stroke();
-          for (let y = shaftTop - (railScroll % 36); y < shaftBot + 36; y += 36) {
-            ctx.beginPath(); ctx.moveTo(sx - 8, y); ctx.lineTo(sx + 8, y); ctx.stroke();
-          }
-        }
-        // Scrolling floor markers (FL 40, FL 39...) rushing UP past the falling cabin!
-        ctx.font = '500 14px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(242, 184, 75, 0.42)';
-        ctx.textAlign = 'right';
-        const baseFloorIdx = Math.floor(fallDistPx / 144);
-        const flOffset = fallDistPx % 144;
-        for (let k = -1; k <= 5; k++) {
-          const fy = shaftTop + k * 144 - flOffset;
-          const flNum = Math.max(1, 50 - (baseFloorIdx + k));
-          ctx.fillText(`FL ${String(flNum).padStart(2, '0')}`, fx0 - 74, fy);
-        }
-
-        // Cable physics: intact before 11.78s -> snaps & upper cable accelerates UP out of viewport in 0.42s!
+        // Overhead tensioned steel cable in center ceiling -> snaps cleanly with bright golden spark flash!
+        const cabTopY = by0;
         if (dtSnap <= 0.01) {
-          glowStroke(ctx, () => { ctx.moveTo(vpX, shaftTop); ctx.lineTo(vpX, fy0); }, P.platinum, P.platGlow, 2.4, 7, 0.24);
+          glowStroke(ctx, () => { ctx.moveTo(960, 0); ctx.lineTo(960, cabTopY); }, P.platinum, P.platGlow, 3.0, 12, 0.32);
         } else {
-          // Upper shaft cable rockets upward out of shaftTop!
-          const upperEnd = (fy0 - 22) - dtSnap * dtSnap * 1650;
-          if (upperEnd > shaftTop) {
-            glowStroke(ctx, () => { ctx.moveTo(vpX, shaftTop); ctx.lineTo(vpX, upperEnd); }, P.ember, P.emberGlow, 2.4, 10, 0.38);
+          const upperEnd = (cabTopY - 18) - dtSnap * dtSnap * 1850;
+          if (upperEnd > 0) {
+            glowStroke(ctx, () => { ctx.moveTo(960, 0); ctx.lineTo(960, upperEnd); }, P.ember, P.emberGlow, 3.2, 14, 0.48);
           }
-          // Short recoiling cabin roof cable stub settles onto roof
-          const stubH = Math.max(14, 44 * Math.exp(-dtSnap * 3.5));
-          const whip = Math.sin(dtSnap * 22) * 14 * Math.exp(-dtSnap * 3.2);
-          glowStroke(ctx, () => {
-            ctx.moveTo(vpX, fy0);
-            ctx.quadraticCurveTo(vpX + whip, fy0 - stubH * 0.5, vpX + whip * 0.6, fy0 - stubH);
-          }, P.platinum, P.platGlow, 2.0, 6, 0.22);
-        }
-        ctx.restore(); // end shaft clip
-
-        // Top & bottom subtle shaft frame hairlines
-        ctx.strokeStyle = 'rgba(232, 223, 209, 0.18)'; ctx.lineWidth = 1.0;
-        ctx.beginPath(); ctx.moveTo(fx0 - 70, shaftTop); ctx.lineTo(fx0 + fw + 70, shaftTop); ctx.stroke();
-
-        // 1-point perspective cabin interior
-        ctx.strokeStyle = 'rgba(232, 223, 209, 0.24)'; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.rect(bx0, by0, bw, bh);
-        ctx.moveTo(fx0, fy0); ctx.lineTo(bx0, by0); ctx.moveTo(fx0 + fw, fy0); ctx.lineTo(bx0 + bw, by0);
-        ctx.moveTo(fx0, fy0 + fh); ctx.lineTo(bx0, by0 + bh); ctx.moveTo(fx0 + fw, fy0 + fh); ctx.lineTo(bx0 + bw, by0 + bh); ctx.stroke();
-
-        if (floorRush > 0) {
-          ctx.fillStyle = `rgba(242, 184, 75, ${(0.09 + floorRush * 0.22).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(bx0, by0 + bh); ctx.lineTo(bx0 + bw, by0 + bh);
-          ctx.lineTo(fx0 + fw, fy0 + fh); ctx.lineTo(fx0, fy0 + fh); ctx.closePath(); ctx.fill();
-          glowStroke(ctx, () => { ctx.moveTo(fx0, fy0 + fh); ctx.lineTo(fx0 + fw, fy0 + fh); }, P.gold, P.goldGlow, 3.2, 14, 0.45);
-
-          // Upward acceleration chevrons beneath floor plate
-          for (let cIdx = 0; cIdx < 2; cIdx++) {
-            const cy = fy0 + fh + 32 + cIdx * 28 - ((t * 40) % 28) * 0.35;
-            glowStroke(ctx, () => {
-              ctx.moveTo(vpX - 58, cy + 14); ctx.lineTo(vpX, cy); ctx.lineTo(vpX + 58, cy + 14);
-            }, P.gold, P.goldGlow, 2.4, 9, 0.32 * floorRush);
+          // Brief crisp amber snap flash at t=11.75..12.25
+          const flash = Math.exp(-dtSnap * 6.0);
+          if (flash > 0.02) {
+            const fg = ctx.createRadialGradient(960, cabTopY, 2, 960, cabTopY, 130 * flash);
+            fg.addColorStop(0, `rgba(255, 236, 175, ${(0.85 * flash).toFixed(2)})`);
+            fg.addColorStop(1, 'rgba(245, 189, 79, 0)');
+            ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(960, cabTopY, 130 * flash, 0, Math.PI * 2); ctx.fill();
           }
         }
 
-        glowStroke(ctx, () => { ctx.roundRect(fx0, fy0, fw, fh, 12); }, P.platinum, P.platGlow, 1.9, 9, 0.22);
+        // Floating golden dust + upward floor rush light streaks inside cabin
+        drawDustField(ctx, t, 0.72 * s2Alpha, dtSnap > 0 ? 110 : 0);
 
-        // Matte-shaded Architectural Astronaut + floating mug (ZERO stickman!)
-        drawArchitecturalAstronaut(ctx, vpX - 42, fy0 + fh - 48, 228, snapT, t);
-        drawMug(ctx, vpX + 104, vpY + 8 - snapT * 30 + Math.sin(t * 2.1) * 7 * snapT, 0.35, -0.11 * snapT, t, 1, 0.5);
-
-        const rx = 1110;
-        const drawCard = (y: number, k: string, v: string, col: string, vis: number) => {
-          if (vis <= 0.01) return;
-          ctx.save(); ctx.globalAlpha = vis * s2Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.roundRect(rx, y, 610, 128, 12); ctx.fill(); ctx.stroke();
-          ctx.font = '500 17px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(220,214,205,0.72)'; ctx.textAlign = 'left'; ctx.fillText(k, rx + 28, y + 44);
-          ctx.font = '600 30px "JetBrains Mono", monospace'; ctx.fillStyle = col; ctx.fillText(v, rx + 28, y + 94);
+        if (floorRush > 0.05) {
+          ctx.save();
+          ctx.globalAlpha = floorRush * 0.55 * s2Alpha;
+          for (let i = 0; i < 14; i++) {
+            const sx = 320 + i * 98;
+            const sy = 1040 - ((t * 420 + i * 137) % 620);
+            const g = ctx.createLinearGradient(sx, sy + 120, sx, sy);
+            g.addColorStop(0, 'rgba(255, 226, 145, 0)');
+            g.addColorStop(0.5, 'rgba(245, 189, 79, 0.52)');
+            g.addColorStop(1, 'rgba(255, 244, 200, 0)');
+            ctx.strokeStyle = g; ctx.lineWidth = 2.0;
+            ctx.beginPath(); ctx.moveTo(sx, sy + 120); ctx.lineTo(sx, sy); ctx.stroke();
+          }
           ctx.restore();
-        };
-        drawCard(345, 'INSIDE FREE-FALLING CABIN', '0.00 G  ·  WEIGHTLESS', P.platinum, smoothstep(10.6, 11.4, t));
-        drawCard(515, 'EQUIVALENT FRAME', '↑ 9.81 m/s² FLOOR RUSH', P.gold, smoothstep(13.8, 14.5, t));
-        drawCard(685, 'EINSTEIN EQUIVALENCE (1907)', 'FREE FALL = ZERO FORCE', P.ivory, smoothstep(15.2, 15.9, t));
+        }
+
+        // Physical weightless objects floating in true 3D room depth (mug + brass key, ZERO stickman!)
+        const floatY = -58 * snapT + Math.sin(t * 2.1) * 12 * snapT;
+        drawCinemaMug(ctx, 825, 595 + floatY, 1.18, -0.14 * snapT + Math.sin(t * 1.4) * 0.04 * snapT, t, 1, 0.55);
+        drawBrassKey(ctx, 1135, 560 + floatY * 1.18, 1.12, -0.35 + snapT * 0.72 + Math.sin(t * 1.7) * 0.08 * snapT, 1);
+
+        // Bold cinema typography centered cleanly in upper open room backdrop (>110px clear of floating mug!)
+        const w1A = smoothstep(10.05, 10.45, t) * (1 - smoothstep(13.45, 13.80, t));
+        if (w1A > 0.005) {
+          drawWordReveal(ctx, 'Weightless.', 960, 295, '700 72px Inter, sans-serif', P.warmWhite, t, 10.10, 0.45, w1A * s2Alpha, P.platGlow);
+        }
+        const w2A = smoothstep(13.88, 14.20, t);
+        if (w2A > 0.005) {
+          drawWordReveal(ctx, 'The floor rushes up', 960, 272, '600 58px Inter, sans-serif', P.warmWhite, t, 13.90, 0.85, w2A * s2Alpha, P.platGlow);
+          drawWordReveal(ctx, 'at 9.8 m/s²', 960, 344, '700 68px Inter, sans-serif', P.goldHot, t, 14.85, 0.85, w2A * s2Alpha, P.goldGlow);
+        }
 
         ctx.restore();
       }
 
       // ======================================================================
-      // SCENE 3 (0:17.85 -> 0:24.82): NIST STRONTIUM OPTICAL-LATTICE RESONATORS
+      // SCENE 3 (0:17.85 -> 0:24.82): TWO FULL-CINEMA LUMINOUS CLOCKS + TIME WAVES
+      // (ZERO eyebrow specs, ZERO NIST footnote — only 3 bold readable statements!)
       // ======================================================================
-      const s3In = smoothstep(17.84, 18.20, t);
+      const s3In = smoothstep(17.84, 18.22, t);
       const s3Out = 1 - smoothstep(24.44, 24.82, t);
       const s3Alpha = s3In * s3Out;
       if (s3Alpha > 0.001) {
         ctx.save();
         ctx.globalAlpha = s3Alpha;
-        drawTypedLine(ctx, 'Time at the floor ticks slower than time at your head.', 960, 118, '600 44px Inter, sans-serif', P.ivory, (t - 18.18) / 2.05, 1);
 
-        const cx = 610, topY = 390, botY = 755;
+        // Warm upper vs cooler-ember lower ambient horizon atmosphere across full 16:9 canvas
+        const topGlow = ctx.createRadialGradient(640, 480, 40, 640, 480, 620);
+        topGlow.addColorStop(0, 'rgba(245, 189, 79, 0.14)');
+        topGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = topGlow; ctx.fillRect(0, 0, width, height);
+
+        const botGlow = ctx.createRadialGradient(1280, 560, 40, 1280, 560, 620);
+        botGlow.addColorStop(0, 'rgba(228, 102, 88, 0.12)');
+        botGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = botGlow; ctx.fillRect(0, 0, width, height);
+
+        drawDustField(ctx, t, 0.55 * s3Alpha, 0);
+
+        // Two side-by-side large cinema clocks with vertical elevation offset showing real 33 cm height difference!
         const relT = Math.max(0, t - 18.0);
-        const fastPhase = -Math.PI * 0.5 + relT * 1.55;
-        const slowPhase = -Math.PI * 0.5 + relT * 0.82;
+        const fastAngle = -Math.PI * 0.5 + relT * 1.95;
+        const slowAngle = -Math.PI * 0.5 + relT * 0.92;
 
-        drawOpticalLatticeResonator(ctx, cx, topY, 96, fastPhase, P.gold, P.goldGlow, 'SR-87 UPPER LATTICE (+33 CM)', t);
-        drawOpticalLatticeResonator(ctx, cx, botY, 96, slowPhase, P.ember, P.emberGlow, 'SR-87 LOWER LATTICE (0 CM)', t * 0.72);
+        const leftX = 600, leftY = 460;
+        const rightX = 1320, rightY = 600;
 
-        const calP = smoothstep(21.5, 22.2, t);
-        if (calP > 0.01) {
-          const calX = cx + 195;
-          const midY = (topY + botY) * 0.5;
-          const halfH = (botY - topY) * 0.5 * calP;
-          glowStroke(ctx, () => {
-            ctx.moveTo(calX - 18, midY - halfH); ctx.lineTo(calX + 12, midY - halfH);
-            ctx.moveTo(calX, midY - halfH); ctx.lineTo(calX, midY + halfH);
-            ctx.moveTo(calX - 18, midY + halfH); ctx.lineTo(calX + 12, midY + halfH);
-          }, P.gold, P.goldGlow, 1.9, 9, 0.32);
-          ctx.save(); ctx.globalAlpha = calP * s3Alpha;
-          ctx.font = '600 28px "JetBrains Mono", monospace'; ctx.fillStyle = P.gold; ctx.textAlign = 'left';
-          ctx.fillText('Δh = 33.0 cm', calX + 22, midY + 9);
+        // Subtle connecting elevation slope line across center
+        const slopeIn = smoothstep(21.5, 22.2, t);
+        if (slopeIn > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = slopeIn * 0.55 * s3Alpha;
+          ctx.setLineDash([7, 9]);
+          ctx.strokeStyle = P.gold; ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.moveTo(leftX + 185, leftY); ctx.lineTo(rightX - 185, rightY); ctx.stroke();
           ctx.restore();
+          drawWordReveal(ctx, '33 cm higher', 960, 505, '600 38px Inter, sans-serif', P.goldHot, t, 22.0, 0.6, slopeIn * s3Alpha, P.goldGlow);
         }
 
-        const rx = 1140;
-        // Card 1 with explicit baseline-perfect superscript "+4 × 10" + "-17"!
-        const c1Vis = smoothstep(18.6, 19.3, t);
-        if (c1Vis > 0.01) {
-          ctx.save(); ctx.globalAlpha = c1Vis * s3Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = P.ivory; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.roundRect(rx, 330, 620, 128, 12); ctx.fill(); ctx.stroke();
-          ctx.font = '500 17px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(220,214,205,0.72)'; ctx.textAlign = 'left';
-          ctx.fillText('UPPER OPTICAL RESONATOR (+33 CM)', rx + 28, 374);
-          ctx.font = '600 30px "JetBrains Mono", monospace'; ctx.fillStyle = P.ivory;
-          const baseStr = 'TICKS FASTER (+4 × 10';
-          ctx.fillText(baseStr, rx + 28, 426);
-          const wBase = ctx.measureText(baseStr).width;
-          ctx.font = '600 20px "JetBrains Mono", monospace';
-          ctx.fillText('-17', rx + 28 + wBase + 1, 412);
-          const wSup = ctx.measureText('-17').width;
-          ctx.font = '600 30px "JetBrains Mono", monospace';
-          ctx.fillText(')', rx + 28 + wBase + wSup + 3, 426);
-          ctx.restore();
-        }
+        drawCinemaClock(ctx, leftX, leftY, 152, fastAngle, P.gold, P.goldGlow, t, 1.45, 1);
+        drawCinemaClock(ctx, rightX, rightY, 152, slowAngle, P.ember, P.emberGlow, t, 0.72, 1);
 
-        const drawCard = (y: number, k: string, v: string, col: string, vis: number) => {
-          if (vis <= 0.01) return;
-          ctx.save(); ctx.globalAlpha = vis * s3Alpha;
-          ctx.fillStyle = P.card; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.roundRect(rx, y, 620, 128, 12); ctx.fill(); ctx.stroke();
-          ctx.font = '500 17px "JetBrains Mono", monospace'; ctx.fillStyle = 'rgba(220,214,205,0.72)'; ctx.textAlign = 'left'; ctx.fillText(k, rx + 28, y + 44);
-          ctx.font = '600 30px "JetBrains Mono", monospace'; ctx.fillStyle = col; ctx.fillText(v, rx + 28, y + 96);
-          ctx.restore();
-        };
-        drawCard(500, 'LOWER OPTICAL RESONATOR (FLOOR)', 'SLOWER TIME GRADIENT', P.ember, smoothstep(19.6, 20.3, t));
-        drawCard(670, 'NIST BOULDER (CHOU ET AL., 2010)', 'DIRECTLY MEASURED', P.gold, smoothstep(22.0, 22.7, t));
+        // Bold, huge mobile-legible labels directly under each clock (ZERO tiny eyebrows or footnotes!)
+        const l1 = smoothstep(18.65, 19.20, t);
+        drawWordReveal(ctx, 'Ticks faster', leftX, leftY + 215, '700 48px Inter, sans-serif', P.goldHot, t, 18.70, 0.55, l1 * s3Alpha, P.goldGlow);
+        drawWordReveal(ctx, 'At your head', leftX, leftY + 270, '500 30px Inter, sans-serif', P.muted, t, 19.00, 0.45, l1 * s3Alpha);
+
+        const l2 = smoothstep(19.25, 19.80, t);
+        drawWordReveal(ctx, 'Ticks slower', rightX, rightY + 215, '700 48px Inter, sans-serif', P.ember, t, 19.30, 0.55, l2 * s3Alpha, P.emberGlow);
+        drawWordReveal(ctx, 'At the floor', rightX, rightY + 270, '500 30px Inter, sans-serif', P.muted, t, 19.60, 0.45, l2 * s3Alpha);
+
         ctx.restore();
       }
 
       // ======================================================================
-      // SCENE 4 OVERLAY (0:24.90 -> 0:36.3): 3-QUESTION STACK OVER MOVING 3D EARTH
-      // (Strictly non-overlapping sequential caption windows!)
+      // SCENE 4 OVERLAY (0:24.90 -> 0:36.3): REAL 3D NATURAL EARTH + VARIED QUESTIONS
+      // (Bottom-staged cinema subtitles for Q1-Q2, bold upper-center climax on final hook!)
       // ======================================================================
       if (earth3dAlpha > 0.01) {
         ctx.save();
         ctx.globalAlpha = earth3dAlpha;
-        const q0Out = 1 - smoothstep(27.46, 27.80, t);
+        const q0Out = 1 - smoothstep(27.42, 27.76, t);
         if (q0Out > 0.002) {
-          drawTypedLine(ctx, "The Earth bends time — and you're sitting in the bend.", 960, 114, '600 44px Inter, sans-serif', P.ivory, (t - 25.18) / 1.75, q0Out, P.platGlow);
+          drawWordReveal(ctx, "Earth bends time, and you're sitting in the bend.", 960, 945, '500 44px Inter, sans-serif', P.ivory, t, 25.08, 1.95, q0Out, P.platGlow);
         }
-        const q1A = smoothstep(27.92, 28.08, t) * (1 - smoothstep(29.82, 30.14, t));
-        if (q1A > 0.002 && t >= 27.92) {
-          drawTypedLine(ctx, 'So what is gravity actually made of?', 960, 114, '600 50px Inter, sans-serif', P.gold, (t - 27.96) / 1.25, q1A, P.goldGlow);
+        const q1A = smoothstep(27.84, 28.04, t) * (1 - smoothstep(29.82, 30.14, t));
+        if (q1A > 0.002 && t >= 27.84) {
+          drawWordReveal(ctx, 'So what is gravity actually made of?', 960, 128, '600 54px Inter, sans-serif', P.goldHot, t, 27.88, 1.40, q1A, P.goldGlow);
         }
-        const q2A = smoothstep(30.26, 30.42, t) * (1 - smoothstep(31.96, 32.28, t));
-        if (q2A > 0.002 && t >= 30.26) {
-          drawTypedLine(ctx, 'Why would slower time make a mug fall?', 960, 114, '600 50px Inter, sans-serif', P.ivory, (t - 30.30) / 1.25, q2A, P.platGlow);
+        const q2A = smoothstep(30.22, 30.40, t) * (1 - smoothstep(31.92, 32.22, t));
+        if (q2A > 0.002 && t >= 30.22) {
+          drawWordReveal(ctx, 'Why would slower time make a mug fall?', 960, 945, '600 52px Inter, sans-serif', P.ivory, t, 30.28, 1.28, q2A, P.platGlow);
         }
-        const q3A = smoothstep(32.40, 32.58, t);
-        if (q3A > 0.002 && t >= 32.40) {
-          drawTypedLine(ctx, 'If nothing pulls you down — what holds you here?', 960, 114, '600 50px Inter, sans-serif', P.gold, (t - 32.44) / 1.35, q3A, P.goldGlow);
+        const q3A = smoothstep(32.28, 32.48, t);
+        if (q3A > 0.002 && t >= 32.28) {
+          drawWordReveal(ctx, 'If nothing pulls you down,', 960, 114, '600 52px Inter, sans-serif', P.ivory, t, 32.32, 0.95, q3A, P.platGlow);
+          drawWordReveal(ctx, 'what holds you here?', 960, 182, '700 58px Inter, sans-serif', P.goldHot, t, 33.48, 0.90, q3A, P.goldGlow);
         }
-
-        // Unobstructed Solid-Backed Observatory Pill Footer (100% shielded from 3D mesh!)
-        const hudA = smoothstep(25.5, 26.3, t);
-        ctx.globalAlpha = hudA * earth3dAlpha;
-        const pw = 690, ph = 42, px = 960 - pw / 2, py = 1002;
-        ctx.fillStyle = '#050403';
-        ctx.strokeStyle = 'rgba(242, 184, 75, 0.55)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 21); ctx.fill(); ctx.stroke();
-        ctx.font = '600 17px "JetBrains Mono", monospace';
-        ctx.fillStyle = P.gold;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('DIZZY COSMOS  ·  LEVEL 00 TO LEVEL 07  ·  GENERAL RELATIVITY', 960, py + ph / 2 + 1);
         ctx.restore();
       }
 

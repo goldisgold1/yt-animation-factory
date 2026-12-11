@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
+import { EARTH_LAND_RINGS } from './earthLandCoords';
 
 export type CinemaTheme = 'gold' | 'editorial' | 'violet';
 
@@ -19,23 +20,21 @@ interface ThreeThemeCfg {
 }
 
 const THREE_THEMES: Record<CinemaTheme, ThreeThemeCfg> = {
-  // 1. INTERSTELLAR OBSIDIAN & SOLAR GOLD (Pure #000000 + Platinum Silver + Molten Gold)
   gold: {
-    bgCss: 'radial-gradient(ellipse at 50% 44%, #090705 0%, #020202 62%, #000000 100%)',
-    gridFlat: [0.36, 0.34, 0.32],
+    bgCss: '#000000',
+    gridFlat: [0.34, 0.32, 0.30],
     gridWell: [0.96, 0.72, 0.30],
     ringColor: '#F2B84B',
     orbitColor: '#E8DFD1',
-    atmoRgb: [0.95, 0.80, 0.52],
+    atmoRgb: [0.95, 0.78, 0.46],
     satAccent: '#F2B84B',
     satPanelGrid: '#E2D8C8',
     satPanelBg: '#121110',
     satPanelEmissive: '#3D2B12',
   },
-  // 2. EDITORIAL CHARCOAL, WARM IVORY & EMBER (Veritasium / A24 Documentary)
   editorial: {
-    bgCss: 'radial-gradient(ellipse at 50% 44%, #100E0C 0%, #070606 64%, #030303 100%)',
-    gridFlat: [0.40, 0.38, 0.34],
+    bgCss: '#030303',
+    gridFlat: [0.38, 0.36, 0.32],
     gridWell: [0.90, 0.45, 0.32],
     ringColor: '#E59A3C',
     orbitColor: '#5EC2A6',
@@ -45,10 +44,9 @@ const THREE_THEMES: Record<CinemaTheme, ThreeThemeCfg> = {
     satPanelBg: '#111412',
     satPanelEmissive: '#143028',
   },
-  // 3. OBSIDIAN SILVER, CHAMPAGNE & AMETHYST (JWST Luxury Dark Mode)
   violet: {
-    bgCss: 'radial-gradient(ellipse at 50% 44%, #0B0814 0%, #030206 64%, #000000 100%)',
-    gridFlat: [0.38, 0.36, 0.44],
+    bgCss: '#000000',
+    gridFlat: [0.36, 0.34, 0.42],
     gridWell: [0.76, 0.56, 0.98],
     ringColor: '#F0CE7E',
     orbitColor: '#C4B5FD',
@@ -60,7 +58,98 @@ const THREE_THEMES: Record<CinemaTheme, ThreeThemeCfg> = {
   },
 };
 
-const SpaceStars3D: React.FC<{ count?: number; seed?: number }> = ({ count = 850, seed = 1337 }) => {
+// Real major metropolitan coordinates [lon, lat, weight] for subtle warm night-side lights
+const REAL_CITY_HUBS: Array<[number, number, number]> = [
+  [-74.0, 40.7, 1.0], [-87.6, 41.8, 0.85], [-118.2, 34.0, 0.95], [-122.4, 37.8, 0.8],
+  [-95.4, 29.8, 0.75], [-80.2, 25.8, 0.7], [-99.1, 19.4, 0.85], [-46.6, -23.5, 0.9],
+  [-58.4, -34.6, 0.75], [-0.1, 51.5, 1.0], [2.3, 48.9, 0.95], [13.4, 52.5, 0.85],
+  [9.2, 45.5, 0.85], [-3.7, 40.4, 0.8], [37.6, 55.8, 0.85], [29.0, 41.0, 0.8],
+  [31.2, 30.0, 0.95], [3.4, 6.5, 0.7], [28.0, -26.2, 0.7], [55.3, 25.2, 0.85],
+  [72.9, 19.1, 0.95], [77.2, 28.6, 1.0], [103.8, 1.3, 0.8], [106.7, 10.8, 0.75],
+  [114.2, 22.3, 0.95], [121.5, 31.2, 1.0], [116.4, 39.9, 0.95], [127.0, 37.6, 0.95],
+  [139.7, 35.7, 1.0], [135.5, 34.7, 0.85], [151.2, -33.9, 0.75], [144.9, -37.8, 0.7],
+];
+
+function buildRealEarthTextures(): { dayMap: THREE.CanvasTexture; nightMap: THREE.CanvasTexture } {
+  const w = 2048;
+  const h = 1024;
+  const lonToX = (lon: number) => ((lon + 180) / 360) * w;
+  const latToY = (lat: number) => ((90 - lat) / 180) * h;
+
+  const dayCanvas = document.createElement('canvas');
+  dayCanvas.width = w;
+  dayCanvas.height = h;
+  const dctx = dayCanvas.getContext('2d')!;
+
+  // Deep obsidian ocean
+  dctx.fillStyle = '#07080A';
+  dctx.fillRect(0, 0, w, h);
+
+  // Subtle 15-degree latitude/longitude meridian hairlines
+  dctx.strokeStyle = 'rgba(232, 223, 209, 0.08)';
+  dctx.lineWidth = 1.2;
+  for (let lon = -165; lon <= 180; lon += 15) {
+    const x = lonToX(lon);
+    dctx.beginPath(); dctx.moveTo(x, 0); dctx.lineTo(x, h); dctx.stroke();
+  }
+  for (let lat = -75; lat <= 75; lat += 15) {
+    const y = latToY(lat);
+    dctx.beginPath(); dctx.moveTo(0, y); dctx.lineTo(w, y); dctx.stroke();
+  }
+
+  // Real Natural Earth 110m continents: muted warm charcoal-basalt fill + razor-crisp hairline solar-gold coast
+  dctx.fillStyle = '#1D1915';
+  dctx.strokeStyle = 'rgba(242, 184, 75, 0.62)';
+  dctx.lineWidth = 2.0;
+  dctx.lineJoin = 'round';
+  for (const ring of EARTH_LAND_RINGS) {
+    if (ring.length < 3) continue;
+    dctx.beginPath();
+    for (let i = 0; i < ring.length; i++) {
+      const x = lonToX(ring[i][0]);
+      const y = latToY(ring[i][1]);
+      if (i === 0) dctx.moveTo(x, y);
+      else dctx.lineTo(x, y);
+    }
+    dctx.closePath();
+    dctx.fill();
+    dctx.stroke();
+  }
+
+  // Night city lights map anchored on real metropolitan coordinates
+  const nightCanvas = document.createElement('canvas');
+  nightCanvas.width = w;
+  nightCanvas.height = h;
+  const nctx = nightCanvas.getContext('2d')!;
+  nctx.fillStyle = '#000000';
+  nctx.fillRect(0, 0, w, h);
+
+  for (const [lon, lat, wt] of REAL_CITY_HUBS) {
+    const cx = lonToX(lon);
+    const cy = latToY(lat);
+    const r = 14 + wt * 14;
+    const g = nctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, `rgba(255, 226, 150, ${(0.85 * wt).toFixed(2)})`);
+    g.addColorStop(0.35, `rgba(242, 184, 75, ${(0.42 * wt).toFixed(2)})`);
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    nctx.fillStyle = g;
+    nctx.beginPath(); nctx.arc(cx, cy, r, 0, Math.PI * 2); nctx.fill();
+  }
+
+  const dayMap = new THREE.CanvasTexture(dayCanvas);
+  dayMap.colorSpace = THREE.SRGBColorSpace;
+  dayMap.anisotropy = 8;
+  dayMap.needsUpdate = true;
+
+  const nightMap = new THREE.CanvasTexture(nightCanvas);
+  nightMap.colorSpace = THREE.SRGBColorSpace;
+  nightMap.anisotropy = 8;
+  nightMap.needsUpdate = true;
+
+  return { dayMap, nightMap };
+}
+
+const SpaceStars3D: React.FC<{ count?: number; seed?: number }> = ({ count = 420, seed = 1337 }) => {
   const { positions, colors } = useMemo(() => {
     let a = seed >>> 0;
     const rng = () => {
@@ -73,17 +162,16 @@ const SpaceStars3D: React.FC<{ count?: number; seed?: number }> = ({ count = 850
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const r = 18 + rng() * 32;
+      const r = 20 + rng() * 32;
       const theta = rng() * Math.PI * 2;
       const phi = Math.acos(2 * rng() - 1);
       pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       pos[i * 3 + 2] = r * Math.cos(phi) - 6;
-      const warm = rng();
-      const b = 0.25 + rng() * 0.72;
-      col[i * 3] = b * (warm > 0.4 ? 1.0 : 0.88);
-      col[i * 3 + 1] = b * (warm > 0.4 ? 0.94 : 0.88);
-      col[i * 3 + 2] = b * (warm > 0.4 ? 0.84 : 0.92);
+      const b = 0.16 + rng() * 0.45;
+      col[i * 3] = b;
+      col[i * 3 + 1] = b * 0.96;
+      col[i * 3 + 2] = b * 0.90;
     }
     return { positions: pos, colors: col };
   }, [count, seed]);
@@ -94,35 +182,35 @@ const SpaceStars3D: React.FC<{ count?: number; seed?: number }> = ({ count = 850
         <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
         <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.072} vertexColors transparent opacity={0.85} sizeAttenuation depthWrite={false} />
+      <pointsMaterial size={0.055} vertexColors transparent opacity={0.68} sizeAttenuation depthWrite={false} />
     </points>
   );
 };
 
 // ----------------------------------------------------------------------------
-// ASSET 1: TRUE 3D SPACETIME GRAVITY WELL + NATURAL PHOTO-STYLE EARTH & MOON
+// ASSET 1: TRUE 3D SPACETIME GRAVITY WELL + REAL NATURAL-EARTH GLOBE & MOON
 // ----------------------------------------------------------------------------
 const SpacetimeMetricWell: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({ rotY, theme }) => {
   const { majorGeo, minorGeo } = useMemo(() => {
     const buildGrid = (step: number, majorOnly: boolean) => {
       const pts: number[] = [];
       const cols: number[] = [];
-      const extent = 9.0;
-      const samples = 200;
+      const extent = 8.4;
+      const samples = 180;
       const moonX = 3.55;
       const moonZ = 1.45;
 
       const evalPoint = (x: number, z: number) => {
         const r = Math.hypot(x, z);
         const rm = Math.hypot(x - moonX, z - moonZ);
-        return -1.88 / Math.sqrt(r * r + 1.55) - 0.34 / Math.sqrt(rm * rm + 0.42);
+        return -1.85 / Math.sqrt(r * r + 1.55) - 0.34 / Math.sqrt(rm * rm + 0.42);
       };
 
       const colorFor = (x: number, y: number, z: number, isAxis: boolean) => {
         const r = Math.hypot(x, z);
-        const edgeFade = Math.max(0, 1 - Math.pow(r / (extent * 1.15), 2.3));
-        const depth = Math.min(1, Math.abs(y) / 2.1);
-        const boost = isAxis ? 0.22 : 0;
+        const edgeFade = Math.max(0, 1 - Math.pow(r / (extent * 1.05), 2.5));
+        const depth = Math.min(1, Math.abs(y) / 2.0);
+        const boost = isAxis ? 0.16 : 0;
         const cr = (theme.gridFlat[0] * (1 - depth) + theme.gridWell[0] * depth + boost) * edgeFade;
         const cg = (theme.gridFlat[1] * (1 - depth) + theme.gridWell[1] * depth + boost) * edgeFade;
         const cb = (theme.gridFlat[2] * (1 - depth) + theme.gridWell[2] * depth + boost) * edgeFade;
@@ -165,127 +253,69 @@ const SpacetimeMetricWell: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({
     return { majorGeo: buildGrid(0.75, true), minorGeo: buildGrid(0.75, false) };
   }, [theme]);
 
-  const rings = useMemo(() => {
-    const out: THREE.BufferGeometry[] = [];
-    for (const rad of [1.1, 1.85, 2.8, 4.1]) {
-      const pts: THREE.Vector3[] = [];
-      const y = -1.88 / Math.sqrt(rad * rad + 1.55) + 0.02;
-      for (let i = 0; i <= 128; i++) {
-        const a = (i / 128) * Math.PI * 2;
-        pts.push(new THREE.Vector3(Math.cos(a) * rad, y, Math.sin(a) * rad));
-      }
-      out.push(new THREE.BufferGeometry().setFromPoints(pts));
-    }
-    return out;
-  }, []);
-
   return (
     <group rotation={[0, rotY, 0]} position={[0, -0.22, 0]}>
       <lineSegments geometry={minorGeo}>
-        <lineBasicMaterial vertexColors transparent opacity={0.38} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <lineBasicMaterial vertexColors transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} />
       </lineSegments>
       <lineSegments geometry={majorGeo}>
-        <lineBasicMaterial vertexColors transparent opacity={0.86} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <lineBasicMaterial vertexColors transparent opacity={0.68} blending={THREE.AdditiveBlending} depthWrite={false} />
       </lineSegments>
-      {rings.map((g, idx) => (
-        <line key={idx} geometry={g}>
-          <lineBasicMaterial color={theme.ringColor} transparent opacity={0.34 - idx * 0.06} blending={THREE.AdditiveBlending} />
-        </line>
-      ))}
     </group>
   );
 };
 
-// Natural photographic obsidian-terrestrial planet (warm stone/earth/ivory-clouds/gold cities — ZERO neon blue!)
+// Real Natural Earth 110m Globe (0% procedural noise blobs)
 const NaturalEarth3D: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({ rotY, theme }) => {
-  const earthMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms: {
-          uLightDir: { value: new THREE.Vector3(0.78, 0.42, 0.52).normalize() },
-          uAtmo: { value: new THREE.Vector3(...theme.atmoRgb) },
-        },
-        vertexShader: `
-          varying vec3 vNormal;
-          varying vec3 vWorldPos;
-          varying vec3 vLocalPos;
-          void main() {
-            vLocalPos = position;
-            vNormal = normalize(normalMatrix * normal);
-            vec4 wp = modelMatrix * vec4(position, 1.0);
-            vWorldPos = wp.xyz;
-            gl_Position = projectionMatrix * viewMatrix * wp;
-          }
-        `,
-        fragmentShader: `
-          uniform vec3 uLightDir;
-          uniform vec3 uAtmo;
-          varying vec3 vNormal;
-          varying vec3 vWorldPos;
-          varying vec3 vLocalPos;
+  const earthMat = useMemo(() => {
+    const { dayMap, nightMap } = buildRealEarthTextures();
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uDayMap: { value: dayMap },
+        uNightMap: { value: nightMap },
+        uLightDir: { value: new THREE.Vector3(0.78, 0.36, 0.54).normalize() },
+        uAtmo: { value: new THREE.Vector3(...theme.atmoRgb) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vUv = uv;
+          vNormal = normalize(normalMatrix * normal);
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uDayMap;
+        uniform sampler2D uNightMap;
+        uniform vec3 uLightDir;
+        uniform vec3 uAtmo;
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
 
-          float hash(vec3 p) {
-            p = fract(p * 0.3183099 + 0.1);
-            p *= 17.0;
-            return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-          }
-          float noise(vec3 x) {
-            vec3 i = floor(x), f = fract(x);
-            f = f * f * (3.0 - 2.0 * f);
-            return mix(
-              mix(mix(hash(i+vec3(0,0,0)), hash(i+vec3(1,0,0)), f.x),
-                  mix(hash(i+vec3(0,1,0)), hash(i+vec3(1,1,0)), f.x), f.y),
-              mix(mix(hash(i+vec3(0,0,1)), hash(i+vec3(1,0,1)), f.x),
-                  mix(hash(i+vec3(0,1,1)), hash(i+vec3(1,1,1)), f.x), f.y), f.z);
-          }
-          float fbm(vec3 p) {
-            float v = 0.0, a = 0.5;
-            for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.04; a *= 0.5; }
-            return v;
-          }
+        void main() {
+          vec3 n = normalize(vNormal);
+          vec3 viewDir = normalize(cameraPosition - vWorldPos);
+          float ndl = dot(n, normalize(uLightDir));
+          float diff = smoothstep(-0.18, 0.85, ndl);
+          float nightMask = smoothstep(0.16, -0.24, ndl);
 
-          void main() {
-            vec3 n = normalize(vNormal);
-            vec3 viewDir = normalize(cameraPosition - vWorldPos);
-            float ndl = dot(n, normalize(uLightDir));
-            float diff = smoothstep(-0.18, 0.88, ndl);
+          vec3 surf = texture2D(uDayMap, vUv).rgb;
+          vec3 cities = texture2D(uNightMap, vUv).rgb;
 
-            float h = fbm(normalize(vLocalPos) * 2.8 + vec3(1.2, 0.5, -0.7));
-            float land = smoothstep(0.51, 0.545, h);
-            float coast = smoothstep(0.498, 0.525, h) * (1.0 - smoothstep(0.53, 0.558, h));
-            float clouds = smoothstep(0.56, 0.72, fbm(normalize(vLocalPos) * 4.4 + vec3(3.1, -1.4, 2.0)));
+          float fresnel = pow(1.0 - max(0.0, dot(n, viewDir)), 3.8);
+          vec3 atmo = uAtmo * fresnel * (0.28 + 0.85 * max(0.0, ndl + 0.20));
 
-            // Obsidian Technical Observatory oceans + dark basalt continents + crisp golden coast & lat/lon grid
-            vec3 lp = normalize(vLocalPos);
-            vec3 oceanCol = vec3(0.028, 0.032, 0.042);
-            vec3 landCol = vec3(0.12, 0.105, 0.088);
-            vec3 base = mix(oceanCol, landCol, land);
-            base += uAtmo * coast * 0.42;
-
-            // Subtle precision 18-deg geodesic lat/lon lines on globe surface
-            float lat = asin(clamp(lp.y, -1.0, 1.0));
-            float lon = atan(lp.z, lp.x);
-            float gLat = 1.0 - smoothstep(0.0, 0.022, abs( fract(lat / 0.314159 + 0.5) - 0.5 ));
-            float gLon = 1.0 - smoothstep(0.0, 0.022, abs( fract(lon / 0.314159 + 0.5) - 0.5 ));
-            float geoGrid = max(gLat, gLon) * 0.14;
-            base += uAtmo * geoGrid;
-            base = mix(base, vec3(0.94, 0.91, 0.86), clouds * 0.24);
-
-            // Warm golden night-side city lights on dark hemisphere
-            float nightMask = smoothstep(0.18, -0.22, ndl);
-            float city = smoothstep(0.63, 0.73, fbm(lp * 16.0)) * land * nightMask;
-
-            // Subtle warm solar Fresnel rim (zero neon cyan wall)
-            float fresnel = pow(1.0 - max(0.0, dot(n, viewDir)), 3.6);
-            vec3 atmo = uAtmo * fresnel * (0.34 + 0.88 * max(0.0, ndl + 0.22));
-
-            vec3 col = base * (0.14 + 0.98 * diff) + vec3(1.0, 0.76, 0.32) * city * 1.35 + atmo;
-            gl_FragColor = vec4(col, 1.0);
-          }
-        `,
-      }),
-    [theme]
-  );
+          vec3 col = surf * (0.18 + 1.05 * diff) + cities * nightMask * 1.15 + atmo;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+  }, [theme]);
 
   const haloMat = useMemo(
     () =>
@@ -303,21 +333,22 @@ const NaturalEarth3D: React.FC<{ rotY: number; theme: ThreeThemeCfg }> = ({ rotY
           uniform vec3 uAtmo; varying vec3 vN; varying vec3 vV;
           void main() {
             float facing = clamp(dot(-vN, vV), 0.0, 1.0);
-            float glow = pow(facing, 4.8) * smoothstep(0.0, 0.45, facing);
-            gl_FragColor = vec4(uAtmo, glow * 0.65);
+            float glow = pow(facing, 5.2) * smoothstep(0.0, 0.42, facing);
+            gl_FragColor = vec4(uAtmo, glow * 0.52);
           }
         `,
       }),
     [theme]
   );
 
+  // Rotate starting longitude so Americas/Atlantic/Europe face camera cleanly
   return (
-    <group position={[0, 0.15, 0]} rotation={[0.18, rotY, -0.32]}>
+    <group position={[0, 0.14, 0]} rotation={[0.16, rotY + 2.35, -0.22]}>
       <mesh material={earthMat}>
-        <sphereGeometry args={[1.23, 64, 64]} />
+        <sphereGeometry args={[1.22, 64, 64]} />
       </mesh>
       <mesh material={haloMat}>
-        <sphereGeometry args={[1.44, 48, 48]} />
+        <sphereGeometry args={[1.40, 48, 48]} />
       </mesh>
     </group>
   );
@@ -334,58 +365,16 @@ const MoonAndOrbit: React.FC<{ rotY: number; orbitColor: string }> = ({ rotY, or
     return new THREE.BufferGeometry().setFromPoints(pts);
   }, []);
 
-  const moonMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms: { uLightDir: { value: new THREE.Vector3(0.78, 0.42, 0.52).normalize() } },
-        vertexShader: `
-          varying vec3 vN; varying vec3 vP; varying vec3 vW;
-          void main() { vP = position; vN = normalize(normalMatrix * normal); vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }
-        `,
-        fragmentShader: `
-          uniform vec3 uLightDir; varying vec3 vN; varying vec3 vP; varying vec3 vW;
-          float hash(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-          float noise(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-          void main() {
-            vec3 lp = normalize(vP);
-            float maria = noise(lp * 3.2) * 0.55 + noise(lp * 7.5) * 0.30 + noise(lp * 18.0) * 0.15;
-            float craters = smoothstep(0.62, 0.74, noise(lp * 14.0));
-            vec3 regolith = mix(vec3(0.32, 0.30, 0.27), vec3(0.76, 0.73, 0.68), smoothstep(0.32, 0.72, maria));
-            regolith -= craters * 0.16;
-            vec3 n = normalize(vN);
-            float diff = smoothstep(-0.12, 0.88, dot(n, normalize(uLightDir)));
-            float rim = pow(1.0 - max(0.0, dot(n, normalize(cameraPosition - vW))), 3.0);
-            vec3 col = regolith * (0.10 + 0.96 * diff) + vec3(0.95, 0.78, 0.46) * rim * 0.32;
-            gl_FragColor = vec4(col, 1.0);
-          }
-        `,
-      }),
-    []
-  );
-
   return (
     <group rotation={[0, rotY, 0]}>
       <line geometry={orbitGeo}>
-        <lineBasicMaterial color={orbitColor} transparent opacity={0.38} />
+        <lineBasicMaterial color={orbitColor} transparent opacity={0.28} />
       </line>
-      <mesh position={[3.55, -0.05, 1.45]} material={moonMat}>
-        <sphereGeometry args={[0.28, 48, 48]} />
+      <mesh position={[3.55, -0.05, 1.45]}>
+        <sphereGeometry args={[0.25, 40, 40]} />
+        <meshStandardMaterial color="#8E867B" roughness={0.88} metalness={0.08} />
       </mesh>
     </group>
-  );
-};
-
-const CinemaCameraRig: React.FC<{ frame: number }> = ({ frame }) => {
-  const progress = Math.min(1, Math.max(0, frame / 340));
-  const ease = progress * progress * (3 - 2 * progress);
-  const camX = 0.85 - ease * 1.65;
-  const camY = 3.85 - ease * 0.72;
-  const camZ = 9.05 - ease * 1.55;
-  return (
-    <perspectiveCamera
-      makeDefault={false}
-      position={[camX, camY, camZ]}
-    />
   );
 };
 
@@ -396,10 +385,10 @@ export const HeroSpacetimeWell3D: React.FC<{ width: number; height: number; fram
   themeId = 'gold',
 }) => {
   const theme = THREE_THEMES[themeId];
-  const rotY = 0.42 + frame * 0.0085;
+  const rotY = 0.25 + frame * 0.0065;
   const p = Math.min(1, Math.max(0, frame / 340));
   const ease = p * p * (3 - 2 * p);
-  const camPos: [number, number, number] = [0.75 - ease * 1.5, 3.72 - ease * 0.62, 8.95 - ease * 1.45];
+  const camPos: [number, number, number] = [0.65 - ease * 1.3, 3.65 - ease * 0.55, 8.95 - ease * 1.35];
   return (
     <div style={{ width, height, background: theme.bgCss, position: 'relative' }}>
       <ThreeCanvas
@@ -411,12 +400,12 @@ export const HeroSpacetimeWell3D: React.FC<{ width: number; height: number; fram
         }}
       >
         <CameraLookAtUpdater camPos={camPos} />
-        <ambientLight intensity={0.22} />
-        <directionalLight position={[8, 6, 6]} intensity={2.3} color="#FFF6E5" />
-        <pointLight position={[-5, 2, -4]} intensity={0.65} color={theme.ringColor} />
-        <SpaceStars3D count={800} seed={20261} />
+        <ambientLight intensity={0.20} />
+        <directionalLight position={[8, 6, 6]} intensity={2.2} color="#FFF6E5" />
+        <pointLight position={[-5, 2, -4]} intensity={0.55} color={theme.ringColor} />
+        <SpaceStars3D count={420} seed={20261} />
         <SpacetimeMetricWell rotY={rotY} theme={theme} />
-        <NaturalEarth3D rotY={rotY * 1.4} theme={theme} />
+        <NaturalEarth3D rotY={rotY * 1.25} theme={theme} />
         <MoonAndOrbit rotY={rotY} orbitColor={theme.orbitColor} />
       </ThreeCanvas>
     </div>
@@ -432,7 +421,7 @@ const CameraLookAtUpdater: React.FC<{ camPos: [number, number, number] }> = ({ c
 };
 
 // ----------------------------------------------------------------------------
-// ASSET 2: TRUE 3D PRECISION GPS SATELLITE (OBSIDIAN + SOLAR GOLD — ZERO BLUE!)
+// ASSET 2: TRUE 3D PRECISION GPS SATELLITE (OBSIDIAN + SOLAR GOLD)
 // ----------------------------------------------------------------------------
 export const HeroGpsSatellite3D: React.FC<{ width: number; height: number; frame: number; themeId?: CinemaTheme }> = ({
   width,
@@ -474,7 +463,7 @@ export const HeroGpsSatellite3D: React.FC<{ width: number; height: number; frame
         uniforms: { uAtmo: { value: new THREE.Vector3(...theme.atmoRgb) } },
         transparent: true,
         vertexShader: `varying vec3 vN; varying vec3 vV; void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
-        fragmentShader: `uniform vec3 uAtmo; varying vec3 vN; varying vec3 vV; void main() { float rim = pow(1.0 - max(0.0, dot(vN, vV)), 3.6); vec3 col = mix(vec3(0.025, 0.024, 0.026), uAtmo, rim); gl_FragColor = vec4(col, 1.0); }`,
+        fragmentShader: `uniform vec3 uAtmo; varying vec3 vN; varying vec3 vV; void main() { float rim = pow(1.0 - max(0.0, dot(vN, vV)), 3.6); vec3 col = mix(vec3(0.02, 0.02, 0.02), uAtmo, rim); gl_FragColor = vec4(col, 1.0); }`,
       }),
     [theme]
   );
@@ -485,7 +474,7 @@ export const HeroGpsSatellite3D: React.FC<{ width: number; height: number; frame
         <ambientLight intensity={0.35} />
         <directionalLight position={[6, 5, 5]} intensity={2.4} color="#FFF4D6" />
         <pointLight position={[-4, -2, 3]} intensity={0.85} color={theme.satAccent} />
-        <SpaceStars3D count={750} seed={55421} />
+        <SpaceStars3D count={400} seed={55421} />
         <line geometry={orbitArc}><lineBasicMaterial color={theme.orbitColor} transparent opacity={0.28} blending={THREE.AdditiveBlending} /></line>
         <group position={[0, 1.05, 0]} rotation={[0.28, -0.34 + frame * 0.002, -0.10]} scale={0.72}>
           <mesh><cylinderGeometry args={[0.61, 0.67, 0.94, 8]} /><meshStandardMaterial color="#181614" metalness={0.85} roughness={0.26} emissive="#2B1E0E" emissiveIntensity={0.35} /></mesh>

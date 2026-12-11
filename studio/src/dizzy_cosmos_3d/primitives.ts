@@ -546,15 +546,17 @@ export function drawKineticText(
     return { left: startX, right: startX + fullW, width: fullW };
   }
 
-  const charCount =
+  // Whole-word reveal (never chops a word mid-letter like an LLM streaming terminal)
+  const words = text.split(' ');
+  const shownWords =
     revealProgress >= 0.999
-      ? text.length
-      : Math.max(0, Math.min(text.length, Math.floor(text.length * revealProgress + 0.001)));
-  if (charCount <= 0) {
+      ? words.length
+      : Math.max(0, Math.min(words.length, Math.ceil(words.length * revealProgress)));
+  if (shownWords <= 0) {
     ctx.restore();
     return { left: startX, right: startX + fullW, width: fullW };
   }
-  const visibleText = text.slice(0, charCount);
+  const visibleText = words.slice(0, shownWords).join(' ');
 
   ctx.globalAlpha = alpha;
   ctx.fillStyle = color;

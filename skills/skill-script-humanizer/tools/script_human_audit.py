@@ -28,7 +28,6 @@ SPOKEN_NUMBER_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Exclude vague single-word filler uses like "one mistake", "one piece", "second" as time filler
 CONCRETE_NUMBER_UNITS = re.compile(
     r"\b(degrees|celsius|fahrenheit|kelvin|kilometers|meters|centimeters|millimeters|"
     r"miles|feet|inches|seconds|minutes|hours|days|weeks|months|years|centuries|"
@@ -42,7 +41,6 @@ def count_concrete_numbers(clean: str) -> int:
     spoken_hits = []
     for m in SPOKEN_NUMBER_RE.finditer(clean):
         phrase = m.group(0).strip()
-        # Look in a 40-char window after the match for a concrete unit or multi-word number
         after = clean[m.end():m.end() + 40]
         if (" " in phrase or "-" in phrase or
             re.search(r"\b(hundred|thousand|million|billion|trillion)\b", phrase, re.I) or
@@ -51,6 +49,10 @@ def count_concrete_numbers(clean: str) -> int:
     return len(digit_hits) + len(spoken_hits)
 
 def audit_text(text: str, target_wpm: float = 160.0):
+    em_dash_cnt = text.count("\u2014")
+    en_dash_cnt = text.count("\u2013")
+    dbl_dash_cnt = text.count(" -- ")
+
     clean = re.sub(r"\s+", " ", text).strip()
     low = clean.lower()
     words = clean.split()
@@ -70,6 +72,10 @@ def audit_text(text: str, target_wpm: float = 160.0):
     not_just_cnt = len(re.findall(r"\b(isn't|is not|not) just\b", low))
 
     failures = []
+    if em_dash_cnt > 0 or en_dash_cnt > 0 or dbl_dash_cnt > 0:
+        failures.append(
+            f"BANNED LLM DASHES (em_dash={em_dash_cnt}, en_dash={en_dash_cnt}, double_dash={dbl_dash_cnt}; replace with periods, commas, or stacked lines)"
+        )
     if found_cliches:
         failures.append(f"BANNED AI CLICHES ({len(found_cliches)}): {found_cliches}")
     if found_kids:
@@ -77,19 +83,22 @@ def audit_text(text: str, target_wpm: float = 160.0):
     if not_just_cnt > 1:
         failures.append(f"TOO MANY 'not just X, it's Y' AI crutches ({not_just_cnt} > 1)")
     if nums_per_min < 2.5:
-        failures.append(f"LOW CONCRETE NUMBER DENSITY ({nums_per_min:.1f}/min < 2.5/min — add real data/times/studies)")
+        failures.append(f"LOW CONCRETE NUMBER DENSITY ({nums_per_min:.1f}/min < 2.5/min; add real data/times/studies)")
     if std < 4.2 and len(sents) >= 8:
-        failures.append(f"FLAT ROBOTIC SENTENCE RHYTHM (std={std:.2f} < 4.2 — mix long vivid setups with 2-4w punchlines)")
+        failures.append(f"FLAT ROBOTIC SENTENCE RHYTHM (std={std:.2f} < 4.2; mix long vivid setups with 2-4w punchlines)")
     if len(sents) >= 8 and not (12.0 <= short_pct <= 45.0):
         failures.append(f"OFF-BALANCE SHORT PUNCHLINES ({short_pct:.1f}% <=5w; target 15-38%)")
 
-    print(f"Words: {wc} (~{est_min:.2f} min @ {int(target_wpm)} WPM) | Sents: {len(sents)} | Avg: {avg:.1f}w | StdDev: {std:.2f} | <=5w: {short_pct:.1f}% | Numbers: {num_cnt} ({nums_per_min:.1f}/min)")
+    print(
+        f"Words: {wc} (~{est_min:.2f} min @ {int(target_wpm)} WPM) | Sents: {len(sents)} | Avg: {avg:.1f}w | "
+        f"StdDev: {std:.2f} | <=5w: {short_pct:.1f}% | Numbers: {num_cnt} ({nums_per_min:.1f}/min) | Dashes: {em_dash_cnt + en_dash_cnt}"
+    )
     if failures:
-        print("VERDICT: FAIL — REWRITE REQUIRED!")
+        print("VERDICT: FAIL (REWRITE REQUIRED)")
         for f in failures:
-            print("  -", f)
+            print("  *", f)
         return 1
-    print("VERDICT: PASS — HUMAN-GRADE SCRIPT!")
+    print("VERDICT: PASS (HUMAN-GRADE SCRIPT)")
     return 0
 
 if __name__ == "__main__":
