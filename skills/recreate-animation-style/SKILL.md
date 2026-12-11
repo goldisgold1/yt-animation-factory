@@ -150,3 +150,26 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
     2. **Layer 2 (Brand-Owned Editorial Graphic System):** A distinct secondary visual world (e.g., deep-navy `#041022` documentary infographic plates with bold condensed headers, crisp comparison bars, and year stamps) so viewers never suffer visual fatigue and recognize the channel in `0.3s` without a logo.
     3. **Layer 3 (Primary-Source Proof & Public-Domain Archival Clips):** Real public-domain mission/archival footage (e.g., `nasa.gov`, Library of Congress, Wikimedia CC0) + crisp animated zoom-ins on real published scientific papers or historical documents. AI slop channels never include real primary-source proof, creating an instant trust and retention moat.
   - **Compounding Moat Phases:** Launch Videos 1-6 WITH the reusable 3-layer engine already active; once YouTube Studio confirms strong CTR and 30s retention, reinvest into deeper moat assets (human voice actor, bespoke hero 3D cutaways, signature SFX library).
+
+---
+
+## 15. 4-Tier Open-Source 3D Asset Pipeline & Cloud Blender/Colab Standard (Synthesized from Top GitHub LLM Blender Skills + Flodit PDF)
+Whenever a target style uses **real 3D Blender animation** (`@TheSpaceRaceYT`, `Fern`, `Baseplate`, `LEMMinO`, `Neo`, 3D cutaways, 3D maps/worlds), NEVER sculpt complex real-world props (rockets, spacecraft, vehicles, ancient statues, buildings, furniture) from primitive Python cubes. Follow this exact 4-tier studio pipeline + pre-render QA loop:
+
+1. **Cross-Load Installed Specialist Blender Skills First:**
+   - Read our already-installed `blender` skill (`EL4CTEO/blender-skills`, 29 modular `bpy` skills: `blender-core`, `blender-asset-qa`, `blender-lighting-lookdev`, `blender-pbr-materials`, `blender-environment-kits`, `blender-rendering`, `blender-pipeline-automation`, `blender-stylized-npr`) AND `finn-x-blender-mcp` (`G01-G11` shot libraries + `W01-W09` workflows such as `workflow-map-explainers`, `shots-archive-and-era`, `shots-object-forensics`, `shots-worlds-and-figures`, `workflow-roblox-3d-blender`).
+2. **Mandatory 4-Tier 3D Asset-Sourcing Hierarchy (`$0` First -> AI 3D Second -> Procedural `bpy` Last):**
+   - **Tier 1 — Official Public Domain & CC0 3D Repositories (Always check FIRST, `$0`, 100% commercial safe):**
+     - **NASA 3D Resources (`github.com/nasa/NASA-3D-Resources` & `science.nasa.gov/3d-resources`, Public Domain):** Official `.glb` models of Voyager, Saturn V, Apollo Lunar Module, ISS, James Webb, Hubble, Mars rovers, spacecraft, asteroids, and planets.
+     - **Smithsonian Open Access 3D (`3d.si.edu`, CC0):** Laser-scanned ancient statues, ruins, historical artifacts, ships, fossils, and museum objects.
+     - **Poly Haven (`polyhaven.com` REST API, 100% CC0) & AmbientCG (CC0):** 4K HDRI sky/lighting environments, PBR materials (metal, stone, wood, sand, water, concrete), and studio 3D props.
+     - **Quaternius / Kenney (CC0) & Sketchfab (`Downloadable` + `CC0` / `CC-BY` ONLY):** Stylized low-poly worlds, vehicles, buildings, and props. Every `CC-BY` model MUST auto-append credit to `06-LICENSE-MANIFEST.json` AND the YouTube description.
+   - **Tier 2 — Higgsfield 3D MCP (`higgsfield_higgsfield` — Connected Live):**
+     - Search built-in assets (`scene_builder_3d_search_assets` -> `scene_builder_3d_import_asset`) or generate rare custom `.glb` props in 60s via `generate_3d` / `scene_builder_3d_get_glb` / `scene_builder_3d_get_blend`.
+   - **Tier 3 — Blender Python (`bpy`) Strictly for Scene Assembly, Lighting, Shaders & Camera Animation:**
+     - Import `.glb` models, normalize real-world scale (`1 Blender unit = 1m`), apply Poly Haven CC0 HDRI + motivated directional/volumetric lighting + AgX color management (`18%` grey exposure check), and animate cameras using **Blocking -> Bezier auto-handles** (NEVER robotic linear keyframes; check cyclic loops for zero pop/hitch).
+   - **Tier 4 — Mandatory Pre-Render Automated 3D QA & Picture-First Gate (From `EL4CTEO/blender-skills` + `finn-x-blender-mcp` + Flodit PDF):**
+     - **Picture-First Law:** Agree on a single rendered picture first -> build to that picture -> prove with **1 frame** (plus **3-4 Empty-Place views** & **2-Light Subject Sheet** per Flodit PDF) BEFORE rendering animation.
+     - **Automated Geometry QA (`blender-asset-qa`):** Before burning Colab GPU time, run headless `bpy` QA checking **z-fighting, floating/detached parts, inverted normals, scale errors, clipping, and AgX exposure**.
+     - **Structured JSON Shot-Specs + Headless Colab GPU Render:** Drive every shot from deterministic JSON shot specs (`blender -b scene.blend -P render_shot.py -- ...` on Colab T4/L4 GPU -> auto `runtime.unassign()` immediately after saving to Drive; never leave Colab idle, never install local Blender without asking the user first).
+     - **Auto License Logging:** Log every `.glb`, HDRI, PBR texture, and archival video with exact URL and license inside `06-LICENSE-MANIFEST.json` before delivery.
