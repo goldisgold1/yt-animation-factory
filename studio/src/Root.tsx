@@ -10,6 +10,8 @@ import { Dc01HardestStillV3 } from './dizzy_cosmos_3d/Dc01HardestStillV3';
 import { Dc01MatchTestV3 } from './dizzy_cosmos_3d/Dc01MatchTestV3';
 import { Dc01FullEpisodeV3, Dc01V3StillShowcase } from './dizzy_cosmos_3d/v3/Dc01FullEpisodeV3';
 import { SpaceRaceMatchTestV4 } from './dizzy_cosmos_3d/v3/SpaceRaceMatchTestV4';
+import { SpaceRaceCleanSlate30s } from './spacerace_engine/SpaceRaceCleanSlate30s';
+import { SPACERACE_CONFIG } from './spacerace_engine/tokens';
 import { DC01_V3_META } from './dizzy_cosmos_3d/v3/dc01TimelineV3';
 import { DC01_TIMELINE } from './dizzy_cosmos_3d/dc01Timeline';
 import { DIZZY_LAYOUT } from './dizzy_cosmos_3d/palette';
@@ -121,6 +123,14 @@ export const Root: React.FC = () => (
       fps={30}
       width={1920}
       height={1080}
+    />
+    <Composition
+      id="SpaceRaceCleanSlate30s"
+      component={SpaceRaceCleanSlate30s}
+      durationInFrames={SPACERACE_CONFIG.durationInFrames}
+      fps={SPACERACE_CONFIG.fps}
+      width={SPACERACE_CONFIG.width}
+      height={SPACERACE_CONFIG.height}
     />
   </>
 );
