@@ -1512,70 +1512,41 @@ def build_D1_earth_dipole_orbits(mode):
             co = bpy.data.objects.new(f"Dipole_{i}_{shell_idx}", cd); scene.collection.objects.link(co)
             co.data.materials.append(m_dip); co.parent = mag_rig; co.visible_shadow = False; co.visible_diffuse = False
 
-    # REAL 3D VERTICAL RAY-FILAMENT AURORAL CURTAIN RIBBONS (ISS photography style: emerald lower edge -> magenta-violet top!)
-    m_curt = bpy.data.materials.new("M_AuroralCurtain_V11"); m_curt.use_nodes = True; ant = m_curt.node_tree; ant.nodes.clear()
+    # SMOOTH CONCENTRIC UPPER-THERMOSPHERE AURORAL OVAL SHELL (Fresnel-faded to 0.0 before outer limb -> ZERO spiky red/green polar fuzz!)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=2.822, location=(0, 0, 0))
+    aur_shell = bpy.context.active_object; aur_shell.name = "SM_Thermosphere_Aurora_V13"; bpy.ops.object.shade_smooth()
+    aur_shell.parent = mag_rig; aur_shell.visible_shadow = False; aur_shell.visible_diffuse = False
+    m_curt = bpy.data.materials.new("M_AuroralOval_V13"); m_curt.use_nodes = True; ant = m_curt.node_tree; ant.nodes.clear()
     aout = ant.nodes.new("ShaderNodeOutputMaterial"); atr = ant.nodes.new("ShaderNodeBsdfTransparent")
-    aem = ant.nodes.new("ShaderNodeEmission"); aem.inputs["Strength"].default_value = 1.65
-    tc = ant.nodes.new("ShaderNodeTexCoord"); sep = ant.nodes.new("ShaderNodeSeparateXYZ"); ant.links.new(tc.outputs["UV"], sep.inputs["Vector"])
-    # Sharp fine vertical magnetic ray curtains along UV.X!
-    mp_c = ant.nodes.new("ShaderNodeMapping"); mp_c.inputs["Scale"].default_value = (68.0, 1.2, 1.0)
-    ant.links.new(tc.outputs["UV"], mp_c.inputs["Vector"])
-    nray = ant.nodes.new("ShaderNodeTexNoise"); nray.inputs["Scale"].default_value = 2.8; nray.inputs["Detail"].default_value = 8.0
+    aem = ant.nodes.new("ShaderNodeEmission"); aem.inputs["Strength"].default_value = 3.2
+    tc = ant.nodes.new("ShaderNodeTexCoord"); sep_o = ant.nodes.new("ShaderNodeSeparateXYZ"); ant.links.new(tc.outputs["Object"], sep_o.inputs["Vector"])
+    az_abs = ant.nodes.new("ShaderNodeMath"); az_abs.operation = 'ABSOLUTE'; ant.links.new(sep_o.outputs["Z"], az_abs.inputs[0])
+    a_in = ant.nodes.new("ShaderNodeMapRange"); a_in.interpolation_type = 'SMOOTHSTEP'; a_in.inputs["From Min"].default_value = 2.40; a_in.inputs["From Max"].default_value = 2.58
+    a_out = ant.nodes.new("ShaderNodeMapRange"); a_out.interpolation_type = 'SMOOTHSTEP'; a_out.inputs["From Min"].default_value = 2.74; a_out.inputs["From Max"].default_value = 2.61
+    ant.links.new(az_abs.outputs["Value"], a_in.inputs["Value"]); ant.links.new(az_abs.outputs["Value"], a_out.inputs["Value"])
+    lat_band = ant.nodes.new("ShaderNodeMath"); lat_band.operation = 'MULTIPLY'
+    ant.links.new(a_in.outputs["Result"], lat_band.inputs[0]); ant.links.new(a_out.outputs["Result"], lat_band.inputs[1])
+    mp_c = ant.nodes.new("ShaderNodeMapping"); mp_c.inputs["Scale"].default_value = (44.0, 4.5, 1.0); ant.links.new(tc.outputs["UV"], mp_c.inputs["Vector"])
+    nray = ant.nodes.new("ShaderNodeTexNoise"); nray.inputs["Scale"].default_value = 2.4; nray.inputs["Detail"].default_value = 10.0; nray.inputs["Distortion"].default_value = 1.6
     ant.links.new(mp_c.outputs["Vector"], nray.inputs["Vector"])
     rcr = ant.nodes.new("ShaderNodeValToRGB")
-    rcr.color_ramp.elements[0].position = 0.42; rcr.color_ramp.elements[0].color = (0,0,0,1)
-    rcr.color_ramp.elements[1].position = 0.80; rcr.color_ramp.elements[1].color = (1,1,1,1)
+    rcr.color_ramp.elements[0].position = 0.34; rcr.color_ramp.elements[0].color = (0,0,0,1)
+    rcr.color_ramp.elements[1].position = 0.82; rcr.color_ramp.elements[1].color = (1,1,1,1)
     ant.links.new(nray.outputs["Fac"], rcr.inputs["Fac"])
-    v_lo = ant.nodes.new("ShaderNodeMapRange"); v_lo.interpolation_type = 'SMOOTHSTEP'; v_lo.inputs["From Min"].default_value = 0.0; v_lo.inputs["From Max"].default_value = 0.14
-    v_hi = ant.nodes.new("ShaderNodeMapRange"); v_hi.interpolation_type = 'SMOOTHSTEP'; v_hi.inputs["From Min"].default_value = 1.0; v_hi.inputs["From Max"].default_value = 0.24
-    ant.links.new(sep.outputs["Y"], v_lo.inputs["Value"]); ant.links.new(sep.outputs["Y"], v_hi.inputs["Value"])
-    v_env = ant.nodes.new("ShaderNodeMath"); v_env.operation = 'MULTIPLY'
-    ant.links.new(v_lo.outputs["Result"], v_env.inputs[0]); ant.links.new(v_hi.outputs["Result"], v_env.inputs[1])
-    # Vivid pure emerald-green lower edge fading up into crimson-violet upper rays (ZERO white cotton-ball clipping!)
+    alw = ant.nodes.new("ShaderNodeLayerWeight"); alw.inputs["Blend"].default_value = 0.30
+    lfade = ant.nodes.new("ShaderNodeMapRange"); lfade.interpolation_type = 'SMOOTHSTEP'
+    lfade.inputs["From Min"].default_value = 0.56; lfade.inputs["From Max"].default_value = 0.84; lfade.inputs["To Min"].default_value = 1.0; lfade.inputs["To Max"].default_value = 0.0
+    ant.links.new(alw.outputs["Facing"], lfade.inputs["Value"])
     ac_col = ant.nodes.new("ShaderNodeValToRGB")
-    ac_col.color_ramp.elements[0].position = 0.12; ac_col.color_ramp.elements[0].color = (0.04, 0.95, 0.38, 1.0)
-    ac_col.color_ramp.elements[1].position = 0.85; ac_col.color_ramp.elements[1].color = (0.85, 0.08, 0.22, 1.0)
-    ant.links.new(sep.outputs["Y"], ac_col.inputs["Fac"]); ant.links.new(ac_col.outputs["Color"], aem.inputs["Color"])
-    afac = ant.nodes.new("ShaderNodeMath"); afac.operation = 'MULTIPLY'
-    ant.links.new(rcr.outputs["Color"], afac.inputs[0]); ant.links.new(v_env.outputs["Value"], afac.inputs[1])
-    afac2 = ant.nodes.new("ShaderNodeMath"); afac2.operation = 'MULTIPLY'; afac2.inputs[1].default_value = 0.36
-    ant.links.new(afac.outputs["Value"], afac2.inputs[0])
+    ac_col.color_ramp.elements[0].position = 0.25; ac_col.color_ramp.elements[0].color = (0.04, 0.96, 0.48, 1.0)
+    ac_col.color_ramp.elements[1].position = 0.88; ac_col.color_ramp.elements[1].color = (0.18, 0.88, 0.72, 1.0)
+    ant.links.new(nray.outputs["Fac"], ac_col.inputs["Fac"]); ant.links.new(ac_col.outputs["Color"], aem.inputs["Color"])
+    af1 = ant.nodes.new("ShaderNodeMath"); af1.operation = 'MULTIPLY'; ant.links.new(lat_band.outputs["Value"], af1.inputs[0]); ant.links.new(rcr.outputs["Color"], af1.inputs[1])
+    af2 = ant.nodes.new("ShaderNodeMath"); af2.operation = 'MULTIPLY'; ant.links.new(af1.outputs["Value"], af2.inputs[0]); ant.links.new(lfade.outputs["Result"], af2.inputs[1])
+    af3 = ant.nodes.new("ShaderNodeMath"); af3.operation = 'MULTIPLY'; af3.inputs[1].default_value = 0.55; ant.links.new(af2.outputs["Value"], af3.inputs[0])
     amix = ant.nodes.new("ShaderNodeMixShader")
-    ant.links.new(afac2.outputs["Value"], amix.inputs["Fac"]); ant.links.new(atr.outputs["BSDF"], amix.inputs[1]); ant.links.new(aem.outputs["Emission"], amix.inputs[2])
-    ant.links.new(amix.outputs["Shader"], aout.inputs["Surface"])
-
-    def build_aurora_curtain(name, sign_z, lat_base, h_curt, phase):
-        mesh_a = bpy.data.meshes.new(name); ob_a = bpy.data.objects.new(name, mesh_a); scene.collection.objects.link(ob_a)
-        bm = bmesh.new(); uv_l = bm.loops.layers.uv.new("UVMap")
-        segs = 96; rows = 6; verts_grid = []
-        for s in range(segs):
-            th = s * math.tau / segs
-            wob = 0.045 * math.sin(th * 5.0 + phase) + 0.025 * math.cos(th * 11.0 - phase)
-            lat = math.radians(lat_base) + wob
-            col_v = []
-            for r_i in range(rows):
-                vf = r_i / (rows - 1)
-                rad = 2.81 + vf * h_curt
-                x = rad * math.cos(lat) * math.cos(th)
-                y = rad * math.cos(lat) * math.sin(th)
-                z = sign_z * rad * math.sin(lat)
-                col_v.append(bm.verts.new((x, y, z)))
-            verts_grid.append(col_v)
-        for s in range(segs):
-            sn = (s + 1) % segs
-            u0 = s / segs; u1 = (s + 1) / segs
-            for r_i in range(rows - 1):
-                v0 = r_i / (rows - 1); v1 = (r_i + 1) / (rows - 1)
-                f = bm.faces.new((verts_grid[s][r_i], verts_grid[sn][r_i], verts_grid[sn][r_i+1], verts_grid[s][r_i+1]))
-                uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
-                for lp, uv in zip(f.loops, uvs): lp[uv_l].uv = uv
-        bm.to_mesh(mesh_a); bm.free()
-        mesh_a.polygons.foreach_set("use_smooth", [True] * len(mesh_a.polygons)); mesh_a.update()
-        ob_a.data.materials.append(m_curt); ob_a.parent = mag_rig; ob_a.visible_shadow = False; ob_a.visible_diffuse = False
-
-    for sign_z in [1.0, -1.0]:
-        build_aurora_curtain(f"Aurora_Outer_{sign_z}", sign_z, 70.5, 0.14, 0.4)
-        build_aurora_curtain(f"Aurora_Inner_{sign_z}", sign_z, 74.0, 0.11, 2.1)
+    ant.links.new(af3.outputs["Value"], amix.inputs["Fac"]); ant.links.new(atr.outputs["BSDF"], amix.inputs[1]); ant.links.new(aem.outputs["Emission"], amix.inputs[2])
+    ant.links.new(amix.outputs["Shader"], aout.inputs["Surface"]); aur_shell.data.materials.append(m_curt)
 
     m_orb = bpy.data.materials.new("M_OrbitGold_V11"); m_orb.use_nodes = True; ont = m_orb.node_tree; ont.nodes.clear()
     oout = ont.nodes.new("ShaderNodeOutputMaterial"); otr = ont.nodes.new("ShaderNodeBsdfTransparent")
