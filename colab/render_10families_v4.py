@@ -673,19 +673,22 @@ def upgrade_lro_b_materials(rig_root):
                     max(v.y for v in bb) - min(v.y for v in bb),
                     max(v.z for v in bb) - min(v.z for v in bb),
                 ])
-                for idx, sl in enumerate(o.material_slots):
-                    orig = sl.material
-                    ml = (orig.name.lower() if orig else "")
-                    if "dish" in ml:
-                        o.data.materials[idx] = m_dish
-                    elif "panel" in ml or "solar" in ml:
-                        o.data.materials[idx] = m_solar
-                    elif "foil" in ml or "tex_02" in ml or "tex_03" in ml:
-                        o.data.materials[idx] = m_kapton
-                    elif "tex_01" in ml:
-                        o.data.materials[idx] = m_rad if dims[2] > 0.35 else m_inst
-                    else:
-                        o.data.materials[idx] = m_inst
+                if len(o.data.materials) == 0:
+                    o.data.materials.append(m_inst)
+                else:
+                    for idx, sl in enumerate(o.material_slots):
+                        orig = sl.material
+                        ml = (orig.name.lower() if orig else "")
+                        if "dish" in ml:
+                            o.data.materials[idx] = m_dish
+                        elif "panel" in ml or "solar" in ml:
+                            o.data.materials[idx] = m_solar
+                        elif "foil" in ml or "tex_02" in ml or "tex_03" in ml:
+                            o.data.materials[idx] = m_kapton
+                        elif "tex_01" in ml:
+                            o.data.materials[idx] = m_rad if dims[2] > 0.35 else m_inst
+                        else:
+                            o.data.materials[idx] = m_inst
                 break
             p = p.parent
 
@@ -700,11 +703,20 @@ def polish_nasa_textured_glb(rig_root, add_foil_microbump=True):
                 break
             p = p.parent
     seen_mats = set()
+    m_boom_dk = bpy.data.materials.new("M_NASA_DarkBoom_V18b"); m_boom_dk.use_nodes = True
+    bb_dk = m_boom_dk.node_tree.nodes.get("Principled BSDF")
+    bb_dk.inputs["Base Color"].default_value = (0.20, 0.22, 0.26, 1.0); bb_dk.inputs["Metallic"].default_value = 0.88; bb_dk.inputs["Roughness"].default_value = 0.34
     for m in meshes:
         fix_terminator(m, 0.14)
-        for sl in m.material_slots:
+        if len(m.data.materials) == 0:
+            m.data.materials.append(m_boom_dk)
+            continue
+        for idx_sl, sl in enumerate(m.material_slots):
+            if sl.material is None:
+                m.data.materials[idx_sl] = m_boom_dk
+                continue
             mat = sl.material
-            if not mat or not mat.use_nodes or mat.name in seen_mats:
+            if not mat.use_nodes or mat.name in seen_mats:
                 continue
             seen_mats.add(mat.name)
             nt = mat.node_tree
@@ -1384,13 +1396,13 @@ def build_C1_europa_cutaway(mode):
     mn_rm = mn_nt.nodes.new("ShaderNodeMapRange"); mn_rm.inputs["From Min"].default_value = 0.74; mn_rm.inputs["From Max"].default_value = 1.96
     mn_nt.links.new(rad_w.outputs["Value"], mn_rm.inputs["Value"])
 
-    # Deep multi-layer geological mantle zones (golden-ochre lower transition -> dark iron-silicate middle -> warm stony upper lithosphere, like Studio B Pair 2!)
+    # Deep multi-layer geological mantle zones (golden-ochre lower transition -> dark abyssal iron-silicate middle -> warm stony upper lithosphere, matching Studio B Pair 2!)
     mn_rcr = mn_nt.nodes.new("ShaderNodeValToRGB")
-    mn_rcr.color_ramp.elements[0].position = 0.00; mn_rcr.color_ramp.elements[0].color = (0.48, 0.33, 0.17, 1.0)
-    mn_rcr.color_ramp.elements[1].position = 0.96; mn_rcr.color_ramp.elements[1].color = (0.32, 0.25, 0.17, 1.0)
-    z1 = mn_rcr.color_ramp.elements.new(0.24); z1.color = (0.28, 0.20, 0.13, 1.0)
-    z2 = mn_rcr.color_ramp.elements.new(0.54); z2.color = (0.085, 0.082, 0.090, 1.0)
-    z3 = mn_rcr.color_ramp.elements.new(0.76); z3.color = (0.22, 0.17, 0.12, 1.0)
+    mn_rcr.color_ramp.elements[0].position = 0.00; mn_rcr.color_ramp.elements[0].color = (0.42, 0.27, 0.13, 1.0)
+    mn_rcr.color_ramp.elements[1].position = 0.96; mn_rcr.color_ramp.elements[1].color = (0.29, 0.22, 0.14, 1.0)
+    z1 = mn_rcr.color_ramp.elements.new(0.20); z1.color = (0.20, 0.14, 0.09, 1.0)
+    z2 = mn_rcr.color_ramp.elements.new(0.50); z2.color = (0.036, 0.036, 0.044, 1.0)
+    z3 = mn_rcr.color_ramp.elements.new(0.76); z3.color = (0.19, 0.14, 0.10, 1.0)
     mn_nt.links.new(mn_rm.outputs["Result"], mn_rcr.inputs["Fac"])
 
     g_cr = mn_nt.nodes.new("ShaderNodeValToRGB")
@@ -1416,24 +1428,24 @@ def build_C1_europa_cutaway(mode):
     mn_bp = mn_nt.nodes.new("ShaderNodeBump"); mn_bp.inputs["Strength"].default_value = 0.82; mn_bp.inputs["Distance"].default_value = 0.018
     mn_nt.links.new(mh_m2.outputs["Value"], mn_bp.inputs["Height"]); mn_nt.links.new(mn_bp.outputs["Normal"], mn_bs.inputs["Normal"])
 
-    # 5. Controlled Satin Crystalline Iron-Nickel Core (Roughness=0.44..0.56 -> ZERO harsh circular bulb hotspot, R=0.76 seated deep into un-beveled R=0.66 inner mantle -> ZERO dark gap!)
+    # 5. Pitted Crystalline Iron-Nickel Meteorite Core (Roughness=0.68..0.82 -> ZERO circular white bulb hotspot, R=0.76 seated deep into un-beveled R=0.66 inner mantle -> ZERO dark gap!)
     m_core = bpy.data.materials.new("M_SolidIronNickelCore_V18"); m_core.use_nodes = True; cnt = m_core.node_tree; cbs = cnt.nodes.get("Principled BSDF")
-    cbs.inputs["Metallic"].default_value = 0.90; cbs.inputs["Anisotropic"].default_value = 0.25
+    cbs.inputs["Metallic"].default_value = 0.68; cbs.inputs["Specular IOR Level"].default_value = 0.08
     ctc = cnt.nodes.new("ShaderNodeTexCoord")
-    cn_med  = cnt.nodes.new("ShaderNodeTexNoise"); cn_med.inputs["Scale"].default_value = 42.0;  cn_med.inputs["Detail"].default_value = 14.0; cn_med.inputs["Roughness"].default_value = 0.78
-    cn_fine = cnt.nodes.new("ShaderNodeTexNoise"); cn_fine.inputs["Scale"].default_value = 190.0; cn_fine.inputs["Detail"].default_value = 14.0
-    cv_wid  = cnt.nodes.new("ShaderNodeTexVoronoi"); cv_wid.feature = 'F1'; cv_wid.inputs["Scale"].default_value = 68.0
+    cn_med  = cnt.nodes.new("ShaderNodeTexNoise"); cn_med.inputs["Scale"].default_value = 26.0;  cn_med.inputs["Detail"].default_value = 15.0; cn_med.inputs["Roughness"].default_value = 0.82
+    cn_fine = cnt.nodes.new("ShaderNodeTexNoise"); cn_fine.inputs["Scale"].default_value = 140.0; cn_fine.inputs["Detail"].default_value = 14.0
+    cv_wid  = cnt.nodes.new("ShaderNodeTexVoronoi"); cv_wid.feature = 'F1'; cv_wid.inputs["Scale"].default_value = 38.0
     for nd_c in (cn_med, cn_fine, cv_wid):
         cnt.links.new(ctc.outputs["Object"], nd_c.inputs["Vector"])
     ccol = cnt.nodes.new("ShaderNodeValToRGB")
-    ccol.color_ramp.elements[0].position = 0.18; ccol.color_ramp.elements[0].color = (0.52, 0.38, 0.24, 1.0)
-    ccol.color_ramp.elements[1].position = 0.86; ccol.color_ramp.elements[1].color = (0.90, 0.74, 0.50, 1.0)
+    ccol.color_ramp.elements[0].position = 0.18; ccol.color_ramp.elements[0].color = (0.30, 0.20, 0.11, 1.0)
+    ccol.color_ramp.elements[1].position = 0.84; ccol.color_ramp.elements[1].color = (0.76, 0.57, 0.34, 1.0)
     cnt.links.new(cn_med.outputs["Fac"], ccol.inputs["Fac"]); cnt.links.new(ccol.outputs["Color"], cbs.inputs["Base Color"])
-    crm = cnt.nodes.new("ShaderNodeMapRange"); crm.inputs["To Min"].default_value = 0.42; crm.inputs["To Max"].default_value = 0.56
+    crm = cnt.nodes.new("ShaderNodeMapRange"); crm.inputs["To Min"].default_value = 0.68; crm.inputs["To Max"].default_value = 0.84
     cnt.links.new(cn_fine.outputs["Fac"], crm.inputs["Value"]); cnt.links.new(crm.outputs["Result"], cbs.inputs["Roughness"])
-    cmh = cnt.nodes.new("ShaderNodeMath"); cmh.operation = 'MULTIPLY_ADD'; cmh.inputs[1].default_value = 0.40
+    cmh = cnt.nodes.new("ShaderNodeMath"); cmh.operation = 'MULTIPLY_ADD'; cmh.inputs[1].default_value = 0.48
     cnt.links.new(cv_wid.outputs["Distance"], cmh.inputs[0]); cnt.links.new(cn_fine.outputs["Fac"], cmh.inputs[2])
-    cbp = cnt.nodes.new("ShaderNodeBump"); cbp.inputs["Strength"].default_value = 0.26; cbp.inputs["Distance"].default_value = 0.005
+    cbp = cnt.nodes.new("ShaderNodeBump"); cbp.inputs["Strength"].default_value = 0.62; cbp.inputs["Distance"].default_value = 0.012
     cnt.links.new(cmh.outputs["Value"], cbp.inputs["Height"]); cnt.links.new(cbp.outputs["Normal"], cbs.inputs["Normal"])
 
     rig_cut = bpy.data.objects.new("Europa_Cutaway_Rig", None); scene.collection.objects.link(rig_cut)
@@ -1448,9 +1460,9 @@ def build_C1_europa_cutaway(mode):
         ob_c.parent = rig_cut
     rig_cut.rotation_euler = (math.radians(6), math.radians(-4), math.radians(12))
 
-    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(14.0, -1.2, 2.8), to_pos=(0, 0, 0), energy=6.6, angle_deg=4.2)
-    make_area(scene, "LeftExterior_Key", (-9.5, -10.5, 4.5), (0, 0, 0), energy=220.0, size=12.0, color=(1.0, 0.97, 0.92), glossy=False)
-    make_area(scene, "CoreLower_SeamFill", (-2.0, -11.5, -4.2), (0, 0, -0.4), energy=135.0, size=10.0, color=(0.76, 0.82, 0.94), glossy=False)
+    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(14.0, -1.2, 2.8), to_pos=(0, 0, 0), energy=6.8, angle_deg=3.5)
+    make_area(scene, "LeftExterior_Key", (-9.5, -10.5, 4.5), (0, 0, 0), energy=150.0, size=12.0, color=(1.0, 0.97, 0.92), glossy=False)
+    make_area(scene, "CoreLower_SeamFill", (-2.0, -11.5, -4.2), (0, 0, -0.4), energy=75.0, size=10.0, color=(0.76, 0.82, 0.94), glossy=False)
 
     cam = make_cam(scene, "Cam_Cutaway", (6.8, -12.8, 3.6), (0.0, 0.0, 0.0), lens=52.0)
     cam.location = (6.8, -12.8, 3.6); cam.keyframe_insert("location", frame=1)
@@ -1625,10 +1637,15 @@ def build_C2_lunar_base_surface(mode):
         if emit > 0: b.inputs["Emission Color"].default_value = (*col, 1.0); b.inputs["Emission Strength"].default_value = emit
         return m
 
-    m_titanium   = pbr_mat("M_GunmetalTitaniumTruss_V18", (0.14, 0.16, 0.19), 0.88, 0.30)
-    m_dark_steel = pbr_mat("M_DarkSteel_V18",             (0.06, 0.068, 0.078), 0.86, 0.36)
-    m_silver_tr  = pbr_mat("M_AnodizedAlloy_V18",         (0.36, 0.39, 0.44), 0.86, 0.30)
-    m_sintered   = pbr_mat("M_SinteredRegolithPad_V18",   (0.11, 0.115, 0.125), 0.10, 0.90)
+    m_titanium   = pbr_mat("M_GunmetalTitaniumTruss_V18", (0.14, 0.16, 0.19), 0.84, 0.36)
+    m_dark_steel = pbr_mat("M_DarkSteel_V18",             (0.05, 0.056, 0.066), 0.78, 0.48)
+    m_silver_tr  = pbr_mat("M_AnodizedAlloy_V18",         (0.18, 0.20, 0.23), 0.62, 0.58)
+    m_sintered   = bpy.data.materials.new("M_SinteredRegolithPad_V18"); m_sintered.use_nodes = True; s_nt = m_sintered.node_tree; s_bs = s_nt.nodes.get("Principled BSDF")
+    s_bs.inputs["Base Color"].default_value = (0.085, 0.090, 0.098, 1.0); s_bs.inputs["Metallic"].default_value = 0.06; s_bs.inputs["Roughness"].default_value = 0.93
+    s_tc = s_nt.nodes.new("ShaderNodeTexCoord"); s_ns = s_nt.nodes.new("ShaderNodeTexNoise"); s_ns.inputs["Scale"].default_value = 65.0; s_ns.inputs["Detail"].default_value = 14.0
+    s_nt.links.new(s_tc.outputs["Object"], s_ns.inputs["Vector"])
+    s_bp = s_nt.nodes.new("ShaderNodeBump"); s_bp.inputs["Strength"].default_value = 0.58; s_bp.inputs["Distance"].default_value = 0.012
+    s_nt.links.new(s_ns.outputs["Fac"], s_bp.inputs["Height"]); s_nt.links.new(s_bp.outputs["Normal"], s_bs.inputs["Normal"])
     m_wood_stem  = pbr_mat("M_BotanicalTrunk_V18",        (0.08, 0.052, 0.032), 0.0, 0.88)
     m_warm_led   = pbr_mat("M_Warm2900K_LED_V18",         (1.0,  0.72, 0.36), 0.0, 0.10, emit=7.5)
 
@@ -1641,22 +1658,22 @@ def build_C2_lunar_base_surface(mode):
     fl_cr.color_ramp.elements[1].position = 0.8; fl_cr.color_ramp.elements[1].color = (0.045, 0.036, 0.026, 1.0)
     fl_nt.links.new(fl_ns.outputs["Fac"], fl_cr.inputs["Fac"]); fl_nt.links.new(fl_cr.outputs["Color"], fl_bs.inputs["Base Color"])
 
-    # Weathered Metallic NASA Gateway / Alenia Whipple-Shielded Pressurized Module Plating (ZERO white plastic look!)
+    # Weathered Matte-Satin NASA Gateway / Alenia Whipple-Shielded Pressurized Module Plating (ZERO chrome cylinder bands!)
     m_whipple = bpy.data.materials.new("M_NASA_WhipplePlating_V18"); m_whipple.use_nodes = True; bnt = m_whipple.node_tree; bbs_t = bnt.nodes.get("Principled BSDF")
-    bbs_t.inputs["Metallic"].default_value = 0.62; bbs_t.inputs["Roughness"].default_value = 0.40
+    bbs_t.inputs["Metallic"].default_value = 0.36; bbs_t.inputs["Roughness"].default_value = 0.64; bbs_t.inputs["Specular IOR Level"].default_value = 0.24
     btc = bnt.nodes.new("ShaderNodeTexCoord")
     bbrk = bnt.nodes.new("ShaderNodeTexBrick"); bbrk.offset = 0.5
-    bbrk.inputs["Color1"].default_value = (0.34, 0.36, 0.40, 1.0)
-    bbrk.inputs["Color2"].default_value = (0.28, 0.30, 0.34, 1.0)
-    bbrk.inputs["Mortar"].default_value = (0.10, 0.11, 0.13, 1.0)
-    bbrk.inputs["Scale"].default_value = 9.5; bbrk.inputs["Mortar Size"].default_value = 0.022
-    bbrk.inputs["Brick Width"].default_value = 0.60; bbrk.inputs["Row Height"].default_value = 0.36
-    bns = bnt.nodes.new("ShaderNodeTexNoise"); bns.inputs["Scale"].default_value = 95.0; bns.inputs["Detail"].default_value = 12.0
+    bbrk.inputs["Color1"].default_value = (0.24, 0.26, 0.29, 1.0)
+    bbrk.inputs["Color2"].default_value = (0.18, 0.20, 0.23, 1.0)
+    bbrk.inputs["Mortar"].default_value = (0.06, 0.07, 0.085, 1.0)
+    bbrk.inputs["Scale"].default_value = 16.5; bbrk.inputs["Mortar Size"].default_value = 0.028
+    bbrk.inputs["Brick Width"].default_value = 0.52; bbrk.inputs["Row Height"].default_value = 0.32
+    bns = bnt.nodes.new("ShaderNodeTexNoise"); bns.inputs["Scale"].default_value = 115.0; bns.inputs["Detail"].default_value = 14.0
     bnt.links.new(btc.outputs["Object"], bbrk.inputs["Vector"]); bnt.links.new(btc.outputs["Object"], bns.inputs["Vector"])
     bnt.links.new(bbrk.outputs["Color"], bbs_t.inputs["Base Color"])
-    bmh = bnt.nodes.new("ShaderNodeMath"); bmh.operation = 'MULTIPLY_ADD'; bmh.inputs[1].default_value = 0.28
+    bmh = bnt.nodes.new("ShaderNodeMath"); bmh.operation = 'MULTIPLY_ADD'; bmh.inputs[1].default_value = 0.34
     bnt.links.new(bns.outputs["Fac"], bmh.inputs[0]); bnt.links.new(bbrk.outputs["Fac"], bmh.inputs[2])
-    bbp = bnt.nodes.new("ShaderNodeBump"); bbp.inputs["Strength"].default_value = 0.30; bbp.inputs["Distance"].default_value = 0.006
+    bbp = bnt.nodes.new("ShaderNodeBump"); bbp.inputs["Strength"].default_value = 0.58; bbp.inputs["Distance"].default_value = 0.012
     bnt.links.new(bmh.outputs["Value"], bbp.inputs["Height"]); bnt.links.new(bbp.outputs["Normal"], bbs_t.inputs["Normal"])
 
     m_glass = bpy.data.materials.new("M_CleanArchGlass_V18"); m_glass.use_nodes = True; gnt = m_glass.node_tree; gnt.nodes.clear()
@@ -1981,13 +1998,13 @@ def build_D1_earth_dipole_orbits(mode):
     dm1 = dnt.nodes.new("ShaderNodeMath"); dm1.operation = 'MULTIPLY'; dnt.links.new(d_in.outputs["Result"], dm1.inputs[0]); dnt.links.new(d_out.outputs["Result"], dm1.inputs[1])
     dm2 = dnt.nodes.new("ShaderNodeMath"); dm2.operation = 'MULTIPLY'; dnt.links.new(dm1.outputs["Value"], dm2.inputs[0]); dnt.links.new(dp_m.outputs["Result"], dm2.inputs[1])
     dm3 = dnt.nodes.new("ShaderNodeMath"); dm3.operation = 'MULTIPLY'; dnt.links.new(dm2.outputs["Value"], dm3.inputs[0]); dnt.links.new(dcore.outputs["Value"], dm3.inputs[1])
-    dm4 = dnt.nodes.new("ShaderNodeMath"); dm4.operation = 'MULTIPLY'; dm4.inputs[1].default_value = 1.15; dnt.links.new(dm3.outputs["Value"], dm4.inputs[0])
+    dm4 = dnt.nodes.new("ShaderNodeMath"); dm4.operation = 'MULTIPLY'; dm4.inputs[1].default_value = 0.80; dnt.links.new(dm3.outputs["Value"], dm4.inputs[0])
     dnt.links.new(dm4.outputs["Value"], dem.inputs["Strength"])
     dnt.links.new(dtr.outputs["BSDF"], dadd.inputs[0]); dnt.links.new(dem.outputs["Emission"], dadd.inputs[1])
     dnt.links.new(dadd.outputs["Shader"], dout.inputs["Surface"])
 
     R_E = 2.75
-    for az_deg in [-28.0, -14.0, 0.0, 14.0, 28.0, 152.0, 166.0, 180.0, 194.0, 208.0]:
+    for az_deg in [-24.0, -8.0, 8.0, 24.0, 156.0, 172.0, 188.0, 204.0]:
         az = math.radians(az_deg)
         sw_asym = 1.0 + 0.08 * math.cos(az)
         for shell_idx, r_eq in enumerate([4.35, 5.15, 5.95]):
@@ -1996,7 +2013,7 @@ def build_D1_earth_dipole_orbits(mode):
             L_eq = r_eq * sw_asym
             lat_cusp = math.radians(68.5 + 2.5 * shell_idx)
             cd = bpy.data.curves.new(f"Dipole_{az_deg}_{shell_idx}", type='CURVE'); cd.dimensions = '3D'
-            cd.bevel_depth = 0.036 if shell_idx == 0 else (0.028 if shell_idx == 1 else 0.022)
+            cd.bevel_depth = 0.017 if shell_idx == 0 else (0.013 if shell_idx == 1 else 0.009)
             cd.bevel_resolution = 5
             sp = cd.splines.new('POLY'); pts = 112; sp.points.add(pts - 1)
             for j in range(pts):
@@ -2257,9 +2274,15 @@ def build_D3_spacecraft_scale_lineup(mode):
                     bb_pts = [Vector(c) for c in o_a.bound_box]
                     dims_a = Vector((max(p.x for p in bb_pts)-min(p.x for p in bb_pts), max(p.y for p in bb_pts)-min(p.y for p in bb_pts), max(p.z for p in bb_pts)-min(p.z for p in bb_pts)))
                     s_dims = sorted([dims_a.x, dims_a.y, dims_a.z])
-                    if s_dims[2] > 0 and (s_dims[1] / s_dims[2]) < 0.045:
-                        for idx_s in range(len(o_a.material_slots)):
-                            o_a.data.materials[idx_s] = m_dk_ant
+                    if s_dims[2] > 0 and ((s_dims[1] / s_dims[2]) < 0.085 or ("boom" in o_a.name.lower() or "ant" in o_a.name.lower() or "wire" in o_a.name.lower())):
+                        if rig_chk in (lro, maven) and s_dims[2] > 0.35:
+                            o_a.hide_render = True
+                            o_a.hide_viewport = True
+                        elif len(o_a.data.materials) == 0:
+                            o_a.data.materials.append(m_dk_ant)
+                        else:
+                            for idx_s in range(len(o_a.material_slots)):
+                                o_a.data.materials[idx_s] = m_dk_ant
                     else:
                         es_d = o_a.modifiers.new("CleanCrease", 'EDGE_SPLIT'); es_d.split_angle = math.radians(38.0)
                     break
@@ -2292,12 +2315,12 @@ def build_D3_spacecraft_scale_lineup(mode):
     thdr = bpy.context.active_object; thdr.data.body = "NASA ORBITER SCALE COMPARISON // TRUE METRIC SPAN"
     thdr.data.size = 0.48; thdr.data.align_x = 'LEFT'; thdr.data.materials.append(m_hdr); thdr.visible_shadow = False
 
-    # Clean non-crowded callout typography seated cleanly beside each asset (ZERO tangled leader lines crossing wire booms!)
+    # Clean non-crowded callout typography seated cleanly below-left of each spacecraft with generous breathing room!
     label_specs = [
-        ("EVA CREW",   "1.8 m",       (-14.2,  5.55, 0.55), 0.50, 0.42),
-        ("NASA LRO",   "4.3 m SPAN",  (-13.8,  3.25, 0.55), 0.72, 0.54),
-        ("MAVEN",      "11.4 m SPAN", (-12.2, -0.55, 0.45), 0.72, 0.54),
-        ("NASA JUNO",  "20.0 m SPAN", ( -2.8, -3.15, 0.35), 0.76, 0.56),
+        ("EVA CREW",   "1.8 m",       (-13.8,  5.05, 0.45), 0.46, 0.38),
+        ("NASA LRO",   "4.3 m SPAN",  (-11.2,  2.85, 0.45), 0.66, 0.50),
+        ("MAVEN",      "11.4 m SPAN", ( -7.8, -1.45, 0.38), 0.68, 0.50),
+        ("NASA JUNO",  "20.0 m SPAN", ( -1.8, -3.55, 0.32), 0.74, 0.54),
     ]
     for title_s, sub_s, (lx, ly, lz), sz_t, sz_s in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
