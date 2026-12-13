@@ -892,48 +892,40 @@ def build_B1_nasa_lro_flyby(mode):
     scene.cycles.feature_set = 'EXPERIMENTAL'; scene.cycles.dicing_rate = 0.85
     add_starfield_world(scene, strength=0.90)
 
-    # TRUE 3D DISPLACED 16-BIT NASA LOLA + 8K LROC CURVED LUNAR SPHERE LIMB (same certified 9.3/10 technology as A1, zero corner cutoffs, razor-sharp 3D craters!)
+    # TRUE 3D DISPLACED 16-BIT NASA LOLA + 8K LROC CURVED LUNAR SPHERE LIMB (equator rotated to +Z crown -> 100% isotropic circular craters, zero pole pinch!)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=26.0, location=(0.0, 16.5, -24.5))
-    moon = bpy.context.active_object; moon.name = "SM_NASA_LunarLimb_Cycles_V14d"; bpy.ops.object.shade_smooth()
-    # Rotate densely cratered highland hemisphere directly beneath LRO's orbital track!
-    moon.rotation_euler = (math.radians(-48), math.radians(10), math.radians(-104))
+    moon = bpy.context.active_object; moon.name = "SM_NASA_LunarLimb_Cycles_V14e"; bpy.ops.object.shade_smooth()
     fix_terminator(moon, 0.14)
     sub_b1 = moon.modifiers.new("AdaptiveLunarLimb", 'SUBSURF'); sub_b1.subdivision_type = 'CATMULL_CLARK'; sub_b1.levels = 2; sub_b1.render_levels = 3
     if hasattr(moon.cycles, "use_adaptive_subdivision"):
         moon.cycles.use_adaptive_subdivision = True; moon.cycles.dicing_rate = 0.85
 
-    m_moon = bpy.data.materials.new("M_MoonOrbital8K_V14d"); m_moon.use_nodes = True; m_moon.cycles.displacement_method = 'BOTH'
+    m_moon = bpy.data.materials.new("M_MoonOrbital8K_V14e"); m_moon.use_nodes = True; m_moon.cycles.displacement_method = 'BOTH'
     nt = m_moon.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Roughness"].default_value = 0.95; bsdf.inputs["Specular IOR Level"].default_value = 0.06
-    tco = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.35, 1.35, 1.0)
-    nt.links.new(tco.outputs["UV"], mp.inputs["Vector"])
     tc = nt.nodes.new("ShaderNodeTexImage"); img_c = bpy.data.images.load(f"{ASSETS}/lroc_color_8k.tif"); img_c.colorspace_settings.name = 'sRGB'; tc.image = img_c
-    nt.links.new(mp.outputs["Vector"], tc.inputs["Vector"])
-    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 0.80
-    bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Contrast"].default_value = 0.16
-    nt.links.new(tc.outputs["Color"], gm.inputs["Color"]); nt.links.new(gm.outputs["Color"], bc.inputs["Color"]); nt.links.new(bc.outputs["Color"], bsdf.inputs["Base Color"])
+    bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.05; bc.inputs["Contrast"].default_value = 0.16
+    nt.links.new(tc.outputs["Color"], bc.inputs["Color"]); nt.links.new(bc.outputs["Color"], bsdf.inputs["Base Color"])
 
     td = nt.nodes.new("ShaderNodeTexImage"); img_d = bpy.data.images.load(f"{ASSETS}/ldem_16_uint.tif"); img_d.colorspace_settings.name = 'Non-Color'; td.image = img_d
-    nt.links.new(mp.outputs["Vector"], td.inputs["Vector"])
-    disp = nt.nodes.new("ShaderNodeDisplacement"); disp.inputs["Midlevel"].default_value = 0.5; disp.inputs["Scale"].default_value = 0.62
+    disp = nt.nodes.new("ShaderNodeDisplacement"); disp.inputs["Midlevel"].default_value = 0.5; disp.inputs["Scale"].default_value = 0.52
     nt.links.new(td.outputs["Color"], disp.inputs["Height"])
 
     gn = nt.nodes.new("ShaderNodeNewGeometry")
-    n_mic = nt.nodes.new("ShaderNodeTexNoise"); n_mic.inputs["Scale"].default_value = 28.0; n_mic.inputs["Detail"].default_value = 12.0; n_mic.inputs["Roughness"].default_value = 0.75
+    n_mic = nt.nodes.new("ShaderNodeTexNoise"); n_mic.inputs["Scale"].default_value = 32.0; n_mic.inputs["Detail"].default_value = 12.0; n_mic.inputs["Roughness"].default_value = 0.75
     nt.links.new(gn.outputs["Position"], n_mic.inputs["Vector"])
-    mh = nt.nodes.new("ShaderNodeMath"); mh.operation = 'MULTIPLY_ADD'; mh.inputs[1].default_value = 0.22
+    mh = nt.nodes.new("ShaderNodeMath"); mh.operation = 'MULTIPLY_ADD'; mh.inputs[1].default_value = 0.18
     nt.links.new(n_mic.outputs["Fac"], mh.inputs[0]); nt.links.new(td.outputs["Color"], mh.inputs[2])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.52; bp.inputs["Distance"].default_value = 0.04
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.42; bp.inputs["Distance"].default_value = 0.035
     nt.links.new(mh.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"]); nt.links.new(disp.outputs["Displacement"], out.inputs["Displacement"])
     moon.data.materials.append(m_moon)
 
     lro_root = import_normalized_glb(scene, f"{ASSETS}/nasa_lro.glb", 2.65, "LRO", upgrade_pbr=True)
-    # Low-angle grazing Apollo orbital sunlight casting razor-sharp crater rim highlights & vacuum shadows across the lunar limb!
-    aim_sun(scene, "Sun_Space", from_pos=(-26.0, -5.5, 4.8), to_pos=(0.0, 10.0, -1.8), energy=9.0, angle_deg=0.53)
-    make_area(scene, "Lunar_Albedo_Bounce", (0.0, 0.5, -2.6), (0.0, 0.0, 0.5), energy=95.0, size=8.0, color=(0.86, 0.87, 0.90), glossy=False)
+    # Low-angle grazing Apollo orbital sunlight casting razor-sharp circular crater rim highlights & dark regolith value separation behind LRO!
+    aim_sun(scene, "Sun_Space", from_pos=(-26.0, -4.5, 1.8), to_pos=(0.0, 14.0, -0.6), energy=8.8, angle_deg=0.53)
+    make_area(scene, "Lunar_Albedo_Bounce", (0.0, 0.5, -2.6), (0.0, 0.0, 0.5), energy=85.0, size=8.0, color=(0.86, 0.87, 0.90), glossy=False)
     target = bpy.data.objects.new("LRO_Target", None); scene.collection.objects.link(target)
     # Deep f/32 orbital photography aperture so BOTH LRO and 50km lunar craters below are tack-sharp!
     cam = make_cam(scene, "Cam_LRO", (0.85, -6.35, 1.42), (0, 0, 0.12), lens=50.0, dof_dist=7.5, fstop=32.0); track_to(cam, target)
@@ -942,9 +934,9 @@ def build_B1_nasa_lro_flyby(mode):
     # Iconic 3/4 aerospace hero angle showcasing full 3-panel blue GaAs solar wing + crinkled gold Kapton bus + top deck antennas!
     lro_root.rotation_euler = (math.radians(17), math.radians(-16), math.radians(30)); lro_root.keyframe_insert("rotation_euler", frame=1)
     lro_root.rotation_euler = (math.radians(23), math.radians(-9),  math.radians(50)); lro_root.keyframe_insert("rotation_euler", frame=168); set_bezier(lro_root)
-    # Slow realistic orbital terrain crawl beneath LRO (0.8 deg over 7s -> smooth 3D parallax, zero pan blur!)
-    moon.rotation_euler = (math.radians(-48.0), math.radians(10.0), math.radians(-104.0)); moon.keyframe_insert("rotation_euler", frame=1)
-    moon.rotation_euler = (math.radians(-47.2), math.radians(10.0), math.radians(-103.4)); moon.keyframe_insert("rotation_euler", frame=168); set_bezier(moon)
+    # Rotate UV sphere 84 deg around X so true lunar EQUATOR (isotropic circular craters, zero pole distortion!) passes beneath LRO!
+    moon.rotation_euler = (math.radians(84.0), math.radians(12.0), math.radians(-106.0)); moon.keyframe_insert("rotation_euler", frame=1)
+    moon.rotation_euler = (math.radians(84.0), math.radians(12.0), math.radians(-104.8)); moon.keyframe_insert("rotation_euler", frame=168); set_bezier(moon)
     target.location = (-0.50, 0.15, 0.34); target.keyframe_insert("location", frame=1)
     target.location = ( 0.45, -0.10, 0.16); target.keyframe_insert("location", frame=168); set_bezier(target)
     render_shot(scene, "B1_cycles_nasa_lro_flyby", hero_frame=84, f_start=1, f_end=168, mode=mode)
