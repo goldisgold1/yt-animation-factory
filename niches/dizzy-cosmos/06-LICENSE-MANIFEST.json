@@ -53,12 +53,20 @@
       "credit_required": "Credit: NASA / GSFC / STScI 3D Resources"
     },
     {
-      "id": "hubble_jupiter_2019",
-      "file": "Jupiter_Global_Map_(2019).png",
-      "source": "NASA / ESA / Hubble OPAL Program (STScI / Wikimedia Commons)",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Jupiter_Global_Map_%282019%29.png",
-      "license": "Public Domain (NASA / ESA / A. Simon GSFC / M.H. Wong UC Berkeley)",
-      "credit_required": "Credit: NASA, ESA, A. Simon (GSFC), and M.H. Wong (UC Berkeley)"
+      "id": "jupiter_14k_cassini_juno",
+      "file": "Jupiter_map_by_Askaniy.jpg",
+      "source": "Wikimedia Commons / Björn Jónsson & Askaniy Anpilogov (NASA Cassini + Juno 14,400x7,200 Global Mosaic)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Jupiter_map_by_Askaniy.jpg",
+      "license": "CC BY-SA 3.0 (derived from NASA/JPL Cassini & Juno Public Domain data)",
+      "credit_required": "Jupiter map: Askaniy Anpilogov & Bjorn Jonsson (CC BY-SA 3.0) / NASA JPL Cassini & Juno"
+    },
+    {
+      "id": "nasa_z2_spacesuit_glb",
+      "file": "Z2 Spacesuit.glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Z2%20Spacesuit/Z2%20Spacesuit.glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA 3D Resources (Z-2 Planetary Spacesuit)"
     },
     {
       "id": "europa_color_4k",
