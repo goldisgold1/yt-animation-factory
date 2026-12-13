@@ -2084,8 +2084,8 @@ def build_D3_spacecraft_scale_lineup(mode):
     cam_tgt = Vector((0.2,  0.6,  0.2))
     cam_rot = (cam_tgt - cam_pos).to_track_quat('-Z', 'Y').to_euler()
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-12.9,  5.65, 0.65)),
-        ("MAVEN",      "11.4 m SPAN", (-10.2,  2.05, 0.50)),
+        ("NASA LRO",   "4.3 m SPAN",  (-13.8,  5.65, 0.65)),
+        ("MAVEN",      "11.4 m SPAN", (-10.5,  2.05, 0.50)),
         ("NASA JUNO",  "20.0 m SPAN", ( -2.2, -2.55, 0.35)),
     ]
     for title_s, sub_s, (lx, ly, lz) in label_specs:
