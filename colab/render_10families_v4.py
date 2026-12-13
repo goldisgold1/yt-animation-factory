@@ -678,9 +678,9 @@ def upgrade_lro_b_materials(rig_root):
                     ml = (orig.name.lower() if orig else "")
                     if "dish" in ml:
                         o.data.materials[idx] = m_dish
-                    elif ("panel" in ml or "solar" in ml or "tex_03" in ml) and is_thin_wing:
+                    elif "panel" in ml or "solar" in ml:
                         o.data.materials[idx] = m_solar
-                    elif "foil" in ml or "tex_02" in ml or "panel" in ml or "solar" in ml or "tex_03" in ml:
+                    elif "foil" in ml or "tex_02" in ml or "tex_03" in ml:
                         o.data.materials[idx] = m_kapton
                     elif "tex_01" in ml:
                         o.data.materials[idx] = m_rad if dims[2] > 0.35 else m_inst
@@ -2280,9 +2280,9 @@ def build_D3_spacecraft_scale_lineup(mode):
     thdr.data.size = 0.46; thdr.data.align_x = 'LEFT'; thdr.data.materials.append(m_hdr); thdr.visible_shadow = False
 
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-12.3,  2.85, 0.55), (-8.55, 3.20, 0.55), (-9.1, 4.05, 0.45)),
-        ("MAVEN",      "11.4 m SPAN", (-10.6, -0.05, 0.45), (-7.85, 0.20, 0.45), (-6.3, 1.25, 0.40)),
-        ("NASA JUNO",  "20.0 m SPAN", ( -3.6, -2.65, 0.35), ( 0.65,-2.35, 0.35), ( 1.6,-1.10, 0.50)),
+        ("NASA LRO",   "4.3 m SPAN",  (-12.5,  1.85, 0.55), None,                None),
+        ("MAVEN",      "11.4 m SPAN", (-10.6, -0.55, 0.45), (-7.75,-0.15, 0.45), (-6.3, 0.95, 0.40)),
+        ("NASA JUNO",  "20.0 m SPAN", ( -3.6, -2.75, 0.35), ( 0.65,-2.35, 0.35), ( 1.6,-1.10, 0.50)),
     ]
     for title_s, sub_s, (lx, ly, lz), p_from, p_to in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
@@ -2291,13 +2291,13 @@ def build_D3_spacecraft_scale_lineup(mode):
         bpy.ops.object.text_add(location=(lx, ly - 0.66, lz - 0.50), rotation=cam_rot)
         so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.56; so.data.extrude = 0.006
         so.data.align_x = 'LEFT'; so.data.materials.append(m_yel); so.visible_shadow = False
-        # Subtle crisp 3D leader line with clean margin after text!
-        cd_l = bpy.data.curves.new("Leader_" + title_s, type='CURVE'); cd_l.dimensions = '3D'; cd_l.bevel_depth = 0.016
-        sp_l = cd_l.splines.new('POLY'); sp_l.points.add(1)
-        sp_l.points[0].co = (*p_from, 1.0)
-        sp_l.points[1].co = (*p_to, 1.0)
-        lo_c = bpy.data.objects.new("Leader_" + title_s, cd_l); scene.collection.objects.link(lo_c)
-        lo_c.data.materials.append(m_lin); lo_c.visible_shadow = False
+        if p_from is not None and p_to is not None:
+            cd_l = bpy.data.curves.new("Leader_" + title_s, type='CURVE'); cd_l.dimensions = '3D'; cd_l.bevel_depth = 0.016
+            sp_l = cd_l.splines.new('POLY'); sp_l.points.add(1)
+            sp_l.points[0].co = (*p_from, 1.0)
+            sp_l.points[1].co = (*p_to, 1.0)
+            lo_c = bpy.data.objects.new("Leader_" + title_s, cd_l); scene.collection.objects.link(lo_c)
+            lo_c.data.materials.append(m_lin); lo_c.visible_shadow = False
 
     # Grazing overhead photovoltaic specular softbox + lower hull rim separation fill (eliminates flat matte wings & crushed black undersides!)
     aim_sun(scene, "Key_Studio", from_pos=(-9.5, -10.5, 12.5), to_pos=(0, 0, 0), energy=4.8, angle_deg=1.8)
