@@ -1856,14 +1856,14 @@ def build_D4_io_volcanic_caldera(mode):
             rift1 = mnoise.ridged_multi_fractal(Vector((wx * 0.30, wy * 0.34, 1.1)), 0.92, 2.15, 4, 1.0, 1.0)
             rift2 = mnoise.ridged_multi_fractal(Vector((wx * 0.72 + 3.4, wy * 0.66 - 1.9, 2.7)), 0.88, 2.1, 4, 1.0, 1.0)
             fiss = rift1 * 0.66 + rift2 * 0.34
-            if fiss > 1.15:
-                depth_t = min(1.0, (fiss - 1.15) / 0.18)
-                v.co.z = 0.005 - depth_t * 0.14
+            if fiss > 1.078:
+                depth_t = min(1.0, (fiss - 1.078) / 0.19)
+                v.co.z = 0.012 - depth_t * 0.15
             else:
-                crust_h = min(1.0, (1.15 - fiss) / 0.28)
+                crust_h = min(1.0, (1.078 - fiss) / 0.28)
                 obs_crag = 0.16 * mnoise.ridged_multi_fractal(Vector((v.co.x * 1.25, v.co.y * 1.25, 2.2)), 0.85, 2.1, 5, 1.0, 1.0)
                 obs_fine = 0.045 * mnoise.fractal(Vector((v.co.x * 4.2, v.co.y * 4.2, 0.9)), 0.85, 2.0, 3)
-                v.co.z = 0.02 + crust_h * 0.18 + obs_crag + obs_fine
+                v.co.z = 0.024 + crust_h * 0.18 + obs_crag + obs_fine
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
     fix_terminator(terr, 0.16)
@@ -2015,23 +2015,9 @@ def build_D4_io_volcanic_caldera(mode):
     jup = bpy.context.active_object; jup.rotation_euler = (math.radians(-12), 0, math.radians(6)); bpy.ops.object.shade_smooth(); fix_terminator(jup, 0.14)
     jup.data.materials.append(build_jupiter_hubble_2019_material("M_JupiterSky_14K_D4", sun_io_vec, with_rim=True))
 
-    # Subtle wispy fumarole steam tendrils hugging fissures (low density=0.015 so black glassy obsidian stays deep & contrasty!)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 5.5, 0.55))
-    fmist = bpy.context.active_object; fmist.name = "FX_FumaroleGroundSteam"; fmist.scale = (36.0, 22.0, 1.25); fmist.visible_shadow = False
-    fm_m = bpy.data.materials.new("M_FumaroleSteam_V13"); fm_m.use_nodes = True; fnt_s = fm_m.node_tree; fnt_s.nodes.clear()
-    fout_s = fnt_s.nodes.new("ShaderNodeOutputMaterial"); fvol_s = fnt_s.nodes.new("ShaderNodeVolumePrincipled")
-    fvol_s.inputs["Color"].default_value = (0.85, 0.70, 0.52, 1.0); fvol_s.inputs["Anisotropy"].default_value = 0.72
-    ftc_s = fnt_s.nodes.new("ShaderNodeTexCoord"); fsep_s = fnt_s.nodes.new("ShaderNodeSeparateXYZ"); fnt_s.links.new(ftc_s.outputs["Generated"], fsep_s.inputs["Vector"])
-    fhz_s = fnt_s.nodes.new("ShaderNodeMapRange"); fhz_s.interpolation_type = 'SMOOTHSTEP'; fhz_s.inputs["From Min"].default_value = 0.95; fhz_s.inputs["From Max"].default_value = 0.05
-    fnt_s.links.new(fsep_s.outputs["Z"], fhz_s.inputs["Value"])
-    fmn_s = fnt_s.nodes.new("ShaderNodeTexNoise"); fmn_s.inputs["Scale"].default_value = 7.5; fmn_s.inputs["Detail"].default_value = 10.0; fmn_s.inputs["Distortion"].default_value = 2.0
-    fnt_s.links.new(ftc_s.outputs["Generated"], fmn_s.inputs["Vector"])
-    fcr_s = fnt_s.nodes.new("ShaderNodeValToRGB"); fcr_s.color_ramp.elements[0].position = 0.55; fcr_s.color_ramp.elements[0].color = (0,0,0,1); fcr_s.color_ramp.elements[1].position = 0.88; fcr_s.color_ramp.elements[1].color = (1,1,1,1)
-    fnt_s.links.new(fmn_s.outputs["Fac"], fcr_s.inputs["Fac"])
-    fmd1 = fnt_s.nodes.new("ShaderNodeMath"); fmd1.operation = 'MULTIPLY'; fnt_s.links.new(fhz_s.outputs["Result"], fmd1.inputs[0]); fnt_s.links.new(fcr_s.outputs["Color"], fmd1.inputs[1])
-    fmd2 = fnt_s.nodes.new("ShaderNodeMath"); fmd2.operation = 'MULTIPLY'; fmd2.inputs[1].default_value = 0.015; fnt_s.links.new(fmd1.outputs["Value"], fmd2.inputs[0])
-    fnt_s.links.new(fmd2.outputs["Value"], fvol_s.inputs["Density"])
-    fnt_s.links.new(fvol_s.outputs["Volume"], fout_s.inputs["Volume"]); fmist.data.materials.append(fm_m)
+    # Remove hard-edged ground-cube intersection line completely; keep only tall soft-faded FX_SulfurVolumetricMist above (reaching 0.0 well before box top!)
+    hz.inputs["From Min"].default_value = 0.68; hz.inputs["From Max"].default_value = 0.08
+    md2.inputs[1].default_value = 0.018
 
     # Crisp raking sunlit rim key + specular rim bounce carving wet-obsidian highlights across foreground ridges & jagged sulfur-basalt crags!
     aim_sun(scene, "Sun_Io", from_pos=(42.0, -8.0, 12.5), to_pos=(0.0, 12.0, 0.0), energy=7.8, angle_deg=0.53)
