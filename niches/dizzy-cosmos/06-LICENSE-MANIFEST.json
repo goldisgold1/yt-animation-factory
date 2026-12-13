@@ -1,0 +1,80 @@
+{
+  "channel": "Dizzy Cosmos",
+  "engine": "Clean-Slate Engine 1 (Blender 4.3.2 Cycles GPU + Remotion 2D Editorial + NASA Archival)",
+  "updated_at": "2026-12-13",
+  "license_policy": "Public Domain (NASA/ESA/Smithsonian) and CC-BY 4.0 (attributed in YouTube description). Zero unlicensed copyrighted assets.",
+  "assets": [
+    {
+      "id": "lroc_color_8k",
+      "file": "lroc_color_poles_8k.tif",
+      "source": "NASA Scientific Visualization Studio (SVS #4720 CGI Moon Kit)",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA's Scientific Visualization Studio / LRO LROC"
+    },
+    {
+      "id": "ldem_16_uint",
+      "file": "ldem_16_uint.tif",
+      "source": "NASA Scientific Visualization Studio (SVS #4720 LOLA 16-bit Lunar Elevation)",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA / GSFC / LRO LOLA"
+    },
+    {
+      "id": "ldem_85s_20m",
+      "file": "ldem_85s_20m.jp2",
+      "source": "NASA PDS Geosciences Node (LRO LOLA 20m/px South Pole / Shackleton DEM)",
+      "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/jp2/ldem_85s_20m.jp2",
+      "license": "Public Domain (NASA Planetary Data System)",
+      "credit_required": "Credit: NASA / PDS / LRO LOLA Science Team"
+    },
+    {
+      "id": "nasa_lro_glb",
+      "file": "Lunar Reconnaissance Orbiter (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(A)/Lunar%20Reconnaissance%20Orbiter%20(A).glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA 3D Resources"
+    },
+    {
+      "id": "voyager_glb",
+      "file": "Voyager Probe (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(A)/Voyager%20Probe%20(A).glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA / JPL-Caltech 3D Resources"
+    },
+    {
+      "id": "jwst_glb",
+      "file": "James Webb Space Telescope (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20(A)/James%20Webb%20Space%20Telescope%20(A).glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA / GSFC / STScI 3D Resources"
+    },
+    {
+      "id": "hubble_jupiter_2019",
+      "file": "Jupiter_Global_Map_(2019).png",
+      "source": "NASA / ESA / Hubble OPAL Program (STScI / Wikimedia Commons)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Jupiter_Global_Map_%282019%29.png",
+      "license": "Public Domain (NASA / ESA / A. Simon GSFC / M.H. Wong UC Berkeley)",
+      "credit_required": "Credit: NASA, ESA, A. Simon (GSFC), and M.H. Wong (UC Berkeley)"
+    },
+    {
+      "id": "europa_color_4k",
+      "file": "europa_color_4k.jpg",
+      "source": "NASA / JPL-Caltech / USGS Astrogeology Galileo-Voyager Global Mosaic",
+      "url": "https://raw.githubusercontent.com/goldisgold1/yt-animation-factory/niche/dizzy-cosmos/studio/public/spacerace_assets/textures/europa_color_4k.jpg",
+      "license": "Public Domain (NASA / JPL / USGS)",
+      "credit_required": "Credit: NASA / JPL-Caltech / USGS Astrogeology"
+    },
+    {
+      "id": "earth_8k_pack",
+      "file": "earth_8k_day.jpg, earth_8k_clouds.jpg, earth_8k_night.jpg, earth_8k_spec.tif",
+      "source": "Solar System Scope (derived from NASA Visible Earth Blue Marble Next Generation)",
+      "url": "https://www.solarsystemscope.com/textures/",
+      "license": "CC-BY 4.0 (Solar System Scope / NASA Visible Earth)",
+      "credit_required": "Earth textures: Solar System Scope (CC-BY 4.0) / NASA Visible Earth"
+    }
+  ]
+}
