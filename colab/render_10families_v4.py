@@ -364,8 +364,8 @@ def build_aerospace_pbr_pack():
     m_sunshield = bpy.data.materials.new("M_JWST_TautKapton_V11")
     m_sunshield.use_nodes = True
     sht = m_sunshield.node_tree; shb = sht.nodes.get("Principled BSDF")
-    shb.inputs["Base Color"].default_value = (0.44, 0.36, 0.46, 1.0)
-    shb.inputs["Metallic"].default_value = 0.94; shb.inputs["Roughness"].default_value = 0.22
+    shb.inputs["Base Color"].default_value = (0.58, 0.48, 0.60, 1.0)
+    shb.inputs["Metallic"].default_value = 0.94; shb.inputs["Roughness"].default_value = 0.20
     shb.inputs["Anisotropic"].default_value = 0.45
     shg = sht.nodes.new("ShaderNodeNewGeometry")
     shw = sht.nodes.new("ShaderNodeTexWave"); shw.wave_type = 'BANDS'; shw.bands_direction = 'X'
@@ -1661,9 +1661,9 @@ def build_D3_spacecraft_scale_lineup(mode):
     jwst = import_normalized_glb(scene, f"{ASSETS}/jwst.glb",     8.35, "JWST",    upgrade_pbr=True, prune_stray=True, is_jwst=True)
 
     voy.location  = (-3.55,  3.20, 0.40); voy.rotation_euler  = (math.radians(16), math.radians(-12), math.radians(38))
-    lro.location  = (-2.95,  0.95, 0.35); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
-    # Front-3/4 Hero Showcase Angle: turns ALL 18 blazing gold beryllium hexagonal mirrors squarely toward our orthographic camera!
-    jwst.location = ( 1.95, -1.05, 0.25); jwst.rotation_euler = (math.radians(-10), math.radians(14), math.radians(68))
+    lro.location  = (-2.45,  0.95, 0.35); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
+    # Exact 180-deg flip from +68 -> +248 deg: aims ALL 18 blazing gold beryllium hex mirrors SQUARELY FRONT-3/4 into Cam_Scale!
+    jwst.location = ( 2.05, -1.05, 0.25); jwst.rotation_euler = (math.radians(10), math.radians(-14), math.radians(248))
 
     make_pure_emission_grid(scene, loc=(0.0, 0.0, -4.2), rot=(0, 0, 0), size=62.0, grid_scale=0.85, fade_max=15.0, line_emit=0.14, bg_col=(0.001, 0.003, 0.008))
 
@@ -1679,9 +1679,9 @@ def build_D3_spacecraft_scale_lineup(mode):
 
     cam_rot = (Vector((-0.3, 0.1, 0.2)) - Vector((-0.3, -13.5, 11.2))).to_track_quat('-Z', 'Y').to_euler()
     label_specs = [
-        ("VOYAGER 1", "3.7 m DISH",      (-6.85,  3.35, 0.50)),
-        ("NASA LRO",  "4.3 m SPAN",      (-5.90,  0.45, 0.45)),
-        ("JWST",      "21.2 m SUNSHIELD",(-4.35, -3.20, 0.35)),
+        ("VOYAGER 1", "3.7 m DISH",      (-6.95,  3.35, 0.50)),
+        ("NASA LRO",  "4.3 m SPAN",      (-6.35,  0.65, 0.45)),
+        ("JWST",      "21.2 m SUNSHIELD",(-4.65, -3.20, 0.35)),
     ]
     for title_s, sub_s, (lx, ly, lz) in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
@@ -1695,7 +1695,7 @@ def build_D3_spacecraft_scale_lineup(mode):
     aim_sun(scene, "Key_Studio", from_pos=(-9.0, -11.0, 11.5), to_pos=(0, 0, 0), energy=4.4, angle_deg=2.4)
     make_area(scene, "Rim_Back", (7.0, 10.5, 7.5), (0, 0, 0), energy=320.0, size=11.0, color=(0.56, 0.80, 1.0))
     make_area(scene, "Fill_Warm", (-8.0, -8.5, 3.5), (0, 0, 0), energy=140.0, size=10.0, color=(1.0, 0.94, 0.86))
-    make_area(scene, "JWST_Mirror_Key", (-1.5, -8.5, 6.2), (1.85, -1.05, 0.65), energy=260.0, size=3.4, color=(1.0, 0.88, 0.56))
+    make_area(scene, "JWST_Mirror_Key", (1.2, -9.8, 7.6), (2.05, -1.05, 0.65), energy=380.0, size=3.8, color=(1.0, 0.88, 0.56))
 
     cam = make_cam(scene, "Cam_Scale", (-0.3, -13.5, 11.2), (-0.3, 0.1, 0.2), ortho_scale=14.6)
     cam.location = (-0.75, -13.5, 11.2); cam.keyframe_insert("location", frame=1)
