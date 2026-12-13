@@ -147,6 +147,11 @@ def setup_cycles_gpu(samples=128, res_x=1920, res_y=1080, motion_blur=True, glar
             if gpus:
                 for d in prefs.devices:
                     d.use = (d.type != 'CPU')
+                if backend == 'OPTIX':
+                    try:
+                        scene.cycles.denoiser = 'OPTIX'
+                    except Exception:
+                        pass
                 break
         except Exception:
             pass
@@ -688,7 +693,7 @@ def build_A1_moon_terminator(mode):
     moon = bpy.context.active_object; moon.name = "SM_NASA_Moon_Cycles"; bpy.ops.object.shade_smooth()
     fix_terminator(moon, 0.12)
     sub = moon.modifiers.new("AdaptiveSub", 'SUBSURF'); sub.subdivision_type = 'CATMULL_CLARK'; sub.levels = 2; sub.render_levels = 3
-    if hasattr(moon.cycles, "use_adaptive_subdivision"):
+    if mode != "videos" and hasattr(moon.cycles, "use_adaptive_subdivision"):
         moon.cycles.use_adaptive_subdivision = True; moon.cycles.dicing_rate = 1.0
     mat = bpy.data.materials.new("M_NASA_LRO_LOLA_Moon_V11"); mat.use_nodes = True; mat.cycles.displacement_method = 'BOTH'
     nt = mat.node_tree; nt.nodes.clear()
@@ -897,7 +902,7 @@ def build_B1_nasa_lro_flyby(mode):
     moon = bpy.context.active_object; moon.name = "SM_NASA_LunarLimb_Cycles_V14e"; bpy.ops.object.shade_smooth()
     fix_terminator(moon, 0.14)
     sub_b1 = moon.modifiers.new("AdaptiveLunarLimb", 'SUBSURF'); sub_b1.subdivision_type = 'CATMULL_CLARK'; sub_b1.levels = 2; sub_b1.render_levels = 3
-    if hasattr(moon.cycles, "use_adaptive_subdivision"):
+    if mode != "videos" and hasattr(moon.cycles, "use_adaptive_subdivision"):
         moon.cycles.use_adaptive_subdivision = True; moon.cycles.dicing_rate = 0.85
 
     m_moon = bpy.data.materials.new("M_MoonOrbital8K_V14e"); m_moon.use_nodes = True; m_moon.cycles.displacement_method = 'BOTH'
