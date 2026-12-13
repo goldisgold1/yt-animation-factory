@@ -906,29 +906,34 @@ def build_B1_nasa_lro_flyby(mode):
         h_val = (1 - tx)*(1 - ty)*float(dem[iy0, ix0]) + tx*(1 - ty)*float(dem[iy0, ix1]) + (1 - tx)*ty*float(dem[iy1, ix0]) + tx*ty*float(dem[iy1, ix1])
         px = v.co.x * 116.0 * 0.5; py = v.co.y * 92.0 * 0.5
         # True 50km orbital planetary horizon curvature dropping gently in the far background while keeping full crater field sunlit!
-        curve_drop = -0.0024 * (px * px * 0.35 + max(0.0, py + 18.0) ** 2)
-        v.co.x = px; v.co.y = py + 18.0; v.co.z = -2.8 + (h_val - 0.45) * 3.8 + curve_drop
+        curve_drop = -0.0022 * (px * px * 0.35 + max(0.0, py + 18.0) ** 2)
+        v.co.x = px; v.co.y = py + 18.0; v.co.z = -3.1 + (h_val - 0.45) * 5.2 + curve_drop
     for f in bm.faces:
         for lp in f.loops:
             lp[uv_m].uv = ((lp.vert.co.x / 116.0) + 0.5, ((lp.vert.co.y - 18.0) / 92.0) + 0.5)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh_m); bm.free()
     mesh_m.polygons.foreach_set("use_smooth", [True] * len(mesh_m.polygons)); mesh_m.update()
-    fix_terminator(moon, 0.16)
+    sub_b1 = moon.modifiers.new("SmoothOrbitalDEM", 'SUBSURF'); sub_b1.levels = 1; sub_b1.render_levels = 2
+    fix_terminator(moon, 0.18)
 
-    m_moon = bpy.data.materials.new("M_MoonOrbital8K_V14"); m_moon.use_nodes = True; nt = m_moon.node_tree; nt.nodes.clear()
+    m_moon = bpy.data.materials.new("M_MoonOrbital8K_V14c"); m_moon.use_nodes = True; nt = m_moon.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.95; bsdf.inputs["Specular IOR Level"].default_value = 0.04
+    bsdf.inputs["Roughness"].default_value = 0.95; bsdf.inputs["Specular IOR Level"].default_value = 0.05
     tco = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (0.22, 0.35, 0.0); mp.inputs["Scale"].default_value = (0.38, 0.38, 1.0)
+    # Map equatorial lunar highlands (rich overlapping crater ejecta blankets, ZERO dark mare black ink void!)
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (0.54, 0.46, 0.0); mp.inputs["Scale"].default_value = (0.52, 0.52, 1.0)
     nt.links.new(tco.outputs["UV"], mp.inputs["Vector"])
     tc = nt.nodes.new("ShaderNodeTexImage"); tc.image = bpy.data.images.load(f"{ASSETS}/lroc_color_8k.tif")
     nt.links.new(mp.outputs["Vector"], tc.inputs["Vector"])
-    hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.06; hs.inputs["Value"].default_value = 0.72
-    bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.02; bc.inputs["Contrast"].default_value = 0.28
-    nt.links.new(tc.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], bc.inputs["Color"]); nt.links.new(bc.outputs["Color"], bsdf.inputs["Base Color"])
+    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 0.62
+    nt.links.new(tc.outputs["Color"], gm.inputs["Color"])
+    alb_cr = nt.nodes.new("ShaderNodeValToRGB")
+    alb_cr.color_ramp.elements[0].position = 0.08; alb_cr.color_ramp.elements[0].color = (0.115, 0.118, 0.124, 1.0)
+    alb_cr.color_ramp.elements[1].position = 0.88; alb_cr.color_ramp.elements[1].color = (0.46,  0.465, 0.475, 1.0)
+    nt.links.new(gm.outputs["Color"], alb_cr.inputs["Fac"]); nt.links.new(alb_cr.outputs["Color"], bsdf.inputs["Base Color"])
     td = nt.nodes.new("ShaderNodeTexImage"); img_d = bpy.data.images.load(f"{ASSETS}/ldem_16_uint.tif"); img_d.colorspace_settings.name = 'Non-Color'; td.image = img_d
     nt.links.new(mp.outputs["Vector"], td.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.65; bp.inputs["Distance"].default_value = 0.08
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.78; bp.inputs["Distance"].default_value = 0.11
     nt.links.new(td.outputs["Color"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"]); moon.data.materials.append(m_moon)
 
