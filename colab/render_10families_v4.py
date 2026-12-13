@@ -1856,14 +1856,14 @@ def build_D4_io_volcanic_caldera(mode):
             rift1 = mnoise.ridged_multi_fractal(Vector((wx * 0.30, wy * 0.34, 1.1)), 0.92, 2.15, 4, 1.0, 1.0)
             rift2 = mnoise.ridged_multi_fractal(Vector((wx * 0.72 + 3.4, wy * 0.66 - 1.9, 2.7)), 0.88, 2.1, 4, 1.0, 1.0)
             fiss = rift1 * 0.66 + rift2 * 0.34
-            if fiss > 1.078:
-                depth_t = min(1.0, (fiss - 1.078) / 0.19)
-                v.co.z = 0.012 - depth_t * 0.15
+            if fiss > 1.045:
+                depth_t = min(1.0, (fiss - 1.045) / 0.21)
+                v.co.z = 0.015 - depth_t * 0.155
             else:
-                crust_h = min(1.0, (1.078 - fiss) / 0.28)
+                crust_h = min(1.0, (1.045 - fiss) / 0.28)
                 obs_crag = 0.16 * mnoise.ridged_multi_fractal(Vector((v.co.x * 1.25, v.co.y * 1.25, 2.2)), 0.85, 2.1, 5, 1.0, 1.0)
                 obs_fine = 0.045 * mnoise.fractal(Vector((v.co.x * 4.2, v.co.y * 4.2, 0.9)), 0.85, 2.0, 3)
-                v.co.z = 0.024 + crust_h * 0.18 + obs_crag + obs_fine
+                v.co.z = 0.025 + crust_h * 0.18 + obs_crag + obs_fine
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
     fix_terminator(terr, 0.16)
@@ -2019,9 +2019,9 @@ def build_D4_io_volcanic_caldera(mode):
     hz.inputs["From Min"].default_value = 0.68; hz.inputs["From Max"].default_value = 0.08
     md2.inputs[1].default_value = 0.018
 
-    # Crisp raking sunlit rim key + specular rim bounce carving wet-obsidian highlights across foreground ridges & jagged sulfur-basalt crags!
+    # Crisp raking sunlit rim key + elevated sky-rim specular bounce (z=16.5 high above cliffs so ZERO area-light mesh intersection!)
     aim_sun(scene, "Sun_Io", from_pos=(42.0, -8.0, 12.5), to_pos=(0.0, 12.0, 0.0), energy=7.8, angle_deg=0.53)
-    make_area(scene, "Obsidian_RimGlint", (-10.0, 16.0, 5.2), (0.0, 2.5, 0.1), energy=650.0, size=5.5, color=(1.0, 0.90, 0.76), glossy=True)
+    make_area(scene, "Obsidian_RimGlint", (-16.0, 18.0, 16.5), (0.0, 2.5, 0.1), energy=520.0, size=8.0, color=(1.0, 0.88, 0.72), glossy=True)
     make_area(scene, "Jupiter_SkyRim", (4.0, 28.0, 18.0), (0.0, 10.0, 1.5), energy=95.0, size=18.0, color=(1.0, 0.80, 0.58), glossy=False)
     target = bpy.data.objects.new("IoTarget", None); target.location = (1.0, 16.0, 4.4); scene.collection.objects.link(target)
     cam = make_cam(scene, "Cam_Io", (-2.2, -9.2, 3.9), (1.0, 16.0, 4.4), lens=34.0, dof_dist=16.5, fstop=5.0); track_to(cam, target)
