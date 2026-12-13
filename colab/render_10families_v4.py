@@ -1172,18 +1172,21 @@ def build_D4_io_volcanic_caldera(mode):
     bm = bmesh.new(); size = 84.0; bmesh.ops.create_grid(bm, x_segments=280, y_segments=280, size=size * 0.5)
     for v in bm.verts:
         warp_r = 2.4 * mnoise.noise(Vector((v.co.x * 0.08, v.co.y * 0.08, 1.3)))
-        # Open southern foreground corridor (y < 2): camera sits unobstructed at y=-9.5 looking straight across lava lake!
-        r = math.hypot(v.co.x * 0.82, max(0.0, v.co.y - 4.0) * 0.95) + warp_r
-        south_open = min(1.0, max(0.0, (v.co.y + 5.5) / 8.0))
-        rim = max(0.0, (r - 8.2) / 9.5) * south_open
-        # Dramatic flanking canyon walls on left/right (|x|>7.5) and towering far north rim (y>12) with central Jupiter saddle!
-        saddle = 1.0 - 0.42 * math.exp(-((v.co.x - 1.5) ** 2) / 55.0)
+        # Open southern foreground corridor (y < 2) + CLAMPED rim height so jagged volcanic cliffs crest cleanly below Jupiter!
+        r = math.hypot(v.co.x * 0.80, max(0.0, v.co.y - 3.5) * 0.92) + warp_r
+        south_open = min(1.0, max(0.0, (v.co.y + 5.0) / 8.0))
+        # Bell-shaped ridge crest peaking cleanly around r=14..24 and dropping off behind so Jupiter fills upper 55% of frame!
+        rim_rise = min(1.0, max(0.0, (r - 8.2) / 9.0))
+        rim_fall = min(1.0, max(0.0, (34.0 - r) / 14.0))
+        rim = rim_rise * (0.45 + 0.55 * rim_fall) * south_open
+        # Flanking basalt peaks on left & right with lower dramatic central saddle framing Jupiter!
+        saddle = 1.0 - 0.52 * math.exp(-((v.co.x - 1.2) ** 2) / 85.0)
         if rim > 0.02:
-            rmf1 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.085, v.co.y * 0.085, 0.4)), 0.92, 2.1, 6, 1.0, 1.0)
-            rmf2 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.24,  v.co.y * 0.24,  2.7)), 0.85, 2.0, 4, 1.0, 1.0)
-            raw_h = (rim ** 1.15) * saddle * (1.8 + 4.8 * rmf1 + 1.2 * rmf2)
-            terraced = raw_h - 0.16 * math.sin(raw_h * 2.2)
-            v.co.z = max(0.06, terraced)
+            rmf1 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.09, v.co.y * 0.09, 0.4)), 0.92, 2.1, 6, 1.0, 1.0)
+            rmf2 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.26, v.co.y * 0.26, 2.7)), 0.85, 2.0, 4, 1.0, 1.0)
+            raw_h = rim * saddle * (1.2 + 3.8 * rmf1 + 1.0 * rmf2)
+            terraced = raw_h - 0.14 * math.sin(raw_h * 2.4)
+            v.co.z = max(0.06, min(7.2, terraced))
         else:
             v.co.z = 0.07 * mnoise.fractal(Vector((v.co.x * 0.45, v.co.y * 0.45, 0.2)), 0.8, 2.0, 4)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
@@ -1263,41 +1266,43 @@ def build_D4_io_volcanic_caldera(mode):
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"]); terr.data.materials.append(mi)
 
     # Fiery orange magma bounce uplights washing up the jagged basalt canyon walls!
-    for lx, ly, eng in [(-3.0, 2.0, 580.0), (2.5, 6.5, 680.0), (-4.5, 9.5, 480.0), (5.5, 3.5, 420.0)]:
-        ll = bpy.data.lights.new(f"LavaGlow_{lx}", type='POINT'); ll.energy = eng; ll.color = (1.0, 0.30, 0.04); ll.shadow_soft_size = 2.6
-        lo = bpy.data.objects.new(f"LavaGlow_{lx}", ll); scene.collection.objects.link(lo); lo.location = (lx, ly, 1.35)
+    for lx, ly, eng in [(-3.0, 2.0, 680.0), (2.5, 6.5, 780.0), (-5.5, 11.5, 620.0), (6.5, 10.5, 580.0)]:
+        ll = bpy.data.lights.new(f"LavaGlow_{lx}", type='POINT'); ll.energy = eng; ll.color = (1.0, 0.32, 0.04); ll.shadow_soft_size = 2.8
+        lo = bpy.data.objects.new(f"LavaGlow_{lx}", ll); scene.collection.objects.link(lo); lo.location = (lx, ly, 1.65)
 
-    # Massive Dramatic Half-Lit Jupiter (Great Red Spot oriented cleanly!) rising above the jagged basalt ridge!
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=24.0, location=(6.0, 68.0, 14.0))
-    jup = bpy.context.active_object; jup.rotation_euler = (math.radians(12), 0, math.radians(-26)); bpy.ops.object.shade_smooth()
+    # Massive Dramatic Half-Lit Jupiter (Great Red Spot oriented cleanly!) filling upper sky above jagged basalt ridge!
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=24.0, location=(4.5, 66.0, 16.5))
+    jup = bpy.context.active_object; jup.rotation_euler = (math.radians(14), 0, math.radians(-26)); bpy.ops.object.shade_smooth()
     mj = bpy.data.materials.new("M_JupiterSky_V6"); mj.use_nodes = True; jnt = mj.node_tree; jbs = jnt.nodes.get("Principled BSDF")
     jbs.inputs["Roughness"].default_value = 0.85
     jti = jnt.nodes.new("ShaderNodeTexImage"); jti.image = bpy.data.images.load(f"{ASSETS}/jupiter_2k.jpg")
-    jbc = jnt.nodes.new("ShaderNodeBrightContrast"); jbc.inputs["Bright"].default_value = -0.04; jbc.inputs["Contrast"].default_value = 0.16
+    jbc = jnt.nodes.new("ShaderNodeBrightContrast"); jbc.inputs["Bright"].default_value = -0.02; jbc.inputs["Contrast"].default_value = 0.18
     jnt.links.new(jti.outputs["Color"], jbc.inputs["Color"]); jnt.links.new(jbc.outputs["Color"], jbs.inputs["Base Color"]); jup.data.materials.append(mj)
 
-    # Raking side sunlight carving Jupiter's dramatic left terminator + highlighting jagged basalt caldera crags!
-    aim_sun(scene, "Sun_Io", from_pos=(46.0, 12.0, 10.5), to_pos=(0.0, 14.0, 0.0), energy=7.4, angle_deg=0.53)
-    target = bpy.data.objects.new("IoTarget", None); target.location = (1.0, 15.0, 4.2); scene.collection.objects.link(target)
-    # 100% unobstructed foreground camera above open southern lava corridor!
-    cam = make_cam(scene, "Cam_Io", (-2.4, -9.2, 3.8), (1.0, 15.0, 4.2), lens=36.0, dof_dist=16.0, fstop=5.6); track_to(cam, target)
-    cam.location = (-2.4, -9.2, 3.8); cam.keyframe_insert("location", frame=1)
-    cam.location = ( 1.8, -7.2, 3.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Grazing side-elevated sunlight illuminating jagged sulfur-streaked basalt ridges + half-lit Jupiter terminator!
+    aim_sun(scene, "Sun_Io", from_pos=(42.0, -8.0, 18.0), to_pos=(0.0, 14.0, 0.0), energy=8.4, angle_deg=0.53)
+    target = bpy.data.objects.new("IoTarget", None); target.location = (1.0, 16.0, 4.6); scene.collection.objects.link(target)
+    cam = make_cam(scene, "Cam_Io", (-2.2, -9.2, 4.2), (1.0, 16.0, 4.6), lens=34.0, dof_dist=18.0, fstop=5.6); track_to(cam, target)
+    cam.location = (-2.2, -9.2, 4.2); cam.keyframe_insert("location", frame=1)
+    cam.location = ( 1.8, -7.2, 3.6); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D4_cycles_io_volcanic_caldera", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 print(f"=== RUNNING 10-FAMILY BLENDER CYCLES V6 GPU PIPELINE ({MODE}) ===")
-if MODE not in ("stills_v4_only", "stills_v6_only"):
-    build_A1_moon_terminator(MODE)
-    build_B1_nasa_lro_flyby(MODE)
-    build_C1_europa_cutaway(MODE)
-if MODE != "stills_v6_only":
-    build_A2_shackleton_real_dem(MODE)
-build_B2_jupiter_system(MODE)
-build_C2_lunar_base_surface(MODE)
-build_D1_earth_dipole_orbits(MODE)
-build_D2_interstellar_anomaly(MODE)
-build_D3_spacecraft_scale_lineup(MODE)
-build_D4_io_volcanic_caldera(MODE)
+if MODE == "stills_d4_only":
+    build_D4_io_volcanic_caldera(MODE)
+else:
+    if MODE not in ("stills_v4_only", "stills_v6_only"):
+        build_A1_moon_terminator(MODE)
+        build_B1_nasa_lro_flyby(MODE)
+        build_C1_europa_cutaway(MODE)
+    if MODE != "stills_v6_only":
+        build_A2_shackleton_real_dem(MODE)
+    build_B2_jupiter_system(MODE)
+    build_C2_lunar_base_surface(MODE)
+    build_D1_earth_dipole_orbits(MODE)
+    build_D2_interstellar_anomaly(MODE)
+    build_D3_spacecraft_scale_lineup(MODE)
+    build_D4_io_volcanic_caldera(MODE)
 print(f"=== 10-FAMILY BLENDER CYCLES V6 ({MODE}) COMPLETE! ===")
 '''
 
