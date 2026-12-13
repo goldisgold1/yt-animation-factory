@@ -1790,9 +1790,9 @@ def build_D4_io_volcanic_caldera(mode):
     for nd in (ns, ns_fine, v_crk): nt.links.new(gn.outputs["Position"], nd.inputs["Vector"])
 
     alb_cliff = nt.nodes.new("ShaderNodeValToRGB")
-    alb_cliff.color_ramp.elements[0].position = 0.24; alb_cliff.color_ramp.elements[0].color = (0.012, 0.011, 0.012, 1.0)
-    alb_cliff.color_ramp.elements[1].position = 0.84; alb_cliff.color_ramp.elements[1].color = (0.16,  0.115, 0.032, 1.0)
-    e_mc = alb_cliff.color_ramp.elements.new(0.55); e_mc.color = (0.036, 0.030, 0.024, 1.0)
+    alb_cliff.color_ramp.elements[0].position = 0.24; alb_cliff.color_ramp.elements[0].color = (0.007, 0.006, 0.007, 1.0)
+    alb_cliff.color_ramp.elements[1].position = 0.86; alb_cliff.color_ramp.elements[1].color = (0.088, 0.064, 0.018, 1.0)
+    e_mc = alb_cliff.color_ramp.elements.new(0.56); e_mc.color = (0.022, 0.018, 0.015, 1.0)
     nt.links.new(ns.outputs["Fac"], alb_cliff.inputs["Fac"])
     cliff_z = nt.nodes.new("ShaderNodeMapRange"); cliff_z.interpolation_type = 'SMOOTHSTEP'
     cliff_z.inputs["From Min"].default_value = 0.40; cliff_z.inputs["From Max"].default_value = 1.25
@@ -1835,23 +1835,54 @@ def build_D4_io_volcanic_caldera(mode):
     nt.links.new(act_mr.outputs["Result"], bs.inputs["Emission Strength"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"]); terr.data.materials.append(mi)
 
-    # 44 Sharp Angular Fractured Volcanic Basalt Talus Boulders & Scree Blocks along caldera ridge foot (kills clay mountain look + ZERO tiny firefly dots!)
-    for idx_b in range(44):
-        bx = random.uniform(-14.0, 14.0); by = random.uniform(4.5, 18.5)
+    # Dedicated charred obsidian-basalt talus material (ZERO glowing emission, ZERO flat bright tan polygons!)
+    m_basalt = bpy.data.materials.new("M_IoBasaltTalus_V12b"); m_basalt.use_nodes = True; bnt = m_basalt.node_tree; bnt.nodes.clear()
+    bout = bnt.nodes.new("ShaderNodeOutputMaterial"); bbs = bnt.nodes.new("ShaderNodeBsdfPrincipled")
+    bbs.inputs["Roughness"].default_value = 0.78; bbs.inputs["Specular IOR Level"].default_value = 0.36
+    bgn = bnt.nodes.new("ShaderNodeNewGeometry")
+    bn1 = bnt.nodes.new("ShaderNodeTexNoise"); bn1.inputs["Scale"].default_value = 2.8; bn1.inputs["Detail"].default_value = 14.0; bn1.inputs["Roughness"].default_value = 0.84
+    bn2 = bnt.nodes.new("ShaderNodeTexVoronoi"); bn2.feature = 'DISTANCE_TO_EDGE'; bn2.inputs["Scale"].default_value = 4.6
+    bnt.links.new(bgn.outputs["Position"], bn1.inputs["Vector"]); bnt.links.new(bgn.outputs["Position"], bn2.inputs["Vector"])
+    bcr = bnt.nodes.new("ShaderNodeValToRGB")
+    bcr.color_ramp.elements[0].position = 0.25; bcr.color_ramp.elements[0].color = (0.008, 0.008, 0.009, 1.0)
+    bcr.color_ramp.elements[1].position = 0.85; bcr.color_ramp.elements[1].color = (0.042, 0.030, 0.012, 1.0)
+    bnt.links.new(bn1.outputs["Fac"], bcr.inputs["Fac"]); bnt.links.new(bcr.outputs["Color"], bbs.inputs["Base Color"])
+    bmul = bnt.nodes.new("ShaderNodeMath"); bmul.operation = 'MULTIPLY_ADD'; bmul.inputs[1].default_value = 0.48
+    bnt.links.new(bn2.outputs["Distance"], bmul.inputs[0]); bnt.links.new(bn1.outputs["Fac"], bmul.inputs[2])
+    bbp = bnt.nodes.new("ShaderNodeBump"); bbp.inputs["Strength"].default_value = 0.92; bbp.inputs["Distance"].default_value = 0.14
+    bnt.links.new(bmul.outputs["Value"], bbp.inputs["Height"]); bnt.links.new(bbp.outputs["Normal"], bbs.inputs["Normal"])
+    bnt.links.new(bbs.outputs["BSDF"], bout.inputs["Surface"])
+
+    # 38 High-Detail Charred Basalt Talus Boulders strictly embedded along the caldera rim slopes (ZERO boulders inside foreground lava lake!)
+    placed_b = 0
+    for idx_b in range(180):
+        if placed_b >= 38:
+            break
+        bx = random.uniform(-16.0, 16.0); by = random.uniform(10.5, 22.0)
+        warp_b = 2.4 * mnoise.noise(Vector((bx * 0.08, by * 0.08, 1.3)))
+        rb = math.hypot(bx * 0.80, max(0.0, by - 3.5) * 0.92) + warp_b
+        if rb < 10.8:
+            continue
         u = (bx + 42.0) / 84.0; w = (by + 42.0) / 84.0
         ix = min(nx-1, max(0, int(round(u*(nx-1))))); iy = min(ny-1, max(0, int(round(w*(ny-1)))))
-        bz = 0.25 + float(dem[iy, ix]) * 1.15
-        br = random.uniform(0.18, 0.72)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=br, location=(bx, by, bz))
+        real_g = float(dem[iy, ix])
+        rim_r = min(1.0, max(0.0, (rb - 8.2) / 8.5))
+        rim_f = min(1.0, max(0.0, (34.0 - rb) / 14.0))
+        saddle_b = 1.0 - 0.54 * math.exp(-((bx - 1.2) ** 2) / 78.0)
+        crg_b = mnoise.ridged_multi_fractal(Vector((bx*0.18, by*0.18, 1.4)), 0.95, 2.2, 5, 1.0, 1.0)
+        ground_z = max(0.28, min(6.2, rim_r * (0.48 + 0.52 * rim_f) * saddle_b * (0.9 + 3.4 * real_g + 1.85 * crg_b)))
+        br = random.uniform(0.24, 0.82)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=br, location=(bx, by, ground_z - br * 0.25))
         bk = bpy.context.active_object
         bbm = bmesh.new(); bbm.from_mesh(bk.data); sv = Vector((idx_b*2.3, idx_b*1.9, idx_b*3.7))
         for bv in bbm.verts:
-            bv.co.x *= (0.68 + 0.50 * abs(mnoise.noise(bv.co * 3.4 + sv)))
-            bv.co.y *= (0.68 + 0.50 * abs(mnoise.noise(bv.co * 3.4 + sv + Vector((4,2,1)))))
-            bv.co.z *= (0.45 + 0.48 * abs(mnoise.noise(bv.co * 3.2 + sv)))
+            bv.co.x *= (0.72 + 0.44 * abs(mnoise.noise(bv.co * 2.8 + sv)))
+            bv.co.y *= (0.72 + 0.44 * abs(mnoise.noise(bv.co * 2.8 + sv + Vector((4,2,1)))))
+            bv.co.z *= (0.52 + 0.42 * abs(mnoise.noise(bv.co * 2.6 + sv)))
         bmesh.ops.recalc_face_normals(bbm, faces=bbm.faces); bbm.to_mesh(bk.data); bbm.free()
-        bk.data.polygons.foreach_set("use_smooth", [False] * len(bk.data.polygons)); bk.data.update()
-        bk.data.materials.append(mi)
+        bk.data.polygons.foreach_set("use_smooth", [True] * len(bk.data.polygons)); bk.data.update()
+        bk.data.materials.append(m_basalt)
+        placed_b += 1
 
     # Backlit Volumetric Sulfur Haze separating foreground volcanic cliffs from looming Jupiter!
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 16.0, 4.2))
@@ -1867,7 +1898,7 @@ def build_D4_io_volcanic_caldera(mode):
     mcr = mnt.nodes.new("ShaderNodeValToRGB"); mcr.color_ramp.elements[0].position = 0.32; mcr.color_ramp.elements[0].color = (0,0,0,1); mcr.color_ramp.elements[1].position = 0.78; mcr.color_ramp.elements[1].color = (1,1,1,1)
     mnt.links.new(mn.outputs["Fac"], mcr.inputs["Fac"])
     md1 = mnt.nodes.new("ShaderNodeMath"); md1.operation = 'MULTIPLY'; mnt.links.new(hz.outputs["Result"], md1.inputs[0]); mnt.links.new(mcr.outputs["Color"], md1.inputs[1])
-    md2 = mnt.nodes.new("ShaderNodeMath"); md2.operation = 'MULTIPLY'; md2.inputs[1].default_value = 0.036; mnt.links.new(md1.outputs["Value"], md2.inputs[0])
+    md2 = mnt.nodes.new("ShaderNodeMath"); md2.operation = 'MULTIPLY'; md2.inputs[1].default_value = 0.024; mnt.links.new(md1.outputs["Value"], md2.inputs[0])
     mnt.links.new(md2.outputs["Value"], mvol.inputs["Density"])
     mnt.links.new(mvol.outputs["Volume"], mout.inputs["Volume"]); mist.data.materials.append(mm)
 
@@ -1909,10 +1940,15 @@ if MODE.startswith("only:"):
     for code, fn in ALL_SHOTS:
         if code in picks:
             fn("stills_all")
+elif MODE.startswith("videos_only:"):
+    picks = set(MODE.split(":", 1)[1].split(","))
+    for code, fn in ALL_SHOTS:
+        if code in picks:
+            fn("videos")
 else:
     for code, fn in ALL_SHOTS:
         fn(MODE)
-print(f"=== 10-FAMILY BLENDER CYCLES V11 ({MODE}) COMPLETE! ===")
+print(f"=== 10-FAMILY BLENDER CYCLES V12 ({MODE}) COMPLETE! ===")
 '''
 
 with open(bpy_path, "w") as f:
@@ -1921,7 +1957,7 @@ with open(bpy_path, "w") as f:
 subprocess.run([BLENDER_BIN, "-b", "--python-exit-code", "1", "-P", bpy_path, "--", MODE], check=True)
 
 # 4. Built-in Automated blender-asset-qa Pixel Telemetry Gate
-if MODE != "videos":
+if not MODE.startswith("videos"):
     print("\n=== AUTOMATED BLENDER-ASSET-QA PIXEL TELEMETRY (V11) ===")
     qa = {}
     for fn in sorted(os.listdir(OUT_STILLS)):
