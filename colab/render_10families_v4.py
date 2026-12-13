@@ -173,23 +173,24 @@ def add_starfield_world(scene, density=520.0, strength=0.65):
     wn = scene.world.node_tree
     bg = wn.nodes.get("Background")
     tc = wn.nodes.new("ShaderNodeTexCoord")
-    # Pinpoint multi-magnitude starfield (sharp crisp stars + faint secondary stars, ZERO big blurry dots!)
-    v1 = wn.nodes.new("ShaderNodeTexVoronoi"); v1.inputs["Scale"].default_value = density
-    v2 = wn.nodes.new("ShaderNodeTexVoronoi"); v2.inputs["Scale"].default_value = density * 2.1
+    # Physically-calibrated 1-2px pinpoint multi-magnitude starfield (visible at 1080p, ZERO blurry blobs!)
+    s_main = max(95.0, min(160.0, density * 0.25))
+    v1 = wn.nodes.new("ShaderNodeTexVoronoi"); v1.inputs["Scale"].default_value = s_main
+    v2 = wn.nodes.new("ShaderNodeTexVoronoi"); v2.inputs["Scale"].default_value = s_main * 1.9
     wn.links.new(tc.outputs["Generated"], v1.inputs["Vector"])
     wn.links.new(tc.outputs["Generated"], v2.inputs["Vector"])
     c1 = wn.nodes.new("ShaderNodeValToRGB")
     c1.color_ramp.elements[0].position = 0.0;   c1.color_ramp.elements[0].color = (1.0, 0.98, 0.94, 1)
-    c1.color_ramp.elements[1].position = 0.017; c1.color_ramp.elements[1].color = (0, 0, 0, 1)
+    c1.color_ramp.elements[1].position = 0.048; c1.color_ramp.elements[1].color = (0, 0, 0, 1)
     c2 = wn.nodes.new("ShaderNodeValToRGB")
-    c2.color_ramp.elements[0].position = 0.0;   c2.color_ramp.elements[0].color = (0.45, 0.56, 0.72, 1)
-    c2.color_ramp.elements[1].position = 0.014; c2.color_ramp.elements[1].color = (0, 0, 0, 1)
+    c2.color_ramp.elements[0].position = 0.0;   c2.color_ramp.elements[0].color = (0.48, 0.62, 0.84, 1)
+    c2.color_ramp.elements[1].position = 0.040; c2.color_ramp.elements[1].color = (0, 0, 0, 1)
     wn.links.new(v1.outputs["Distance"], c1.inputs["Fac"])
     wn.links.new(v2.outputs["Distance"], c2.inputs["Fac"])
     mx = wn.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.inputs["Factor"].default_value = 1.0
     wn.links.new(c1.outputs["Color"], mx.inputs[6]); wn.links.new(c2.outputs["Color"], mx.inputs[7])
     wn.links.new(mx.outputs[2], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = strength
+    bg.inputs["Strength"].default_value = strength * 2.8
 
 def aim_sun(scene, name, from_pos, to_pos=(0,0,0), energy=6.5, color=(1.0, 0.992, 0.978), angle_deg=0.53):
     sd = bpy.data.lights.new(name, type='SUN')
@@ -538,14 +539,14 @@ def build_A1_moon_terminator(mode):
     make_area(scene, "Earthshine_Rim", (8.5, -3.5, 2.5), (0, 0, 0), energy=6.5, size=8.0, color=(0.45, 0.72, 1.0), glossy=False)
     target = bpy.data.objects.new("CamTarget", None); scene.collection.objects.link(target)
     # Angled orbital curvature framing showing curved lunar limb arcing dramatically against deep pinpoint starfield!
-    cam = make_cam(scene, "Cam_Moon", (0.5, -7.8, 1.15), (-0.4, 0, -0.2), lens=50.0, dof_dist=5.4, fstop=6.3); track_to(cam, target)
+    cam = make_cam(scene, "Cam_Moon", (0.8, -8.4, 1.25), (-0.1, 0, -0.15), lens=50.0, dof_dist=6.2, fstop=6.3); track_to(cam, target)
     moon.rotation_euler = (math.radians(16), math.radians(-10), math.radians(-110)); moon.keyframe_insert("rotation_euler", frame=1)
     moon.rotation_euler = (math.radians(24), math.radians(-10), math.radians(-92));  moon.keyframe_insert("rotation_euler", frame=186); set_bezier(moon)
-    cam.location = (0.5, -7.8, 1.15); cam.keyframe_insert("location", frame=1)
-    cam.location = (1.1, -5.8, 0.45); cam.keyframe_insert("location", frame=90)
-    cam.location = (1.3, -4.6, -0.35); cam.keyframe_insert("location", frame=186); set_bezier(cam)
-    target.location = (-0.2, 0.0, 0.0); target.keyframe_insert("location", frame=1)
-    target.location = (-0.85, 0.0, -0.35); target.keyframe_insert("location", frame=186); set_bezier(target)
+    cam.location = (0.8, -8.4, 1.25); cam.keyframe_insert("location", frame=1)
+    cam.location = (1.3, -6.6, 0.55); cam.keyframe_insert("location", frame=90)
+    cam.location = (1.55, -5.7, -0.15); cam.keyframe_insert("location", frame=186); set_bezier(cam)
+    target.location = (-0.05, 0.0, 0.0); target.keyframe_insert("location", frame=1)
+    target.location = (-0.42, 0.0, -0.22); target.keyframe_insert("location", frame=186); set_bezier(target)
     render_shot(scene, "A1_cycles_moon_terminator", hero_frame=138, f_start=1, f_end=186, mode=mode)
 
 # ==============================================================================
@@ -610,24 +611,41 @@ def build_A2_shackleton_real_dem(mode):
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     terr.data.materials.append(mat)
 
-    # 55 Real 3D Displaced Lunar Ejecta Boulders seated accurately onto foreground DEM slope for physical scale!
+    # 45 Sharp Angular Fractured Lunar Ejecta Boulders with matching granular regolith shader (ZERO smooth play-doh pebbles!)
     dem = np.load(f"{ASSETS}/shackleton_real_dem_400.npy"); ny, nx = dem.shape
-    m_rock = bpy.data.materials.new("M_EjectaRock"); m_rock.use_nodes = True; rbs = m_rock.node_tree.nodes.get("Principled BSDF")
-    rbs.inputs["Base Color"].default_value = (0.14, 0.145, 0.155, 1.0); rbs.inputs["Roughness"].default_value = 0.94
-    for idx_b in range(55):
+    m_rock = bpy.data.materials.new("M_EjectaRock_V10b"); m_rock.use_nodes = True; rnt = m_rock.node_tree; rbs = rnt.nodes.get("Principled BSDF")
+    rbs.inputs["Roughness"].default_value = 0.96; rbs.inputs["Specular IOR Level"].default_value = 0.06
+    rgn = rnt.nodes.new("ShaderNodeNewGeometry")
+    rn1 = rnt.nodes.new("ShaderNodeTexNoise"); rn1.inputs["Scale"].default_value = 9.5; rn1.inputs["Detail"].default_value = 14.0; rn1.inputs["Roughness"].default_value = 0.80
+    rn2 = rnt.nodes.new("ShaderNodeTexVoronoi"); rn2.feature = 'DISTANCE_TO_EDGE'; rn2.inputs["Scale"].default_value = 7.0
+    rnt.links.new(rgn.outputs["Position"], rn1.inputs["Vector"]); rnt.links.new(rgn.outputs["Position"], rn2.inputs["Vector"])
+    rcr = rnt.nodes.new("ShaderNodeValToRGB")
+    rcr.color_ramp.elements[0].position = 0.22; rcr.color_ramp.elements[0].color = (0.055, 0.058, 0.064, 1.0)
+    rcr.color_ramp.elements[1].position = 0.80; rcr.color_ramp.elements[1].color = (0.19,  0.195, 0.205, 1.0)
+    rnt.links.new(rn1.outputs["Fac"], rcr.inputs["Fac"]); rnt.links.new(rcr.outputs["Color"], rbs.inputs["Base Color"])
+    rmh = rnt.nodes.new("ShaderNodeMath"); rmh.operation = 'MULTIPLY_ADD'; rmh.inputs[1].default_value = 0.45
+    rnt.links.new(rn2.outputs["Distance"], rmh.inputs[0]); rnt.links.new(rn1.outputs["Fac"], rmh.inputs[2])
+    rbp = rnt.nodes.new("ShaderNodeBump"); rbp.inputs["Strength"].default_value = 0.92; rbp.inputs["Distance"].default_value = 0.08
+    rnt.links.new(rmh.outputs["Value"], rbp.inputs["Height"]); rnt.links.new(rbp.outputs["Normal"], rbs.inputs["Normal"])
+    for idx_b in range(45):
         bx = random.uniform(-14.5, 14.5); by = random.uniform(-16.0, -1.5)
         if math.hypot(bx - 3.5, by - 6.5) < 9.5: continue
         u = (bx + 27.0) / 54.0; w = (by + 27.0) / 54.0
         ix = min(nx-1, max(0, int(round(u*(nx-1))))); iy = min(ny-1, max(0, int(round(w*(ny-1)))))
         bz = (float(dem[iy, ix]) - 0.5) * 7.4
-        rr = random.uniform(0.14, 0.52)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=rr, location=(bx, by, bz + rr * 0.25))
-        rk = bpy.context.active_object; bpy.ops.object.shade_smooth(); fix_terminator(rk, 0.14)
+        rr = random.uniform(0.10, 0.36)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rr, location=(bx, by, bz + rr * 0.14))
+        rk = bpy.context.active_object
         rbm = bmesh.new(); rbm.from_mesh(rk.data); sv = Vector((idx_b*2.1, idx_b*1.3, idx_b*3.7))
         for rv in rbm.verts:
-            rv.co *= (0.72 + 0.40 * mnoise.ridged_multi_fractal(rv.co * 3.8 + sv, 0.9, 2.0, 3, 1.0, 1.0))
+            f_ang = 0.62 + 0.55 * abs(mnoise.noise(rv.co * 4.5 + sv))
+            rv.co.x *= f_ang; rv.co.y *= (0.75 + 0.45 * abs(mnoise.noise(rv.co * 3.8 + sv + Vector((3,1,2)))))
+            rv.co.z *= (0.45 + 0.50 * mnoise.ridged_multi_fractal(rv.co * 3.2 + sv, 0.9, 2.0, 3, 1.0, 1.0))
         bmesh.ops.recalc_face_normals(rbm, faces=rbm.faces); rbm.to_mesh(rk.data); rbm.free()
-        rk.scale = (random.uniform(0.8, 1.5), random.uniform(0.8, 1.5), random.uniform(0.45, 0.85))
+        rk.data.polygons.foreach_set("use_smooth", [False] * len(rk.data.polygons)); rk.data.update()
+        bv_r = rk.modifiers.new("RockBevel", 'BEVEL'); bv_r.width = rr * 0.06; bv_r.segments = 1
+        rk.scale = (random.uniform(0.85, 1.55), random.uniform(0.85, 1.55), random.uniform(0.38, 0.72))
+        rk.rotation_euler = (random.uniform(0, 0.4), random.uniform(0, 0.4), random.uniform(0, 6.28))
         rk.data.materials.append(m_rock)
 
     aim_sun(scene, "Sun_SouthPole_Graze", from_pos=(-34.0, -10.0, 8.2), to_pos=(1.0, 3.0, -1.0), energy=8.6, angle_deg=0.53)
@@ -674,14 +692,14 @@ def build_B1_nasa_lro_flyby(mode):
     make_area(scene, "Earthshine_Rim", (5.5, 2.8, 2.8), (0, 0, 0.4), energy=48.0, size=4.5, color=(0.56, 0.78, 1.0))
     make_area(scene, "Lunar_Albedo_Bounce", (0.5, -1.5, -2.2), (0, 0, 0.5), energy=62.0, size=6.0, color=(0.82, 0.84, 0.88))
     target = bpy.data.objects.new("LRO_Target", None); scene.collection.objects.link(target)
-    # Shallow optical cinema DoF (f/2.8 focused tightly on LRO) creates gorgeous depth separation from lunar limb below!
-    cam = make_cam(scene, "Cam_LRO", (0.7, -5.6, 1.25), (0, 0, 0.25), lens=50.0, dof_dist=5.65, fstop=2.8); track_to(cam, target)
+    # Shallow optical cinema DoF (f/2.8 focused tightly on LRO) with clean full-wing unclipped framing over lunar limb!
+    cam = make_cam(scene, "Cam_LRO", (0.85, -6.35, 1.35), (0, 0, 0.15), lens=50.0, dof_dist=6.45, fstop=2.8); track_to(cam, target)
     lro_root.location = (-1.4, 0.4, 0.72); lro_root.keyframe_insert("location", frame=1)
     lro_root.location = (1.1, -0.3, 0.28); lro_root.keyframe_insert("location", frame=168)
     lro_root.rotation_euler = (math.radians(16), math.radians(-18), math.radians(28)); lro_root.keyframe_insert("rotation_euler", frame=1)
     lro_root.rotation_euler = (math.radians(24), math.radians(-8),  math.radians(52)); lro_root.keyframe_insert("rotation_euler", frame=168); set_bezier(lro_root)
-    target.location = (-0.8, 0.2, 0.55); target.keyframe_insert("location", frame=1)
-    target.location = (0.6, -0.1, 0.25); target.keyframe_insert("location", frame=168); set_bezier(target)
+    target.location = (-0.8, 0.2, 0.40); target.keyframe_insert("location", frame=1)
+    target.location = (0.6, -0.1, 0.12); target.keyframe_insert("location", frame=168); set_bezier(target)
     render_shot(scene, "B1_cycles_nasa_lro_flyby", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
@@ -692,8 +710,8 @@ def build_B2_jupiter_system(mode):
     add_starfield_world(scene, density=560.0, strength=0.80)
     sun_dir = Vector((26.0, 9.5, 4.2)).normalized()
 
-    # REAL UNCOMPRESSED NASA HUBBLE WFC3 JUPITER MAP (razor-sharp storm eddies + fiery crimson GRS + Rayleigh blue limb!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=150, radius=7.6, location=(-2.0, 5.5, 1.35))
+    # REAL UNCOMPRESSED NASA HUBBLE WFC3 JUPITER MAP (razor-sharp storm eddies + unclipped fiery crimson GRS + Rayleigh blue limb!)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=150, radius=7.6, location=(-2.0, 5.5, 2.25))
     jup = bpy.context.active_object; jup.name = "Jupiter_HubbleWFC3"; bpy.ops.object.shade_smooth(); fix_terminator(jup, 0.14)
     mj = bpy.data.materials.new("M_Jupiter_Hubble_V10"); mj.use_nodes = True; nt = mj.node_tree; bs = nt.nodes.get("Principled BSDF")
     bs.inputs["Roughness"].default_value = 0.82; bs.inputs["Specular IOR Level"].default_value = 0.06
@@ -846,9 +864,9 @@ def build_C1_europa_cutaway(mode):
     make_area(scene, "Core_HeroKey", (3.8, -5.2, 2.8), (0, 0, 0), energy=110.0, size=2.4, color=(1.0, 0.90, 0.76))
     make_area(scene, "Rim_DarkEdge", (-6.5, 4.5, -2.5), (0, 0, 0), energy=220.0, size=7.0, color=(0.30, 0.68, 1.0))
 
-    cam = make_cam(scene, "Cam_Cutaway", (6.6, -11.2, 4.2), (0.0, 0.0, 0.0), lens=50.0)
-    cam.location = (6.6, -11.2, 4.2); cam.keyframe_insert("location", frame=1)
-    cam.location = (5.6, -9.8,  3.5); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    cam = make_cam(scene, "Cam_Cutaway", (7.3, -12.4, 4.6), (0.0, 0.0, 0.0), lens=50.0)
+    cam.location = (7.3, -12.4, 4.6); cam.keyframe_insert("location", frame=1)
+    cam.location = (6.3, -11.0, 3.9); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "C1_cycles_europa_3d_cutaway", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
@@ -998,7 +1016,7 @@ def build_C2_lunar_base_surface(mode):
     # 2 Tiny Scaled Astronaut Figures (~0.42 scene units tall -> domes read as ~22-meter monumental habitats!)
     for (ax, ay, yaw) in [(-1.35, 3.65, 32), (-0.95, 3.15, -14)]:
         arig = bpy.data.objects.new(f"Astro_{ax}", None); scene.collection.objects.link(arig); arig.location = (ax, ay, 0.02); arig.rotation_euler = (0, 0, math.radians(yaw))
-        bpy.ops.mesh.primitive_capsule_add(radius=0.055, depth=0.16, location=(0, 0, 0.25)) if hasattr(bpy.ops.mesh, "primitive_capsule_add") else bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.055, depth=0.18, location=(0, 0, 0.24))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.055, depth=0.18, location=(0, 0, 0.24))
         tb = bpy.context.active_object; tb.data.materials.append(m_suit); tb.parent = arig
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.055, 0, 0.26)); pk = bpy.context.active_object; pk.scale = (0.05, 0.085, 0.12); pk.data.materials.append(m_suit); pk.parent = arig
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.048, location=(0, 0, 0.37)); hm = bpy.context.active_object; hm.data.materials.append(m_suit); hm.parent = arig
@@ -1576,7 +1594,7 @@ print(f"=== 10-FAMILY BLENDER CYCLES V10 ({MODE}) COMPLETE! ===")
 with open(bpy_path, "w") as f:
     f.write(bpy_src)
 
-subprocess.run([BLENDER_BIN, "-b", "-P", bpy_path, "--", MODE], check=True)
+subprocess.run([BLENDER_BIN, "-b", "--python-exit-code", "1", "-P", bpy_path, "--", MODE], check=True)
 
 # 4. Built-in Automated blender-asset-qa Pixel Telemetry Gate
 if MODE != "videos":
