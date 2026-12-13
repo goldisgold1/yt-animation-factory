@@ -133,9 +133,9 @@ def add_cinema_compositor(scene, glare_thresh=1.10, glare_mix=-0.74, glare_size=
     gl.size = glare_size
     cb = ct.nodes.new("CompositorNodeColorBalance")
     cb.correction_method = 'OFFSET_POWER_SLOPE'
-    cb.offset = (0.992, 0.997, 1.010)
-    cb.power  = (1.035, 1.018, 1.000)
-    cb.slope  = (1.030, 1.010, 0.985)
+    cb.offset = (0.0, 0.0, 0.0)
+    cb.power  = (1.030, 1.015, 0.992)
+    cb.slope  = (1.040, 1.012, 0.975)
     comp = ct.nodes.new("CompositorNodeComposite")
     ct.links.new(rl.outputs["Image"], gl.inputs["Image"])
     ct.links.new(gl.outputs["Image"], cb.inputs["Image"])
@@ -1474,7 +1474,7 @@ def build_C1_europa_cutaway(mode):
 
     scene.view_settings.exposure = -0.18
     # True 10:1 Cinema Cross-Key: blazes golden sculptural light onto the left cutaway face & hammered core while dropping the perpendicular wall into dramatic shadow!
-    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(-10.5, -5.8, 8.2), to_pos=(0, 0, 0), energy=8.4, color=(1.0, 0.93, 0.82), angle_deg=1.4)
+    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(2.8, -13.5, 7.2), to_pos=(0, 0, 0), energy=8.4, color=(1.0, 0.93, 0.82), angle_deg=1.4)
     make_area(scene, "LeftExterior_CoolRim", (-11.5, 3.2, 4.2), (0, 0, 0), energy=95.0, size=8.0, color=(0.38, 0.68, 1.0), glossy=True)
     make_area(scene, "CoreLower_SeamFill", (4.0, -12.0, -4.2), (0, 0, -0.4), energy=20.0, size=10.0, color=(0.55, 0.72, 0.96), glossy=False)
 
