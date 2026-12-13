@@ -177,17 +177,22 @@ def setup_cycles_gpu(samples=128, res_x=1920, res_y=1080, motion_blur=True, glar
     scene.view_settings.exposure = 0.0
 
     prefs = bpy.context.preferences.addons['cycles'].preferences
+    gpu_locked = False
     for backend in ['OPTIX', 'CUDA']:
-        try:
-            prefs.compute_device_type = backend
+        prefs.compute_device_type = backend
+        if hasattr(prefs, "refresh_devices"):
+            prefs.refresh_devices()
+        elif hasattr(prefs, "get_devices"):
             prefs.get_devices()
-            gpus = [d for d in prefs.devices if d.type != 'CPU']
-            if gpus:
-                for d in prefs.devices:
-                    d.use = (d.type != 'CPU')
-                break
-        except Exception:
-            pass
+        matching = [d for d in prefs.devices if d.type == backend]
+        if matching:
+            for d in prefs.devices:
+                d.use = (d.type == backend)
+            gpu_locked = True
+            print(f">>> CYCLES HARDWARE GPU LOCKED: {backend} -> {[d.name for d in matching]}", flush=True)
+            break
+    if not gpu_locked:
+        raise RuntimeError(f"NO NVIDIA GPU LOCKED! Devices: {[(d.name, d.type) for d in prefs.devices]}")
 
     world = bpy.data.worlds.new("SpaceVoid")
     scene.world = world
