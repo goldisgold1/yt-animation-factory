@@ -149,9 +149,13 @@ def setup_cycles_gpu(samples=128, res_x=1920, res_y=1080, motion_blur=True, glar
     scene.cycles.device = 'GPU'
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.01
+    scene.cycles.adaptive_threshold = 0.01 if samples >= 96 else 0.014
     scene.cycles.use_denoising = True
     scene.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+    if hasattr(scene.cycles, "denoising_use_gpu"):
+        scene.cycles.denoising_use_gpu = True
+    if hasattr(scene.render, "use_persistent_data"):
+        scene.render.use_persistent_data = True
     scene.cycles.volume_bounces = 2
     scene.cycles.max_bounces = 10
     scene.cycles.transparent_max_bounces = 16
@@ -801,6 +805,8 @@ def render_shot(scene, slug, hero_frame, f_start, f_end, mode):
         scene.render.ffmpeg.ffmpeg_preset = 'GOOD'
         scene.render.filepath = f"{OUT_VIDEOS}/{slug}_1080p24.mp4"
         bpy.ops.render.render(animation=True)
+        if hasattr(scene.render, "use_persistent_data"):
+            scene.render.use_persistent_data = False
         print(f">>> SAVED VIDEO: {scene.render.filepath}")
 
 # ==============================================================================
