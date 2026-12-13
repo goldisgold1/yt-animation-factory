@@ -177,11 +177,6 @@ def setup_cycles_gpu(samples=128, res_x=1920, res_y=1080, motion_blur=True, glar
             if gpus:
                 for d in prefs.devices:
                     d.use = (d.type != 'CPU')
-                if backend == 'OPTIX':
-                    try:
-                        scene.cycles.denoiser = 'OPTIX'
-                    except Exception:
-                        pass
                 break
         except Exception:
             pass
