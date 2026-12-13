@@ -26,6 +26,8 @@ downloads = [
     ("earth_spec_2k.jpg",    "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg"),
     ("voyager.glb",          "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(A)/Voyager%20Probe%20(A).glb"),
     ("jwst.glb",             "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20(A)/James%20Webb%20Space%20Telescope%20(A).glb"),
+    ("perseverance.glb",     "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb"),
+    ("apollo_lm.glb",        "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb"),
 ]
 for fn, url in downloads:
     dst = f"{ASSETS}/{fn}"
@@ -216,14 +218,14 @@ def build_aerospace_pbr_pack():
     mb.inputs["Metallic"].default_value = 0.84; mb.inputs["Roughness"].default_value = 0.26
     return m_kapton, m_solar, m_metal
 
-def import_normalized_glb(scene, filepath, target_extent, name_prefix, upgrade_pbr=True, prune_stray=False):
+def import_normalized_glb(scene, filepath, target_extent, name_prefix, upgrade_pbr=True, prune_stray=False, ground_z=False):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=filepath)
     new_objs = [o for o in bpy.data.objects if o not in before]
     meshes = [o for o in new_objs if o.type == 'MESH']
     bpy.context.view_layer.update()
 
-    # Optional: hide tiny detached stray calibration/nameplate meshes far from main spacecraft cluster (e.g. JWST glTF scrap)
+    # Optional: hide detached stray calibration/flap meshes far from main spacecraft cluster (e.g. JWST detached rear wing)
     if prune_stray and len(meshes) > 3:
         centers = []
         sizes = []
@@ -237,7 +239,7 @@ def import_normalized_glb(scene, filepath, target_extent, name_prefix, upgrade_p
         max_sz = max(sizes) if sizes else 1.0
         kept = []
         for m, c, sz in zip(meshes, centers, sizes):
-            if sz < max_sz * 0.14 and (c - med_c).length > max_sz * 0.55:
+            if sz < max_sz * 0.30 and (c - med_c).length > max_sz * 0.40:
                 m.hide_render = True; m.hide_viewport = True
             else:
                 kept.append(m)
@@ -284,7 +286,10 @@ def import_normalized_glb(scene, filepath, target_extent, name_prefix, upgrade_p
     offset = bpy.data.objects.new(name_prefix + "_Offset", None); scene.collection.objects.link(offset)
     root = bpy.data.objects.new(name_prefix + "_Rig", None); scene.collection.objects.link(root)
     offset.parent = root
-    offset.location = -center * sf
+    if ground_z:
+        offset.location = Vector((-center.x * sf, -center.y * sf, -min_v.z * sf))
+    else:
+        offset.location = -center * sf
     offset.scale = (sf, sf, sf)
     for o in new_objs:
         if o.parent is None:
@@ -530,15 +535,15 @@ def build_A2_shackleton_real_dem(mode):
     render_shot(scene, "A2_cycles_shackleton_real_dem", hero_frame=105, f_start=1, f_end=214, mode=mode)
 
 # ==============================================================================
-# V5 REBUILD 2 (B2): 85MM TELEPHOTO JUPITER GREAT RED SPOT + RAZOR-ROUND EUROPA TRANSIT!
-# Modeled directly against competitor 01_3D_jupiter_grs_moon_04.png (zero edge distortion, zero shadow bar!)
+# V6 CINEMA POLISH 2 (B2): 85MM JUPITER GREAT RED SPOT + DRAMATIC TERMINATOR + RAZOR-ROUND EUROPA!
+# Pixel-calibrated GRS longitude (u=0.374 -> rot_z=-27 deg) + side sun (zero double-outline shell!)
 # ==============================================================================
 def build_B2_jupiter_system(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    add_starfield_world(scene, density=420.0, strength=0.65)
-    sun_dir = Vector((22.0, -7.2, 3.6)).normalized()
+    add_starfield_world(scene, density=440.0, strength=0.72)
+    sun_dir = Vector((26.0, 9.5, 4.2)).normalized()
 
-    def planet(name, rad, loc, tex_path, rough=0.86, bump_path=None, bump_str=0.2, contrast=0.0, tint=None):
+    def planet(name, rad, loc, tex_path, rough=0.86, bump_path=None, bump_str=0.2, contrast=0.0, limb_glow=False):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=rad, location=loc)
         ob = bpy.context.active_object; ob.name = name; bpy.ops.object.shade_smooth()
         m = bpy.data.materials.new("M_" + name); m.use_nodes = True
@@ -548,13 +553,23 @@ def build_B2_jupiter_system(mode):
         ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(tex_path)
         prev = ti.outputs["Color"]
         if contrast != 0.0:
-            bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.02; bc.inputs["Contrast"].default_value = contrast
+            bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.05; bc.inputs["Contrast"].default_value = contrast
             nt.links.new(prev, bc.inputs["Color"]); prev = bc.outputs["Color"]
-        if tint is not None:
-            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs["Factor"].default_value = 0.38
-            mx.inputs[7].default_value = (*tint, 1.0)
-            nt.links.new(prev, mx.inputs[6]); prev = mx.outputs[2]
         nt.links.new(prev, bs.inputs["Base Color"])
+        if limb_glow:
+            # Integrated sunlit Fresnel atmospheric glow directly on Jupiter (ZERO double-shell seam!)
+            lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.18
+            lcr = nt.nodes.new("ShaderNodeValToRGB")
+            lcr.color_ramp.elements[0].position = 0.62; lcr.color_ramp.elements[0].color = (0,0,0,1)
+            lcr.color_ramp.elements[1].position = 0.98; lcr.color_ramp.elements[1].color = (0.78, 0.86, 1.0, 1)
+            gn = nt.nodes.new("ShaderNodeNewGeometry")
+            dt = nt.nodes.new("ShaderNodeVectorMath"); dt.operation = 'DOT_PRODUCT'; dt.inputs[1].default_value = tuple(sun_dir)
+            nt.links.new(gn.outputs["Normal"], dt.inputs[0])
+            dm = nt.nodes.new("ShaderNodeMapRange"); dm.inputs["From Min"].default_value = 0.0; dm.inputs["From Max"].default_value = 0.55; dm.inputs["To Min"].default_value = 0.0; dm.inputs["To Max"].default_value = 0.85
+            nt.links.new(dt.outputs["Value"], dm.inputs["Value"])
+            nt.links.new(lw.outputs["Facing"], lcr.inputs["Fac"])
+            nt.links.new(lcr.outputs["Color"], bs.inputs["Emission Color"])
+            nt.links.new(dm.outputs["Result"], bs.inputs["Emission Strength"])
         if bump_path:
             tb = nt.nodes.new("ShaderNodeTexImage"); ib = bpy.data.images.load(bump_path); ib.colorspace_settings.name = 'Non-Color'; tb.image = ib
             bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump_str; bp.inputs["Distance"].default_value = 0.018
@@ -562,91 +577,65 @@ def build_B2_jupiter_system(mode):
         ob.data.materials.append(m)
         return ob
 
-    # Massive sunlit Jupiter filling left 72% with curved right atmospheric limb & Great Red Spot clearly illuminated!
-    jup = planet("Jupiter", 7.4, (-2.6, 5.5, -0.35), f"{ASSETS}/jupiter_2k.jpg", rough=0.84, contrast=0.14)
-    # Subtle atmospheric limb haze around Jupiter (zero shadow casting!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=140, ring_count=96, radius=7.52, location=(-2.6, 5.5, -0.35))
-    jatmo = bpy.context.active_object; jatmo.name = "Jupiter_Atmo"; bpy.ops.object.shade_smooth()
-    jatmo.visible_shadow = False
-    ja = bpy.data.materials.new("M_JupAtmo"); ja.use_nodes = True; jnt = ja.node_tree; jnt.nodes.clear()
-    jout = jnt.nodes.new("ShaderNodeOutputMaterial")
-    jtr = jnt.nodes.new("ShaderNodeBsdfTransparent")
-    jem = jnt.nodes.new("ShaderNodeEmission"); jem.inputs["Color"].default_value = (0.92, 0.84, 0.72, 1.0); jem.inputs["Strength"].default_value = 1.65
-    jmix = jnt.nodes.new("ShaderNodeMixShader")
-    jlw = jnt.nodes.new("ShaderNodeLayerWeight"); jlw.inputs["Blend"].default_value = 0.24
-    jcr = jnt.nodes.new("ShaderNodeValToRGB")
-    jcr.color_ramp.elements[0].position = 0.56; jcr.color_ramp.elements[0].color = (0,0,0,1)
-    jcr.color_ramp.elements[1].position = 0.98; jcr.color_ramp.elements[1].color = (0.75,0.75,0.75,1)
-    jgn = jnt.nodes.new("ShaderNodeNewGeometry")
-    jdot = jnt.nodes.new("ShaderNodeVectorMath"); jdot.operation = 'DOT_PRODUCT'; jdot.inputs[1].default_value = tuple(sun_dir)
-    jnt.links.new(jgn.outputs["Normal"], jdot.inputs[0])
-    jday = jnt.nodes.new("ShaderNodeMapRange"); jday.inputs["From Min"].default_value = -0.15; jday.inputs["From Max"].default_value = 0.45; jday.inputs["To Min"].default_value = 0.0; jday.inputs["To Max"].default_value = 1.0
-    jnt.links.new(jdot.outputs["Value"], jday.inputs["Value"])
-    jmul = jnt.nodes.new("ShaderNodeMath"); jmul.operation = 'MULTIPLY'
-    jnt.links.new(jlw.outputs["Facing"], jcr.inputs["Fac"])
-    jnt.links.new(jcr.outputs["Color"], jmul.inputs[0]); jnt.links.new(jday.outputs["Result"], jmul.inputs[1])
-    jnt.links.new(jmul.outputs["Value"], jmix.inputs["Fac"]); jnt.links.new(jtr.outputs["BSDF"], jmix.inputs[1]); jnt.links.new(jem.outputs["Emission"], jmix.inputs[2])
-    jnt.links.new(jmix.outputs["Shader"], jout.inputs["Surface"]); jatmo.data.materials.append(ja)
+    # Massive sunlit Jupiter filling left 74% with crisp dark-left space terminator & pixel-exact Great Red Spot!
+    jup = planet("Jupiter", 7.4, (-2.6, 5.5, 0.25), f"{ASSETS}/jupiter_2k.jpg", rough=0.84, contrast=0.20, limb_glow=True)
 
-    # Crisp circular Europa in dramatic half-lit foreground transit (zero shadow cast across Jupiter!)
-    eur = planet("Europa", 1.15, (0.95, -5.2, -1.05), f"{ASSETS}/europa_color_4k.jpg", rough=0.42, bump_path=f"{ASSETS}/europa_color_4k.jpg", bump_str=0.26, contrast=0.08)
+    # Crisp circular Europa in dramatic half-lit foreground transit right beneath the Great Red Spot!
+    eur = planet("Europa", 1.12, (0.35, -5.2, -1.25), f"{ASSETS}/europa_color_4k.jpg", rough=0.42, bump_path=f"{ASSETS}/europa_color_4k.jpg", bump_str=0.28, contrast=0.10)
     eur.visible_shadow = False
-    # Distant sulfur-tinted Callisto/Io floating cleanly in right dark starfield for multi-moon scale!
-    io_m = planet("IoDistant", 0.48, (6.2, -1.2, 1.65), f"{ASSETS}/lroc_color_8k.tif", rough=0.90, bump_path=f"{ASSETS}/ldem_16_uint.tif", bump_str=0.45, tint=(1.0, 0.82, 0.48))
-    io_m.visible_shadow = False
 
-    # Right-side hard solar key matching competitor 01_3D_jupiter_grs_moon_04.png (bright right limb, deep left terminator fade!)
-    aim_sun(scene, "Sun_Jupiter", from_pos=(22.0, -7.2, 3.6), to_pos=(-1.0, 2.0, 0.0), energy=6.8, angle_deg=0.5)
-    # 85mm telephoto cinema camera -> 100% RAZOR-ROUND MOONS with ZERO perspective oval warp!
-    cam = make_cam(scene, "Cam_Jup", (0.5, -26.5, 0.25), (0.35, 1.0, -0.15), lens=85.0)
-    cam.location = (0.5, -26.5, 0.25); cam.keyframe_insert("location", frame=1)
-    cam.location = (1.1, -23.8, 0.05); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Dramatic raking right-side solar key -> deep black left terminator + gleaming right limb arc!
+    aim_sun(scene, "Sun_Jupiter", from_pos=(26.0, 9.5, 4.2), to_pos=(-1.0, 2.0, 0.0), energy=8.4, angle_deg=0.5)
+    # 85mm telephoto cinema camera -> 100% RAZOR-ROUND EUROPA with ZERO perspective oval warp!
+    cam = make_cam(scene, "Cam_Jup", (0.5, -26.5, 0.20), (0.25, 1.0, -0.10), lens=85.0)
+    cam.location = (0.5, -26.5, 0.20); cam.keyframe_insert("location", frame=1)
+    cam.location = (1.0, -23.8, 0.05); cam.keyframe_insert("location", frame=168); set_bezier(cam)
 
-    # Rotate Jupiter so Great Red Spot is squarely framed in the sunlit upper-center band!
-    for ob, start_z, speed in [(jup, 28, 14), (eur, -65, 28), (io_m, -25, 22)]:
-        ob.rotation_euler = (math.radians(-6) if ob == jup else 0, 0, math.radians(start_z)); ob.keyframe_insert("rotation_euler", frame=1)
-        ob.rotation_euler = (math.radians(-6) if ob == jup else 0, 0, math.radians(start_z + speed)); ob.keyframe_insert("rotation_euler", frame=168); set_bezier(ob)
+    # Pixel-measured GRS longitude (u=0.374 -> rot_z=-27 deg at hero frame 84!) + +14 deg X tilt lifts GRS prominently above Europa!
+    jup.rotation_euler = (math.radians(14), 0, math.radians(-34)); jup.keyframe_insert("rotation_euler", frame=1)
+    jup.rotation_euler = (math.radians(14), 0, math.radians(-20)); jup.keyframe_insert("rotation_euler", frame=168); set_bezier(jup)
+    eur.rotation_euler = (0, 0, math.radians(-65)); eur.keyframe_insert("rotation_euler", frame=1)
+    eur.rotation_euler = (0, 0, math.radians(-37)); eur.keyframe_insert("rotation_euler", frame=168); set_bezier(eur)
     render_shot(scene, "B2_cycles_jupiter_moons", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
-# V5 CINEMA ARCHITECTURE REBUILD (C2): LUXURY HEX-LATTICE BIODOMES + REAL BLUE SOLAR WINGS + LUNAR ROVER!
+# V6 CINEMA ARCHITECTURE POLISH (C2): MOODY GLOWING HEX BIODOMES + REAL NASA PERSEVERANCE ROVER & APOLLO LM .GLBS!
 # ==============================================================================
 def build_C2_lunar_base_surface(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    add_starfield_world(scene, density=460.0, strength=0.42)
+    add_starfield_world(scene, density=460.0, strength=0.48)
     random.seed(42)
 
-    # Real 20m/px NASA Shackleton crater terrain surrounding flat sintered base pad
     dem = np.load(f"{ASSETS}/shackleton_real_dem_400.npy")
     ny, nx = dem.shape
     mesh = bpy.data.meshes.new("SM_LunarBaseGround")
     ground = bpy.data.objects.new("SM_LunarBaseGround", mesh); scene.collection.objects.link(ground)
-    bm = bmesh.new(); size = 90.0; bmesh.ops.create_grid(bm, x_segments=260, y_segments=260, size=size * 0.5)
+    bm = bmesh.new(); size = 94.0; bmesh.ops.create_grid(bm, x_segments=260, y_segments=260, size=size * 0.5)
     half = size * 0.5
     for v in bm.verts:
         u = (v.co.x + half) / size; w = (v.co.y + half) / size
         ix = min(nx - 1, max(0, int(round(u * (nx - 1))))); iy = min(ny - 1, max(0, int(round(w * (ny - 1)))))
         d_pad = math.hypot(v.co.x - 0.8, v.co.y - 5.5)
-        pad_blend = min(1.0, max(0.0, (d_pad - 8.5) / 9.0))
-        ridge_boost = max(0.0, (v.co.y - 12.0) * 0.16)
-        v.co.z = (float(dem[iy, ix]) - 0.44) * 6.4 * pad_blend + ridge_boost * (0.6 + 0.4 * float(dem[iy, ix]))
+        pad_blend = min(1.0, max(0.0, (d_pad - 9.2) / 9.0))
+        ridge_boost = max(0.0, (v.co.y - 14.0) * 0.16)
+        v.co.z = (float(dem[iy, ix]) - 0.44) * 6.2 * pad_blend + ridge_boost * (0.6 + 0.4 * float(dem[iy, ix]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
 
-    # Gritty charcoal lunar regolith with fine craters & specular dust sheen
-    mg = bpy.data.materials.new("M_Regolith_V5"); mg.use_nodes = True; nt = mg.node_tree; bs = nt.nodes.get("Principled BSDF")
+    # Gritty dark charcoal lunar regolith matching dramatic terminator contrast
+    mg = bpy.data.materials.new("M_Regolith_V6"); mg.use_nodes = True; nt = mg.node_tree; bs = nt.nodes.get("Principled BSDF")
     bs.inputs["Roughness"].default_value = 0.94; bs.inputs["Specular IOR Level"].default_value = 0.08
     gn = nt.nodes.new("ShaderNodeNewGeometry")
     n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 1.6; n1.inputs["Detail"].default_value = 14.0; n1.inputs["Roughness"].default_value = 0.74
     n2 = nt.nodes.new("ShaderNodeTexVoronoi"); n2.inputs["Scale"].default_value = 3.8
     nt.links.new(gn.outputs["Position"], n1.inputs["Vector"]); nt.links.new(gn.outputs["Position"], n2.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.24; cr.color_ramp.elements[0].color = (0.055, 0.058, 0.065, 1.0)
-    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (0.165, 0.172, 0.184, 1.0)
+    cr.color_ramp.elements[0].position = 0.24; cr.color_ramp.elements[0].color = (0.032, 0.035, 0.040, 1.0)
+    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (0.125, 0.132, 0.142, 1.0)
     nt.links.new(n1.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], bs.inputs["Base Color"])
     mh = nt.nodes.new("ShaderNodeMath"); mh.operation = 'MULTIPLY_ADD'; mh.inputs[1].default_value = 0.30
     nt.links.new(n2.outputs["Distance"], mh.inputs[0]); nt.links.new(n1.outputs["Fac"], mh.inputs[2])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.76; bp.inputs["Distance"].default_value = 0.16
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.80; bp.inputs["Distance"].default_value = 0.16
     nt.links.new(mh.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     ground.data.materials.append(mg)
 
@@ -657,30 +646,25 @@ def build_C2_lunar_base_surface(mode):
         if emit > 0: b.inputs["Emission Color"].default_value = (*col, 1.0); b.inputs["Emission Strength"].default_value = emit
         return m
 
-    m_bronze_hex = pbr_mat("M_DarkBronzeTitanium", (0.20, 0.17, 0.14), 0.94, 0.24)
-    m_dark_steel = pbr_mat("M_DarkSteel",          (0.14, 0.15, 0.17), 0.88, 0.30)
-    m_glass      = pbr_mat("M_SmokyDomeGlass",     (0.55, 0.68, 0.80), 0.04, 0.04, trans=0.88)
-    m_floor      = pbr_mat("M_HabitatDeck",        (0.32, 0.31, 0.30), 0.20, 0.55)
-    m_warm_led   = pbr_mat("M_WarmHabLED",         (1.0,  0.76, 0.42), 0.0,  0.10, emit=9.5)
-    m_cool_led   = pbr_mat("M_CoolWorkLED",        (0.86, 0.94, 1.0),  0.0,  0.10, emit=14.0)
-    m_amber_pad  = pbr_mat("M_AmberBeacon",        (1.0,  0.48, 0.08), 0.0,  0.10, emit=10.0)
-    m_gold       = pbr_mat("M_KaptonGold",         (0.86, 0.58, 0.10), 0.96, 0.22)
-    m_white_hab  = pbr_mat("M_SpaceWhite",         (0.78, 0.80, 0.83), 0.18, 0.36)
-    m_visor      = pbr_mat("M_GoldVisor",          (0.88, 0.52, 0.06), 0.98, 0.06)
-    m_tire       = pbr_mat("M_RoverMeshTire",      (0.10, 0.10, 0.11), 0.45, 0.72)
+    m_bronze_hex = pbr_mat("M_DarkBronzeTitanium", (0.12, 0.10, 0.085), 0.96, 0.20)
+    m_dark_steel = pbr_mat("M_DarkSteel",          (0.10, 0.11, 0.13),  0.90, 0.28)
+    m_glass      = pbr_mat("M_SmokyDomeGlass",     (0.28, 0.36, 0.44),  0.04, 0.03, trans=0.92)
+    m_floor      = pbr_mat("M_HabitatDeck",        (0.055, 0.055, 0.06), 0.25, 0.48)
+    m_warm_led   = pbr_mat("M_WarmHabLED",         (1.0,  0.70, 0.32),  0.0,  0.10, emit=12.0)
+    m_amber_pad  = pbr_mat("M_AmberBeacon",        (1.0,  0.46, 0.06),  0.0,  0.10, emit=12.0)
+    m_gold       = pbr_mat("M_KaptonGold",         (0.86, 0.58, 0.10),  0.96, 0.22)
+    m_white_hab  = pbr_mat("M_SpaceTitanium",      (0.42, 0.45, 0.49),  0.65, 0.32)
 
-    # Organic variegated botanical foliage shader (ZERO plastic flat green!)
     m_foliage = bpy.data.materials.new("M_BotanicalCanopy"); m_foliage.use_nodes = True; fnt = m_foliage.node_tree; fb = fnt.nodes.get("Principled BSDF")
-    fb.inputs["Roughness"].default_value = 0.62; fb.inputs["Subsurface Weight"].default_value = 0.28
-    fgn = fnt.nodes.new("ShaderNodeNewGeometry"); fns = fnt.nodes.new("ShaderNodeTexNoise"); fns.inputs["Scale"].default_value = 9.0; fns.inputs["Detail"].default_value = 8.0
+    fb.inputs["Roughness"].default_value = 0.58; fb.inputs["Subsurface Weight"].default_value = 0.32
+    fgn = fnt.nodes.new("ShaderNodeNewGeometry"); fns = fnt.nodes.new("ShaderNodeTexNoise"); fns.inputs["Scale"].default_value = 10.0; fns.inputs["Detail"].default_value = 8.0
     fnt.links.new(fgn.outputs["Position"], fns.inputs["Vector"])
     fcr = fnt.nodes.new("ShaderNodeValToRGB")
-    fcr.color_ramp.elements[0].position = 0.28; fcr.color_ramp.elements[0].color = (0.04, 0.14, 0.03, 1.0)
-    fcr.color_ramp.elements[1].position = 0.76; fcr.color_ramp.elements[1].color = (0.18, 0.36, 0.07, 1.0)
+    fcr.color_ramp.elements[0].position = 0.26; fcr.color_ramp.elements[0].color = (0.03, 0.13, 0.02, 1.0)
+    fcr.color_ramp.elements[1].position = 0.74; fcr.color_ramp.elements[1].color = (0.18, 0.42, 0.06, 1.0)
     fnt.links.new(fns.outputs["Fac"], fcr.inputs["Fac"]); fnt.links.new(fcr.outputs["Color"], fb.inputs["Base Color"])
 
-    # FIXED Deep-Navy Silicon Solar Cell Grid using (X, Z) coords so vertical panels show crisp cells, NEVER white mortar!
-    m_solar = bpy.data.materials.new("M_TowerSolar_V5"); m_solar.use_nodes = True
+    m_solar = bpy.data.materials.new("M_TowerSolar_V6"); m_solar.use_nodes = True
     st = m_solar.node_tree; sb = st.nodes.get("Principled BSDF")
     sb.inputs["Metallic"].default_value = 0.52; sb.inputs["Roughness"].default_value = 0.12
     sb.inputs["Coat Weight"].default_value = 0.85; sb.inputs["Coat Roughness"].default_value = 0.05
@@ -689,9 +673,9 @@ def build_C2_lunar_base_surface(mode):
     scomb = st.nodes.new("ShaderNodeCombineXYZ")
     st.links.new(ssep.outputs["X"], scomb.inputs["X"]); st.links.new(ssep.outputs["Z"], scomb.inputs["Y"])
     br = st.nodes.new("ShaderNodeTexBrick"); br.offset = 0.0
-    br.inputs["Color1"].default_value = (0.008, 0.032, 0.12, 1.0)
-    br.inputs["Color2"].default_value = (0.014, 0.048, 0.17, 1.0)
-    br.inputs["Mortar"].default_value = (0.52,  0.60,  0.72, 1.0)
+    br.inputs["Color1"].default_value = (0.008, 0.030, 0.11, 1.0)
+    br.inputs["Color2"].default_value = (0.014, 0.046, 0.16, 1.0)
+    br.inputs["Mortar"].default_value = (0.48,  0.56,  0.68, 1.0)
     br.inputs["Scale"].default_value = 10.0; br.inputs["Mortar Size"].default_value = 0.018
     br.inputs["Brick Width"].default_value = 0.45; br.inputs["Row Height"].default_value = 0.22
     st.links.new(scomb.outputs["Vector"], br.inputs["Vector"])
@@ -699,123 +683,108 @@ def build_C2_lunar_base_surface(mode):
     sbp = st.nodes.new("ShaderNodeBump"); sbp.inputs["Strength"].default_value = 0.15; sbp.inputs["Distance"].default_value = 0.004
     st.links.new(br.outputs["Fac"], sbp.inputs["Height"]); st.links.new(sbp.outputs["Normal"], sb.inputs["Normal"])
 
-    # 3 Luxury High-Subdivision Hexagonal Honeycomb Geodesic Biodomes (matching & beating competitor 07 & 08!)
-    dome_specs = [(2.6, 5.2, 2.75), (-2.8, 7.2, 1.95), (7.0, 8.6, 1.55)]
+    # 3 Luxury Moody Night-Glow Dual-Mesh Hexagonal Biodomes (ZERO poking core cap, rich glowing emerald interiors!)
+    dome_specs = [(2.6, 5.2, 2.75), (-2.9, 7.2, 1.95), (7.0, 8.6, 1.55)]
     for idx_d, (dx, dy, rad) in enumerate(dome_specs):
-        # Stepped armored base collar + perimeter recessed floor deck
-        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=rad * 1.06, depth=0.45, location=(dx, dy, -0.08))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=rad * 1.05, depth=0.38, location=(dx, dy, -0.06))
         bpy.context.active_object.data.materials.append(m_dark_steel)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=rad * 0.94, depth=0.14, location=(dx, dy, 0.16))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=rad * 0.94, depth=0.10, location=(dx, dy, 0.14))
         bpy.context.active_object.data.materials.append(m_floor)
 
-        # Interior multi-level atrium: central structural core, tiered circular mezzanine walkways, warm linear LED strips
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=rad * 0.14, depth=rad * 0.72, location=(dx, dy, rad * 0.36))
-        bpy.context.active_object.data.materials.append(m_white_hab)
-        for lvl, r_frac, z_frac in [(0, 0.72, 0.22), (1, 0.50, 0.44)]:
-            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.055, location=(dx, dy, rad * z_frac))
+        # Interior central core shortened cleanly to rad*0.48 so NOTHING pokes through the curved glass top!
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=rad * 0.11, depth=rad * 0.46, location=(dx, dy, 0.14 + rad * 0.23))
+        bpy.context.active_object.data.materials.append(m_dark_steel)
+        for lvl, r_frac, z_frac in [(0, 0.72, 0.20), (1, 0.48, 0.39)]:
+            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.042, location=(dx, dy, rad * z_frac))
             bpy.context.active_object.data.materials.append(m_dark_steel)
-            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.022, location=(dx, dy, rad * z_frac - 0.04))
+            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.018, location=(dx, dy, rad * z_frac - 0.032))
             bpy.context.active_object.data.materials.append(m_warm_led)
 
-        # Warm interior lighting casting rich amber-green shadows through hex lattice!
-        pl = bpy.data.lights.new(f"HabCoreLight_{idx_d}", type='POINT'); pl.energy = 240.0 * rad; pl.color = (1.0, 0.78, 0.46); pl.shadow_soft_size = 0.55
-        plo = bpy.data.objects.new(f"HabCoreLight_{idx_d}", pl); scene.collection.objects.link(plo); plo.location = (dx, dy, rad * 0.38)
+        # Warm golden interior spotlights illuminating emerald canopies through the dark bronze honeycomb!
+        pl = bpy.data.lights.new(f"HabCoreLight_{idx_d}", type='POINT'); pl.energy = 380.0 * rad; pl.color = (1.0, 0.74, 0.38); pl.shadow_soft_size = 0.50
+        plo = bpy.data.objects.new(f"HabCoreLight_{idx_d}", pl); scene.collection.objects.link(plo); plo.location = (dx, dy, rad * 0.36)
 
-        # Detailed organic hydroponic tree canopies (multi-tuft displaced organic leaf clusters on dark trunks - ZERO low-poly balls!)
-        for k in range(7):
-            ang = k * (math.tau / 7.0) + idx_d * 0.7
-            dist = rad * random.uniform(0.32, 0.58)
+        # Dense organic hydroponic tree canopies inside each dome
+        for k in range(9):
+            ang = k * (math.tau / 9.0) + idx_d * 0.7
+            dist = rad * random.uniform(0.28, 0.58)
             tx, ty = dx + math.cos(ang) * dist, dy + math.sin(ang) * dist
-            th = rad * random.uniform(0.24, 0.38)
-            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.032, depth=th, location=(tx, ty, 0.18 + th * 0.5))
+            th = rad * random.uniform(0.20, 0.34)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.026, depth=th, location=(tx, ty, 0.15 + th * 0.5))
             bpy.context.active_object.data.materials.append(m_bronze_hex)
-            for j in range(5):
-                ox = tx + random.uniform(-0.18, 0.18) * rad * 0.45
-                oy = ty + random.uniform(-0.18, 0.18) * rad * 0.45
-                oz = 0.22 + th + random.uniform(-0.08, 0.14) * rad * 0.4
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=rad * random.uniform(0.065, 0.105), location=(ox, oy, oz))
+            for j in range(6):
+                ox = tx + random.uniform(-0.18, 0.18) * rad * 0.42
+                oy = ty + random.uniform(-0.18, 0.18) * rad * 0.42
+                oz = 0.18 + th + random.uniform(-0.07, 0.12) * rad * 0.36
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=rad * random.uniform(0.055, 0.095), location=(ox, oy, oz))
                 lf = bpy.context.active_object; bpy.ops.object.shade_smooth()
                 lbm = bmesh.new(); lbm.from_mesh(lf.data)
                 for lv in lbm.verts:
-                    lv.co *= (0.78 + 0.42 * abs(mnoise.noise(lv.co * 5.2 + Vector((k, j, idx_d)))))
+                    lv.co *= (0.76 + 0.44 * abs(mnoise.noise(lv.co * 5.8 + Vector((k, j, idx_d)))))
                 bmesh.ops.recalc_face_normals(lbm, faces=lbm.faces); lbm.to_mesh(lf.data); lbm.free()
                 lf.data.materials.append(m_foliage)
 
-        # Smoky curved reflective geodesic glass dome
+        # Smoky dark-tinted curved reflective geodesic glass dome
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=rad * 0.988, location=(dx, dy, 0.02))
         glass_dome = bpy.context.active_object; glass_dome.scale = (1.0, 1.0, 0.66); bpy.ops.object.shade_smooth()
         glass_dome.data.materials.append(m_glass)
 
-        # HIGH-DENSITY Dual-Mesh Hexagonal Honeycomb Dark Bronze-Titanium Exoskeleton (subdivisions=4 -> museum-grade fine hex cells!)
+        # Dark Gunmetal-Bronze Dual-Mesh Hexagonal Honeycomb Exoskeleton
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=rad, location=(dx, dy, 0.02))
         hex_frame = bpy.context.active_object; hex_frame.name = f"HexFrame_{idx_d}"; hex_frame.scale = (1.0, 1.0, 0.66)
         add_dual_hex_modifier(hex_frame)
         wf = hex_frame.modifiers.new("HexRibs", 'WIREFRAME'); wf.thickness = 0.024; wf.use_even_offset = True
         hex_frame.data.materials.append(m_bronze_hex)
 
-        # Apex mast + amber aviation beacon
-        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.022, depth=0.68, location=(dx, dy, rad * 0.66 + 0.34))
+        # Sleek thin comms needle + amber aviation beacon sitting cleanly on apex
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.018, depth=0.58, location=(dx, dy, rad * 0.66 + 0.29))
         bpy.context.active_object.data.materials.append(m_dark_steel)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.042, location=(dx, dy, rad * 0.66 + 0.68))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.036, location=(dx, dy, rad * 0.66 + 0.58))
         bpy.context.active_object.data.materials.append(m_amber_pad)
 
-    # Ribbed pressurized airlock corridor + Gold Kapton docking collars connecting Hero Dome to Dome 2
-    p1, p2 = Vector((2.6, 5.2, 0.55)), Vector((-2.8, 7.2, 0.55))
+    # Ribbed corrugated titanium pressurized airlock corridor + Gold Kapton bellows between Domes 1 & 2
+    p1, p2 = Vector((2.6, 5.2, 0.54)), Vector((-2.9, 7.2, 0.54))
     mid = (p1 + p2) * 0.5; dvec = p2 - p1
     qrot = dvec.to_track_quat('Z', 'Y').to_euler()
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.46, depth=dvec.length * 0.68, location=mid, rotation=qrot)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.44, depth=dvec.length * 0.66, location=mid, rotation=qrot)
     bpy.ops.object.shade_smooth(); bpy.context.active_object.data.materials.append(m_white_hab)
-    for frac_t in [0.32, 0.50, 0.68]:
+    for frac_t in [0.28, 0.35, 0.42, 0.50, 0.58, 0.65, 0.72]:
         rp = p1.lerp(p2, frac_t)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.52, depth=0.22, location=rp, rotation=qrot)
-        bpy.ops.object.shade_smooth(); bpy.context.active_object.data.materials.append(m_gold if frac_t == 0.50 else m_dark_steel)
+        is_gold = (abs(frac_t - 0.50) < 0.02)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.50 if is_gold else 0.48, depth=0.28 if is_gold else 0.08, location=rp, rotation=qrot)
+        bpy.ops.object.shade_smooth(); bpy.context.active_object.data.materials.append(m_gold if is_gold else m_dark_steel)
 
-    # REAL NASA-STYLE VERTICAL SOLAR WING TOWERS (Deep Navy Cell Grid + Dark Steel Perimeter Frame + Gold Junction Box!)
-    for (sx, sy, yaw) in [(-6.0, 9.6, -24), (-4.2, 11.4, -24), (-7.6, 7.8, -24), (8.6, 11.2, -32)]:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.48, depth=0.36, location=(sx, sy, 0.04))
+    # NASA-STYLE VERTICAL SOLAR WING TOWERS (Deep Navy Silicon Cell Grid + Dark Steel Frame + Gold Hub!)
+    for (sx, sy, yaw) in [(-6.2, 9.8, -24), (-4.4, 11.8, -24), (8.6, 11.4, -32)]:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.46, depth=0.34, location=(sx, sy, 0.04))
         bpy.context.active_object.data.materials.append(m_dark_steel)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.065, depth=4.6, location=(sx, sy, 2.3))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.06, depth=4.6, location=(sx, sy, 2.3))
         bpy.context.active_object.data.materials.append(m_dark_steel)
-        bpy.ops.mesh.primitive_cube_add(size=0.38, location=(sx, sy, 1.45))
+        bpy.ops.mesh.primitive_cube_add(size=0.36, location=(sx, sy, 1.45))
         bpy.context.active_object.data.materials.append(m_gold)
-        # Twin framed deep-navy silicon wings
-        for side in [-0.78, 0.78]:
+        for side in [-0.76, 0.76]:
             wx = sx + math.cos(math.radians(yaw)) * side
             wy = sy + math.sin(math.radians(yaw)) * side
             bpy.ops.mesh.primitive_cube_add(size=1.0, location=(wx, wy, 3.35))
-            frm = bpy.context.active_object; frm.scale = (1.36, 0.055, 2.55); frm.rotation_euler = (0, 0, math.radians(yaw))
+            frm = bpy.context.active_object; frm.scale = (1.34, 0.055, 2.52); frm.rotation_euler = (0, 0, math.radians(yaw))
             frm.data.materials.append(m_dark_steel)
             bpy.ops.mesh.primitive_cube_add(size=1.0, location=(wx, wy, 3.35))
-            pan = bpy.context.active_object; pan.scale = (1.26, 0.070, 2.42); pan.rotation_euler = (0, 0, math.radians(yaw))
+            pan = bpy.context.active_object; pan.scale = (1.24, 0.070, 2.38); pan.rotation_euler = (0, 0, math.radians(yaw))
             pan.data.materials.append(m_solar)
 
-    # Pressurized NASA Lunar Rover parked in left-foreground with glowing headlights & gold panoramic visor!
-    rv = bpy.data.objects.new("LunarRover_Rig", None); scene.collection.objects.link(rv)
-    rv.location = (-2.1, 2.35, 0.0); rv.rotation_euler = (0, 0, math.radians(-28))
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.56))
-    cab = bpy.context.active_object; cab.scale = (1.42, 0.88, 0.62); cab.modifiers.new("Bev", 'BEVEL').width = 0.08
-    bpy.ops.object.shade_smooth(); cab.data.materials.append(m_white_hab); cab.parent = rv
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.66, 0, 0.64))
-    vis = bpy.context.active_object; vis.scale = (0.18, 0.72, 0.34); vis.rotation_euler = (0, math.radians(18), 0)
-    vis.data.materials.append(m_visor); vis.parent = rv
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.48, 0, 0.56))
-    radb = bpy.context.active_object; radb.scale = (0.48, 0.76, 0.44); radb.data.materials.append(m_gold); radb.parent = rv
-    for wx in [-0.52, 0.0, 0.52]:
-        for wy in [-0.52, 0.52]:
-            bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.22, depth=0.16, location=(wx, wy, 0.22), rotation=(math.radians(90), 0, 0))
-            wh = bpy.context.active_object; bpy.ops.object.shade_smooth(); wh.data.materials.append(m_tire); wh.parent = rv
-    for ly in [-0.26, 0.26]:
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=8, radius=0.045, location=(0.74, ly, 0.42))
-        hl = bpy.context.active_object; hl.data.materials.append(m_cool_led); hl.parent = rv
-    sp_l = bpy.data.lights.new("RoverHeadlight", type='SPOT'); sp_l.energy = 160.0; sp_l.spot_size = math.radians(48); sp_l.spot_blend = 0.5; sp_l.color = (0.90, 0.95, 1.0)
-    sp_o = bpy.data.objects.new("RoverHeadlight", sp_l); scene.collection.objects.link(sp_o); sp_o.parent = rv
-    sp_o.location = (0.78, 0.0, 0.44); sp_o.rotation_euler = (0, math.radians(82), math.radians(-90))
+    # REAL OFFICIAL NASA PERSEVERANCE ROVER .GLB grounded cleanly on foreground apron (ZERO toy box rover!)
+    rover = import_normalized_glb(scene, f"{ASSETS}/perseverance.glb", 2.15, "NASA_Perseverance", upgrade_pbr=False, ground_z=True)
+    rover.location = (-1.65, 2.25, 0.02); rover.rotation_euler = (0, 0, math.radians(-38))
 
-    # HIGH-SUBDIVISION NOISE-DISPLACED ANGULAR LUNAR BOULDERS (zero faceted icospheres!)
+    # REAL OFFICIAL NASA APOLLO LUNAR MODULE .GLB stationed on distant rear sunlit landing pad!
+    lander = import_normalized_glb(scene, f"{ASSETS}/apollo_lm.glb", 3.1, "NASA_ApolloLM", upgrade_pbr=True, ground_z=True)
+    lander.location = (0.8, 12.6, 0.10); lander.rotation_euler = (0, 0, math.radians(24))
+
+    # HIGH-SUBDIVISION NOISE-DISPLACED ANGULAR LUNAR BOULDERS
     for idx_r in range(28):
-        rx = random.uniform(-6.8, 7.8); ry = random.uniform(-1.5, 4.5)
-        if math.hypot(rx - 2.6, ry - 5.2) < 3.4 or math.hypot(rx + 2.1, ry - 2.35) < 1.6: continue
-        rr = random.uniform(0.06, 0.26)
+        rx = random.uniform(-6.8, 7.8); ry = random.uniform(-1.5, 4.4)
+        if math.hypot(rx - 2.6, ry - 5.2) < 3.4 or math.hypot(rx + 1.65, ry - 2.25) < 1.9: continue
+        rr = random.uniform(0.06, 0.25)
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=rr, location=(rx, ry, rr * 0.34))
         rock = bpy.context.active_object; bpy.ops.object.shade_smooth()
         rbm = bmesh.new(); rbm.from_mesh(rock.data)
@@ -828,88 +797,85 @@ def build_C2_lunar_base_surface(mode):
         rock.rotation_euler = (random.uniform(0, 3), random.uniform(0, 3), random.uniform(0, 3))
         rock.data.materials.append(mg)
 
-    # Crescent Earth with clouds & subtle sapphire Rayleigh atmosphere floating cleanly in starry upper sky!
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=2.5, location=(2.2, 46.0, 10.2))
+    # Full UNCLIPPED Crescent Earth hovering cleanly with starry sky above it (z=7.8 instead of clipped 10.2!)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=2.1, location=(1.8, 46.0, 7.8))
     earth = bpy.context.active_object; earth.rotation_euler = (math.radians(14), 0, math.radians(-70)); bpy.ops.object.shade_smooth()
-    me = bpy.data.materials.new("M_EarthSky_V5"); me.use_nodes = True; et = me.node_tree; bse = et.nodes.get("Principled BSDF")
+    me = bpy.data.materials.new("M_EarthSky_V6"); me.use_nodes = True; et = me.node_tree; bse = et.nodes.get("Principled BSDF")
     bse.inputs["Roughness"].default_value = 0.62
     tie = et.nodes.new("ShaderNodeTexImage"); tie.image = bpy.data.images.load(f"{ASSETS}/earth_2k.jpg")
     et.links.new(tie.outputs["Color"], bse.inputs["Base Color"])
-    elw = et.nodes.new("ShaderNodeLayerWeight"); elw.inputs["Blend"].default_value = 0.28
+    elw = et.nodes.new("ShaderNodeLayerWeight"); elw.inputs["Blend"].default_value = 0.24
     ecr = et.nodes.new("ShaderNodeValToRGB")
-    ecr.color_ramp.elements[0].position = 0.55; ecr.color_ramp.elements[0].color = (0,0,0,1)
-    ecr.color_ramp.elements[1].position = 0.95; ecr.color_ramp.elements[1].color = (0.22, 0.58, 1.0, 1)
+    ecr.color_ramp.elements[0].position = 0.62; ecr.color_ramp.elements[0].color = (0,0,0,1)
+    ecr.color_ramp.elements[1].position = 0.96; ecr.color_ramp.elements[1].color = (0.20, 0.56, 1.0, 1)
     et.links.new(elw.outputs["Facing"], ecr.inputs["Fac"]); et.links.new(ecr.outputs["Color"], bse.inputs["Emission Color"])
-    bse.inputs["Emission Strength"].default_value = 1.6; earth.data.materials.append(me)
+    bse.inputs["Emission Strength"].default_value = 1.4; earth.data.materials.append(me)
 
-    # Dramatic low-angle lunar terminator sunlight + cool earthshine fill
-    aim_sun(scene, "Sun_Base", from_pos=(-28.0, -7.5, 4.6), to_pos=(1.0, 5.5, 0.4), energy=7.8, angle_deg=0.53)
-    target = bpy.data.objects.new("BaseTarget", None); target.location = (0.8, 5.6, 1.55); scene.collection.objects.link(target)
-    cam = make_cam(scene, "Cam_Base", (-3.2, -5.2, 2.35), (0.8, 5.6, 1.55), lens=38.0, dof_dist=11.5, fstop=5.6); track_to(cam, target)
-    cam.location = (-3.2, -5.2, 2.35); cam.keyframe_insert("location", frame=1)
-    cam.location = ( 0.4, -6.4, 3.15); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Low grazing lunar terminator sun so dark bronze domes glow dramatically with warm golden light!
+    aim_sun(scene, "Sun_Base", from_pos=(-28.0, -7.5, 4.0), to_pos=(1.0, 5.5, 0.4), energy=6.2, angle_deg=0.53)
+    target = bpy.data.objects.new("BaseTarget", None); target.location = (0.8, 5.6, 1.45); scene.collection.objects.link(target)
+    cam = make_cam(scene, "Cam_Base", (-3.1, -5.0, 2.25), (0.8, 5.6, 1.45), lens=38.0, dof_dist=11.0, fstop=5.6); track_to(cam, target)
+    cam.location = (-3.1, -5.0, 2.25); cam.keyframe_insert("location", frame=1)
+    cam.location = ( 0.4, -6.2, 3.00); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "C2_cycles_lunar_base_surface", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
-# V5 REBUILD 4 (D1): FULL EARTH GLOBE + NON-SHADOW GLOWING MAGNETOSPHERE + AURORA OVALS + REAL NASA LRO IN LEO!
+# V6 POLISH 4 (D1): FULL EARTH GLOBE + SLEEK TRANSLUCENT DIPOLE + WISPY AURORA CURTAIN + NASA LRO ON TRACK!
 # ==============================================================================
 def build_D1_earth_dipole_orbits(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    add_starfield_world(scene, density=440.0, strength=0.62)
+    add_starfield_world(scene, density=440.0, strength=0.65)
     sun_vec = Vector((-16.0, -5.5, 3.2)).normalized()
 
-    # Earth surface sphere rotated cleanly away from UV seam, softened ocean glint, warm night city lights!
     bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=2.75, location=(0, 0, 0))
     earth = bpy.context.active_object; earth.name = "SM_Earth_Surface"; bpy.ops.object.shade_smooth()
-    me = bpy.data.materials.new("M_Earth_V5"); me.use_nodes = True; nt = me.node_tree; nt.nodes.clear()
+    me = bpy.data.materials.new("M_Earth_V6"); me.use_nodes = True; nt = me.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Specular IOR Level"].default_value = 0.24
+    bs.inputs["Specular IOR Level"].default_value = 0.22
     ti_col = nt.nodes.new("ShaderNodeTexImage"); ti_col.image = bpy.data.images.load(f"{ASSETS}/earth_2k.jpg")
     ti_spc = nt.nodes.new("ShaderNodeTexImage"); ispc = bpy.data.images.load(f"{ASSETS}/earth_spec_2k.jpg"); ispc.colorspace_settings.name = 'Non-Color'; ti_spc.image = ispc
     ti_lit = nt.nodes.new("ShaderNodeTexImage"); ti_lit.image = bpy.data.images.load(f"{ASSETS}/earth_lights_2k.png")
     nt.links.new(ti_col.outputs["Color"], bs.inputs["Base Color"])
-    # Natural satin ocean roughness (0.38) vs matte land (0.88) -> eliminates harsh white glare dot!
     rmap = nt.nodes.new("ShaderNodeMapRange"); rmap.inputs["From Min"].default_value = 0.0; rmap.inputs["From Max"].default_value = 1.0
-    rmap.inputs["To Min"].default_value = 0.88; rmap.inputs["To Max"].default_value = 0.38
+    rmap.inputs["To Min"].default_value = 0.88; rmap.inputs["To Max"].default_value = 0.42
     nt.links.new(ti_spc.outputs["Color"], rmap.inputs["Value"]); nt.links.new(rmap.outputs["Result"], bs.inputs["Roughness"])
     gn = nt.nodes.new("ShaderNodeNewGeometry")
     dot = nt.nodes.new("ShaderNodeVectorMath"); dot.operation = 'DOT_PRODUCT'; dot.inputs[1].default_value = tuple(sun_vec)
     nt.links.new(gn.outputs["Normal"], dot.inputs[0])
     nmask = nt.nodes.new("ShaderNodeMapRange"); nmask.interpolation_type = 'SMOOTHSTEP'
     nmask.inputs["From Min"].default_value = -0.14; nmask.inputs["From Max"].default_value = 0.08
-    nmask.inputs["To Min"].default_value = 3.2;    nmask.inputs["To Max"].default_value = 0.0
+    nmask.inputs["To Min"].default_value = 3.4;    nmask.inputs["To Max"].default_value = 0.0
     nt.links.new(dot.outputs["Value"], nmask.inputs["Value"])
     nt.links.new(ti_lit.outputs["Color"], bs.inputs["Emission Color"])
     nt.links.new(nmask.outputs["Result"], bs.inputs["Emission Strength"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"]); earth.data.materials.append(me)
 
-    # Raised Earth Cloud Shell
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=140, ring_count=96, radius=2.785, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=140, ring_count=96, radius=2.782, location=(0, 0, 0))
     clouds = bpy.context.active_object; clouds.name = "SM_Earth_Clouds"; bpy.ops.object.shade_smooth()
-    mc = bpy.data.materials.new("M_Earth_Clouds_V5"); mc.use_nodes = True; cnt = mc.node_tree; cnt.nodes.clear()
+    mc = bpy.data.materials.new("M_Earth_Clouds_V6"); mc.use_nodes = True; cnt = mc.node_tree; cnt.nodes.clear()
     cout = cnt.nodes.new("ShaderNodeOutputMaterial"); cbs = cnt.nodes.new("ShaderNodeBsdfPrincipled")
     cbs.inputs["Base Color"].default_value = (0.96, 0.98, 1.0, 1.0); cbs.inputs["Roughness"].default_value = 0.92
     tic = cnt.nodes.new("ShaderNodeTexImage"); tic.image = bpy.data.images.load(f"{ASSETS}/earth_clouds_1k.png")
     cnt.links.new(tic.outputs["Alpha"], cbs.inputs["Alpha"])
     cnt.links.new(cbs.outputs["BSDF"], cout.inputs["Surface"]); clouds.data.materials.append(mc)
 
-    # Crisp Rayleigh Sapphire Atmosphere Rim Shell (ZERO shadow casting!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=2.88, location=(0, 0, 0))
+    # Tighter, softer Rayleigh Sapphire Atmosphere Rim Shell (ZERO thick outer pipe ring!)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=2.825, location=(0, 0, 0))
     atmo = bpy.context.active_object; atmo.name = "SM_Earth_Atmo"; bpy.ops.object.shade_smooth()
     atmo.visible_shadow = False
-    ma = bpy.data.materials.new("M_Rayleigh_Atmo_V5"); ma.use_nodes = True; ant = ma.node_tree; ant.nodes.clear()
+    ma = bpy.data.materials.new("M_Rayleigh_Atmo_V6"); ma.use_nodes = True; ant = ma.node_tree; ant.nodes.clear()
     aout = ant.nodes.new("ShaderNodeOutputMaterial")
     atr = ant.nodes.new("ShaderNodeBsdfTransparent")
-    aem = ant.nodes.new("ShaderNodeEmission"); aem.inputs["Color"].default_value = (0.18, 0.58, 1.0, 1.0); aem.inputs["Strength"].default_value = 3.0
+    aem = ant.nodes.new("ShaderNodeEmission"); aem.inputs["Color"].default_value = (0.16, 0.56, 1.0, 1.0); aem.inputs["Strength"].default_value = 2.6
     amix = ant.nodes.new("ShaderNodeMixShader")
-    lw = ant.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.28
+    lw = ant.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.36
     acr = ant.nodes.new("ShaderNodeValToRGB")
-    acr.color_ramp.elements[0].position = 0.48; acr.color_ramp.elements[0].color = (0,0,0,1)
-    acr.color_ramp.elements[1].position = 0.98; acr.color_ramp.elements[1].color = (0.85,0.85,0.85,1)
+    acr.color_ramp.elements[0].position = 0.62; acr.color_ramp.elements[0].color = (0,0,0,1)
+    acr.color_ramp.elements[1].position = 0.98; acr.color_ramp.elements[1].color = (0.68,0.68,0.68,1)
     agn = ant.nodes.new("ShaderNodeNewGeometry")
     adot = ant.nodes.new("ShaderNodeVectorMath"); adot.operation = 'DOT_PRODUCT'; adot.inputs[1].default_value = tuple(sun_vec)
     ant.links.new(agn.outputs["Normal"], adot.inputs[0])
-    aday = ant.nodes.new("ShaderNodeMapRange"); aday.inputs["From Min"].default_value = -0.30; aday.inputs["From Max"].default_value = 0.35; aday.inputs["To Min"].default_value = 0.14; aday.inputs["To Max"].default_value = 1.0
+    aday = ant.nodes.new("ShaderNodeMapRange"); aday.inputs["From Min"].default_value = -0.25; aday.inputs["From Max"].default_value = 0.40; aday.inputs["To Min"].default_value = 0.12; aday.inputs["To Max"].default_value = 1.0
     ant.links.new(adot.outputs["Value"], aday.inputs["Value"])
     amul = ant.nodes.new("ShaderNodeMath"); amul.operation = 'MULTIPLY'
     ant.links.new(lw.outputs["Facing"], acr.inputs["Fac"])
@@ -917,26 +883,25 @@ def build_D1_earth_dipole_orbits(mode):
     ant.links.new(amul.outputs["Value"], amix.inputs["Fac"]); ant.links.new(atr.outputs["BSDF"], amix.inputs[1]); ant.links.new(aem.outputs["Emission"], amix.inputs[2])
     ant.links.new(amix.outputs["Shader"], aout.inputs["Surface"]); atmo.data.materials.append(ma)
 
-    # Translucent Luminous Plasma Dipole Magnetosphere (ZERO SHADOW CASTING! Tilted 11.5 deg geomagnetic axis!)
+    # Razor-Delicate Translucent Plasma Dipole Magnetosphere (ZERO shadows!)
     mag_rig = bpy.data.objects.new("Magnetosphere_Rig", None); scene.collection.objects.link(mag_rig)
     mag_rig.rotation_euler = (math.radians(8), math.radians(-11.5), math.radians(18))
 
-    m_dip = bpy.data.materials.new("M_PlasmaDipole"); m_dip.use_nodes = True; dnt = m_dip.node_tree; dnt.nodes.clear()
+    m_dip = bpy.data.materials.new("M_PlasmaDipole_V6"); m_dip.use_nodes = True; dnt = m_dip.node_tree; dnt.nodes.clear()
     dout = dnt.nodes.new("ShaderNodeOutputMaterial")
     dtr = dnt.nodes.new("ShaderNodeBsdfTransparent")
-    dem = dnt.nodes.new("ShaderNodeEmission"); dem.inputs["Color"].default_value = (0.16, 0.72, 1.0, 1.0); dem.inputs["Strength"].default_value = 2.6
-    dmix = dnt.nodes.new("ShaderNodeMixShader"); dmix.inputs["Fac"].default_value = 0.58
+    dem = dnt.nodes.new("ShaderNodeEmission"); dem.inputs["Color"].default_value = (0.14, 0.72, 1.0, 1.0); dem.inputs["Strength"].default_value = 2.4
+    dmix = dnt.nodes.new("ShaderNodeMixShader"); dmix.inputs["Fac"].default_value = 0.42
     dnt.links.new(dtr.outputs["BSDF"], dmix.inputs[1]); dnt.links.new(dem.outputs["Emission"], dmix.inputs[2])
     dnt.links.new(dmix.outputs["Shader"], dout.inputs["Surface"])
 
-    # 10 offset azimuths (NO line edge-on down dead center of Africa!) + inner & outer Van Allen shells
     for i in range(10):
         az = math.radians(i * 36.0 + 18.0)
         for shell_idx, R_eq in enumerate([4.85, 6.25]):
             if shell_idx == 1 and (i % 2 == 1):
                 continue
             cd = bpy.data.curves.new(f"Dipole_{i}_{shell_idx}", type='CURVE'); cd.dimensions = '3D'
-            cd.bevel_depth = 0.011 if shell_idx == 0 else 0.008
+            cd.bevel_depth = 0.008 if shell_idx == 0 else 0.006
             sp = cd.splines.new('POLY'); pts = 64; sp.points.add(pts - 1)
             for j in range(pts):
                 lat = -math.radians(74) + (math.radians(148) * j / (pts - 1))
@@ -946,45 +911,62 @@ def build_D1_earth_dipole_orbits(mode):
             co.data.materials.append(m_dip); co.parent = mag_rig
             co.visible_shadow = False; co.visible_diffuse = False
 
-    # Glowing Emerald-Cyan Polar Aurora Ovals hovering at North & South Magnetic Poles (ZERO shadow!)
-    m_aur = bpy.data.materials.new("M_AuroraOval"); m_aur.use_nodes = True; rnt = m_aur.node_tree; rnt.nodes.clear()
+    # Wispy Vertical Feathered Emerald Aurora Curtain (ZERO solid mint donut ring!)
+    m_aur = bpy.data.materials.new("M_AuroraCurtain_V6"); m_aur.use_nodes = True; rnt = m_aur.node_tree; rnt.nodes.clear()
     rout = rnt.nodes.new("ShaderNodeOutputMaterial"); rtr = rnt.nodes.new("ShaderNodeBsdfTransparent")
-    rem = rnt.nodes.new("ShaderNodeEmission"); rem.inputs["Color"].default_value = (0.12, 1.0, 0.62, 1.0); rem.inputs["Strength"].default_value = 3.8
-    rgn = rnt.nodes.new("ShaderNodeNewGeometry"); rns = rnt.nodes.new("ShaderNodeTexNoise"); rns.inputs["Scale"].default_value = 4.5; rns.inputs["Detail"].default_value = 6.0
-    rnt.links.new(rgn.outputs["Position"], rns.inputs["Vector"])
+    rem = rnt.nodes.new("ShaderNodeEmission"); rem.inputs["Color"].default_value = (0.08, 1.0, 0.56, 1.0); rem.inputs["Strength"].default_value = 3.0
+    rtc = rnt.nodes.new("ShaderNodeTexCoord"); rsep = rnt.nodes.new("ShaderNodeSeparateXYZ"); rnt.links.new(rtc.outputs["Generated"], rsep.inputs["Vector"])
+    # Vertical smoothstep fade to 0 at both top & bottom edges of open cylinder!
+    v_lo = rnt.nodes.new("ShaderNodeMapRange"); v_lo.interpolation_type = 'SMOOTHSTEP'; v_lo.inputs["From Min"].default_value = 0.0; v_lo.inputs["From Max"].default_value = 0.35
+    v_hi = rnt.nodes.new("ShaderNodeMapRange"); v_hi.interpolation_type = 'SMOOTHSTEP'; v_hi.inputs["From Min"].default_value = 1.0; v_hi.inputs["From Max"].default_value = 0.45
+    rnt.links.new(rsep.outputs["Z"], v_lo.inputs["Value"]); rnt.links.new(rsep.outputs["Z"], v_hi.inputs["Value"])
+    v_env = rnt.nodes.new("ShaderNodeMath"); v_env.operation = 'MULTIPLY'
+    rnt.links.new(v_lo.outputs["Result"], v_env.inputs[0]); rnt.links.new(v_hi.outputs["Result"], v_env.inputs[1])
+    rmap = rnt.nodes.new("ShaderNodeMapping"); rmap.inputs["Scale"].default_value = (12.0, 12.0, 1.2)
+    rnt.links.new(rtc.outputs["Generated"], rmap.inputs["Vector"])
+    rns = rnt.nodes.new("ShaderNodeTexNoise"); rns.inputs["Scale"].default_value = 1.6; rns.inputs["Detail"].default_value = 6.0
+    rnt.links.new(rmap.outputs["Vector"], rns.inputs["Vector"])
+    rcr = rnt.nodes.new("ShaderNodeValToRGB")
+    rcr.color_ramp.elements[0].position = 0.40; rcr.color_ramp.elements[0].color = (0,0,0,1)
+    rcr.color_ramp.elements[1].position = 0.80; rcr.color_ramp.elements[1].color = (0.42,0.42,0.42,1)
+    rnt.links.new(rns.outputs["Fac"], rcr.inputs["Fac"])
+    raf = rnt.nodes.new("ShaderNodeMath"); raf.operation = 'MULTIPLY'
+    rnt.links.new(v_env.outputs["Value"], raf.inputs[0]); rnt.links.new(rcr.outputs["Color"], raf.inputs[1])
     rmix = rnt.nodes.new("ShaderNodeMixShader")
-    rnt.links.new(rns.outputs["Fac"], rmix.inputs["Fac"]); rnt.links.new(rtr.outputs["BSDF"], rmix.inputs[1]); rnt.links.new(rem.outputs["Emission"], rmix.inputs[2])
+    rnt.links.new(raf.outputs["Value"], rmix.inputs["Fac"]); rnt.links.new(rtr.outputs["BSDF"], rmix.inputs[1]); rnt.links.new(rem.outputs["Emission"], rmix.inputs[2])
     rnt.links.new(rmix.outputs["Shader"], rout.inputs["Surface"])
     for sign_z in [1.0, -1.0]:
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.82, minor_radius=0.045, location=(0, 0, sign_z * 2.66))
-        au = bpy.context.active_object; au.scale = (1.0, 1.0, 2.2); au.data.materials.append(m_aur); au.parent = mag_rig
+        bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=0.78, depth=0.36, end_fill_type='NOTHING', location=(0, 0, sign_z * 2.70))
+        au = bpy.context.active_object; bpy.ops.object.shade_smooth(); au.data.materials.append(m_aur); au.parent = mag_rig
         au.visible_shadow = False; au.visible_diffuse = False
 
-    # Inclined Glowing LEO Orbital Track + REAL NASA LRO .glb Satellite cruising in foreground-right!
-    cd_orb = bpy.data.curves.new("LEO_Track", type='CURVE'); cd_orb.dimensions = '3D'; cd_orb.bevel_depth = 0.010
+    # Inclined Glowing LEO Orbital Track + REAL NASA LRO .glb mounted DIRECTLY ON THE ORBITAL RING!
+    orb_rig = bpy.data.objects.new("LEO_Orbit_Rig", None); scene.collection.objects.link(orb_rig)
+    orb_rig.rotation_euler = (math.radians(32), math.radians(-18), 0)
+    cd_orb = bpy.data.curves.new("LEO_Track", type='CURVE'); cd_orb.dimensions = '3D'; cd_orb.bevel_depth = 0.008
     sp_o = cd_orb.splines.new('POLY'); sp_o.use_cyclic_u = True; sp_o.points.add(95)
     for j in range(96):
         th = j * math.tau / 96.0
         sp_o.points[j].co = (3.65 * math.cos(th), 3.65 * math.sin(th), 0.0, 1.0)
     orb_obj = bpy.data.objects.new("LEO_Track", cd_orb); scene.collection.objects.link(orb_obj)
-    orb_obj.rotation_euler = (math.radians(32), math.radians(-18), 0)
-    orb_obj.visible_shadow = False; orb_obj.visible_diffuse = False
-    m_orb = bpy.data.materials.new("M_OrbitGold"); m_orb.use_nodes = True; ont = m_orb.node_tree; ont.nodes.clear()
+    orb_obj.parent = orb_rig; orb_obj.visible_shadow = False; orb_obj.visible_diffuse = False
+    m_orb = bpy.data.materials.new("M_OrbitGold_V6"); m_orb.use_nodes = True; ont = m_orb.node_tree; ont.nodes.clear()
     oout = ont.nodes.new("ShaderNodeOutputMaterial"); otr = ont.nodes.new("ShaderNodeBsdfTransparent")
-    oem = ont.nodes.new("ShaderNodeEmission"); oem.inputs["Color"].default_value = (1.0, 0.76, 0.24, 1.0); oem.inputs["Strength"].default_value = 3.2
-    omix = ont.nodes.new("ShaderNodeMixShader"); omix.inputs["Fac"].default_value = 0.62
+    oem = ont.nodes.new("ShaderNodeEmission"); oem.inputs["Color"].default_value = (1.0, 0.76, 0.24, 1.0); oem.inputs["Strength"].default_value = 3.0
+    omix = ont.nodes.new("ShaderNodeMixShader"); omix.inputs["Fac"].default_value = 0.52
     ont.links.new(otr.outputs["BSDF"], omix.inputs[1]); ont.links.new(oem.outputs["Emission"], omix.inputs[2]); ont.links.new(omix.outputs["Shader"], oout.inputs["Surface"])
     orb_obj.data.materials.append(m_orb)
 
     sat_rig = import_normalized_glb(scene, f"{ASSETS}/nasa_lro.glb", 1.15, "LEO_Sat", upgrade_pbr=True)
-    sat_rig.location = (2.75, -2.55, -0.85); sat_rig.rotation_euler = (math.radians(22), math.radians(-18), math.radians(48))
+    sat_rig.parent = orb_rig
+    sat_ang = math.radians(-42)
+    sat_rig.location = (3.65 * math.cos(sat_ang), 3.65 * math.sin(sat_ang), 0.0)
+    sat_rig.rotation_euler = (math.radians(15), math.radians(-12), math.radians(40))
 
     aim_sun(scene, "Sun_Earth", from_pos=(-16.0, -5.5, 3.2), to_pos=(0, 0, 0), energy=6.4, angle_deg=0.53)
-    # Full globe + sweeping dipole field lines framed cleanly with generous breathing room!
     cam = make_cam(scene, "Cam_Earth", (0.5, -16.8, 2.6), (0.0, 0.0, 0.0), lens=50.0)
     cam.location = (0.5, -16.8, 2.6); cam.keyframe_insert("location", frame=1)
     cam.location = (-0.8, -14.8, 1.9); cam.keyframe_insert("location", frame=168); set_bezier(cam)
-    # Start Earth at -55 deg so UV seam stays cleanly on back face while Europe/Africa/Atlantic shine!
     earth.rotation_euler = (0, 0, math.radians(-55)); earth.keyframe_insert("rotation_euler", frame=1)
     earth.rotation_euler = (0, 0, math.radians(-25)); earth.keyframe_insert("rotation_euler", frame=168); set_bezier(earth)
     clouds.rotation_euler = (0, 0, math.radians(-50)); clouds.keyframe_insert("rotation_euler", frame=1)
@@ -992,23 +974,21 @@ def build_D1_earth_dipole_orbits(mode):
     render_shot(scene, "D1_cycles_earth_dipole_orbits", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
-# V5 REBUILD 5 (D2): JAGGED RIDGED-FRACTAL INTERSTELLAR MONOLITH + ZERO-EDGE FEATHERED VOLUMETRIC PLUME + EQUATORIAL EARTH!
+# V6 POLISH 5 (D2): JAGGED RIDGED-FRACTAL MONOLITH + EARTHSHINE UPLIGHT + CLOUDY BLUE EARTH HORIZON!
 # ==============================================================================
 def build_D2_interstellar_anomaly(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    add_starfield_world(scene, density=460.0, strength=0.72)
+    add_starfield_world(scene, density=460.0, strength=0.75)
 
-    # True 3D Multi-Octave Ridged-Multifractal + Voronoi-Faceted Interstellar Monolith (ZERO sine-wave caterpillar lumps!)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1.0, location=(-0.15, 0.0, 0.65))
+    # Raised cleanly (+0.40 Z) above Earth's glowing blue horizon so full silhouette floats cleanly in space!
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1.0, location=(-0.15, 0.0, 1.05))
     rock = bpy.context.active_object; rock.name = "SM_Interstellar_3I_Atlas"
     bm = bmesh.new(); bm.from_mesh(rock.data)
     for v in bm.verts:
         p = v.co.copy()
-        # Asymmetric tapered knife-blade cigar silhouette (like NASA/ESO Oumuamua)
         taper = 1.0 - 0.36 * (abs(p.x) ** 1.6)
         bend_z = 0.22 * (p.x ** 2) - 0.08 * p.x
-        base = Vector((p.x * 2.85, p.y * 0.68 * taper, p.z * 0.50 * taper + bend_z))
-        # True 3D geological ridged fractures + macro angular planes + sharp impact crater hollow
+        base = Vector((p.x * 2.75, p.y * 0.66 * taper, p.z * 0.48 * taper + bend_z))
         rmf = mnoise.ridged_multi_fractal(p * 2.2 + Vector((1.4, -0.7, 2.1)), 0.9, 2.15, 5, 1.0, 1.0)
         f2  = mnoise.fractal(p * 6.5 + Vector((-2.3, 1.1, 0.8)), 0.75, 2.0, 4)
         crater1 = -0.22 * math.exp(-((p.x - 0.35)**2 + (p.y + 0.45)**2 + (p.z - 0.15)**2) * 8.0)
@@ -1019,16 +999,15 @@ def build_D2_interstellar_anomaly(mode):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(rock.data); bm.free()
     bpy.ops.object.shade_smooth()
 
-    # Cosmic-weathered dark charcoal-rust silicate regolith with crisp mineral specular edge glint
-    mr = bpy.data.materials.new("M_InterstellarRock_V5"); mr.use_nodes = True; nt = mr.node_tree; bs = nt.nodes.get("Principled BSDF")
-    bs.inputs["Roughness"].default_value = 0.84; bs.inputs["Specular IOR Level"].default_value = 0.22
+    mr = bpy.data.materials.new("M_InterstellarRock_V6"); mr.use_nodes = True; nt = mr.node_tree; bs = nt.nodes.get("Principled BSDF")
+    bs.inputs["Roughness"].default_value = 0.82; bs.inputs["Specular IOR Level"].default_value = 0.24
     gn = nt.nodes.new("ShaderNodeNewGeometry")
     n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 3.2; n1.inputs["Detail"].default_value = 14.0; n1.inputs["Roughness"].default_value = 0.76
     v1 = nt.nodes.new("ShaderNodeTexVoronoi"); v1.feature = 'DISTANCE_TO_EDGE'; v1.inputs["Scale"].default_value = 5.5
     nt.links.new(gn.outputs["Position"], n1.inputs["Vector"]); nt.links.new(gn.outputs["Position"], v1.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.26; cr.color_ramp.elements[0].color = (0.025, 0.020, 0.020, 1.0)
-    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (0.165, 0.095, 0.072, 1.0)
+    cr.color_ramp.elements[0].position = 0.24; cr.color_ramp.elements[0].color = (0.042, 0.032, 0.030, 1.0)
+    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (0.21,  0.125, 0.092, 1.0)
     nt.links.new(n1.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], bs.inputs["Base Color"])
     mh = nt.nodes.new("ShaderNodeMath"); mh.operation = 'MULTIPLY_ADD'; mh.inputs[1].default_value = 0.28
     nt.links.new(v1.outputs["Distance"], mh.inputs[0]); nt.links.new(n1.outputs["Fac"], mh.inputs[2])
@@ -1036,18 +1015,17 @@ def build_D2_interstellar_anomaly(mode):
     nt.links.new(mh.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     rock.data.materials.append(mr)
 
-    # TRUE ZERO-HARD-EDGE FEATHERED VOLUMETRIC SUBLIMATION ION TAIL (Gaussian radial + axial falloff strictly to 0.0 inside bounds!)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(2.6, 0.45, 1.35), rotation=(math.radians(-12), math.radians(-22), math.radians(14)))
+    # Zero-Hard-Edge Feathered Volumetric Cyan Sublimation Ion Tail
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(2.6, 0.45, 1.75), rotation=(math.radians(-12), math.radians(-22), math.radians(14)))
     plume = bpy.context.active_object; plume.name = "FX_SoftIonTail"; plume.scale = (5.2, 2.2, 2.2)
     plume.visible_shadow = False
-    mp = bpy.data.materials.new("M_FeatheredIonTail"); mp.use_nodes = True; pnt = mp.node_tree; pnt.nodes.clear()
+    mp = bpy.data.materials.new("M_FeatheredIonTail_V6"); mp.use_nodes = True; pnt = mp.node_tree; pnt.nodes.clear()
     pout = pnt.nodes.new("ShaderNodeOutputMaterial")
     pvol = pnt.nodes.new("ShaderNodeVolumePrincipled")
-    pvol.inputs["Color"].default_value = (0.34, 0.86, 1.0, 1.0)
-    pvol.inputs["Emission Color"].default_value = (0.20, 0.82, 1.0, 1.0)
+    pvol.inputs["Color"].default_value = (0.34, 0.88, 1.0, 1.0)
+    pvol.inputs["Emission Color"].default_value = (0.20, 0.84, 1.0, 1.0)
     tc = pnt.nodes.new("ShaderNodeTexCoord")
     sep = pnt.nodes.new("ShaderNodeSeparateXYZ"); pnt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
-    # Axial profile along X (0 = rock vent -> 1 = dissipated into deep space): fades smoothly to 0 at BOTH ends!
     ax_in = pnt.nodes.new("ShaderNodeMapRange"); ax_in.interpolation_type = 'SMOOTHSTEP'
     ax_in.inputs["From Min"].default_value = 0.04; ax_in.inputs["From Max"].default_value = 0.22
     pnt.links.new(sep.outputs["X"], ax_in.inputs["Value"])
@@ -1056,14 +1034,12 @@ def build_D2_interstellar_anomaly(mode):
     pnt.links.new(sep.outputs["X"], ax_out.inputs["Value"])
     ax_env = pnt.nodes.new("ShaderNodeMath"); ax_env.operation = 'MULTIPLY'
     pnt.links.new(ax_in.outputs["Result"], ax_env.inputs[0]); pnt.links.new(ax_out.outputs["Result"], ax_env.inputs[1])
-    # Radial distance from centerline (y=0.5, z=0.5), widening organically with X
     dy_n = pnt.nodes.new("ShaderNodeMath"); dy_n.operation = 'SUBTRACT'; dy_n.inputs[1].default_value = 0.5; pnt.links.new(sep.outputs["Y"], dy_n.inputs[0])
     dz_n = pnt.nodes.new("ShaderNodeMath"); dz_n.operation = 'SUBTRACT'; dz_n.inputs[1].default_value = 0.5; pnt.links.new(sep.outputs["Z"], dz_n.inputs[0])
     dy2 = pnt.nodes.new("ShaderNodeMath"); dy2.operation = 'MULTIPLY'; pnt.links.new(dy_n.outputs["Value"], dy2.inputs[0]); pnt.links.new(dy_n.outputs["Value"], dy2.inputs[1])
     dz2 = pnt.nodes.new("ShaderNodeMath"); dz2.operation = 'MULTIPLY'; pnt.links.new(dz_n.outputs["Value"], dz2.inputs[0]); pnt.links.new(dz_n.outputs["Value"], dz2.inputs[1])
     r2 = pnt.nodes.new("ShaderNodeMath"); r2.operation = 'ADD'; pnt.links.new(dy2.outputs["Value"], r2.inputs[0]); pnt.links.new(dz2.outputs["Value"], r2.inputs[1])
     r_dist = pnt.nodes.new("ShaderNodeMath"); r_dist.operation = 'SQRT'; pnt.links.new(r2.outputs["Value"], r_dist.inputs[0])
-    # Expanding plume radius: 0.08 near vent -> 0.42 at far end (strictly < 0.50 box boundary so ZERO hard edge!)
     cone_r = pnt.nodes.new("ShaderNodeMapRange"); cone_r.inputs["From Min"].default_value = 0.0; cone_r.inputs["From Max"].default_value = 1.0
     cone_r.inputs["To Min"].default_value = 0.10; cone_r.inputs["To Max"].default_value = 0.42
     pnt.links.new(sep.outputs["X"], cone_r.inputs["Value"])
@@ -1071,180 +1047,184 @@ def build_D2_interstellar_anomaly(mode):
     rad_env = pnt.nodes.new("ShaderNodeMapRange"); rad_env.interpolation_type = 'SMOOTHSTEP'
     rad_env.inputs["From Min"].default_value = 1.0; rad_env.inputs["From Max"].default_value = 0.0
     pnt.links.new(r_norm.outputs["Value"], rad_env.inputs["Value"])
-    # Stretched wispy solar-wind turbulence
     map_n = pnt.nodes.new("ShaderNodeMapping"); map_n.inputs["Scale"].default_value = (1.6, 5.5, 5.5)
     pnt.links.new(tc.outputs["Generated"], map_n.inputs["Vector"])
     wisp = pnt.nodes.new("ShaderNodeTexNoise"); wisp.inputs["Scale"].default_value = 2.4; wisp.inputs["Detail"].default_value = 8.0
     pnt.links.new(map_n.outputs["Vector"], wisp.inputs["Vector"])
     wcr = pnt.nodes.new("ShaderNodeValToRGB")
-    wcr.color_ramp.elements[0].position = 0.30; wcr.color_ramp.elements[0].color = (0.12,0.12,0.12,1)
+    wcr.color_ramp.elements[0].position = 0.30; wcr.color_ramp.elements[0].color = (0.14,0.14,0.14,1)
     wcr.color_ramp.elements[1].position = 0.78; wcr.color_ramp.elements[1].color = (1.0,1.0,1.0,1)
     pnt.links.new(wisp.outputs["Fac"], wcr.inputs["Fac"])
     env1 = pnt.nodes.new("ShaderNodeMath"); env1.operation = 'MULTIPLY'; pnt.links.new(ax_env.outputs["Value"], env1.inputs[0]); pnt.links.new(rad_env.outputs["Result"], env1.inputs[1])
     env2 = pnt.nodes.new("ShaderNodeMath"); env2.operation = 'MULTIPLY'; pnt.links.new(env1.outputs["Value"], env2.inputs[0]); pnt.links.new(wcr.outputs["Color"], env2.inputs[1])
-    dens = pnt.nodes.new("ShaderNodeMath"); dens.operation = 'MULTIPLY'; dens.inputs[1].default_value = 0.16; pnt.links.new(env2.outputs["Value"], dens.inputs[0])
-    ems  = pnt.nodes.new("ShaderNodeMath"); ems.operation  = 'MULTIPLY'; ems.inputs[1].default_value = 0.72; pnt.links.new(env2.outputs["Value"], ems.inputs[0])
+    dens = pnt.nodes.new("ShaderNodeMath"); dens.operation = 'MULTIPLY'; dens.inputs[1].default_value = 0.18; pnt.links.new(env2.outputs["Value"], dens.inputs[0])
+    ems  = pnt.nodes.new("ShaderNodeMath"); ems.operation  = 'MULTIPLY'; ems.inputs[1].default_value = 0.85; pnt.links.new(env2.outputs["Value"], ems.inputs[0])
     pnt.links.new(dens.outputs["Value"], pvol.inputs["Density"])
     pnt.links.new(ems.outputs["Value"], pvol.inputs["Emission Strength"])
     pnt.links.new(pvol.outputs["Volume"], pout.inputs["Volume"]); plume.data.materials.append(mp)
 
-    # EQUATORIAL Curved Deep-Blue Earth Horizon (rotated 82 deg X so ZERO polar UV pinch, balanced exposure + Rayleigh arc!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=16.5, location=(0.0, 12.5, -18.2))
+    # Equatorial Curved Blue Earth Horizon + Raised Cloud Layer
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=16.5, location=(0.0, 12.5, -18.5))
     eh = bpy.context.active_object; eh.rotation_euler = (math.radians(82), math.radians(-18), math.radians(34)); bpy.ops.object.shade_smooth()
-    meh = bpy.data.materials.new("M_EarthHorizon_V5"); meh.use_nodes = True; ent = meh.node_tree; ebs = ent.nodes.get("Principled BSDF")
+    meh = bpy.data.materials.new("M_EarthHorizon_V6"); meh.use_nodes = True; ent = meh.node_tree; ebs = ent.nodes.get("Principled BSDF")
     ebs.inputs["Roughness"].default_value = 0.72; ebs.inputs["Specular IOR Level"].default_value = 0.12
     eti = ent.nodes.new("ShaderNodeTexImage"); eti.image = bpy.data.images.load(f"{ASSETS}/earth_2k.jpg")
-    ebc = ent.nodes.new("ShaderNodeBrightContrast"); ebc.inputs["Bright"].default_value = -0.18; ebc.inputs["Contrast"].default_value = 0.10
-    ent.links.new(eti.outputs["Color"], ebc.inputs["Color"]); ent.links.new(ebc.outputs["Color"], ebs.inputs["Base Color"])
+    ent.links.new(eti.outputs["Color"], ebs.inputs["Base Color"])
     lw = ent.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.24
     ecr = ent.nodes.new("ShaderNodeValToRGB")
     ecr.color_ramp.elements[0].position = 0.62; ecr.color_ramp.elements[0].color = (0,0,0,1)
-    ecr.color_ramp.elements[1].position = 0.97; ecr.color_ramp.elements[1].color = (0.16, 0.56, 1.0, 1)
+    ecr.color_ramp.elements[1].position = 0.97; ecr.color_ramp.elements[1].color = (0.18, 0.60, 1.0, 1)
     ent.links.new(lw.outputs["Facing"], ecr.inputs["Fac"]); ent.links.new(ecr.outputs["Color"], ebs.inputs["Emission Color"])
-    ebs.inputs["Emission Strength"].default_value = 1.85; eh.data.materials.append(meh)
+    ebs.inputs["Emission Strength"].default_value = 2.0; eh.data.materials.append(meh)
 
-    # Harsh dramatic solar rim + oblique key carving knife-edge rock silhouette + gentle cool Earthshine under-bounce
-    aim_sun(scene, "Sun_Rim", from_pos=(-12.0, 3.5, 8.5), to_pos=(0, 0, 0.6), energy=7.2, angle_deg=0.53)
-    eb = bpy.data.lights.new("Earth_Bounce", type='AREA'); eb.energy = 85.0; eb.size = 10.0; eb.color = (0.28, 0.62, 1.0)
-    ebo = bpy.data.objects.new("Earth_Bounce", eb); scene.collection.objects.link(ebo); ebo.location = (0, -1.5, -2.8)
-    ebo.rotation_euler = (Vector((0, 0, 0.65)) - ebo.location).to_track_quat('-Z', 'Y').to_euler()
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=140, ring_count=96, radius=16.58, location=(0.0, 12.5, -18.5))
+    ehc = bpy.context.active_object; ehc.rotation_euler = (math.radians(82), math.radians(-18), math.radians(38)); bpy.ops.object.shade_smooth()
+    mhc = bpy.data.materials.new("M_EarthHorizonClouds_V6"); mhc.use_nodes = True; cnt = mhc.node_tree; cnt.nodes.clear()
+    cout = cnt.nodes.new("ShaderNodeOutputMaterial"); cbs = cnt.nodes.new("ShaderNodeBsdfPrincipled")
+    cbs.inputs["Base Color"].default_value = (0.94, 0.97, 1.0, 1.0); cbs.inputs["Roughness"].default_value = 0.92
+    tic = cnt.nodes.new("ShaderNodeTexImage"); tic.image = bpy.data.images.load(f"{ASSETS}/earth_clouds_1k.png")
+    cnt.links.new(tic.outputs["Alpha"], cbs.inputs["Alpha"])
+    cnt.links.new(cbs.outputs["BSDF"], cout.inputs["Surface"]); ehc.data.materials.append(mhc)
 
-    cam = make_cam(scene, "Cam_Anomaly", (0.15, -8.4, 0.95), (0.35, 0.0, 0.45), lens=50.0)
+    # Strong solar rim + rich sapphire Earthshine uplight revealing rocky underside fractures!
+    aim_sun(scene, "Sun_Rim", from_pos=(-12.0, 2.5, 9.5), to_pos=(0, 0, 1.0), energy=8.0, angle_deg=0.53)
+    eb = bpy.data.lights.new("Earth_Bounce", type='AREA'); eb.energy = 280.0; eb.size = 11.0; eb.color = (0.28, 0.66, 1.0)
+    ebo = bpy.data.objects.new("Earth_Bounce", eb); scene.collection.objects.link(ebo); ebo.location = (0, -2.2, -2.5)
+    ebo.rotation_euler = (Vector((0, 0, 1.05)) - ebo.location).to_track_quat('-Z', 'Y').to_euler()
+
+    cam = make_cam(scene, "Cam_Anomaly", (0.15, -8.6, 1.15), (0.35, 0.0, 0.72), lens=50.0)
     rock.rotation_euler = (math.radians(6), math.radians(-12), math.radians(-10)); rock.keyframe_insert("rotation_euler", frame=1)
     rock.rotation_euler = (math.radians(14), math.radians(4),  math.radians(14));  rock.keyframe_insert("rotation_euler", frame=168); set_bezier(rock)
-    cam.location = (0.15, -8.4, 0.95); cam.keyframe_insert("location", frame=1)
-    cam.location = (-0.35, -7.2, 0.72); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    cam.location = (0.15, -8.6, 1.15); cam.keyframe_insert("location", frame=1)
+    cam.location = (-0.35, -7.4, 0.92); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D2_cycles_interstellar_anomaly", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
-# V5 REBUILD 6 (D3): AEROSPACE SCALE SHOWCASE - JWST 18 GOLD HEX MIRRORS FACING CAMERA + TECHNICAL STUDIO STAGE!
+# V6 POLISH 6 (D3): AEROSPACE SCALE SHOWCASE - 100% UNCLIPPED JWST MIRRORS + ZERO STRAY BAR + DEEP OBSIDIAN GRID!
 # ==============================================================================
 def build_D3_spacecraft_scale_lineup(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    scene.view_settings.exposure = 0.22
+    scene.view_settings.exposure = 0.24
 
     voy  = import_normalized_glb(scene, f"{ASSETS}/voyager.glb",  2.3, "Voyager", upgrade_pbr=True, prune_stray=True)
     lro  = import_normalized_glb(scene, f"{ASSETS}/nasa_lro.glb", 2.9, "LRO",     upgrade_pbr=True, prune_stray=True)
-    jwst = import_normalized_glb(scene, f"{ASSETS}/jwst.glb",     5.4, "JWST",    upgrade_pbr=True, prune_stray=True)
+    jwst = import_normalized_glb(scene, f"{ASSETS}/jwst.glb",     5.2, "JWST",    upgrade_pbr=True, prune_stray=True)
 
-    # Diagonal hero showcase formation; JWST rotated +208 deg Z so its 18 iconic golden hexagonal primary mirrors shine toward camera!
-    voy.location  = (-3.3,  2.3, 0.35); voy.rotation_euler  = (math.radians(14), math.radians(-12), math.radians(38))
-    lro.location  = (-0.4,  0.1, 0.25); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
-    jwst.location = ( 2.2, -2.0, 0.20); jwst.rotation_euler = (math.radians(-18), math.radians(12), math.radians(212))
+    # Diagonal hero formation with 100% unclipped JWST + 18 iconic golden hexagonal primary mirrors shining toward camera!
+    voy.location  = (-3.45,  2.35, 0.40); voy.rotation_euler  = (math.radians(14), math.radians(-12), math.radians(38))
+    lro.location  = (-0.55,  0.25, 0.30); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
+    jwst.location = ( 1.85, -1.55, 0.25); jwst.rotation_euler = (math.radians(-18), math.radians(12), math.radians(212))
 
-    # Sleek obsidian aerospace showcase floor with delicate radial 1m slate-blue technical scale grid (fading to pure black!)
-    bpy.ops.mesh.primitive_plane_add(size=42.0, location=(0.0, 0.0, -2.35))
+    # Deep matte obsidian studio stage (ZERO bright grey glare wash in corners!) with crisp dark-sapphire blueprint grid
+    bpy.ops.mesh.primitive_plane_add(size=48.0, location=(0.0, 0.0, -2.55))
     stage = bpy.context.active_object; stage.name = "SM_AerospaceScaleStage"
-    ms = bpy.data.materials.new("M_ObsidianGridStage"); ms.use_nodes = True; nt = ms.node_tree; nt.nodes.clear()
+    stage.visible_shadow = False
+    ms = bpy.data.materials.new("M_ObsidianGridStage_V6"); ms.use_nodes = True; nt = ms.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Base Color"].default_value = (0.008, 0.012, 0.020, 1.0)
-    bs.inputs["Metallic"].default_value = 0.25; bs.inputs["Roughness"].default_value = 0.24
+    bs.inputs["Base Color"].default_value = (0.001, 0.002, 0.004, 1.0)
+    bs.inputs["Metallic"].default_value = 0.0; bs.inputs["Roughness"].default_value = 0.88; bs.inputs["Specular IOR Level"].default_value = 0.03
     gn = nt.nodes.new("ShaderNodeNewGeometry")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(gn.outputs["Position"], sep.inputs["Vector"])
-    # Crisp thin technical gridlines along X and Y
     def axis_line(val_out):
         sc = nt.nodes.new("ShaderNodeMath"); sc.operation = 'MULTIPLY'; sc.inputs[1].default_value = 1.0; nt.links.new(val_out, sc.inputs[0])
         fr = nt.nodes.new("ShaderNodeMath"); fr.operation = 'FRACT'; nt.links.new(sc.outputs["Value"], fr.inputs[0])
         sb = nt.nodes.new("ShaderNodeMath"); sb.operation = 'SUBTRACT'; sb.inputs[1].default_value = 0.5; nt.links.new(fr.outputs["Value"], sb.inputs[0])
         ab = nt.nodes.new("ShaderNodeMath"); ab.operation = 'ABSOLUTE'; nt.links.new(sb.outputs["Value"], ab.inputs[0])
-        mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs["From Min"].default_value = 0.482; mr.inputs["From Max"].default_value = 0.496
+        mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs["From Min"].default_value = 0.484; mr.inputs["From Max"].default_value = 0.496
         nt.links.new(ab.outputs["Value"], mr.inputs["Value"])
         return mr.outputs["Result"]
     gx = axis_line(sep.outputs["X"]); gy = axis_line(sep.outputs["Y"])
     gmax = nt.nodes.new("ShaderNodeMath"); gmax.operation = 'MAXIMUM'; nt.links.new(gx, gmax.inputs[0]); nt.links.new(gy, gmax.inputs[1])
-    # Smooth radial vignette falloff so grid melts invisibly into obsidian void
     rdist = nt.nodes.new("ShaderNodeVectorMath"); rdist.operation = 'LENGTH'; nt.links.new(gn.outputs["Position"], rdist.inputs[0])
     rfade = nt.nodes.new("ShaderNodeMapRange"); rfade.interpolation_type = 'SMOOTHSTEP'
-    rfade.inputs["From Min"].default_value = 9.5; rfade.inputs["From Max"].default_value = 2.0
-    rfade.inputs["To Min"].default_value = 0.0; rfade.inputs["To Max"].default_value = 0.28
+    rfade.inputs["From Min"].default_value = 10.5; rfade.inputs["From Max"].default_value = 2.0
+    rfade.inputs["To Min"].default_value = 0.0; rfade.inputs["To Max"].default_value = 0.18
     nt.links.new(rdist.outputs["Value"], rfade.inputs["Value"])
     gmul = nt.nodes.new("ShaderNodeMath"); gmul.operation = 'MULTIPLY'
     nt.links.new(gmax.outputs["Value"], gmul.inputs[0]); nt.links.new(rfade.outputs["Result"], gmul.inputs[1])
-    bs.inputs["Emission Color"].default_value = (0.18, 0.42, 0.72, 1.0)
+    bs.inputs["Emission Color"].default_value = (0.14, 0.38, 0.72, 1.0)
     nt.links.new(gmul.outputs["Value"], bs.inputs["Emission Strength"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"]); stage.data.materials.append(ms)
 
-    # Museum-grade 3-point aerospace studio rig making gold MLI, JWST mirrors, and blue solar cells gleam!
-    aim_sun(scene, "Key_Studio", from_pos=(-9.0, -11.0, 11.5), to_pos=(0, 0, 0), energy=5.4, angle_deg=3.0)
-    rm = bpy.data.lights.new("Rim_Back", type='AREA'); rm.energy = 380.0; rm.size = 10.0; rm.color = (0.68, 0.84, 1.0)
+    aim_sun(scene, "Key_Studio", from_pos=(-9.0, -11.0, 11.5), to_pos=(0, 0, 0), energy=5.6, angle_deg=3.0)
+    rm = bpy.data.lights.new("Rim_Back", type='AREA'); rm.energy = 360.0; rm.size = 10.0; rm.color = (0.68, 0.86, 1.0)
     rmo = bpy.data.objects.new("Rim_Back", rm); scene.collection.objects.link(rmo); rmo.location = (6.5, 9.5, 7.0)
     rmo.rotation_euler = (Vector((0,0,0)) - rmo.location).to_track_quat('-Z', 'Y').to_euler()
     fl = bpy.data.lights.new("Fill_Warm", type='AREA'); fl.energy = 150.0; fl.size = 10.0; fl.color = (1.0, 0.94, 0.86)
     flo = bpy.data.objects.new("Fill_Warm", fl); scene.collection.objects.link(flo); flo.location = (-7.5, -8.0, 3.2)
     flo.rotation_euler = (Vector((0,0,0)) - flo.location).to_track_quat('-Z', 'Y').to_euler()
 
-    # Tighter Orthographic Technical Showcase Camera (fills frame cleanly!)
-    cam = make_cam(scene, "Cam_Scale", (-0.1, -12.0, 9.6), (0.0, -0.1, 0.1), ortho_scale=9.8)
-    cam.location = (-0.6, -12.0, 9.6); cam.keyframe_insert("location", frame=1)
-    cam.location = ( 0.5, -12.0, 9.6); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Balanced Orthographic Camera framing ALL 3 spacecraft with generous breathing room!
+    cam = make_cam(scene, "Cam_Scale", (-0.1, -12.0, 9.8), (-0.1, 0.1, 0.2), ortho_scale=11.2)
+    cam.location = (-0.5, -12.0, 9.8); cam.keyframe_insert("location", frame=1)
+    cam.location = ( 0.4, -12.0, 9.8); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D3_cycles_spacecraft_scale_lineup", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
-# V5 REBUILD 7 (D4): JAGGED RIDGED-FRACTAL BASALT CALDERA + DOMAIN-WARPED ORGANIC LAVA CRUST + HALF-LIT JUPITER!
+# V6 FIX 7 (D4): OPEN-FOREGROUND JAGGED BASALT CALDERA + ORGANIC WARPED LAVA LAKE + HALF-LIT JUPITER!
+# Fixed V5 camera-inside-wall occlusion: southern view corridor is 100% open looking north across blazing fissures!
 # ==============================================================================
 def build_D4_io_volcanic_caldera(mode):
     scene = setup_cycles_gpu(samples=128 if mode != "videos" else 56)
-    add_starfield_world(scene, density=440.0, strength=0.62)
+    add_starfield_world(scene, density=440.0, strength=0.68)
 
-    # High-res 280x280 Ridged-Multifractal Volcanic Basalt Caldera Cliffs (ZERO smooth Play-Doh sine hills!)
     mesh = bpy.data.meshes.new("SM_IoCaldera"); terr = bpy.data.objects.new("SM_IoCaldera", mesh); scene.collection.objects.link(terr)
-    bm = bmesh.new(); size = 76.0; bmesh.ops.create_grid(bm, x_segments=280, y_segments=280, size=size * 0.5)
+    bm = bmesh.new(); size = 84.0; bmesh.ops.create_grid(bm, x_segments=280, y_segments=280, size=size * 0.5)
     for v in bm.verts:
-        p = Vector((v.co.x, v.co.y, 0.0))
-        # Asymmetric irregular caldera rim
-        warp_r = 2.6 * mnoise.noise(Vector((v.co.x * 0.08, v.co.y * 0.08, 1.3)))
-        r = math.hypot(v.co.x * 0.85, (v.co.y - 7.5)) + warp_r
-        rim = max(0.0, (r - 9.2) / 10.5)
-        if rim > 0.0:
+        warp_r = 2.4 * mnoise.noise(Vector((v.co.x * 0.08, v.co.y * 0.08, 1.3)))
+        # Open southern foreground corridor (y < 2): camera sits unobstructed at y=-9.5 looking straight across lava lake!
+        r = math.hypot(v.co.x * 0.82, max(0.0, v.co.y - 4.0) * 0.95) + warp_r
+        south_open = min(1.0, max(0.0, (v.co.y + 5.5) / 8.0))
+        rim = max(0.0, (r - 8.2) / 9.5) * south_open
+        # Dramatic flanking canyon walls on left/right (|x|>7.5) and towering far north rim (y>12) with central Jupiter saddle!
+        saddle = 1.0 - 0.42 * math.exp(-((v.co.x - 1.5) ** 2) / 55.0)
+        if rim > 0.02:
             rmf1 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.085, v.co.y * 0.085, 0.4)), 0.92, 2.1, 6, 1.0, 1.0)
             rmf2 = mnoise.ridged_multi_fractal(Vector((v.co.x * 0.24,  v.co.y * 0.24,  2.7)), 0.85, 2.0, 4, 1.0, 1.0)
-            raw_h = (rim ** 1.18) * (1.8 + 4.4 * rmf1 + 1.1 * rmf2)
-            # Subtle basalt strata terracing for authentic planetary cliff realism
-            terraced = raw_h - 0.18 * math.sin(raw_h * 2.2)
-            v.co.z = max(0.05, terraced)
+            raw_h = (rim ** 1.15) * saddle * (1.8 + 4.8 * rmf1 + 1.2 * rmf2)
+            terraced = raw_h - 0.16 * math.sin(raw_h * 2.2)
+            v.co.z = max(0.06, terraced)
         else:
-            # Dark wrinkled cooling lava lake crust with minor buckled basalt slabs
-            v.co.z = 0.08 * mnoise.fractal(Vector((v.co.x * 0.45, v.co.y * 0.45, 0.2)), 0.8, 2.0, 4)
+            v.co.z = 0.07 * mnoise.fractal(Vector((v.co.x * 0.45, v.co.y * 0.45, 0.2)), 0.8, 2.0, 4)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
 
-    # Dark Volcanic Basalt Cliffs + Sulfur Streaks + DOMAIN-WARPED ORGANIC FRACTURED LAVA LAKE (85% dark crust, ZERO chicken-wire!)
-    mi = bpy.data.materials.new("M_IoCalderaLava_V5"); mi.use_nodes = True; nt = mi.node_tree; nt.nodes.clear()
+    # Dark Volcanic Basalt Cliffs + Sulfur Fumarole Streaks + Organic Domain-Warped Fractured Lava Lake (85% dark basalt crust!)
+    mi = bpy.data.materials.new("M_IoCalderaLava_V6"); mi.use_nodes = True; nt = mi.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
     gn = nt.nodes.new("ShaderNodeNewGeometry")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(gn.outputs["Position"], sep.inputs["Vector"])
 
-    # Multi-scale basalt rock + sulfuric yellow mineral deposit mask
     ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 0.55; ns.inputs["Detail"].default_value = 14.0; ns.inputs["Roughness"].default_value = 0.78
     nt.links.new(gn.outputs["Position"], ns.inputs["Vector"])
     ns_fine = nt.nodes.new("ShaderNodeTexNoise"); ns_fine.inputs["Scale"].default_value = 3.8; ns_fine.inputs["Detail"].default_value = 10.0; ns_fine.inputs["Roughness"].default_value = 0.74
     nt.links.new(gn.outputs["Position"], ns_fine.inputs["Vector"])
-    # Dark obsidian basalt crust on lake floor transitioning to charcoal-ochre volcanic cliff walls
+
     alb_cliff = nt.nodes.new("ShaderNodeValToRGB")
-    alb_cliff.color_ramp.elements[0].position = 0.30; alb_cliff.color_ramp.elements[0].color = (0.022, 0.020, 0.019, 1.0)
-    alb_cliff.color_ramp.elements[1].position = 0.78; alb_cliff.color_ramp.elements[1].color = (0.22,  0.17,  0.055, 1.0)
-    e_mid_c = alb_cliff.color_ramp.elements.new(0.56); e_mid_c.color = (0.065, 0.052, 0.036, 1.0)
+    alb_cliff.color_ramp.elements[0].position = 0.30; alb_cliff.color_ramp.elements[0].color = (0.024, 0.022, 0.020, 1.0)
+    alb_cliff.color_ramp.elements[1].position = 0.78; alb_cliff.color_ramp.elements[1].color = (0.24,  0.18,  0.055, 1.0)
+    e_mid_c = alb_cliff.color_ramp.elements.new(0.56); e_mid_c.color = (0.072, 0.056, 0.038, 1.0)
     nt.links.new(ns.outputs["Fac"], alb_cliff.inputs["Fac"])
     cliff_z = nt.nodes.new("ShaderNodeMapRange"); cliff_z.interpolation_type = 'SMOOTHSTEP'
     cliff_z.inputs["From Min"].default_value = 0.16; cliff_z.inputs["From Max"].default_value = 0.95
     nt.links.new(sep.outputs["Z"], cliff_z.inputs["Value"])
     alb_mix = nt.nodes.new("ShaderNodeMix"); alb_mix.data_type = 'RGBA'
-    alb_mix.inputs[6].default_value = (0.014, 0.014, 0.015, 1.0)  # dark cooled basalt crust
+    alb_mix.inputs[6].default_value = (0.015, 0.015, 0.016, 1.0)
     nt.links.new(cliff_z.outputs["Result"], alb_mix.inputs["Factor"])
     nt.links.new(alb_cliff.outputs["Color"], alb_mix.inputs[7])
     nt.links.new(alb_mix.outputs[2], bs.inputs["Base Color"])
-    # Glossy cooled obsidian lava crust (roughness 0.42) vs matte rough cliffs (0.90)
+
     rmp = nt.nodes.new("ShaderNodeMapRange"); rmp.inputs["From Min"].default_value = 0.0; rmp.inputs["From Max"].default_value = 1.0
-    rmp.inputs["To Min"].default_value = 0.42; rmp.inputs["To Max"].default_value = 0.90
+    rmp.inputs["To Min"].default_value = 0.38; rmp.inputs["To Max"].default_value = 0.88
     nt.links.new(cliff_z.outputs["Result"], rmp.inputs["Value"]); nt.links.new(rmp.outputs["Result"], bs.inputs["Roughness"])
-    bs.inputs["Specular IOR Level"].default_value = 0.28
-    # Sharp craggy multi-scale bump
+    bs.inputs["Specular IOR Level"].default_value = 0.30
+
     bmix = nt.nodes.new("ShaderNodeMath"); bmix.operation = 'MULTIPLY_ADD'; bmix.inputs[1].default_value = 0.45
     nt.links.new(ns_fine.outputs["Fac"], bmix.inputs[0]); nt.links.new(ns.outputs["Fac"], bmix.inputs[2])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.92; bp.inputs["Distance"].default_value = 0.24
     nt.links.new(bmix.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
 
-    # DOMAIN-WARPED ORGANIC LAVA CRUST FRACTURES (true VectorMath ADD distortion BEFORE Voronoi + macro activity mask -> ZERO uniform grid!)
+    # Heavy domain-warped organic basalt plate cracks (ZERO uniform hexagon wireframe!)
     n_warp = nt.nodes.new("ShaderNodeTexNoise"); n_warp.inputs["Scale"].default_value = 0.28; n_warp.inputs["Detail"].default_value = 9.0; n_warp.inputs["Roughness"].default_value = 0.68
     nt.links.new(gn.outputs["Position"], n_warp.inputs["Vector"])
     w_sub = nt.nodes.new("ShaderNodeVectorMath"); w_sub.operation = 'SUBTRACT'; w_sub.inputs[1].default_value = (0.5, 0.5, 0.5)
@@ -1257,24 +1237,24 @@ def build_D4_io_volcanic_caldera(mode):
     nt.links.new(w_add.outputs["Vector"], w_sc.inputs[0])
     ve = nt.nodes.new("ShaderNodeTexVoronoi"); ve.feature = 'DISTANCE_TO_EDGE'; ve.inputs["Scale"].default_value = 1.0
     nt.links.new(w_sc.outputs["Vector"], ve.inputs["Vector"])
-    # Razor-narrow organic cracks (0.0 = white-hot center -> 0.014 = deep lava orange -> 0.036 = dark red -> 0.05 = cooled black crust!)
+
     crack = nt.nodes.new("ShaderNodeValToRGB")
     crack.color_ramp.elements[0].position = 0.0;    crack.color_ramp.elements[0].color = (1.0, 0.92, 0.42, 1.0)
-    crack.color_ramp.elements[1].position = 0.048;  crack.color_ramp.elements[1].color = (0.0, 0.0,  0.0,  1.0)
-    e1 = crack.color_ramp.elements.new(0.012); e1.color = (1.0, 0.30, 0.015, 1.0)
-    e2 = crack.color_ramp.elements.new(0.028); e2.color = (0.48, 0.03, 0.002, 1.0)
+    crack.color_ramp.elements[1].position = 0.052;  crack.color_ramp.elements[1].color = (0.0, 0.0,  0.0,  1.0)
+    e1 = crack.color_ramp.elements.new(0.014); e1.color = (1.0, 0.30, 0.015, 1.0)
+    e2 = crack.color_ramp.elements.new(0.032); e2.color = (0.52, 0.03, 0.002, 1.0)
     nt.links.new(ve.outputs["Distance"], crack.inputs["Fac"])
-    # Macro breakup mask so SOME regions are dark cooled basalt slabs while active rifts blaze bright!
+
     n_act = nt.nodes.new("ShaderNodeTexNoise"); n_act.inputs["Scale"].default_value = 0.16; n_act.inputs["Detail"].default_value = 5.0
     nt.links.new(gn.outputs["Position"], n_act.inputs["Vector"])
     act_rng = nt.nodes.new("ShaderNodeMapRange"); act_rng.interpolation_type = 'SMOOTHSTEP'
-    act_rng.inputs["From Min"].default_value = 0.36; act_rng.inputs["From Max"].default_value = 0.68
-    act_rng.inputs["To Min"].default_value = 0.04; act_rng.inputs["To Max"].default_value = 1.0
+    act_rng.inputs["From Min"].default_value = 0.34; act_rng.inputs["From Max"].default_value = 0.66
+    act_rng.inputs["To Min"].default_value = 0.08; act_rng.inputs["To Max"].default_value = 1.0
     nt.links.new(n_act.outputs["Fac"], act_rng.inputs["Value"])
 
     floor_mask = nt.nodes.new("ShaderNodeMapRange"); floor_mask.interpolation_type = 'SMOOTHSTEP'
-    floor_mask.inputs["From Min"].default_value = 0.32; floor_mask.inputs["From Max"].default_value = 0.10
-    floor_mask.inputs["To Min"].default_value = 0.0;    floor_mask.inputs["To Max"].default_value = 26.0
+    floor_mask.inputs["From Min"].default_value = 0.34; floor_mask.inputs["From Max"].default_value = 0.10
+    floor_mask.inputs["To Min"].default_value = 0.0;    floor_mask.inputs["To Max"].default_value = 28.0
     nt.links.new(sep.outputs["Z"], floor_mask.inputs["Value"])
     em_str = nt.nodes.new("ShaderNodeMath"); em_str.operation = 'MULTIPLY'
     nt.links.new(floor_mask.outputs["Result"], em_str.inputs[0]); nt.links.new(act_rng.outputs["Result"], em_str.inputs[1])
@@ -1282,41 +1262,43 @@ def build_D4_io_volcanic_caldera(mode):
     nt.links.new(em_str.outputs["Value"], bs.inputs["Emission Strength"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"]); terr.data.materials.append(mi)
 
-    # Warm fiery magma uplights illuminating the dark jagged basalt cliffs from below!
-    for lx, ly, eng in [(-2.5, 4.5, 420.0), (3.5, 8.0, 520.0), (-5.5, 10.5, 340.0)]:
-        ll = bpy.data.lights.new(f"LavaGlow_{lx}", type='POINT'); ll.energy = eng; ll.color = (1.0, 0.28, 0.04); ll.shadow_soft_size = 2.8
-        lo = bpy.data.objects.new(f"LavaGlow_{lx}", ll); scene.collection.objects.link(lo); lo.location = (lx, ly, 1.2)
+    # Fiery orange magma bounce uplights washing up the jagged basalt canyon walls!
+    for lx, ly, eng in [(-3.0, 2.0, 580.0), (2.5, 6.5, 680.0), (-4.5, 9.5, 480.0), (5.5, 3.5, 420.0)]:
+        ll = bpy.data.lights.new(f"LavaGlow_{lx}", type='POINT'); ll.energy = eng; ll.color = (1.0, 0.30, 0.04); ll.shadow_soft_size = 2.6
+        lo = bpy.data.objects.new(f"LavaGlow_{lx}", ll); scene.collection.objects.link(lo); lo.location = (lx, ly, 1.35)
 
-    # Massive Dramatic Half-Lit Jupiter Looming Over Caldera Ridge (Great Red Spot bands + crisp left terminator!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=24.0, location=(7.5, 68.0, 14.5))
-    jup = bpy.context.active_object; jup.rotation_euler = (math.radians(-8), 0, math.radians(32)); bpy.ops.object.shade_smooth()
-    mj = bpy.data.materials.new("M_JupiterSky_V5"); mj.use_nodes = True; jnt = mj.node_tree; jbs = jnt.nodes.get("Principled BSDF")
+    # Massive Dramatic Half-Lit Jupiter (Great Red Spot oriented cleanly!) rising above the jagged basalt ridge!
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=24.0, location=(6.0, 68.0, 14.0))
+    jup = bpy.context.active_object; jup.rotation_euler = (math.radians(12), 0, math.radians(-26)); bpy.ops.object.shade_smooth()
+    mj = bpy.data.materials.new("M_JupiterSky_V6"); mj.use_nodes = True; jnt = mj.node_tree; jbs = jnt.nodes.get("Principled BSDF")
     jbs.inputs["Roughness"].default_value = 0.85
     jti = jnt.nodes.new("ShaderNodeTexImage"); jti.image = bpy.data.images.load(f"{ASSETS}/jupiter_2k.jpg")
-    jbc = jnt.nodes.new("ShaderNodeBrightContrast"); jbc.inputs["Bright"].default_value = -0.04; jbc.inputs["Contrast"].default_value = 0.14
+    jbc = jnt.nodes.new("ShaderNodeBrightContrast"); jbc.inputs["Bright"].default_value = -0.04; jbc.inputs["Contrast"].default_value = 0.16
     jnt.links.new(jti.outputs["Color"], jbc.inputs["Color"]); jnt.links.new(jbc.outputs["Color"], jbs.inputs["Base Color"]); jup.data.materials.append(mj)
 
-    # Raking side sunlight carving Jupiter's terminator + dramatic rim highlights on jagged basalt caldera cliffs!
-    aim_sun(scene, "Sun_Io", from_pos=(42.0, -14.0, 9.5), to_pos=(0.0, 14.0, 0.0), energy=6.4, angle_deg=0.53)
-    target = bpy.data.objects.new("IoTarget", None); target.location = (1.2, 16.0, 4.4); scene.collection.objects.link(target)
-    cam = make_cam(scene, "Cam_Io", (-4.8, -12.5, 3.8), (1.2, 16.0, 4.4), lens=38.0, dof_dist=18.0, fstop=5.6); track_to(cam, target)
-    cam.location = (-4.8, -12.5, 3.8); cam.keyframe_insert("location", frame=1)
-    cam.location = ( 1.4, -10.5, 3.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Raking side sunlight carving Jupiter's dramatic left terminator + highlighting jagged basalt caldera crags!
+    aim_sun(scene, "Sun_Io", from_pos=(46.0, 12.0, 10.5), to_pos=(0.0, 14.0, 0.0), energy=7.4, angle_deg=0.53)
+    target = bpy.data.objects.new("IoTarget", None); target.location = (1.0, 15.0, 4.2); scene.collection.objects.link(target)
+    # 100% unobstructed foreground camera above open southern lava corridor!
+    cam = make_cam(scene, "Cam_Io", (-2.4, -9.2, 3.8), (1.0, 15.0, 4.2), lens=36.0, dof_dist=16.0, fstop=5.6); track_to(cam, target)
+    cam.location = (-2.4, -9.2, 3.8); cam.keyframe_insert("location", frame=1)
+    cam.location = ( 1.8, -7.2, 3.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D4_cycles_io_volcanic_caldera", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
-print(f"=== RUNNING 10-FAMILY BLENDER CYCLES V4 GPU PIPELINE ({MODE}) ===")
-if MODE != "stills_v4_only":
+print(f"=== RUNNING 10-FAMILY BLENDER CYCLES V6 GPU PIPELINE ({MODE}) ===")
+if MODE not in ("stills_v4_only", "stills_v6_only"):
     build_A1_moon_terminator(MODE)
     build_B1_nasa_lro_flyby(MODE)
     build_C1_europa_cutaway(MODE)
-build_A2_shackleton_real_dem(MODE)
+if MODE != "stills_v6_only":
+    build_A2_shackleton_real_dem(MODE)
 build_B2_jupiter_system(MODE)
 build_C2_lunar_base_surface(MODE)
 build_D1_earth_dipole_orbits(MODE)
 build_D2_interstellar_anomaly(MODE)
 build_D3_spacecraft_scale_lineup(MODE)
 build_D4_io_volcanic_caldera(MODE)
-print(f"=== 10-FAMILY BLENDER CYCLES V4 ({MODE}) COMPLETE! ===")
+print(f"=== 10-FAMILY BLENDER CYCLES V6 ({MODE}) COMPLETE! ===")
 '''
 
 with open(bpy_path, "w") as f:
