@@ -748,9 +748,9 @@ def build_C1_europa_cutaway(mode):
             bh = ob.modifiers.new("CoreCavity", 'BOOLEAN'); bh.operation = 'DIFFERENCE'; bh.solver = 'EXACT'; bh.object = hc
         return ob
 
-    s_ice = make_cut_shell("Europa_IceCrust", 2.58, m_ice_ext, m_ice_cut, cut_offset=0.0)
+    s_ice = make_cut_shell("Europa_IceCrust", 2.58, m_ice_ext, m_ice_cut, cut_offset=0.0, hollow_r=2.35)
     s_ice.rotation_euler = (0, 0, math.radians(-55))
-    make_cut_shell("Europa_SubOcean",    2.36, m_ocean,  m_ocean,  cut_offset=0.03, hollow_r=1.92)
+    make_cut_shell("Europa_SubOcean",    2.36, m_ocean,  m_ocean,  cut_offset=0.03, hollow_r=1.89)
     make_cut_shell("Europa_RockyMantle", 1.90, m_mantle, m_mantle, cut_offset=0.06, hollow_r=1.18)
 
     # WHOLE 3D SPHERICAL IRON CORE ORB (r=0.64) floating cleanly inside the dark r=1.18 spherical mantle recess!
