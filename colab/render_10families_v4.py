@@ -678,9 +678,9 @@ def upgrade_lro_b_materials(rig_root):
                     ml = (orig.name.lower() if orig else "")
                     if "dish" in ml:
                         o.data.materials[idx] = m_dish
-                    elif ("panel" in ml or "solar" in ml) or ("tex_03" in ml and is_thin_wing):
+                    elif ("panel" in ml or "solar" in ml or "tex_03" in ml) and is_thin_wing:
                         o.data.materials[idx] = m_solar
-                    elif "foil" in ml or "tex_02" in ml or ("tex_03" in ml and not is_thin_wing):
+                    elif "foil" in ml or "tex_02" in ml or "panel" in ml or "solar" in ml or "tex_03" in ml:
                         o.data.materials[idx] = m_kapton
                     elif "tex_01" in ml:
                         o.data.materials[idx] = m_rad if dims[2] > 0.35 else m_inst
@@ -2280,9 +2280,9 @@ def build_D3_spacecraft_scale_lineup(mode):
     thdr.data.size = 0.46; thdr.data.align_x = 'LEFT'; thdr.data.materials.append(m_hdr); thdr.visible_shadow = False
 
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-13.4,  3.15, 0.55), (-9.65, 3.35, 0.55), (-10.0, 4.15, 0.45)),
-        ("MAVEN",      "11.4 m SPAN", (-10.8,  0.10, 0.45), (-8.05, 0.30, 0.45), ( -6.3, 1.25, 0.40)),
-        ("NASA JUNO",  "20.0 m SPAN", ( -3.6, -2.65, 0.35), ( 0.65,-2.35, 0.35), (  1.6,-1.10, 0.50)),
+        ("NASA LRO",   "4.3 m SPAN",  (-12.3,  2.85, 0.55), (-8.55, 3.20, 0.55), (-9.1, 4.05, 0.45)),
+        ("MAVEN",      "11.4 m SPAN", (-10.6, -0.05, 0.45), (-7.85, 0.20, 0.45), (-6.3, 1.25, 0.40)),
+        ("NASA JUNO",  "20.0 m SPAN", ( -3.6, -2.65, 0.35), ( 0.65,-2.35, 0.35), ( 1.6,-1.10, 0.50)),
     ]
     for title_s, sub_s, (lx, ly, lz), p_from, p_to in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
@@ -2305,7 +2305,7 @@ def build_D3_spacecraft_scale_lineup(mode):
     make_area(scene, "Rim_Back", (9.5, 11.0, 7.5), (0, 0, 0), energy=460.0, size=14.0, color=(0.62, 0.84, 1.0), glossy=True)
     make_area(scene, "LowerHull_SeparationFill", (0.5, -13.5, -4.5), (0.5, 1.0, 0.5), energy=340.0, size=16.0, color=(0.74, 0.86, 1.0), glossy=True)
 
-    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=26.2)
+    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=28.0)
     cam.location = (-0.75, -14.8, 12.2); cam.keyframe_insert("location", frame=1)
     cam.location = ( 0.05, -14.8, 12.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D3_cycles_spacecraft_scale_lineup", hero_frame=84, f_start=1, f_end=168, mode=mode)
