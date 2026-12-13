@@ -809,12 +809,12 @@ def build_jupiter_hubble_2019_material(name, sun_dir, with_rim=True):
     warm_m = nt.nodes.new("ShaderNodeMapRange"); warm_m.interpolation_type = 'SMOOTHSTEP'; warm_m.inputs["From Min"].default_value = 0.16; warm_m.inputs["From Max"].default_value = 0.44
     nt.links.new(rg_sub.outputs["Value"], warm_m.inputs["Value"])
 
-    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 1.66
-    hs_base = nt.nodes.new("ShaderNodeHueSaturation"); hs_base.inputs["Hue"].default_value = 0.492; hs_base.inputs["Saturation"].default_value = 0.92; hs_base.inputs["Value"].default_value = 0.80
+    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 1.80
+    hs_base = nt.nodes.new("ShaderNodeHueSaturation"); hs_base.inputs["Hue"].default_value = 0.494; hs_base.inputs["Saturation"].default_value = 0.88; hs_base.inputs["Value"].default_value = 0.72
     # Cool JunoCam slate-teal atmospheric tint on cooler cloud belts (eliminates pale flat cream wash!)
-    cool_tint = nt.nodes.new("ShaderNodeMix"); cool_tint.data_type = 'RGBA'; cool_tint.blend_type = 'MULTIPLY'; cool_tint.inputs["Factor"].default_value = 0.46
-    cool_tint.inputs[7].default_value = (0.58, 0.76, 0.98, 1.0)
-    hs_red  = nt.nodes.new("ShaderNodeHueSaturation"); hs_red.inputs["Hue"].default_value  = 0.466; hs_red.inputs["Saturation"].default_value  = 1.24; hs_red.inputs["Value"].default_value  = 0.64
+    cool_tint = nt.nodes.new("ShaderNodeMix"); cool_tint.data_type = 'RGBA'; cool_tint.blend_type = 'MULTIPLY'; cool_tint.inputs["Factor"].default_value = 0.58
+    cool_tint.inputs[7].default_value = (0.48, 0.70, 0.98, 1.0)
+    hs_red  = nt.nodes.new("ShaderNodeHueSaturation"); hs_red.inputs["Hue"].default_value  = 0.468; hs_red.inputs["Saturation"].default_value  = 1.18; hs_red.inputs["Value"].default_value  = 0.58
     nt.links.new(ti.outputs["Color"], gm.inputs["Color"])
     nt.links.new(gm.outputs["Color"], hs_base.inputs["Color"]); nt.links.new(gm.outputs["Color"], hs_red.inputs["Color"])
     nt.links.new(hs_base.outputs["Color"], cool_tint.inputs[6])
@@ -1231,7 +1231,7 @@ def build_B2_jupiter_system(mode):
     ent.links.new(eti.outputs["Color"], ebp.inputs["Height"]); ent.links.new(ebp.outputs["Normal"], ebs.inputs["Normal"])
     eur.data.materials.append(me)
 
-    aim_sun(scene, "Sun_Jupiter", from_pos=(24.0, -4.5, 11.5), to_pos=(-1.0, 2.0, 0.0), energy=5.8, color=(1.0, 0.96, 0.90), angle_deg=0.55)
+    aim_sun(scene, "Sun_Jupiter", from_pos=(24.0, -4.5, 11.5), to_pos=(-1.0, 2.0, 0.0), energy=4.9, color=(1.0, 0.96, 0.90), angle_deg=0.55)
     # PHYSICALLY ACCURATE JUPITER-SHINE: originates from Jupiter's sunlit right cloud deck (+1.8, -3.4, -0.3) behind-right of Europa (ZERO inverted far-left glow!)
     make_area(scene, "Jupiter_SunlitCloud_Bounce", (1.65, -3.55, -0.35), (0.25, -5.6, -0.75), energy=32.0, size=1.6, color=(0.98, 0.74, 0.50), glossy=False)
 
@@ -1738,8 +1738,8 @@ def build_C2_lunar_base_surface(mode):
             bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.008, location=(dx, dy, rad * z_frac - 0.028))
             lbar = bpy.context.active_object; lbar.data.materials.append(m_warm_led); lbar.visible_glossy = False
 
-        # Rich 2700K golden-amber internal biodome grow-light radiance spilling out through geodesic glass onto dark twilight regolith!
-        make_area(scene, f"DomeCanopyGrow_{idx_d}", (dx, dy, 0.22 + rad * 0.48), (dx, dy, 0.10), energy=420.0 * rad, size=rad * 1.20, color=(1.0, 0.60, 0.20), glossy=True)
+        # Rich 2700K golden-amber internal biodome grow-light radiance spilling out through geodesic glass onto dark twilight regolith (glossy=False -> ZERO rectangular lamp glare on glass!)
+        make_area(scene, f"DomeCanopyGrow_{idx_d}", (dx, dy, 0.22 + rad * 0.48), (dx, dy, 0.10), energy=440.0 * rad, size=rad * 1.20, color=(1.0, 0.60, 0.20), glossy=False)
         make_area(scene, f"DomeBaseSpill_{idx_d}", (dx, dy - rad * 0.65, 0.75), (dx - 0.5, dy - rad * 1.65, 0.0), energy=42.0 * rad, size=rad * 0.85, color=(1.0, 0.64, 0.24), glossy=False)
 
         build_true_scale_micro_foliage(scene, f"DomeMicroFoliage_{idx_d}", dx, dy, rad, m_wood_stem, m_leaf, n_trees=(26 if idx_d == 0 else 11), seed_offset=idx_d*37)
