@@ -932,7 +932,6 @@ def build_B2_jupiter_system(mode):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=7.6, location=(-1.1, 5.5, 0.85))
     jup = bpy.context.active_object; jup.name = "Jupiter_Hubble2019"; bpy.ops.object.shade_smooth(); fix_terminator(jup, 0.14)
     jup.data.materials.append(build_jupiter_hubble_2019_material("M_Jupiter_Hubble2019_B2", sun_dir, with_rim=True))
-    add_jupiter_atmo_haze_shell(scene, "Jupiter_Atmo_B2", (-1.1, 5.5, 0.85), 7.6, sun_dir)
 
     # Colossal-scale Europa crossing cleanly in front of Jupiter's turbulent belts + warm amber Jovian bounce on dark side!
     bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=0.68, location=(0.25, -5.6, -0.75))
@@ -1253,15 +1252,17 @@ def build_C2_lunar_base_surface(mode):
     gnt.links.new(gds.outputs["Value"], gmix2.inputs["Fac"]); gnt.links.new(gmix1.outputs["Shader"], gmix2.inputs[1]); gnt.links.new(gdust.outputs["BSDF"], gmix2.inputs[2])
     gnt.links.new(gmix2.outputs["Shader"], gout.inputs["Surface"])
 
-    # Ultra-fine dark-emerald botanical foliage shader
-    m_leaf = bpy.data.materials.new("M_MicroForestLeaf_V11"); m_leaf.use_nodes = True; fnt = m_leaf.node_tree; fb = fnt.nodes.get("Principled BSDF")
-    fb.inputs["Roughness"].default_value = 0.50; fb.inputs["Subsurface Weight"].default_value = 0.35
-    fgn = fnt.nodes.new("ShaderNodeNewGeometry"); fns = fnt.nodes.new("ShaderNodeTexNoise"); fns.inputs["Scale"].default_value = 42.0; fns.inputs["Detail"].default_value = 10.0
+    # Ultra-fine dark-emerald botanical foliage shader with crisp leaf-cluster bump relief
+    m_leaf = bpy.data.materials.new("M_MicroForestLeaf_V13c"); m_leaf.use_nodes = True; fnt = m_leaf.node_tree; fb = fnt.nodes.get("Principled BSDF")
+    fb.inputs["Roughness"].default_value = 0.62; fb.inputs["Subsurface Weight"].default_value = 0.22; fb.inputs["Specular IOR Level"].default_value = 0.18
+    fgn = fnt.nodes.new("ShaderNodeNewGeometry"); fns = fnt.nodes.new("ShaderNodeTexNoise"); fns.inputs["Scale"].default_value = 95.0; fns.inputs["Detail"].default_value = 14.0; fns.inputs["Roughness"].default_value = 0.82
     fnt.links.new(fgn.outputs["Position"], fns.inputs["Vector"])
     fcr = fnt.nodes.new("ShaderNodeValToRGB")
-    fcr.color_ramp.elements[0].position = 0.22; fcr.color_ramp.elements[0].color = (0.012, 0.068, 0.010, 1.0)
-    fcr.color_ramp.elements[1].position = 0.80; fcr.color_ramp.elements[1].color = (0.10,  0.26,  0.032, 1.0)
+    fcr.color_ramp.elements[0].position = 0.24; fcr.color_ramp.elements[0].color = (0.008, 0.042, 0.008, 1.0)
+    fcr.color_ramp.elements[1].position = 0.82; fcr.color_ramp.elements[1].color = (0.065, 0.185, 0.024, 1.0)
     fnt.links.new(fns.outputs["Fac"], fcr.inputs["Fac"]); fnt.links.new(fcr.outputs["Color"], fb.inputs["Base Color"])
+    fbp = fnt.nodes.new("ShaderNodeBump"); fbp.inputs["Strength"].default_value = 0.85; fbp.inputs["Distance"].default_value = 0.015
+    fnt.links.new(fns.outputs["Fac"], fbp.inputs["Height"]); fnt.links.new(fbp.outputs["Normal"], fb.inputs["Normal"])
 
     dome_specs = [(2.6, 5.2, 3.30), (-3.2, 11.4, 2.25), (-9.4, 7.8, 1.85)]
     for idx_d, (dx, dy, rad) in enumerate(dome_specs):
@@ -1290,23 +1291,26 @@ def build_C2_lunar_base_surface(mode):
         pl = bpy.data.lights.new(f"DomeSpill_{idx_d}", type='POINT'); pl.energy = 780.0 * rad; pl.color = (1.0, 0.70, 0.32); pl.shadow_soft_size = 0.26
         plo = bpy.data.objects.new(f"DomeSpill_{idx_d}", pl); scene.collection.objects.link(plo); plo.location = (dx, dy, rad * 0.38); plo.visible_glossy = False
 
-        # GROUNDED HYDROPONIC PLANTER TROUGHS + DENSE CONNECTED BOTANICAL SHRUB CANOPIES (ZERO floating green beads!)
+        # GROUNDED HYDROPONIC PLANTER TROUGHS + FINE CRAGGY BOTANICAL FOLIAGE ROWS (ZERO smooth green pebbles or floating beads!)
         for r_frac, z_frac in [(0.82, 0.035), (0.72, 0.115), (0.48, 0.225)]:
-            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.055 if z_frac < 0.06 else 0.038, location=(dx, dy, rad * z_frac))
+            bpy.ops.mesh.primitive_torus_add(major_radius=rad * r_frac, minor_radius=0.052 if z_frac < 0.06 else 0.036, location=(dx, dy, rad * z_frac))
             bpy.context.active_object.data.materials.append(m_dark_steel)
-            n_bushes = (32 if idx_d == 0 else 14) if z_frac < 0.15 else (18 if idx_d == 0 else 8)
+            n_bushes = (54 if idx_d == 0 else 22) if z_frac < 0.15 else (30 if idx_d == 0 else 12)
             for b_i in range(n_bushes):
                 ang = b_i * (math.tau / n_bushes) + z_frac * 3.1 + idx_d * 0.7
-                bx_p = dx + math.cos(ang) * (rad * r_frac); by_p = dy + math.sin(ang) * (rad * r_frac)
-                bh = rad * random.uniform(0.022, 0.048)
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=bh, location=(bx_p, by_p, rad * z_frac + bh * 0.65))
+                jit_r = rad * random.uniform(-0.018, 0.018)
+                bx_p = dx + math.cos(ang) * (rad * r_frac + jit_r); by_p = dy + math.sin(ang) * (rad * r_frac + jit_r)
+                bh = rad * random.uniform(0.013, 0.026)
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=bh, location=(bx_p, by_p, rad * z_frac + bh * 0.55))
                 bush = bpy.context.active_object
                 bbm_f = bmesh.new(); bbm_f.from_mesh(bush.data); sv_f = Vector((b_i*1.7, idx_d*2.3, z_frac*9.1))
                 for fv in bbm_f.verts:
-                    fv.co *= (0.72 + 0.52 * abs(mnoise.noise(fv.co * 18.0 + sv_f)))
+                    jag = mnoise.ridged_multi_fractal(fv.co * 28.0 + sv_f, 0.9, 2.1, 3, 1.0, 1.0)
+                    fv.co *= (0.48 + 0.68 * jag)
                 bmesh.ops.recalc_face_normals(bbm_f, faces=bbm_f.faces); bbm_f.to_mesh(bush.data); bbm_f.free()
-                bush.scale = (random.uniform(1.1, 1.7), random.uniform(1.1, 1.7), random.uniform(0.65, 1.05))
-                bpy.ops.object.shade_smooth(); bush.data.materials.append(m_leaf)
+                bush.scale = (random.uniform(1.0, 1.6), random.uniform(1.0, 1.6), random.uniform(0.55, 1.15))
+                bush.data.polygons.foreach_set("use_smooth", [False] * len(bush.data.polygons)); bush.data.update()
+                bush.data.materials.append(m_leaf)
 
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=rad * 0.990, location=(dx, dy, 0.02))
         gd = bpy.context.active_object; gd.scale = (1.0, 1.0, 0.68); bpy.ops.object.shade_smooth(); gd.data.materials.append(m_glass)
@@ -1367,17 +1371,19 @@ def build_C2_lunar_base_surface(mode):
 
     astro1 = import_normalized_glb(scene, f"{ASSETS}/nasa_z2_spacesuit.glb", 0.44, "NASA_Z2_Astro1", upgrade_pbr=False, ground_z=True)
     polish_z2_suit(astro1)
-    astro1.location = (-1.35, 3.05, -0.02); astro1.rotation_euler = (math.radians(4), 0, math.radians(46))
+    astro1.location = (-1.45, 2.75, -0.02); astro1.rotation_euler = (math.radians(4), 0, math.radians(42))
+    # Place Astro 2 cleanly OUTSIDE the R=3.30 dome radius (hypot(2.6 - (-0.82), 5.2 - 3.55) = 3.80 > 3.30!) beside exterior rover equipment crate!
     astro2 = import_normalized_glb(scene, f"{ASSETS}/nasa_z2_spacesuit.glb", 0.42, "NASA_Z2_Astro2", upgrade_pbr=False, ground_z=True)
     polish_z2_suit(astro2)
-    astro2.location = (0.12, 3.85, -0.02); astro2.rotation_euler = (math.radians(3), 0, math.radians(-68))
+    astro2.location = (-0.82, 3.55, -0.02); astro2.rotation_euler = (math.radians(2), 0, math.radians(-52))
 
-    # Sleek Lunar EVA Equipment Cart / Airlock Diagnostic Console beside Astro 2 (breaks identical twin mannequin staging!)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.18, 4.02, 0.15))
-    cart = bpy.context.active_object; cart.scale = (0.28, 0.20, 0.22); cart.rotation_euler = (0, 0, math.radians(22))
-    cart.modifiers.new("CartBevel", 'BEVEL').width = 0.025; cart.data.materials.append(m_silver_tr)
-    bpy.ops.mesh.primitive_plane_add(size=0.16, location=(-0.12, 3.96, 0.28), rotation=(math.radians(55), 0, math.radians(112)))
-    c_scr = bpy.context.active_object; c_scr.data.materials.append(m_headlamp)
+    # Sleek Exterior Lunar EVA Sample Crate + Subtle Cyan Status Indicator beside Astro 2 (ZERO blown-out white rectangle!)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-1.06, 3.72, 0.11))
+    cart = bpy.context.active_object; cart.scale = (0.24, 0.16, 0.16); cart.rotation_euler = (0, 0, math.radians(28))
+    cart.modifiers.new("CartBevel", 'BEVEL').width = 0.02; cart.data.materials.append(m_silver_tr)
+    m_cscr = pbr_mat("M_CartStatusLED", (0.25, 0.78, 1.0), 0.0, 0.2, emit=2.4)
+    bpy.ops.mesh.primitive_plane_add(size=0.07, location=(-1.01, 3.67, 0.195), rotation=(math.radians(35), 0, math.radians(118)))
+    c_scr = bpy.context.active_object; c_scr.data.materials.append(m_cscr)
 
     # Focused raking cool moonlight highlighting astronauts & crater ridge silhouettes (gentle fill so ZERO merged helmet glare!)
     aim_sun(scene, "Sun_ColonyRim", from_pos=(-28.0, 14.0, 5.8), to_pos=(0.0, 6.0, 0.4), energy=2.5, color=(0.76, 0.86, 1.0), angle_deg=0.53)
@@ -1835,28 +1841,29 @@ def build_D4_io_volcanic_caldera(mode):
         rim_fall = min(1.0, max(0.0, (34.0 - r) / 14.0))
         rim = rim_rise * (0.48 + 0.52 * rim_fall) * south_open
         saddle = 1.0 - 0.54 * math.exp(-((v.co.x - 1.2) ** 2) / 78.0)
-        if rim > 0.02:
-            # SHARP JAGGED VOLCANIC BASALT CRAGS & MULTI-OCTAVE CLIFF SPIRES
+        if rim > 0.005:
+            # Smooth foothills blending cleanly into jagged volcanic basalt crags (ZERO sharp foot-seam triangles!)
+            rim_sm = rim * rim * (3.0 - 2.0 * min(1.0, rim))
             crag1 = mnoise.ridged_multi_fractal(Vector((v.co.x*0.18, v.co.y*0.18, 1.4)), 0.95, 2.2, 5, 1.0, 1.0)
             crag2 = mnoise.ridged_multi_fractal(Vector((v.co.x*0.62, v.co.y*0.62, 4.1)), 0.88, 2.1, 5, 1.0, 1.0)
-            micro_c = mnoise.fractal(Vector((v.co.x*2.1, v.co.y*2.1, 0.7)), 0.85, 2.0, 3) * 0.14
-            raw_h = rim * saddle * (0.9 + 3.4 * real_geo + 1.85 * crag1 + 0.62 * crag2) + micro_c
-            v.co.z = max(0.26, min(6.8, raw_h))
+            micro_c = mnoise.fractal(Vector((v.co.x*1.8, v.co.y*1.8, 0.7)), 0.85, 2.0, 3) * 0.11 * rim_sm
+            raw_h = rim_sm * saddle * (0.9 + 3.4 * real_geo + 1.85 * crag1 + 0.62 * crag2) + micro_c
+            v.co.z = max(0.08, min(6.8, raw_h))
         else:
-            # CHAOTIC DENDRITIC VOLCANIC MAGMA CHANNELS & JAGGED GLASSY OBSIDIAN PRESSURE RIDGES (ZERO regular Voronoi cell tiles!)
-            wx = v.co.x + 2.2 * mnoise.fractal(Vector((v.co.x * 0.19, v.co.y * 0.19, 0.5)), 0.9, 2.0, 3)
-            wy = v.co.y + 2.2 * mnoise.fractal(Vector((v.co.x * 0.19, v.co.y * 0.19, 3.1)), 0.9, 2.0, 3)
-            rift1 = mnoise.ridged_multi_fractal(Vector((wx * 0.24, wy * 0.28, 1.1)), 0.92, 2.15, 4, 1.0, 1.0)
-            rift2 = mnoise.ridged_multi_fractal(Vector((wx * 0.58 + 3.4, wy * 0.52 - 1.9, 2.7)), 0.88, 2.1, 4, 1.0, 1.0)
-            fiss = rift1 * 0.68 + rift2 * 0.32
-            if fiss > 1.06:
-                depth_t = min(1.0, (fiss - 1.06) / 0.22)
-                v.co.z = 0.01 - depth_t * 0.16
+            # SHARP NARROW DENDRITIC MAGMA RIFTS & WET GLASSY DARK OBSIDIAN PRESSURE RIDGES (ZERO wide blown-out lava puddles, ZERO Voronoi cells!)
+            wx = v.co.x + 2.0 * mnoise.fractal(Vector((v.co.x * 0.22, v.co.y * 0.22, 0.5)), 0.9, 2.0, 3)
+            wy = v.co.y + 2.0 * mnoise.fractal(Vector((v.co.x * 0.22, v.co.y * 0.22, 3.1)), 0.9, 2.0, 3)
+            rift1 = mnoise.ridged_multi_fractal(Vector((wx * 0.30, wy * 0.34, 1.1)), 0.92, 2.15, 4, 1.0, 1.0)
+            rift2 = mnoise.ridged_multi_fractal(Vector((wx * 0.72 + 3.4, wy * 0.66 - 1.9, 2.7)), 0.88, 2.1, 4, 1.0, 1.0)
+            fiss = rift1 * 0.66 + rift2 * 0.34
+            if fiss > 1.15:
+                depth_t = min(1.0, (fiss - 1.15) / 0.18)
+                v.co.z = 0.005 - depth_t * 0.14
             else:
-                crust_h = min(1.0, (1.06 - fiss) / 0.32)
-                obs_crag = 0.18 * mnoise.ridged_multi_fractal(Vector((v.co.x * 1.15, v.co.y * 1.15, 2.2)), 0.85, 2.1, 5, 1.0, 1.0)
-                obs_fine = 0.055 * mnoise.fractal(Vector((v.co.x * 3.8, v.co.y * 3.8, 0.9)), 0.85, 2.0, 3)
-                v.co.z = 0.02 + crust_h * 0.22 + obs_crag + obs_fine
+                crust_h = min(1.0, (1.15 - fiss) / 0.28)
+                obs_crag = 0.16 * mnoise.ridged_multi_fractal(Vector((v.co.x * 1.25, v.co.y * 1.25, 2.2)), 0.85, 2.1, 5, 1.0, 1.0)
+                obs_fine = 0.045 * mnoise.fractal(Vector((v.co.x * 4.2, v.co.y * 4.2, 0.9)), 0.85, 2.0, 3)
+                v.co.z = 0.02 + crust_h * 0.18 + obs_crag + obs_fine
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
     fix_terminator(terr, 0.16)
@@ -1905,22 +1912,26 @@ def build_D4_io_volcanic_caldera(mode):
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 1.0; bp.inputs["Distance"].default_value = 0.18
     nt.links.new(bm2.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
 
-    # Physical cooling magma gradient strictly inside dendritic fissures (Z < 0.02 -> glowing amber/crimson cooling to obsidian!)
+    # Physical cooling magma gradient + dark slag crust breakup inside fissures (ZERO flat blown-out peach puddles!)
     z_lava = nt.nodes.new("ShaderNodeMapRange"); z_lava.interpolation_type = 'SMOOTHSTEP'
-    z_lava.inputs["From Min"].default_value = -0.15; z_lava.inputs["From Max"].default_value = 0.045
+    z_lava.inputs["From Min"].default_value = -0.13; z_lava.inputs["From Max"].default_value = 0.022
     nt.links.new(sep.outputs["Z"], z_lava.inputs["Value"])
+    n_crust = nt.nodes.new("ShaderNodeTexNoise"); n_crust.inputs["Scale"].default_value = 3.8; n_crust.inputs["Detail"].default_value = 10.0; n_crust.inputs["Roughness"].default_value = 0.78
+    nt.links.new(gn.outputs["Position"], n_crust.inputs["Vector"])
+    z_mod = nt.nodes.new("ShaderNodeMath"); z_mod.operation = 'MULTIPLY_ADD'; z_mod.inputs[1].default_value = 0.28
+    nt.links.new(n_crust.outputs["Fac"], z_mod.inputs[0]); nt.links.new(z_lava.outputs["Result"], z_mod.inputs[2])
     bb_ramp = nt.nodes.new("ShaderNodeValToRGB")
-    bb_ramp.color_ramp.elements[0].position = 0.0;  bb_ramp.color_ramp.elements[0].color = (1.0,  0.48, 0.04,  1.0)
-    bb_ramp.color_ramp.elements[1].position = 0.94; bb_ramp.color_ramp.elements[1].color = (0.0,  0.0,  0.0,   1.0)
-    b1 = bb_ramp.color_ramp.elements.new(0.22); b1.color = (0.95, 0.16, 0.008, 1.0)
-    b2 = bb_ramp.color_ramp.elements.new(0.52); b2.color = (0.44, 0.020, 0.001, 1.0)
-    b3 = bb_ramp.color_ramp.elements.new(0.78); b3.color = (0.08, 0.003, 0.0, 1.0)
-    nt.links.new(z_lava.outputs["Result"], bb_ramp.inputs["Fac"])
-    n_act = nt.nodes.new("ShaderNodeTexNoise"); n_act.inputs["Scale"].default_value = 0.28; n_act.inputs["Detail"].default_value = 7.0
+    bb_ramp.color_ramp.elements[0].position = 0.08; bb_ramp.color_ramp.elements[0].color = (1.0,  0.44, 0.03,  1.0)
+    bb_ramp.color_ramp.elements[1].position = 0.92; bb_ramp.color_ramp.elements[1].color = (0.0,  0.0,  0.0,   1.0)
+    b1 = bb_ramp.color_ramp.elements.new(0.28); b1.color = (0.92, 0.14, 0.006, 1.0)
+    b2 = bb_ramp.color_ramp.elements.new(0.55); b2.color = (0.38, 0.016, 0.001, 1.0)
+    b3 = bb_ramp.color_ramp.elements.new(0.78); b3.color = (0.06, 0.002, 0.0, 1.0)
+    nt.links.new(z_mod.outputs["Value"], bb_ramp.inputs["Fac"])
+    n_act = nt.nodes.new("ShaderNodeTexNoise"); n_act.inputs["Scale"].default_value = 0.45; n_act.inputs["Detail"].default_value = 8.0
     nt.links.new(gn.outputs["Position"], n_act.inputs["Vector"])
     act_mr = nt.nodes.new("ShaderNodeMapRange"); act_mr.interpolation_type = 'SMOOTHSTEP'
     act_mr.inputs["From Min"].default_value = 0.25; act_mr.inputs["From Max"].default_value = 0.78
-    act_mr.inputs["To Min"].default_value = 2.2; act_mr.inputs["To Max"].default_value = 7.6
+    act_mr.inputs["To Min"].default_value = 1.8; act_mr.inputs["To Max"].default_value = 5.4
     nt.links.new(n_act.outputs["Fac"], act_mr.inputs["Value"])
     nt.links.new(bb_ramp.outputs["Color"], bs.inputs["Emission Color"])
     nt.links.new(act_mr.outputs["Result"], bs.inputs["Emission Strength"])
@@ -1998,34 +2009,33 @@ def build_D4_io_volcanic_caldera(mode):
     make_area(scene, "MoltenUp_Right", ( 4.5, 5.5, 0.35), ( 11.5, 14.5, 3.8), energy=2400.0, size=6.5, color=(1.0, 0.26, 0.022), glossy=True)
     make_area(scene, "MoltenUp_Mid",   ( 0.2, 3.0, 0.35), (  0.5, 16.0, 3.2), energy=1900.0, size=7.5, color=(1.0, 0.32, 0.030), glossy=True)
 
-    # NATIVE 14,400 x 7,200 (14K!) CASSINI+JUNO JUPITER + LIMB DARKENING + ATMOSPHERIC HAZE SHELL!
+    # NATIVE 14,400 x 7,200 (14K!) CASSINI+JUNO JUPITER + LIMB DARKENING (ZERO detached night-side wire ring!)
     sun_io_vec = Vector((42.0, -6.0, 16.5)).normalized()
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=140, radius=24.0, location=(4.2, 68.0, 21.8))
     jup = bpy.context.active_object; jup.rotation_euler = (math.radians(-12), 0, math.radians(6)); bpy.ops.object.shade_smooth(); fix_terminator(jup, 0.14)
     jup.data.materials.append(build_jupiter_hubble_2019_material("M_JupiterSky_14K_D4", sun_io_vec, with_rim=True))
-    add_jupiter_atmo_haze_shell(scene, "Jupiter_Atmo_D4", (4.2, 68.0, 21.8), 24.0, sun_io_vec)
 
-    # Low-lying volcanic fumarole ground-steam layer hugging the foreground lava fissures (adds cinema atmospheric depth!)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 4.5, 0.65))
-    fmist = bpy.context.active_object; fmist.name = "FX_FumaroleGroundSteam"; fmist.scale = (36.0, 22.0, 1.45); fmist.visible_shadow = False
+    # Subtle wispy fumarole steam tendrils hugging fissures (low density=0.015 so black glassy obsidian stays deep & contrasty!)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 5.5, 0.55))
+    fmist = bpy.context.active_object; fmist.name = "FX_FumaroleGroundSteam"; fmist.scale = (36.0, 22.0, 1.25); fmist.visible_shadow = False
     fm_m = bpy.data.materials.new("M_FumaroleSteam_V13"); fm_m.use_nodes = True; fnt_s = fm_m.node_tree; fnt_s.nodes.clear()
     fout_s = fnt_s.nodes.new("ShaderNodeOutputMaterial"); fvol_s = fnt_s.nodes.new("ShaderNodeVolumePrincipled")
-    fvol_s.inputs["Color"].default_value = (0.95, 0.68, 0.42, 1.0); fvol_s.inputs["Anisotropy"].default_value = 0.72
+    fvol_s.inputs["Color"].default_value = (0.85, 0.70, 0.52, 1.0); fvol_s.inputs["Anisotropy"].default_value = 0.72
     ftc_s = fnt_s.nodes.new("ShaderNodeTexCoord"); fsep_s = fnt_s.nodes.new("ShaderNodeSeparateXYZ"); fnt_s.links.new(ftc_s.outputs["Generated"], fsep_s.inputs["Vector"])
     fhz_s = fnt_s.nodes.new("ShaderNodeMapRange"); fhz_s.interpolation_type = 'SMOOTHSTEP'; fhz_s.inputs["From Min"].default_value = 0.95; fhz_s.inputs["From Max"].default_value = 0.05
     fnt_s.links.new(fsep_s.outputs["Z"], fhz_s.inputs["Value"])
-    fmn_s = fnt_s.nodes.new("ShaderNodeTexNoise"); fmn_s.inputs["Scale"].default_value = 6.8; fmn_s.inputs["Detail"].default_value = 10.0; fmn_s.inputs["Distortion"].default_value = 1.8
+    fmn_s = fnt_s.nodes.new("ShaderNodeTexNoise"); fmn_s.inputs["Scale"].default_value = 7.5; fmn_s.inputs["Detail"].default_value = 10.0; fmn_s.inputs["Distortion"].default_value = 2.0
     fnt_s.links.new(ftc_s.outputs["Generated"], fmn_s.inputs["Vector"])
-    fcr_s = fnt_s.nodes.new("ShaderNodeValToRGB"); fcr_s.color_ramp.elements[0].position = 0.48; fcr_s.color_ramp.elements[0].color = (0,0,0,1); fcr_s.color_ramp.elements[1].position = 0.84; fcr_s.color_ramp.elements[1].color = (1,1,1,1)
+    fcr_s = fnt_s.nodes.new("ShaderNodeValToRGB"); fcr_s.color_ramp.elements[0].position = 0.55; fcr_s.color_ramp.elements[0].color = (0,0,0,1); fcr_s.color_ramp.elements[1].position = 0.88; fcr_s.color_ramp.elements[1].color = (1,1,1,1)
     fnt_s.links.new(fmn_s.outputs["Fac"], fcr_s.inputs["Fac"])
     fmd1 = fnt_s.nodes.new("ShaderNodeMath"); fmd1.operation = 'MULTIPLY'; fnt_s.links.new(fhz_s.outputs["Result"], fmd1.inputs[0]); fnt_s.links.new(fcr_s.outputs["Color"], fmd1.inputs[1])
-    fmd2 = fnt_s.nodes.new("ShaderNodeMath"); fmd2.operation = 'MULTIPLY'; fmd2.inputs[1].default_value = 0.055; fnt_s.links.new(fmd1.outputs["Value"], fmd2.inputs[0])
+    fmd2 = fnt_s.nodes.new("ShaderNodeMath"); fmd2.operation = 'MULTIPLY'; fmd2.inputs[1].default_value = 0.015; fnt_s.links.new(fmd1.outputs["Value"], fmd2.inputs[0])
     fnt_s.links.new(fmd2.outputs["Value"], fvol_s.inputs["Density"])
     fnt_s.links.new(fvol_s.outputs["Volume"], fout_s.inputs["Volume"]); fmist.data.materials.append(fm_m)
 
-    # Crisp raking sunlit rim key + cool rim bounce carving razor specular glints across glassy obsidian & jagged sulfur-basalt crags!
+    # Crisp raking sunlit rim key + specular rim bounce carving wet-obsidian highlights across foreground ridges & jagged sulfur-basalt crags!
     aim_sun(scene, "Sun_Io", from_pos=(42.0, -8.0, 12.5), to_pos=(0.0, 12.0, 0.0), energy=7.8, angle_deg=0.53)
-    make_area(scene, "Obsidian_RimGlint", (-12.0, 14.0, 4.5), (0.0, 3.0, 0.1), energy=420.0, size=6.0, color=(1.0, 0.86, 0.68), glossy=True)
+    make_area(scene, "Obsidian_RimGlint", (-10.0, 16.0, 5.2), (0.0, 2.5, 0.1), energy=650.0, size=5.5, color=(1.0, 0.90, 0.76), glossy=True)
     make_area(scene, "Jupiter_SkyRim", (4.0, 28.0, 18.0), (0.0, 10.0, 1.5), energy=95.0, size=18.0, color=(1.0, 0.80, 0.58), glossy=False)
     target = bpy.data.objects.new("IoTarget", None); target.location = (1.0, 16.0, 4.4); scene.collection.objects.link(target)
     cam = make_cam(scene, "Cam_Io", (-2.2, -9.2, 3.9), (1.0, 16.0, 4.4), lens=34.0, dof_dist=16.5, fstop=5.0); track_to(cam, target)
