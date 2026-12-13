@@ -672,7 +672,7 @@ def upgrade_lro_b_materials(rig_root):
                     max(v.y for v in bb) - min(v.y for v in bb),
                     max(v.z for v in bb) - min(v.z for v in bb),
                 ])
-                is_thin_wing = (dims[2] > 0.25 and (dims[0] / max(dims[2], 1e-4)) < 0.12 and (dims[1] / max(dims[2], 1e-4)) > 0.22)
+                is_thin_wing = (dims[2] > 1.45 and (dims[0] / max(dims[2], 1e-4)) < 0.10)
                 for idx, sl in enumerate(o.material_slots):
                     orig = sl.material
                     ml = (orig.name.lower() if orig else "")
@@ -769,11 +769,17 @@ def add_jupiter_rayleigh_shell(scene, jup_obj, radius, sun_dir):
     snt.links.new(slw.outputs["Facing"], sin_r.inputs["Value"]); snt.links.new(slw.outputs["Facing"], sout_r.inputs["Value"])
     spow = snt.nodes.new("ShaderNodeMath"); spow.operation = 'POWER'; spow.inputs[1].default_value = 3.0; snt.links.new(sout_r.outputs["Result"], spow.inputs[0])
     senv = snt.nodes.new("ShaderNodeMath"); senv.operation = 'MULTIPLY'; snt.links.new(sin_r.outputs["Result"], senv.inputs[0]); snt.links.new(spow.outputs["Value"], senv.inputs[1])
-    sgn = snt.nodes.new("ShaderNodeNewGeometry"); sdot = snt.nodes.new("ShaderNodeVectorMath"); sdot.operation = 'DOT_PRODUCT'; sdot.inputs[1].default_value = tuple(sun_dir)
-    snt.links.new(sgn.outputs["Normal"], sdot.inputs[0])
-    sday = snt.nodes.new("ShaderNodeMapRange"); sday.interpolation_type = 'SMOOTHSTEP'; sday.inputs["From Min"].default_value = -0.02; sday.inputs["From Max"].default_value = 0.42
+    sgn = snt.nodes.new("ShaderNodeNewGeometry")
+    stc_sh = snt.nodes.new("ShaderNodeTexCoord")
+    snrm_out = snt.nodes.new("ShaderNodeVectorMath"); snrm_out.operation = 'NORMALIZE'; snt.links.new(stc_sh.outputs["Object"], snrm_out.inputs[0])
+    sdot = snt.nodes.new("ShaderNodeVectorMath"); sdot.operation = 'DOT_PRODUCT'; sdot.inputs[1].default_value = tuple(sun_dir)
+    snt.links.new(snrm_out.outputs["Vector"], sdot.inputs[0])
+    sday = snt.nodes.new("ShaderNodeMapRange"); sday.interpolation_type = 'SMOOTHSTEP'; sday.inputs["From Min"].default_value = 0.02; sday.inputs["From Max"].default_value = 0.45
     snt.links.new(sdot.outputs["Value"], sday.inputs["Value"])
-    sfac = snt.nodes.new("ShaderNodeMath"); sfac.operation = 'MULTIPLY'; snt.links.new(senv.outputs["Value"], sfac.inputs[0]); snt.links.new(sday.outputs["Result"], sfac.inputs[1])
+    sfront = snt.nodes.new("ShaderNodeMath"); sfront.operation = 'SUBTRACT'; sfront.inputs[0].default_value = 1.0
+    snt.links.new(sgn.outputs["Backfacing"], sfront.inputs[1])
+    sfac0 = snt.nodes.new("ShaderNodeMath"); sfac0.operation = 'MULTIPLY'; snt.links.new(senv.outputs["Value"], sfac0.inputs[0]); snt.links.new(sday.outputs["Result"], sfac0.inputs[1])
+    sfac = snt.nodes.new("ShaderNodeMath"); sfac.operation = 'MULTIPLY'; snt.links.new(sfac0.outputs["Value"], sfac.inputs[0]); snt.links.new(sfront.outputs["Value"], sfac.inputs[1])
     smix = snt.nodes.new("ShaderNodeMixShader")
     snt.links.new(sfac.outputs["Value"], smix.inputs["Fac"]); snt.links.new(strans.outputs["BSDF"], smix.inputs[1]); snt.links.new(sem.outputs["Emission"], smix.inputs[2])
     snt.links.new(smix.outputs["Shader"], sout.inputs["Surface"]); sh.data.materials.append(ms)
@@ -1409,7 +1415,7 @@ def build_C1_europa_cutaway(mode):
     s_ice    = build_analytical_concentric_wedge(scene, "Europa_IceCrust_V17",    2.410, 2.580, m_ice_ext, m_ice_cut, n_az=216, n_lat=144, n_rad=10, wall_relief=0.0)
     s_ocean  = build_analytical_concentric_wedge(scene, "Europa_SubOcean_V17",    1.960, 2.409, m_ocean,   m_ocean,   n_az=200, n_lat=136, n_rad=12, wall_relief=0.0)
     s_mantle = build_analytical_concentric_wedge(scene, "Europa_SolidMantle_V17", 0.740, 1.959, m_mantle,  m_mantle,  n_az=200, n_lat=136, n_rad=24, wall_relief=0.0)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=0.7405, location=(0.0, 0.0, 0.0))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=0.754, location=(0.0, 0.0, 0.0))
     core = bpy.context.active_object; core.name = "Europa_SolidIronCore_V17"; bpy.ops.object.shade_smooth(); fix_terminator(core, 0.12)
     core.data.materials.append(m_core)
     for ob_c in (s_ice, s_ocean, s_mantle, core):
@@ -2274,21 +2280,21 @@ def build_D3_spacecraft_scale_lineup(mode):
     thdr.data.size = 0.46; thdr.data.align_x = 'LEFT'; thdr.data.materials.append(m_hdr); thdr.visible_shadow = False
 
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-12.7,  3.15, 0.55), (-10.0, 4.15, 0.45)),
-        ("MAVEN",      "11.4 m SPAN", (-10.3,  0.10, 0.45), ( -6.5, 1.25, 0.40)),
-        ("NASA JUNO",  "20.0 m SPAN", ( -2.7, -2.55, 0.35), (  1.4,-1.10, 0.50)),
+        ("NASA LRO",   "4.3 m SPAN",  (-13.4,  3.15, 0.55), (-9.65, 3.35, 0.55), (-10.0, 4.15, 0.45)),
+        ("MAVEN",      "11.4 m SPAN", (-10.8,  0.10, 0.45), (-8.05, 0.30, 0.45), ( -6.3, 1.25, 0.40)),
+        ("NASA JUNO",  "20.0 m SPAN", ( -3.6, -2.65, 0.35), ( 0.65,-2.35, 0.35), (  1.6,-1.10, 0.50)),
     ]
-    for title_s, sub_s, (lx, ly, lz), p_to in label_specs:
+    for title_s, sub_s, (lx, ly, lz), p_from, p_to in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
         to = bpy.context.active_object; to.data.body = title_s; to.data.size = 0.74; to.data.extrude = 0.008
         to.data.align_x = 'LEFT'; to.data.materials.append(m_txt); to.visible_shadow = False
         bpy.ops.object.text_add(location=(lx, ly - 0.66, lz - 0.50), rotation=cam_rot)
         so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.56; so.data.extrude = 0.006
         so.data.align_x = 'LEFT'; so.data.materials.append(m_yel); so.visible_shadow = False
-        # Subtle crisp 3D leader line
-        cd_l = bpy.data.curves.new("Leader_" + title_s, type='CURVE'); cd_l.dimensions = '3D'; cd_l.bevel_depth = 0.018
+        # Subtle crisp 3D leader line with clean margin after text!
+        cd_l = bpy.data.curves.new("Leader_" + title_s, type='CURVE'); cd_l.dimensions = '3D'; cd_l.bevel_depth = 0.016
         sp_l = cd_l.splines.new('POLY'); sp_l.points.add(1)
-        sp_l.points[0].co = (lx + 3.6, ly + 0.20, lz + 0.10, 1.0)
+        sp_l.points[0].co = (*p_from, 1.0)
         sp_l.points[1].co = (*p_to, 1.0)
         lo_c = bpy.data.objects.new("Leader_" + title_s, cd_l); scene.collection.objects.link(lo_c)
         lo_c.data.materials.append(m_lin); lo_c.visible_shadow = False
@@ -2395,14 +2401,14 @@ def build_D4_io_volcanic_caldera(mode):
     alb_mix_n = nt.nodes.new("ShaderNodeMath"); alb_mix_n.operation = 'MULTIPLY_ADD'; alb_mix_n.inputs[1].default_value = 0.45
     nt.links.new(n_fine.outputs["Fac"], alb_mix_n.inputs[0]); nt.links.new(n_strata.outputs["Fac"], alb_mix_n.inputs[2])
     alb_cr = nt.nodes.new("ShaderNodeValToRGB")
-    alb_cr.color_ramp.elements[0].position = 0.15; alb_cr.color_ramp.elements[0].color = (0.026, 0.024, 0.025, 1.0)
-    alb_cr.color_ramp.elements[1].position = 0.90; alb_cr.color_ramp.elements[1].color = (0.24,  0.18,  0.085, 1.0)
-    rc_m1 = alb_cr.color_ramp.elements.new(0.52); rc_m1.color = (0.075, 0.062, 0.048, 1.0)
+    alb_cr.color_ramp.elements[0].position = 0.15; alb_cr.color_ramp.elements[0].color = (0.014, 0.013, 0.014, 1.0)
+    alb_cr.color_ramp.elements[1].position = 0.90; alb_cr.color_ramp.elements[1].color = (0.11,  0.082, 0.042, 1.0)
+    rc_m1 = alb_cr.color_ramp.elements.new(0.52); rc_m1.color = (0.038, 0.032, 0.026, 1.0)
     nt.links.new(alb_mix_n.outputs["Value"], alb_cr.inputs["Fac"])
 
     v_fr = nt.nodes.new("ShaderNodeAttribute"); v_fr.attribute_name = "SulfurFrost"
     fr_mix = nt.nodes.new("ShaderNodeMix"); fr_mix.data_type = 'RGBA'
-    fr_mix.inputs[7].default_value = (0.42, 0.36, 0.22, 1.0)
+    fr_mix.inputs[7].default_value = (0.28, 0.23, 0.12, 1.0)
     fr_mul = nt.nodes.new("ShaderNodeMath"); fr_mul.operation = 'MULTIPLY'
     nt.links.new(v_fr.outputs["Fac"], fr_mul.inputs[0]); nt.links.new(n_fine.outputs["Fac"], fr_mul.inputs[1])
     nt.links.new(fr_mul.outputs["Value"], fr_mix.inputs["Factor"])
