@@ -2,74 +2,107 @@
   "niche_slug": "dizzy-cosmos",
   "channel_name": "Dizzy Cosmos",
   "handle": "@DizzyCosmos",
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
+  "engine_id": "CLEAN_SLATE_ENGINE_1_SPACERACE",
   "learning_mode": "CONTINUOUS_DUAL_STREAM",
-  "last_market_sync": "2026-12-11",
+  "last_market_sync": "2026-12-13",
   "last_own_studio_sync": null,
   "polaris": {
     "video_polaris": "watch_minutes_per_impression",
     "video_polaris_formula": "browse_ctr_decimal * avd_minutes",
     "channel_polaris": "monthly_net_adsense_usd",
-    "target_channel_adsense_usd": 30000
+    "target_channel_adsense_usd": 50000
   },
   "stream_a_market": {
     "niche_ceiling_proof": [
       {
-        "channel": "Mr Space Explainer",
-        "channel_id": "UCc7IMfnTzHqqOAr3VLHVsXw",
-        "subs": 28100,
+        "channel": "The Space Race",
+        "handle": "@TheSpaceRaceYT",
+        "videos_audited_full_runtime": 22,
+        "catalog_size": 460,
+        "median_views": 168000,
+        "top_outlier_views": 7100000,
         "is_monetized": true,
-        "voice_type": "ai",
-        "avg_runtime_min": 30.7,
-        "est_rpm_usd_claim": 13.07,
-        "est_monthly_adsense_usd_claim": 31132,
-        "top_outlier_views": 1300000
+        "voice_type": "faceless_narrator",
+        "core_outlier_runtime_min": [12.1, 16.9],
+        "extended_anomaly_runtime_min": [18.5, 22.4]
       },
       {
-        "channel": "Carter Studios - Physics",
-        "channel_id": "UCLN0l8D-yMtZ_rg7fkRuKmQ",
-        "subs": 39800,
+        "channel": "Astrum",
+        "handle": "@astrumspace",
+        "recent_8_upload_range_views": [209000, 3400000],
+        "flop_rate_recent_8": 0.0,
         "is_monetized": true,
-        "avg_runtime_min": 21.7,
-        "est_rpm_usd_claim": 5.77,
-        "avg_views_per_video": 155887,
-        "top_outlier_views": 1220000
+        "voice_type": "faceless_narrator",
+        "avg_runtime_min": 21.0
       }
     ],
+    "zero_sub_3d_breakout_proof_2024_2025": [
+      "Baseplate (1.2M subs, est. $541K/mo)",
+      "PolyFilms (62.3K subs, est. $39K/mo)",
+      "Epic Dinosaur Docs (8.2K subs, est. $14.5K/mo)",
+      "Nebula Prophecy / Causality / Mr. Science"
+    ],
     "ai_voice_monetized_peers_verified": 9,
-    "newcomer_90d_clone_count_minscore_073": 33,
-    "saturation_status": "YELLOW_UPGRADE_VISUAL_TIER_REQUIRED",
+    "saturation_status": "GREEN_3D_MOAT_3_6X_LESS_CROWDED_THAN_2D",
+    "measured_medium_split": {
+      "blender_cycles_gpu_3d_pct": 40,
+      "clean_remotion_2d_editorial_pct": 40,
+      "real_nasa_public_domain_archival_pct": 20,
+      "on_camera_host_pct": 0
+    },
     "measured_packaging_dna": {
-      "title_char_range": [37, 62],
-      "front_load_punch_chars": 45,
+      "title_char_range": [32, 54],
+      "front_load_punch_chars": 44,
       "b2b_howto_share": 0.0,
       "winning_title_archetypes": [
-        "Myth-Break Paradox (X Was NEVER About Y)",
-        "Everyday Invisible Mechanism (Where Do X Actually Go When...)",
-        "Complete-Map Mastery (Every Law/Paradox of X Explained)"
+        "What [NASA / China / The Soviets] Found On [World] (Pluto 6.4M, Io 5.5M, Venus 4.6M)",
+        "[World] Is Not What You Think / [World] Isn't A Planet (Jupiter 7.1M, 2.8M)",
+        "Something Weird Is Happening On [World] / What Is Actually Happening With [Object] (Europa 6.1M, 3I/Atlas 4.3M)",
+        "Why Is Everyone Going To This [Specific Anomaly] (Hole in the Moon 3.2M)",
+        "How [Org] Will Build [Mega-Project] / How [Tech] Actually Works (Mars City 5.2M, Starlink 5.0M)",
+        "What Happened When [Declassified / Extreme Event] (USA Nuked Space 4.3M)"
       ],
+      "banned_flop_formats": [
+        "Weekly space news roundups",
+        "Dry launch recaps without anomaly mystery",
+        "Generic top-10 clickbait listicles",
+        "Narrow textbook physics exam titles"
+      ],
+      "thumb_formula": "Hero 3D geological peak/monument silhouette + 2-3 bold white all-caps words behind peak (THIS IS JUPITER / THIS IS EUROPA / 3I/ATLAS) + tiny bottom-left brand mark",
       "thumb_max_words": 3,
       "thumb_focal_objects": 1
     },
     "measured_hook_dna": [
       {
-        "id": "HOOK-CARTER-4BEAT",
-        "allocation": 0.7,
-        "pattern": "0:00-0:05 Everyday prop/belief -> 0:06-0:15 Instant myth shatter -> 0:16-0:30 3-4 concrete unanswered questions"
+        "id": "HOOK-SPACERACE-MYTHBREAK",
+        "allocation": 0.45,
+        "pattern": "0:00-0:07 Cold dark 3D hero shot + immediate school-myth shatter -> 0:08-0:18 Concrete NASA measurement/anomaly -> 0:19-0:30 High-stakes core question flowing straight into Unit 2 First Domino (zero channel intro)"
       },
       {
-        "id": "HOOK-MRSPACE-ZEROINTRO",
-        "allocation": 0.3,
-        "pattern": "0:00 Drop straight into #N physical law/paradox with concrete everyday scale test (0s preamble)"
+        "id": "HOOK-SPACERACE-ANOMALY",
+        "allocation": 0.40,
+        "pattern": "0:00-0:06 Specific mission sensor/image recorded something impossible -> 0:07-0:20 Rule out normal explanations -> 0:21-0:30 Open main investigation with zero reset at 0:31"
+      },
+      {
+        "id": "HOOK-SPACERACE-STAKES",
+        "allocation": 0.15,
+        "pattern": "0:00-0:07 Global/cosmic race to one exact crater or object -> 0:08-0:22 Hidden physical resource or danger -> 0:23-0:30 Launch straight into Unit 2 visual proof"
       }
     ],
     "measured_retention_dna": {
-      "winning_runtime_band_min": [18.5, 36.5],
-      "winning_wpm_band": [184, 198],
-      "avg_words_per_sentence": [12.0, 15.1],
-      "short_punch_le6w_ratio": [0.15, 0.27],
-      "rehook_question_count_per_20m": [14, 20],
-      "concrete_numbers_per_episode": [25, 93]
+      "core_winning_runtime_band_min": [12.0, 16.5],
+      "extended_winning_runtime_band_min": [17.5, 22.0],
+      "winning_wpm_band": [172, 185],
+      "avg_words_per_sentence": [11.0, 14.8],
+      "short_punch_le5w_ratio": [0.15, 0.32],
+      "four_unit_architecture": [
+        "Unit 1 (0:00-0:30): Packaging-matched Hook (3 variants blind-tested vs SpaceRace/Astrum + 30s voice test)",
+        "Unit 2 (0:30-2:00): The First Domino (1 fast visual payoff + deeper mystery BEFORE any historical backstory; zero double-intro reset at 0:31)",
+        "Unit 3 (2:00 to -0:45): 4-6 Modular Mini-Mystery Chapters (2-3 min each, asset-mapped upfront, plus 1 Mid-Video World Shift around min 6-8)",
+        "Unit 4 (Last 45-60s): Payoff + Chilling Open Twist on Video #1 (or direct Binge-Bridge to End-Screen Video on Video #2+)"
+      ],
+      "concrete_numbers_per_episode": [28, 75]
     }
   },
   "stream_b_own_studio": {
@@ -91,15 +124,16 @@
     "proven_own_genotypes": []
   },
   "active_fused_rules_for_agents": {
-    "locked_palette": "Interstellar Obsidian & Solar Gold (#000000 / #FAF6F0 / #F2B84B / #E06458)",
-    "visual_tier": "Three.js r187 WebGL 3D + Optical CAD (Originality == 5/5)",
-    "voice_policy": "100% Exclusive Voice-Designed ElevenLabs narrator: Dizzy Cosmos Narrator (Exclusive) (voice_id: YdX4MuLZR6k2eaF9OH8l, 0% public overuse, full commercial rights on paid plan) while stream_a ai_voice_monetized_peers_verified remains GREEN",
+    "locked_palette": "Clean-Slate SpaceRace 4-World Palette: Space Void (#000000), Signature Blueprint Navy (#07172F), Mechanical Physics Purple (#5227CC), Technical Charcoal (#4D4D4D), Vintage Archival Paper (#E6E2D8), Signal Yellow (#EFEA1C)",
+    "visual_tier": "Clean-Slate Engine 1: 40% Blender 4.3.2 Cycles GPU OptiX (Colab L4 + Real NASA 16-bit/14K/GLB) + 40% Clean Remotion 2D Editorial (T01-T10, 9.34/10 certified) + 20% Real NASA Public Domain Archival (0% recycled Carter 2D wireframes)",
+    "voice_policy": "100% Exclusive Voice-Designed ElevenLabs narrator: Dizzy Cosmos Narrator (Exclusive) (voice_id: YdX4MuLZR6k2eaF9OH8l) locked via Stage 5 Radio Cut BEFORE episode GPU rendering",
     "locked_voice_id": "YdX4MuLZR6k2eaF9OH8l",
     "locked_voice_name": "Dizzy Cosmos Narrator (Exclusive)",
     "locked_voice_model": "eleven_v4",
-    "target_runtime_min": [18, 26],
-    "target_wpm": [180, 195],
-    "cadence_target": "Phase 1 (Videos #1-#6): every 2 days (48h launch warm-up) -> Phase 2 (Video #7+): 1 video/day (24h daily volume via LEGO Scene Compiler + 2-4 video buffer, zero gate skipping)",
+    "target_runtime_min": [12, 16],
+    "extended_runtime_min_if_justified": [17, 21],
+    "target_wpm": [172, 185],
+    "cadence_target": "Phase 1 (Videos #1-#6): every 2 days (48h launch warm-up) -> Phase 2 (Video #7+): 1 video/day via reusable Engine 1 library + 2-4 video buffer (zero gate skipping)",
     "reproduction_vs_petri_dish_split": "70% proven DNA / 30% single-variable Petri Dish"
   }
 }
