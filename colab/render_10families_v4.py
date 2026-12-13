@@ -2328,19 +2328,19 @@ def build_D3_spacecraft_scale_lineup(mode):
     m_yel = make_ui_emit("M_ScaleSpanYellow_V18",  (0.94, 0.92, 0.14), 1.85)
     m_hdr = make_ui_emit("M_ScaleHeaderBlue_V18",  (0.46, 0.78, 1.00), 1.55)
 
-    cam_pos = Vector((-3.8, -22.5, 13.8))
-    cam_tgt = Vector(( 0.0,   1.2,  0.5))
+    cam_pos = Vector((-1.6, -26.4, 16.0))
+    cam_tgt = Vector((-0.6,   1.4,  0.4))
     cam_rot = (cam_tgt - cam_pos).to_track_quat('-Z', 'Y').to_euler()
 
-    bpy.ops.object.text_add(location=(-13.2, 8.85, 1.15), rotation=cam_rot)
+    bpy.ops.object.text_add(location=(-12.4, 8.85, 1.15), rotation=cam_rot)
     thdr = bpy.context.active_object; thdr.data.body = "NASA ORBITER SCALE COMPARISON // TRUE METRIC SPAN"
     thdr.data.size = 0.50; thdr.data.align_x = 'LEFT'; thdr.data.materials.append(m_hdr); thdr.visible_shadow = False
 
     # Clean callout typography seated cleanly below-left of each spacecraft in 3/4 perspective!
     label_specs = [
-        ("EVA CREW",   "1.8 m",       (-13.0,  3.80, 0.50), 0.48, 0.38),
-        ("NASA LRO",   "4.3 m SPAN",  (-10.6,  1.80, 0.50), 0.64, 0.48),
-        ("MAVEN",      "11.4 m SPAN", ( -7.2, -2.05, 0.42), 0.68, 0.50),
+        ("EVA CREW",   "1.8 m",       (-12.4,  3.80, 0.50), 0.48, 0.38),
+        ("NASA LRO",   "4.3 m SPAN",  (-10.2,  1.80, 0.50), 0.64, 0.48),
+        ("MAVEN",      "11.4 m SPAN", ( -7.0, -2.05, 0.42), 0.68, 0.50),
         ("NASA JUNO",  "20.0 m SPAN", ( -1.4, -4.40, 0.36), 0.74, 0.54),
     ]
     for title_s, sub_s, (lx, ly, lz), sz_t, sz_s in label_specs:
@@ -2356,10 +2356,10 @@ def build_D3_spacecraft_scale_lineup(mode):
     make_area(scene, "Rim_Back", (12.0, 12.0, 5.5), (0, 0, 0), energy=580.0, size=10.0, color=(0.45, 0.76, 1.0), glossy=True)
     make_area(scene, "LowerHull_SeparationFill", (0.5, -13.5, -4.5), (0.5, 1.0, 0.5), energy=72.0, size=16.0, color=(0.36, 0.60, 1.0), glossy=False)
 
-    # True 42mm 3/4 cinema perspective camera (replaces flat orthographic chart look with feature-film depth!)
-    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), lens=42.0)
-    cam.location = (-4.8, -23.0, 14.2); cam.keyframe_insert("location", frame=1)
-    cam.location = (-2.6, -21.2, 13.0); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # True 35mm 3/4 cinema perspective camera (zero left-edge text clipping, full Juno wing + feature-film depth!)
+    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), lens=35.0)
+    cam.location = (-2.4, -27.2, 16.4); cam.keyframe_insert("location", frame=1)
+    cam.location = (-0.8, -25.4, 15.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D3_cycles_spacecraft_scale_lineup", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
