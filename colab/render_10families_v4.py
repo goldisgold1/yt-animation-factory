@@ -1259,11 +1259,11 @@ def build_C1_europa_cutaway(mode):
     mn_rad = mn_nt.nodes.new("ShaderNodeVectorMath"); mn_rad.operation = 'LENGTH'; mn_nt.links.new(mn_gn.outputs["Position"], mn_rad.inputs[0])
     mn_rm = mn_nt.nodes.new("ShaderNodeMapRange"); mn_rm.interpolation_type = 'SMOOTHSTEP'; mn_rm.inputs["From Min"].default_value = 0.72; mn_rm.inputs["From Max"].default_value = 1.96
     mn_nt.links.new(mn_rad.outputs["Value"], mn_rm.inputs["Value"])
-    # Radial geological mantle strata: rich sunlit warm silicate rock cross-section (lifted LROC gamma so rock grain reads clearly like Studio B Pair 2!)
+    # Radial geological mantle strata: distinct olive-grey-brown silicate rock values (clear grayscale separation from white ice & golden iron core!)
     mn_rcr = mn_nt.nodes.new("ShaderNodeValToRGB")
-    mn_rcr.color_ramp.elements[0].position = 0.0;  mn_rcr.color_ramp.elements[0].color = (0.78, 0.46, 0.26, 1.0)
-    mn_rcr.color_ramp.elements[1].position = 0.92; mn_rcr.color_ramp.elements[1].color = (0.48, 0.43, 0.38, 1.0)
-    mn_rm1 = mn_rcr.color_ramp.elements.new(0.42); mn_rm1.color = (0.62, 0.48, 0.36, 1.0)
+    mn_rcr.color_ramp.elements[0].position = 0.0;  mn_rcr.color_ramp.elements[0].color = (0.56, 0.34, 0.20, 1.0)
+    mn_rcr.color_ramp.elements[1].position = 0.92; mn_rcr.color_ramp.elements[1].color = (0.30, 0.27, 0.24, 1.0)
+    mn_rm1 = mn_rcr.color_ramp.elements.new(0.42); mn_rm1.color = (0.42, 0.34, 0.27, 1.0)
     mn_nt.links.new(mn_rm.outputs["Result"], mn_rcr.inputs["Fac"])
     mn_gm = mn_nt.nodes.new("ShaderNodeGamma"); mn_gm.inputs["Gamma"].default_value = 0.52
     mn_nt.links.new(mn_ti.outputs["Color"], mn_gm.inputs["Color"])
@@ -1317,10 +1317,10 @@ def build_C1_europa_cutaway(mode):
     # Angle the 90-deg cutaway wedge heroically toward the camera (matches Studio B Pair 2 lighting & left/right wall chiaroscuro!)
     rig_cut.rotation_euler = (math.radians(6), math.radians(-4), math.radians(12))
 
-    # Precision Chiaroscuro Cutaway Lighting: shine directly into the +X/-Y open wedge so Left Wall (+X normal) is warmly sunlit & Right Wall (-Y normal) has 3:1 chiaroscuro depth!
-    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(11.5, -5.5, 6.8), to_pos=(0, 0, 0), energy=6.8, angle_deg=1.2)
-    make_area(scene, "LeftExterior_Key", (-9.5, -10.5, 5.5), (0, 0, 0), energy=260.0, size=7.5, color=(1.0, 0.97, 0.92), glossy=True)
-    make_area(scene, "ShadowWall_MicroFill", (3.5, -11.5, 2.2), (0, 0, 0), energy=95.0, size=6.0, color=(0.72, 0.80, 0.95), glossy=False)
+    # True 3:1 Chiaroscuro Cutaway Lighting: Left Wall (+X normal) directly lit from (+14, +1.5, +6.2), Right Wall (-Y normal) in rich cool geological shadow!
+    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(14.0, 1.4, 6.2), to_pos=(0, 0, 0), energy=7.2, angle_deg=1.2)
+    make_area(scene, "LeftExterior_Key", (-9.5, -10.5, 5.5), (0, 0, 0), energy=250.0, size=7.5, color=(1.0, 0.97, 0.92), glossy=True)
+    make_area(scene, "ShadowWall_MicroFill", (2.5, -12.0, 2.0), (0, 0, 0), energy=68.0, size=6.0, color=(0.64, 0.74, 0.92), glossy=False)
 
     cam = make_cam(scene, "Cam_Cutaway", (6.8, -12.8, 3.6), (0.0, 0.0, 0.0), lens=52.0)
     cam.location = (6.8, -12.8, 3.6); cam.keyframe_insert("location", frame=1)
@@ -2043,11 +2043,11 @@ def build_D3_spacecraft_scale_lineup(mode):
     else:
         juno_base_rot = (math.radians(22), math.radians(-16), math.radians(28))
 
-    lro.location   = (-6.85,  4.55, 0.30); lro.rotation_euler   = (math.radians(24), math.radians(14), math.radians(212))
-    maven.location = (-2.65,  1.85, 0.30); maven.rotation_euler = (math.radians(20), math.radians(-14), math.radians(32))
-    juno.location  = ( 3.55, -0.35, 0.20); juno.rotation_euler  = juno_base_rot
+    lro.location   = (-8.20,  5.35, 0.40); lro.rotation_euler   = (math.radians(24), math.radians(14), math.radians(212))
+    maven.location = (-3.45,  2.45, 0.40); maven.rotation_euler = (math.radians(20), math.radians(-14), math.radians(32))
+    juno.location  = ( 4.55,  0.55, 0.75); juno.rotation_euler  = juno_base_rot
 
-    make_pure_emission_grid(scene, loc=(0.0, 0.0, -4.4), rot=(0, 0, 0), size=74.0, grid_scale=0.78, fade_max=19.5, line_emit=0.11, bg_col=(0.001, 0.003, 0.008))
+    make_pure_emission_grid(scene, loc=(0.0, 0.0, -5.2), rot=(0, 0, 0), size=84.0, grid_scale=0.72, fade_max=22.5, line_emit=0.11, bg_col=(0.001, 0.003, 0.008))
 
     m_txt = bpy.data.materials.new("M_ScaleLabelWhite_V15"); m_txt.use_nodes = True; tnt = m_txt.node_tree; tnt.nodes.clear()
     tout = tnt.nodes.new("ShaderNodeOutputMaterial"); tem = tnt.nodes.new("ShaderNodeEmission")
@@ -2060,20 +2060,20 @@ def build_D3_spacecraft_scale_lineup(mode):
     snt.links.new(sem.outputs["Emission"], sout.inputs["Surface"])
 
     cam_pos = Vector((-0.2, -15.4, 12.6))
-    cam_tgt = Vector(( 0.2,  0.5,  0.1))
+    cam_tgt = Vector(( 0.2,  0.6,  0.2))
     cam_rot = (cam_tgt - cam_pos).to_track_quat('-Z', 'Y').to_euler()
-    # Bold mobile-legible typography with clean non-overlapping spacing across all 3 spacecraft!
+    # Bold mobile-legible typography with 100% non-overlapping spacing & full bottom wing margin!
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-10.1,  4.55, 0.55)),
-        ("MAVEN",      "11.4 m SPAN", (-8.65,  1.25, 0.45)),
-        ("NASA JUNO",  "20.0 m SPAN", (-4.45, -2.85, 0.35)),
+        ("NASA LRO",   "4.3 m SPAN",  (-11.6,  5.25, 0.65)),
+        ("MAVEN",      "11.4 m SPAN", ( -9.6,  1.85, 0.50)),
+        ("NASA JUNO",  "20.0 m SPAN", ( -3.8, -2.65, 0.35)),
     ]
     for title_s, sub_s, (lx, ly, lz) in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
-        to = bpy.context.active_object; to.data.body = title_s; to.data.size = 0.56; to.data.extrude = 0.008
+        to = bpy.context.active_object; to.data.body = title_s; to.data.size = 0.62; to.data.extrude = 0.008
         to.data.align_x = 'LEFT'; to.data.materials.append(m_txt); to.visible_shadow = False
-        bpy.ops.object.text_add(location=(lx, ly - 0.48, lz - 0.36), rotation=cam_rot)
-        so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.34; so.data.extrude = 0.005
+        bpy.ops.object.text_add(location=(lx, ly - 0.52, lz - 0.40), rotation=cam_rot)
+        so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.38; so.data.extrude = 0.005
         so.data.align_x = 'LEFT'; so.data.materials.append(m_sub); so.visible_shadow = False
 
     # Studio B Row 4 High-Contrast Aerospace Rim + Solar Specular Lighting Rig!
@@ -2081,7 +2081,7 @@ def build_D3_spacecraft_scale_lineup(mode):
     make_area(scene, "Rim_Back", (8.5, 11.0, 8.5), (0, 0, 0), energy=420.0, size=12.0, color=(0.62, 0.84, 1.0))
     make_area(scene, "Solar_Glint_Fill", (-6.0, -12.0, 9.0), (1.0, -0.5, 0.2), energy=240.0, size=9.0, color=(1.0, 0.96, 0.90))
 
-    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=22.4)
+    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=25.8)
     cam.location = (-0.85, -14.8, 12.2); cam.keyframe_insert("location", frame=1)
     cam.location = ( 0.05, -14.8, 12.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D3_cycles_spacecraft_scale_lineup", hero_frame=84, f_start=1, f_end=168, mode=mode)
@@ -2158,8 +2158,8 @@ def build_D4_io_volcanic_caldera(mode):
     sub_io = terr.modifiers.new("SubIo", 'SUBSURF'); sub_io.levels = 1; sub_io.render_levels = 2
     fix_terminator(terr, 0.16)
 
-    # AUTHENTIC IO VOLCANIC SILICATE + YELLOW SULFUR + WHITE SO2 FROST + NON-VORONOI TURBULENT MAGMA FRACTURE SHADER!
-    mi = bpy.data.materials.new("M_IoSulfurBasalt8K_V15"); mi.use_nodes = True; mi.cycles.displacement_method = 'BOTH'
+    # AUTHENTIC IO VOLCANIC SILICATE + YELLOW SULFUR + WHITE SO2 FROST + NON-VORONOI TURBULENT MAGMA FRACTURE SHADER (BUMP-mode on 3.4M-tri 20m/px LOLA mesh -> ZERO ridge tear artifacts!)
+    mi = bpy.data.materials.new("M_IoSulfurBasalt8K_V15d"); mi.use_nodes = True; mi.cycles.displacement_method = 'BUMP'
     nt = mi.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bs.inputs["Coat Weight"].default_value = 0.36; bs.inputs["Coat Roughness"].default_value = 0.18
