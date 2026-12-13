@@ -668,9 +668,9 @@ def build_B2_jupiter_system(mode):
     cam.location = (0.4, -26.5, 0.25); cam.keyframe_insert("location", frame=1)
     cam.location = (0.9, -23.8, 0.10); cam.keyframe_insert("location", frame=168); set_bezier(cam)
 
-    # Swing the HUGE 8K Great Red Spot +28 deg deeper into FULL SUNLIGHT right above Europa (rot_z=-56 deg at hero frame 84!)
-    jup.rotation_euler = (math.radians(-18), 0, math.radians(-63)); jup.keyframe_insert("rotation_euler", frame=1)
-    jup.rotation_euler = (math.radians(-18), 0, math.radians(-49)); jup.keyframe_insert("rotation_euler", frame=168); set_bezier(jup)
+    # Swing HUGE 8K Great Red Spot eastward (+26 deg vs V7's -23) squarely into FULL SUNLIGHT above Europa (rot_z=+3 deg at hero frame 84!)
+    jup.rotation_euler = (math.radians(-18), 0, math.radians(-4)); jup.keyframe_insert("rotation_euler", frame=1)
+    jup.rotation_euler = (math.radians(-18), 0, math.radians(10)); jup.keyframe_insert("rotation_euler", frame=168); set_bezier(jup)
     eur.rotation_euler = (0, 0, math.radians(-65)); eur.keyframe_insert("rotation_euler", frame=1)
     eur.rotation_euler = (0, 0, math.radians(-37)); eur.keyframe_insert("rotation_euler", frame=168); set_bezier(eur)
     render_shot(scene, "B2_cycles_jupiter_moons", hero_frame=84, f_start=1, f_end=168, mode=mode)
@@ -717,24 +717,23 @@ def build_C1_europa_cutaway(mode):
     # Granular crystalline ice crust cut face, deep sapphire caustic subsurface ocean, rugged silicate mantle
     m_ice_cut = make_geo_cut_mat("M_Cut_IceCrust_V7", (0.58, 0.78, 0.94), (0.82, 0.92, 0.98), (0.96, 0.99, 1.0), 0.36, 0.72, 16.0, 12.0, emit_str=0.04, coat=0.45)
     m_ocean   = make_geo_cut_mat("M_Cut_Ocean_V7",    (0.008, 0.10, 0.32),(0.02, 0.32, 0.74), (0.08, 0.62, 0.96), 0.18, 0.32, 9.5,  5.5,  emit_str=0.22, coat=0.75)
-    m_mantle  = make_geo_cut_mat("M_Cut_Mantle_V7",   (0.06, 0.04, 0.03), (0.22, 0.12, 0.06), (0.44, 0.26, 0.14), 0.88, 0.95, 14.0, 10.0)
+    m_mantle  = make_geo_cut_mat("M_Cut_Mantle_V8",   (0.03, 0.032, 0.040), (0.08, 0.09, 0.11), (0.22, 0.15, 0.10), 0.88, 0.96, 16.0, 12.0)
 
-    # WHOLE SPHERICAL METALLIC IRON-SILICATE CORE WITH SUBTLE GEOTHERMAL GLOW (matching competitor 02_3D_cutaway_on_navy_grid_04!)
-    m_core = bpy.data.materials.new("M_WholeIronCore_V8"); m_core.use_nodes = True; cnt = m_core.node_tree; cbs = cnt.nodes.get("Principled BSDF")
-    cbs.inputs["Metallic"].default_value = 0.72; cbs.inputs["Roughness"].default_value = 0.34
+    # WHOLE 3D ROUND METALLIC IRON-GOLD CORE ORB (crisp spherical shadow + sunlit highlight inside dark hollowed mantle cavity!)
+    m_core = bpy.data.materials.new("M_WholeIronCore_V9"); m_core.use_nodes = True; cnt = m_core.node_tree; cbs = cnt.nodes.get("Principled BSDF")
+    cbs.inputs["Metallic"].default_value = 0.78; cbs.inputs["Roughness"].default_value = 0.30
     cgn = cnt.nodes.new("ShaderNodeNewGeometry")
-    cn = cnt.nodes.new("ShaderNodeTexNoise"); cn.inputs["Scale"].default_value = 8.5; cn.inputs["Detail"].default_value = 14.0; cn.inputs["Roughness"].default_value = 0.72
+    cn = cnt.nodes.new("ShaderNodeTexNoise"); cn.inputs["Scale"].default_value = 9.5; cn.inputs["Detail"].default_value = 14.0; cn.inputs["Roughness"].default_value = 0.72
     cnt.links.new(cgn.outputs["Position"], cn.inputs["Vector"])
     ccol = cnt.nodes.new("ShaderNodeValToRGB")
-    ccol.color_ramp.elements[0].position = 0.25; ccol.color_ramp.elements[0].color = (0.28, 0.16, 0.06, 1.0)
-    ccol.color_ramp.elements[1].position = 0.78; ccol.color_ramp.elements[1].color = (0.86, 0.62, 0.28, 1.0)
+    ccol.color_ramp.elements[0].position = 0.25; ccol.color_ramp.elements[0].color = (0.36, 0.22, 0.08, 1.0)
+    ccol.color_ramp.elements[1].position = 0.78; ccol.color_ramp.elements[1].color = (0.98, 0.78, 0.38, 1.0)
     cnt.links.new(cn.outputs["Fac"], ccol.inputs["Fac"]); cnt.links.new(ccol.outputs["Color"], cbs.inputs["Base Color"])
-    # Subtle warm geothermal internal radiance (NO giant white Voronoi giraffe spots!)
-    cbs.inputs["Emission Color"].default_value = (1.0, 0.48, 0.14, 1.0); cbs.inputs["Emission Strength"].default_value = 0.42
-    cbp = cnt.nodes.new("ShaderNodeBump"); cbp.inputs["Strength"].default_value = 0.65; cbp.inputs["Distance"].default_value = 0.03
+    cbs.inputs["Emission Color"].default_value = (1.0, 0.62, 0.22, 1.0); cbs.inputs["Emission Strength"].default_value = 0.28
+    cbp = cnt.nodes.new("ShaderNodeBump"); cbp.inputs["Strength"].default_value = 0.72; cbp.inputs["Distance"].default_value = 0.03
     cnt.links.new(cn.outputs["Fac"], cbp.inputs["Height"]); cnt.links.new(cbp.outputs["Normal"], cbs.inputs["Normal"])
 
-    # Build 3 concentric 90-deg wedge-cut outer shells + CARVE SPHERICAL CAVITY IN MANTLE so FULL ROUND CORE ORB IS VISIBLE!
+    # Build 3 concentric 90-deg wedge-cut outer shells + deep spherical cavity (r=1.18) framing a crisp 100% round r=0.64 core orb!
     def make_cut_shell(name, rad, ext_mat, cut_mat, cut_offset=0.0, hollow_r=0.0):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=110, radius=rad, location=(0,0,0))
         ob = bpy.context.active_object; ob.name = name; bpy.ops.object.shade_smooth(); ob.data.materials.append(ext_mat)
@@ -751,29 +750,27 @@ def build_C1_europa_cutaway(mode):
 
     s_ice = make_cut_shell("Europa_IceCrust", 2.58, m_ice_ext, m_ice_cut, cut_offset=0.0)
     s_ice.rotation_euler = (0, 0, math.radians(-55))
-    make_cut_shell("Europa_SubOcean",    2.36, m_ocean,  m_ocean,  cut_offset=0.04, hollow_r=1.89)
-    make_cut_shell("Europa_RockyMantle", 1.88, m_mantle, m_mantle, cut_offset=0.08, hollow_r=1.02)
+    make_cut_shell("Europa_SubOcean",    2.36, m_ocean,  m_ocean,  cut_offset=0.03, hollow_r=1.92)
+    make_cut_shell("Europa_RockyMantle", 1.90, m_mantle, m_mantle, cut_offset=0.06, hollow_r=1.18)
 
-    # WHOLE 3D SPHERICAL IRON CORE ORB sitting cleanly inside the hollowed mantle cavity (ZERO triangular clip!)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=0.86, location=(0, 0, 0))
+    # WHOLE 3D SPHERICAL IRON CORE ORB (r=0.64) floating cleanly inside the dark r=1.18 spherical mantle recess!
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=0.64, location=(0, 0, 0))
     core = bpy.context.active_object; core.name = "Europa_WholeCore"; bpy.ops.object.shade_smooth()
     cbm = bmesh.new(); cbm.from_mesh(core.data)
     for cv_pt in cbm.verts:
-        cv_pt.co *= (0.96 + 0.05 * mnoise.ridged_multi_fractal(cv_pt.co * 4.5, 0.9, 2.0, 4, 1.0, 1.0))
+        cv_pt.co *= (0.96 + 0.05 * mnoise.ridged_multi_fractal(cv_pt.co * 5.0, 0.9, 2.0, 4, 1.0, 1.0))
     bmesh.ops.recalc_face_normals(cbm, faces=cbm.faces); cbm.to_mesh(core.data); cbm.free()
     core.data.materials.append(m_core)
 
-    # Warm core point light illuminating the rocky mantle walls from within + crisp key + sapphire dark-limb rim!
-    cl = bpy.data.lights.new("CoreInternalGlow", type='POINT'); cl.energy = 120.0; cl.color = (1.0, 0.45, 0.12); cl.shadow_soft_size = 0.65
-    clo = bpy.data.objects.new("CoreInternalGlow", cl); scene.collection.objects.link(clo); clo.location = (0.65, -0.65, 0.65)
-    aim_sun(scene, "Sun_Cut", from_pos=(-12.0, -9.0, 7.5), to_pos=(0, 0, 0), energy=6.2, angle_deg=0.8)
-    make_area(scene, "Fill_Wedge", (5.8, -6.2, 4.6), (0, 0, 0), energy=75.0, size=5.5, color=(0.82, 0.92, 1.0), glossy=False)
-    make_area(scene, "Rim_DarkEdge", (-6.0, 5.0, -3.5), (0, 0, 0), energy=140.0, size=7.0, color=(0.24, 0.62, 1.0), glossy=False)
+    # Crisp directional hero lighting (NO washed-out cavity light!) + sapphire dark-edge rim matching competitor Row 2!
+    aim_sun(scene, "Sun_Cut", from_pos=(-10.0, -11.0, 8.5), to_pos=(0, 0, 0), energy=6.4, angle_deg=0.8)
+    make_area(scene, "Fill_Wedge", (6.5, -6.5, 4.5), (0, 0, 0), energy=55.0, size=5.5, color=(0.82, 0.92, 1.0), glossy=False)
+    make_area(scene, "Rim_DarkEdge", (-6.0, 5.5, -3.0), (0, 0, 0), energy=170.0, size=7.0, color=(0.24, 0.62, 1.0), glossy=False)
 
-    # Slightly wider hero framing matching competitor 02_3D_cutaway_on_navy_grid_04.png (full sphere unclipped on navy grid!)
-    cam = make_cam(scene, "Cam_Cutaway", (5.2, -8.8, 3.6), (0.0, 0.0, 0.0), lens=48.0)
-    cam.location = (5.2, -8.8, 3.6); cam.keyframe_insert("location", frame=1)
-    cam.location = (4.1, -7.6, 2.9); cam.keyframe_insert("location", frame=168); set_bezier(cam)
+    # Unclipped full-sphere museum framing on dark-navy blueprint grid (matches competitor 02_3D_cutaway_on_navy_grid_04!)
+    cam = make_cam(scene, "Cam_Cutaway", (6.4, -10.8, 4.2), (0.0, 0.0, 0.0), lens=48.0)
+    cam.location = (6.4, -10.8, 4.2); cam.keyframe_insert("location", frame=1)
+    cam.location = (5.4, -9.6,  3.5); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "C1_cycles_europa_3d_cutaway", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 # ==============================================================================
@@ -826,7 +823,15 @@ def build_C2_lunar_base_surface(mode):
 
     m_bronze_hex = pbr_mat("M_DarkBronzeTitanium", (0.14, 0.11, 0.085), 0.96, 0.18)
     m_dark_steel = pbr_mat("M_DarkSteel",          (0.08, 0.09, 0.105), 0.90, 0.26)
-    m_glass      = pbr_mat("M_SmokyDomeGlass",     (0.32, 0.40, 0.48),  0.02, 0.02, trans=0.95)
+    # Architectural thin-pane Fresnel glass (Transparent + subtle Glossy reflection -> ZERO solid-glass-ball white caustic blobs!)
+    m_glass = bpy.data.materials.new("M_ThinArchDomeGlass_V9"); m_glass.use_nodes = True; gnt = m_glass.node_tree; gnt.nodes.clear()
+    gout = gnt.nodes.new("ShaderNodeOutputMaterial")
+    gtr = gnt.nodes.new("ShaderNodeBsdfTransparent"); gtr.inputs["Color"].default_value = (0.86, 0.91, 0.96, 1.0)
+    ggl = gnt.nodes.new("ShaderNodeBsdfGlossy"); ggl.inputs["Color"].default_value = (0.72, 0.80, 0.90, 1.0); ggl.inputs["Roughness"].default_value = 0.04
+    glw = gnt.nodes.new("ShaderNodeLayerWeight"); glw.inputs["Blend"].default_value = 0.14
+    gmix = gnt.nodes.new("ShaderNodeMixShader")
+    gnt.links.new(glw.outputs["Fresnel"], gmix.inputs["Fac"]); gnt.links.new(gtr.outputs["BSDF"], gmix.inputs[1]); gnt.links.new(ggl.outputs["BSDF"], gmix.inputs[2])
+    gnt.links.new(gmix.outputs["Shader"], gout.inputs["Surface"])
     m_floor      = pbr_mat("M_HabitatDeck",        (0.035, 0.036, 0.04), 0.30, 0.42)
     m_warm_led   = pbr_mat("M_WarmHabLED",         (1.0,  0.68, 0.28),  0.0,  0.10, emit=10.5)
     m_amber_pad  = pbr_mat("M_AmberBeacon",        (1.0,  0.46, 0.06),  0.0,  0.10, emit=12.0)
@@ -1327,14 +1332,14 @@ def build_D3_spacecraft_scale_lineup(mode):
     lro  = import_normalized_glb(scene, f"{ASSETS}/nasa_lro.glb", 2.9, "LRO",     upgrade_pbr=True, prune_stray=True)
     jwst = import_normalized_glb(scene, f"{ASSETS}/jwst.glb",     5.2, "JWST",    upgrade_pbr=True, prune_stray=True, is_jwst=True)
 
-    voy.location  = (-3.45,  2.35, 0.40); voy.rotation_euler  = (math.radians(14), math.radians(-12), math.radians(38))
-    lro.location  = (-0.55,  0.25, 0.30); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
+    voy.location  = (-2.75,  2.35, 0.40); voy.rotation_euler  = (math.radians(14), math.radians(-12), math.radians(38))
+    lro.location  = (-0.35,  0.25, 0.30); lro.rotation_euler  = (math.radians(20), math.radians(-12), math.radians(34))
     # Slightly tilted toward camera so JWST's 18 golden hexagonal primary mirrors blaze directly into camera!
-    jwst.location = ( 1.95, -1.45, 0.25); jwst.rotation_euler = (math.radians(-24), math.radians(16), math.radians(206))
+    jwst.location = ( 2.05, -1.45, 0.25); jwst.rotation_euler = (math.radians(-24), math.radians(16), math.radians(206))
 
     make_navy_blueprint_backdrop(scene, loc=(0.0, 0.0, -2.55), rot=(0, 0, 0), size=48.0, grid_scale=1.0, fade_max=11.0, emit_max=0.18)
 
-    # Clean Technical White Scale Typography (matching competitor 10_3D_satellite_scale_lineup_09.png V1.5/V2/V3 elegance!)
+    # Clean Technical White Scale Typography (100% unclipped inside margins with generous breathing room!)
     m_txt = bpy.data.materials.new("M_ScaleLabelWhite"); m_txt.use_nodes = True; tnt = m_txt.node_tree; tnt.nodes.clear()
     tout = tnt.nodes.new("ShaderNodeOutputMaterial"); tem = tnt.nodes.new("ShaderNodeEmission")
     tem.inputs["Color"].default_value = (0.94, 0.96, 1.0, 1.0); tem.inputs["Strength"].default_value = 1.9
@@ -1345,11 +1350,11 @@ def build_D3_spacecraft_scale_lineup(mode):
     sem.inputs["Color"].default_value = (0.38, 0.78, 1.0, 1.0); sem.inputs["Strength"].default_value = 1.6
     snt.links.new(sem.outputs["Emission"], sout.inputs["Surface"])
 
-    cam_rot = (Vector((-0.1, 0.1, 0.2)) - Vector((-0.1, -12.0, 9.8))).to_track_quat('-Z', 'Y').to_euler()
+    cam_rot = (Vector((-0.35, 0.0, 0.2)) - Vector((-0.35, -12.0, 9.8))).to_track_quat('-Z', 'Y').to_euler()
     label_specs = [
-        ("VOYAGER 1", "3.7 m DISH",    (-6.65,  2.65, 0.55)),
-        ("NASA LRO",  "4.3 m SPAN",    (-4.55, -0.55, 0.45)),
-        ("JWST",      "21.2 m SHIELD", (-2.65, -3.15, 0.35)),
+        ("VOYAGER 1", "3.7 m DISH",    (-5.55,  2.65, 0.55)),
+        ("NASA LRO",  "4.3 m SPAN",    (-4.25, -0.55, 0.45)),
+        ("JWST",      "21.2 m SHIELD", (-2.45, -3.15, 0.35)),
     ]
     for title_s, sub_s, (lx, ly, lz) in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
