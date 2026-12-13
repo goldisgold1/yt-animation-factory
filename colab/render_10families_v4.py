@@ -672,9 +672,9 @@ def build_jupiter_hubble_2019_material(name, sun_dir, with_rim=True):
     bs.inputs["Subsurface Weight"].default_value = 0.06; bs.inputs["Subsurface Scale"].default_value = 0.04
     ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(f"{ASSETS}/jupiter_14k_cassini_juno.jpg")
     # Authentic Juno slate-cream zones, cool slate polar hoods, and rich terracotta-rust GRS (ZERO neon cheddar orange!)
-    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 1.32
-    hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value = 0.495; hs.inputs["Saturation"].default_value = 1.16; hs.inputs["Value"].default_value = 0.90
-    bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.01; bc.inputs["Contrast"].default_value = 0.22
+    gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 1.38
+    hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value = 0.490; hs.inputs["Saturation"].default_value = 1.32; hs.inputs["Value"].default_value = 0.89
+    bc = nt.nodes.new("ShaderNodeBrightContrast"); bc.inputs["Bright"].default_value = -0.01; bc.inputs["Contrast"].default_value = 0.26
     nt.links.new(ti.outputs["Color"], gm.inputs["Color"]); nt.links.new(gm.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], bc.inputs["Color"])
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -1019,20 +1019,34 @@ def build_B1_nasa_lro_flyby(mode):
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"]); moon.data.materials.append(m_moon)
 
     # OFFICIAL 2.90 MB NASA LRO (B) HIGH-DETAIL CAD WITH 10 NATIVE EMBEDDED NASA PBR TEXTURES (crinkled silver/gold MLI, HGA dish, LROC barrels, solar wing!)
-    lro_root = import_normalized_glb(scene, f"{ASSETS}/nasa_lro_b.glb", 2.95, "NASA_LRO_B", upgrade_pbr=False, prune_stray=False)
-    polish_nasa_textured_glb(lro_root)
+    lro_root = import_normalized_glb(scene, f"{ASSETS}/nasa_lro_b.glb", 3.05, "NASA_LRO_B", upgrade_pbr=False, prune_stray=False)
+    # Keep NASA's native diffuse/albedo foil brightness intact (do NOT force Metallic=0.88 on dark baked textures in black space!)
+    polish_nasa_textured_glb(lro_root, add_foil_microbump=False)
+    for o_l in bpy.data.objects:
+        p_l = o_l.parent
+        while p_l is not None:
+            if p_l == lro_root and o_l.type == 'MESH':
+                for sl_l in o_l.material_slots:
+                    if sl_l.material and sl_l.material.use_nodes:
+                        bs_l = sl_l.material.node_tree.nodes.get("Principled BSDF")
+                        if bs_l:
+                            bs_l.inputs["Metallic"].default_value = min(0.45, bs_l.inputs["Metallic"].default_value)
+                            bs_l.inputs["Roughness"].default_value = max(0.32, bs_l.inputs["Roughness"].default_value)
+                break
+            p_l = p_l.parent
 
-    # Low grazing Apollo orbital sunlight casting long crisp crater shadows & igniting LRO's baked foil blankets!
-    aim_sun(scene, "Sun_Space", from_pos=(-28.0, -7.0, 5.2), to_pos=(0.0, 16.0, -3.5), energy=8.6, angle_deg=0.53)
-    make_area(scene, "Lunar_Albedo_Bounce", (0.0, -1.0, -2.8), (0.0, 0.0, 0.5), energy=115.0, size=9.0, color=(0.84, 0.86, 0.90), glossy=False)
-    make_area(scene, "Space_Rim_Fill", (5.5, 4.0, 3.2), (0.0, 0.0, 0.4), energy=85.0, size=5.0, color=(0.70, 0.84, 1.0), glossy=True)
+    # Grazing orbital sunlight on craters + front-3/4 solar key illuminating LRO's bright instrument deck, HGA dish, and solar array!
+    aim_sun(scene, "Sun_Space", from_pos=(-18.0, -14.5, 6.2), to_pos=(0.0, 12.0, -3.2), energy=8.8, angle_deg=0.53)
+    make_area(scene, "Lunar_Albedo_Bounce", (0.0, -2.5, -2.2), (0.0, 0.0, 0.5), energy=165.0, size=10.0, color=(0.88, 0.90, 0.94), glossy=True)
+    make_area(scene, "Space_Rim_Fill", (5.5, -3.5, 3.6), (0.0, 0.0, 0.4), energy=130.0, size=6.0, color=(0.82, 0.90, 1.0), glossy=True)
 
     target = bpy.data.objects.new("LRO_Target", None); scene.collection.objects.link(target)
     cam = make_cam(scene, "Cam_LRO", (0.85, -6.15, 1.48), (0, 0, 0.16), lens=50.0, dof_dist=6.4, fstop=22.0); track_to(cam, target)
-    lro_root.location = (-0.80, 0.22, 0.56); lro_root.keyframe_insert("location", frame=1)
-    lro_root.location = ( 0.72, -0.18, 0.34); lro_root.keyframe_insert("location", frame=168)
-    lro_root.rotation_euler = (math.radians(18), math.radians(-14), math.radians(34)); lro_root.keyframe_insert("rotation_euler", frame=1)
-    lro_root.rotation_euler = (math.radians(24), math.radians(-8),  math.radians(54)); lro_root.keyframe_insert("rotation_euler", frame=168); set_bezier(lro_root)
+    lro_root.location = (-0.80, 0.22, 0.58); lro_root.keyframe_insert("location", frame=1)
+    lro_root.location = ( 0.72, -0.18, 0.36); lro_root.keyframe_insert("location", frame=168)
+    # Orient LRO so its bright silver/gold HGA dish, instrument deck, and deployed solar wing face the camera heroically!
+    lro_root.rotation_euler = (math.radians(24), math.radians(16), math.radians(205)); lro_root.keyframe_insert("rotation_euler", frame=1)
+    lro_root.rotation_euler = (math.radians(28), math.radians(10), math.radians(225)); lro_root.keyframe_insert("rotation_euler", frame=168); set_bezier(lro_root)
     moon.location = (0.4, 0.0, 0.0); moon.keyframe_insert("location", frame=1)
     moon.location = (-1.8, -1.4, 0.0); moon.keyframe_insert("location", frame=168); set_bezier(moon)
     target.location = (-0.45, 0.12, 0.34); target.keyframe_insert("location", frame=1)
@@ -1245,22 +1259,22 @@ def build_C1_europa_cutaway(mode):
     mn_rad = mn_nt.nodes.new("ShaderNodeVectorMath"); mn_rad.operation = 'LENGTH'; mn_nt.links.new(mn_gn.outputs["Position"], mn_rad.inputs[0])
     mn_rm = mn_nt.nodes.new("ShaderNodeMapRange"); mn_rm.interpolation_type = 'SMOOTHSTEP'; mn_rm.inputs["From Min"].default_value = 0.72; mn_rm.inputs["From Max"].default_value = 1.96
     mn_nt.links.new(mn_rad.outputs["Value"], mn_rm.inputs["Value"])
-    # Radial geological mantle strata: warm iron-rich lower mantle near R=0.72 -> dark grey-brown upper silicate rock near ocean seabed R=1.96!
+    # Radial geological mantle strata: rich sunlit warm silicate rock cross-section (lifted LROC gamma so rock grain reads clearly like Studio B Pair 2!)
     mn_rcr = mn_nt.nodes.new("ShaderNodeValToRGB")
-    mn_rcr.color_ramp.elements[0].position = 0.0;  mn_rcr.color_ramp.elements[0].color = (0.48, 0.26, 0.14, 1.0)
-    mn_rcr.color_ramp.elements[1].position = 0.92; mn_rcr.color_ramp.elements[1].color = (0.20, 0.18, 0.16, 1.0)
-    mn_rm1 = mn_rcr.color_ramp.elements.new(0.38); mn_rm1.color = (0.34, 0.24, 0.18, 1.0)
+    mn_rcr.color_ramp.elements[0].position = 0.0;  mn_rcr.color_ramp.elements[0].color = (0.78, 0.46, 0.26, 1.0)
+    mn_rcr.color_ramp.elements[1].position = 0.92; mn_rcr.color_ramp.elements[1].color = (0.48, 0.43, 0.38, 1.0)
+    mn_rm1 = mn_rcr.color_ramp.elements.new(0.42); mn_rm1.color = (0.62, 0.48, 0.36, 1.0)
     mn_nt.links.new(mn_rm.outputs["Result"], mn_rcr.inputs["Fac"])
-    mn_gm = mn_nt.nodes.new("ShaderNodeGamma"); mn_gm.inputs["Gamma"].default_value = 0.75
+    mn_gm = mn_nt.nodes.new("ShaderNodeGamma"); mn_gm.inputs["Gamma"].default_value = 0.52
     mn_nt.links.new(mn_ti.outputs["Color"], mn_gm.inputs["Color"])
-    mn_mul = mn_nt.nodes.new("ShaderNodeMix"); mn_mul.data_type = 'RGBA'; mn_mul.blend_type = 'MULTIPLY'; mn_mul.inputs["Factor"].default_value = 0.92
+    mn_mul = mn_nt.nodes.new("ShaderNodeMix"); mn_mul.data_type = 'RGBA'; mn_mul.blend_type = 'MULTIPLY'; mn_mul.inputs["Factor"].default_value = 0.78
     mn_nt.links.new(mn_rcr.outputs["Color"], mn_mul.inputs[6]); mn_nt.links.new(mn_gm.outputs["Color"], mn_mul.inputs[7])
-    mn_ao = mn_nt.nodes.new("ShaderNodeAmbientOcclusion"); mn_ao.samples = 16; mn_ao.inputs["Distance"].default_value = 0.48
-    mn_aom = mn_nt.nodes.new("ShaderNodeMix"); mn_aom.data_type = 'RGBA'; mn_aom.blend_type = 'MULTIPLY'; mn_aom.inputs["Factor"].default_value = 0.72
+    mn_ao = mn_nt.nodes.new("ShaderNodeAmbientOcclusion"); mn_ao.samples = 16; mn_ao.inputs["Distance"].default_value = 0.32
+    mn_aom = mn_nt.nodes.new("ShaderNodeMix"); mn_aom.data_type = 'RGBA'; mn_aom.blend_type = 'MULTIPLY'; mn_aom.inputs["Factor"].default_value = 0.48
     mn_nt.links.new(mn_mul.outputs[2], mn_aom.inputs[6]); mn_nt.links.new(mn_ao.outputs["AO"], mn_aom.inputs[7])
     mn_nt.links.new(mn_aom.outputs[2], mn_bs.inputs["Base Color"])
-    # Subtle radiogenic thermal boundary glow right where lower mantle touches the metallic core (R = 0.72..0.84)
-    mn_hm = mn_nt.nodes.new("ShaderNodeMapRange"); mn_hm.interpolation_type = 'SMOOTHSTEP'; mn_hm.inputs["From Min"].default_value = 0.86; mn_hm.inputs["From Max"].default_value = 0.72; mn_hm.inputs["To Min"].default_value = 0.0; mn_hm.inputs["To Max"].default_value = 0.45
+    # Subtle radiogenic thermal boundary glow right where lower mantle touches the metallic core (R = 0.72..0.80)
+    mn_hm = mn_nt.nodes.new("ShaderNodeMapRange"); mn_hm.interpolation_type = 'SMOOTHSTEP'; mn_hm.inputs["From Min"].default_value = 0.80; mn_hm.inputs["From Max"].default_value = 0.72; mn_hm.inputs["To Min"].default_value = 0.0; mn_hm.inputs["To Max"].default_value = 0.18
     mn_nt.links.new(mn_rad.outputs["Value"], mn_hm.inputs["Value"])
     mn_bs.inputs["Emission Color"].default_value = (1.0, 0.38, 0.08, 1.0)
     mn_nt.links.new(mn_hm.outputs["Result"], mn_bs.inputs["Emission Strength"])
@@ -1279,14 +1293,14 @@ def build_C1_europa_cutaway(mode):
     cti = cnt.nodes.new("ShaderNodeTexImage"); cti.image = bpy.data.images.load(f"{ASSETS}/lroc_color_8k.tif"); cti.projection = 'BOX'; cti.projection_blend = 0.32
     cnt.links.new(cmp_c.outputs["Vector"], cti.inputs["Vector"])
     ccol = cnt.nodes.new("ShaderNodeValToRGB")
-    ccol.color_ramp.elements[0].position = 0.20; ccol.color_ramp.elements[0].color = (0.28, 0.22, 0.16, 1.0)
-    ccol.color_ramp.elements[1].position = 0.82; ccol.color_ramp.elements[1].color = (0.94, 0.74, 0.42, 1.0)
+    ccol.color_ramp.elements[0].position = 0.18; ccol.color_ramp.elements[0].color = (0.46, 0.38, 0.28, 1.0)
+    ccol.color_ramp.elements[1].position = 0.80; ccol.color_ramp.elements[1].color = (0.96, 0.80, 0.52, 1.0)
     cnt.links.new(cti.outputs["Color"], ccol.inputs["Fac"]); cnt.links.new(ccol.outputs["Color"], cbs.inputs["Base Color"])
     cem = cnt.nodes.new("ShaderNodeValToRGB")
-    cem.color_ramp.elements[0].position = 0.56; cem.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    cem.color_ramp.elements[1].position = 0.88; cem.color_ramp.elements[1].color = (1.0, 0.48, 0.12, 1.0)
+    cem.color_ramp.elements[0].position = 0.46; cem.color_ramp.elements[0].color = (0.08, 0.03, 0.01, 1.0)
+    cem.color_ramp.elements[1].position = 0.84; cem.color_ramp.elements[1].color = (1.0, 0.55, 0.18, 1.0)
     cnt.links.new(cti.outputs["Color"], cem.inputs["Fac"]); cnt.links.new(cem.outputs["Color"], cbs.inputs["Emission Color"])
-    cbs.inputs["Emission Strength"].default_value = 1.65
+    cbs.inputs["Emission Strength"].default_value = 1.35
     cbp = cnt.nodes.new("ShaderNodeBump"); cbp.inputs["Strength"].default_value = 0.55; cbp.inputs["Distance"].default_value = 0.022
     cnt.links.new(cti.outputs["Color"], cbp.inputs["Height"]); cnt.links.new(cbp.outputs["Normal"], cbs.inputs["Normal"])
 
@@ -1303,10 +1317,10 @@ def build_C1_europa_cutaway(mode):
     # Angle the 90-deg cutaway wedge heroically toward the camera (matches Studio B Pair 2 lighting & left/right wall chiaroscuro!)
     rig_cut.rotation_euler = (math.radians(6), math.radians(-4), math.radians(12))
 
-    # Precision Chiaroscuro Cutaway Lighting: left cut-wall warmly lit, right cut-wall in rich cool geological shadow (3.5:1 ratio) + subtle core warmth!
-    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(-11.5, -12.5, 7.5), to_pos=(0, 0, 0), energy=7.8, angle_deg=0.9)
-    make_area(scene, "ShadowWall_MicroFill", (6.5, -7.5, 2.0), (0, 0, 0), energy=48.0, size=5.0, color=(0.58, 0.70, 0.90), glossy=False)
-    make_area(scene, "Rim_DarkEdge", (9.5, 4.5, -2.5), (0, 0, 0), energy=135.0, size=6.0, color=(0.28, 0.64, 1.0))
+    # Precision Chiaroscuro Cutaway Lighting: shine directly into the +X/-Y open wedge so Left Wall (+X normal) is warmly sunlit & Right Wall (-Y normal) has 3:1 chiaroscuro depth!
+    aim_sun(scene, "Sun_Cut_SideKey", from_pos=(11.5, -5.5, 6.8), to_pos=(0, 0, 0), energy=6.8, angle_deg=1.2)
+    make_area(scene, "LeftExterior_Key", (-9.5, -10.5, 5.5), (0, 0, 0), energy=260.0, size=7.5, color=(1.0, 0.97, 0.92), glossy=True)
+    make_area(scene, "ShadowWall_MicroFill", (3.5, -11.5, 2.2), (0, 0, 0), energy=95.0, size=6.0, color=(0.72, 0.80, 0.95), glossy=False)
 
     cam = make_cam(scene, "Cam_Cutaway", (6.8, -12.8, 3.6), (0.0, 0.0, 0.0), lens=52.0)
     cam.location = (6.8, -12.8, 3.6); cam.keyframe_insert("location", frame=1)
@@ -1539,15 +1553,6 @@ def build_C2_lunar_base_surface(mode):
         bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.045, depth=0.44, location=(rp.x, rp.y, 0.18))
         bpy.context.active_object.data.materials.append(m_dark_steel)
 
-    # Exterior EVA Crew Airlock Vestibule Module docked cleanly to front-left perimeter of Hero Dome facing the astronauts!
-    al_dir = Vector((-0.82, -0.57, 0.0)).normalized()
-    al_pos = Vector((2.6, 5.2, 0.36)) + al_dir * 3.36
-    al_rot = al_dir.to_track_quat('Z', 'Y').to_euler()
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.48, depth=0.85, location=al_pos, rotation=al_rot)
-    bpy.context.active_object.data.materials.append(m_silver_tr)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.56, depth=0.16, location=Vector((2.6, 5.2, 0.36)) + al_dir * 3.12, rotation=al_rot)
-    bpy.context.active_object.data.materials.append(m_bronze_hex)
-
     for bx, by in [(-2.2, 2.3), (-1.2, 3.0), (-0.2, 3.6), (-3.2, 4.4)]:
         bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.028, depth=0.22, location=(bx, by, 0.11))
         bpy.context.active_object.data.materials.append(m_dark_steel)
@@ -1722,10 +1727,10 @@ def build_D1_earth_dipole_orbits(mode):
     dnt.links.new(dmix.outputs["Shader"], dout.inputs["Surface"])
 
     R_E = 2.75
-    # Pure axisymmetric geomagnetic dipole shells r(lambda) = L * cos^2(lambda) converging directly into the North & South geomagnetic polar cusps (~65-72 deg mag lat)!
+    # Pure axisymmetric geomagnetic dipole shells r(lambda) = L * cos^2(lambda) framed cleanly inside 16:9 viewport & converging symmetrically into North/South polar cusps!
     for az_deg in [-24.0, -8.0, 10.0, 26.0, 154.0, 170.0, 188.0, 204.0]:
         az = math.radians(az_deg)
-        for shell_idx, L_shell in enumerate([12.8, 17.2, 23.5]):
+        for shell_idx, L_shell in enumerate([4.45, 5.55, 6.75]):
             if shell_idx == 2 and abs(az_deg % 180) > 15:
                 continue
             lat_max = math.acos(math.sqrt((R_E * 0.985) / L_shell))
@@ -2038,11 +2043,11 @@ def build_D3_spacecraft_scale_lineup(mode):
     else:
         juno_base_rot = (math.radians(22), math.radians(-16), math.radians(28))
 
-    lro.location   = (-5.45,  3.75, 0.30); lro.rotation_euler   = (math.radians(22), math.radians(-14), math.radians(36))
-    maven.location = (-2.25,  1.20, 0.30); maven.rotation_euler = (math.radians(20), math.radians(-14), math.radians(32))
-    juno.location  = ( 2.55, -1.15, 0.20); juno.rotation_euler  = juno_base_rot
+    lro.location   = (-6.85,  4.55, 0.30); lro.rotation_euler   = (math.radians(24), math.radians(14), math.radians(212))
+    maven.location = (-2.65,  1.85, 0.30); maven.rotation_euler = (math.radians(20), math.radians(-14), math.radians(32))
+    juno.location  = ( 3.55, -0.35, 0.20); juno.rotation_euler  = juno_base_rot
 
-    make_pure_emission_grid(scene, loc=(0.0, 0.0, -4.4), rot=(0, 0, 0), size=66.0, grid_scale=0.82, fade_max=16.5, line_emit=0.11, bg_col=(0.001, 0.003, 0.008))
+    make_pure_emission_grid(scene, loc=(0.0, 0.0, -4.4), rot=(0, 0, 0), size=74.0, grid_scale=0.78, fade_max=19.5, line_emit=0.11, bg_col=(0.001, 0.003, 0.008))
 
     m_txt = bpy.data.materials.new("M_ScaleLabelWhite_V15"); m_txt.use_nodes = True; tnt = m_txt.node_tree; tnt.nodes.clear()
     tout = tnt.nodes.new("ShaderNodeOutputMaterial"); tem = tnt.nodes.new("ShaderNodeEmission")
@@ -2054,29 +2059,29 @@ def build_D3_spacecraft_scale_lineup(mode):
     sem.inputs["Color"].default_value = (0.42, 0.82, 1.0, 1.0); sem.inputs["Strength"].default_value = 1.6
     snt.links.new(sem.outputs["Emission"], sout.inputs["Surface"])
 
-    cam_pos = Vector((-0.4, -14.8, 12.2))
-    cam_tgt = Vector((-0.3,  0.4,  0.1))
+    cam_pos = Vector((-0.2, -15.4, 12.6))
+    cam_tgt = Vector(( 0.2,  0.5,  0.1))
     cam_rot = (cam_tgt - cam_pos).to_track_quat('-Z', 'Y').to_euler()
-    # Bold mobile-legible typography (reads clearly even on 360px phone screen!)
+    # Bold mobile-legible typography with clean non-overlapping spacing across all 3 spacecraft!
     label_specs = [
-        ("NASA LRO",   "4.3 m SPAN",  (-8.45,  3.85, 0.55)),
-        ("MAVEN",      "11.4 m SPAN", (-7.35,  0.85, 0.45)),
-        ("NASA JUNO",  "20.0 m SPAN", (-4.85, -2.95, 0.35)),
+        ("NASA LRO",   "4.3 m SPAN",  (-10.1,  4.55, 0.55)),
+        ("MAVEN",      "11.4 m SPAN", (-8.65,  1.25, 0.45)),
+        ("NASA JUNO",  "20.0 m SPAN", (-4.45, -2.85, 0.35)),
     ]
     for title_s, sub_s, (lx, ly, lz) in label_specs:
         bpy.ops.object.text_add(location=(lx, ly, lz), rotation=cam_rot)
-        to = bpy.context.active_object; to.data.body = title_s; to.data.size = 0.50; to.data.extrude = 0.008
+        to = bpy.context.active_object; to.data.body = title_s; to.data.size = 0.56; to.data.extrude = 0.008
         to.data.align_x = 'LEFT'; to.data.materials.append(m_txt); to.visible_shadow = False
-        bpy.ops.object.text_add(location=(lx, ly - 0.42, lz - 0.32), rotation=cam_rot)
-        so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.30; so.data.extrude = 0.005
+        bpy.ops.object.text_add(location=(lx, ly - 0.48, lz - 0.36), rotation=cam_rot)
+        so = bpy.context.active_object; so.data.body = sub_s; so.data.size = 0.34; so.data.extrude = 0.005
         so.data.align_x = 'LEFT'; so.data.materials.append(m_sub); so.visible_shadow = False
 
     # Studio B Row 4 High-Contrast Aerospace Rim + Solar Specular Lighting Rig!
-    aim_sun(scene, "Key_Studio", from_pos=(-9.5, -10.5, 12.5), to_pos=(0, 0, 0), energy=5.2, angle_deg=1.8)
+    aim_sun(scene, "Key_Studio", from_pos=(-9.5, -10.5, 12.5), to_pos=(0, 0, 0), energy=5.4, angle_deg=1.8)
     make_area(scene, "Rim_Back", (8.5, 11.0, 8.5), (0, 0, 0), energy=420.0, size=12.0, color=(0.62, 0.84, 1.0))
-    make_area(scene, "Solar_Glint_Fill", (-6.0, -12.0, 9.0), (1.0, -0.5, 0.2), energy=210.0, size=9.0, color=(1.0, 0.96, 0.90))
+    make_area(scene, "Solar_Glint_Fill", (-6.0, -12.0, 9.0), (1.0, -0.5, 0.2), energy=240.0, size=9.0, color=(1.0, 0.96, 0.90))
 
-    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=17.4)
+    cam = make_cam(scene, "Cam_Scale", tuple(cam_pos), tuple(cam_tgt), ortho_scale=22.4)
     cam.location = (-0.85, -14.8, 12.2); cam.keyframe_insert("location", frame=1)
     cam.location = ( 0.05, -14.8, 12.2); cam.keyframe_insert("location", frame=168); set_bezier(cam)
     render_shot(scene, "D3_cycles_spacecraft_scale_lineup", hero_frame=84, f_start=1, f_end=168, mode=mode)
@@ -2178,9 +2183,9 @@ def build_D4_io_volcanic_caldera(mode):
     a_frost = nt.nodes.new("ShaderNodeAttribute"); a_frost.attribute_name = "SulfurFrost"
     f_mul = nt.nodes.new("ShaderNodeMath"); f_mul.operation = 'MULTIPLY'
     nt.links.new(a_frost.outputs["Fac"], f_mul.inputs[0]); nt.links.new(ti2.outputs["Color"], f_mul.inputs[1])
-    f_cr = nt.nodes.new("ShaderNodeMapRange"); f_cr.interpolation_type = 'SMOOTHSTEP'; f_cr.inputs["From Min"].default_value = 0.08; f_cr.inputs["From Max"].default_value = 0.42; f_cr.inputs["To Min"].default_value = 0.0; f_cr.inputs["To Max"].default_value = 0.68
+    f_cr = nt.nodes.new("ShaderNodeMapRange"); f_cr.interpolation_type = 'SMOOTHSTEP'; f_cr.inputs["From Min"].default_value = 0.14; f_cr.inputs["From Max"].default_value = 0.62; f_cr.inputs["To Min"].default_value = 0.0; f_cr.inputs["To Max"].default_value = 0.42
     nt.links.new(f_mul.outputs["Value"], f_cr.inputs["Value"])
-    frost_mix = nt.nodes.new("ShaderNodeMix"); frost_mix.data_type = 'RGBA'; frost_mix.inputs[7].default_value = (0.62, 0.56, 0.28, 1.0)
+    frost_mix = nt.nodes.new("ShaderNodeMix"); frost_mix.data_type = 'RGBA'; frost_mix.inputs[7].default_value = (0.52, 0.45, 0.22, 1.0)
     nt.links.new(f_cr.outputs["Result"], frost_mix.inputs["Factor"]); nt.links.new(alb_cr.outputs["Color"], frost_mix.inputs[6])
     nt.links.new(frost_mix.outputs[2], bs.inputs["Base Color"])
 
@@ -2197,7 +2202,7 @@ def build_D4_io_volcanic_caldera(mode):
     nt.links.new(v_attr.outputs["Fac"], inv_l.inputs["Value"])
     disp_s = nt.nodes.new("ShaderNodeMath"); disp_s.operation = 'MULTIPLY'
     nt.links.new(h_mix.outputs["Value"], disp_s.inputs[0]); nt.links.new(inv_l.outputs["Result"], disp_s.inputs[1])
-    disp = nt.nodes.new("ShaderNodeDisplacement"); disp.inputs["Midlevel"].default_value = 0.45; disp.inputs["Scale"].default_value = 0.54
+    disp = nt.nodes.new("ShaderNodeDisplacement"); disp.inputs["Midlevel"].default_value = 0.50; disp.inputs["Scale"].default_value = 0.26
     nt.links.new(disp_s.outputs["Value"], disp.inputs["Height"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.88; bp.inputs["Distance"].default_value = 0.08
     nt.links.new(h_mix.outputs["Value"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
