@@ -156,10 +156,14 @@ def setup_cycles_gpu(samples=128, res_x=1920, res_y=1080, motion_blur=True, glar
         scene.cycles.denoising_use_gpu = True
     if hasattr(scene.render, "use_persistent_data"):
         scene.render.use_persistent_data = True
-    scene.cycles.volume_bounces = 2
-    scene.cycles.max_bounces = 10
+    scene.cycles.volume_bounces = 2 if samples >= 96 else 0
+    if samples < 96:
+        scene.cycles.max_bounces = 6
+        scene.cycles.transmission_bounces = 6
+    else:
+        scene.cycles.max_bounces = 10
+        scene.cycles.transmission_bounces = 8
     scene.cycles.transparent_max_bounces = 16
-    scene.cycles.transmission_bounces = 8
     scene.cycles.sample_clamp_direct = 8.0
     scene.cycles.sample_clamp_indirect = 2.5
     scene.render.use_motion_blur = motion_blur
@@ -2289,7 +2293,7 @@ def build_D4_io_volcanic_caldera(mode):
             lp[vc_frost] = (fv_s, fv_s, fv_s, 1.0)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(mesh); bm.free()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons)); mesh.update()
-    sub_io = terr.modifiers.new("SubIo", 'SUBSURF'); sub_io.levels = 1; sub_io.render_levels = 2
+    sub_io = terr.modifiers.new("SubIo", 'SUBSURF'); sub_io.levels = 1; sub_io.render_levels = 1 if mode == "videos" else 2
     fix_terminator(terr, 0.16)
 
     # AUTHENTIC IO VOLCANIC SILICATE + YELLOW SULFUR + WHITE SO2 FROST + NON-VORONOI TURBULENT MAGMA FRACTURE SHADER (BUMP-mode on 3.4M-tri 20m/px LOLA mesh -> ZERO ridge tear artifacts!)
