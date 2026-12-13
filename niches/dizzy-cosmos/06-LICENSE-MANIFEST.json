@@ -83,6 +83,46 @@
       "url": "https://www.solarsystemscope.com/textures/",
       "license": "CC-BY 4.0 (Solar System Scope / NASA Visible Earth)",
       "credit_required": "Earth textures: Solar System Scope (CC-BY 4.0) / NASA Visible Earth"
+    },
+    {
+      "id": "hubble_jupiter_aurora",
+      "file": "hubble-captures-vivid-auroras-in-jupiters-atmosphere_28000029525_o.jpg",
+      "source": "NASA / ESA Hubble Space Telescope (NASA Image Library)",
+      "url": "https://images.nasa.gov/details/hubble-captures-vivid-auroras-in-jupiters-atmosphere_28000029525_o",
+      "license": "Public Domain (NASA / ESA Hubble)",
+      "credit_required": "Credit: NASA, ESA, and J. Nichols (University of Leicester)"
+    },
+    {
+      "id": "galileo_europa_hires",
+      "file": "nasa_galileo_europa_hires.jpg",
+      "source": "NASA / JPL-Caltech / SETI Institute (Galileo Europa Mosaic)",
+      "url": "https://images.nasa.gov/",
+      "license": "Public Domain (NASA / JPL-Caltech)",
+      "credit_required": "Credit: NASA / JPL-Caltech / SETI Institute"
+    },
+    {
+      "id": "pioneer_10_1972",
+      "file": "ARC-1972-AC72-2135.jpg",
+      "source": "NASA Ames Research Center Historical Archive (Pioneer 10, 1972)",
+      "url": "https://images.nasa.gov/details/ARC-1972-AC72-2135",
+      "license": "Public Domain (NASA Ames Research Center)",
+      "credit_required": "Credit: NASA Ames Research Center"
+    },
+    {
+      "id": "goldstone_dsn_pia23214",
+      "file": "PIA23214.jpg",
+      "source": "NASA / JPL-Caltech (Deep Space Network Goldstone Complex)",
+      "url": "https://images.nasa.gov/details/PIA23214",
+      "license": "Public Domain (NASA / JPL-Caltech)",
+      "credit_required": "Credit: NASA / JPL-Caltech"
+    },
+    {
+      "id": "artemis1_pad39b_sls",
+      "file": "artemis1_highlights.mp4",
+      "source": "NASA Kennedy Space Center (Artemis I Launch Highlights)",
+      "url": "https://images.nasa.gov/",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA"
     }
   ]
 }
