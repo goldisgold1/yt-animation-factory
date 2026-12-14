@@ -417,13 +417,13 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
   const ringRot = interpolate(localT, [0, 12], [0, -7.2], { extrapolateRight: 'clamp' });
   const sunBreath = 1.0 + 0.025 * Math.sin(localT * 2.4);
 
-  // Eccentric oval orbit (Sun sits offset at right-center focus so Eris whips close to Sun on left/perihelion!)
+  // Eccentric oval orbit: Eris starts at aphelion on outer right rim (1730px = 770px from Sun), plunges inward to left perihelion (410px = 550px from Sun)!
   const sunX = 960;
   const sunY = 540;
-  const orbCx = 876; // Shifted left so Sun is near right-center focus -> visually dramatic stretched oval!
+  const orbCx = 1070;
   const orbCy = 540;
-  const orbRx = 724;
-  const orbRy = 358;
+  const orbRx = 660;
+  const orbRy = 352;
   // Ramanujan ellipse circumference approximation for exact strokeDashoffset drawing!
   const hEll = Math.pow(orbRx - orbRy, 2) / Math.pow(orbRx + orbRy, 2);
   const orbPerim = Math.PI * (orbRx + orbRy) * (1 + (3 * hEll) / (10 + Math.sqrt(4 - 3 * hEll)));
@@ -443,10 +443,10 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
   // Kepler-inspired eccentric orbital sweep (starts sitting calmly on right rim at angle=0, accelerates smoothly along oval!)
   const orbitMotionT = Math.max(0, localT - (orbitDrawOffset + 0.18));
   const ramp = interpolate(orbitMotionT, [0, 0.85], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad) });
-  // Mean anomaly M advances smoothly; apply slight Kepler eccentricity boost near perihelion (angle ~ PI)
+  // Mean anomaly M advances smoothly; +ecc*sin(M) speeds up at PI (left perihelion closest to Sun!)
   const M = -1.28 * (orbitMotionT * (0.35 + 0.65 * ramp));
-  const ecc = 0.24;
-  const theta = M + ecc * Math.sin(M); // Physically accelerates near Sun!
+  const ecc = -0.26;
+  const theta = M + ecc * Math.sin(M); // Physically accelerates near left perihelion closest to Sun!
 
   const erisX = orbCx + orbRx * Math.cos(theta);
   const erisY = orbCy + orbRy * Math.sin(theta);

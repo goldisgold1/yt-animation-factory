@@ -58,12 +58,12 @@ Always prioritize exact timing measured from the target channel in Step 2. When 
 
 ---
 
-## 9 Context-Stripped Blind Checkers (Holistic Anti-Goodhart Protocol)
-Each checker receives ONLY its specific audit scope + `STYLE_SHEET.md` + Reference clip/frames + Draft clip/frames (NEVER author excuses). Saying "looks fine" is invalid - every checker must cite exact timestamps and frames inspected.
+## Unbiased 50/50 Fast Blind Checker Protocol (Holistic Anti-Goodhart)
+ALWAYS run `python tools/run_unbiased_blind_prep.py --ours <ours.mp4> --comp <comp.mp4> --out-dir <dir>` first (~2s deterministic `ffprobe`, cut-count, flash, negative-budget, and LUFS/dBTP gate + true 50/50 randomized muted `LEFT: STUDIO 1` vs `RIGHT: STUDIO 2` + symmetric 360px phone sheets for BOTH studios, saving the key privately to `blind_key_DO_NOT_READ.json`). Then run ONE neutral symmetric `Model: "flash"` blind judge (`<= 60s`, max 250-word scorecard, Hard 2-Strike Cap: at most 1 polish pass before CEO Drive review). Never leak identity via fixed Left/Right placement, one-sided audio, or one-sided mobile sheets.
 
 | # | Blind Checker Role | Native 100% Full-Res & Video Audit Scope |
 | :-: | :--- | :--- |
-| **1** | **Holistic Studio & Style Parity Checker** | Watch Studio A vs Studio B side-by-side natively: same studio feel, medium ratio, cut count, Hex palette, lighting, B&W value hierarchy, and 5 core traits. |
+| **1** | **Holistic Studio & Style Parity Checker** | Watch muted randomized Studio 1 vs Studio 2 side-by-side natively: same studio feel, medium ratio, cut count, Hex palette, lighting, B&W value hierarchy, and 5 core traits. |
 | **2** | **Subjects, 3D Craft & Grounding Checker** | Inspect hero objects/planets/characters at `100%` zoom across all angles: proportions, shaders, lighting direction, zero floating props, zero clipping. |
 | **3** | **Motion, Camera & Cut-Count Checker** | Measure exact hard-cut count vs competitor, camera velocity/easing, continuous vector choreography, zero accidental dead freezes (`> 0.3s` tail), zero stutter. |
 | **4** | **Framing, Composition & Seam Checker** | Headroom, margins, zero slanted crop corners, zero pre-cut brightness/color-range flashes, zero black/blank frames at cuts. |
@@ -90,4 +90,4 @@ Each checker receives ONLY its specific audit scope + `STYLE_SHEET.md` + Referen
 | Voice and visuals out of sync | Guessing shot durations instead of word clock | Drive beats strictly from Whisper `words.json` timestamps |
 | Looks too close to one competitor video | Copied framing, layout, or shot order | Keep Restraint Grammar; change topic, angle, story sequence, and Brand Skin (`Originality == 5/5`) |
 | Render too slow | Oversized hidden geometry or stacked GPU jobs | Run 1 GPU job at a time, preview at 540p, reuse verified assets, immediately `runtime.unassign()` on Colab |
-| Blind checker approves weak work | Goodharted prompt grading only the last bug fix | Use holistic Step 5 side-by-side video judging against real full-channel competitor clips |
+| Blind checker biased or too slow | Fixed Left/Right identity leak, asymmetric audio/360px sheets, or heavy critic prompts | Run `run_unbiased_blind_prep.py` (50/50 randomized muted `STUDIO 1` vs `STUDIO 2`, symmetric 360px sheets) + 1 neutral `Model: "flash"` judge (`<= 60s`) + Hard 2-Strike Cap |

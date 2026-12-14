@@ -1,5 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { assertSceneClearance } from './layoutGuards';
+import { BrandThemeId, getEngineTheme } from '../tokens';
 import '@fontsource/oswald/700.css';
 import '@fontsource/barlow-condensed/400.css';
 import '@fontsource/barlow-condensed/500.css';
@@ -29,6 +31,7 @@ export interface V2D01Props {
   camPanY?: number;
   sunPulse?: number;
   planets?: OrbitalPlanetDatum[];
+  theme?: BrandThemeId;
 }
 
 // 100% NASA-accurate Solar System mean orbital velocities (km/s) - Original Dizzy Cosmos data on 1:1 2D-01 grammar!
@@ -173,9 +176,29 @@ export const V2D01_OrbitalSystem: React.FC<V2D01Props> = ({
   camPanY = 0,
   sunPulse = 1.0,
   planets = DEFAULT_ORBITAL_SPEED_PLANETS,
+  theme = 'spacerace_benchmark',
 }) => {
   const backPlanets = planets.filter((p) => p.layer === 'back');
   const frontPlanets = planets.filter((p) => p.layer === 'front');
+
+  // Enforce runtime clearance guard (recreate-animation-style Step 4 law!)
+  assertSceneClearance(
+    'V2D01_OrbitalSystem',
+    [
+      { id: 'header_title', x: 1320, y: 24, w: 528, h: 66 },
+      { id: 'belt_label', x: 1470, y: 444, w: 232, h: 42 },
+      ...planets.map((p) => ({
+        id: `val_${p.id}`,
+        x: p.cx + (p.valDx ?? 0) - 42,
+        y: p.cy + (p.valDy ?? p.r + 36) - 36,
+        w: 84,
+        h: 44,
+      })),
+    ],
+    [],
+    16,
+    24
+  );
 
   const sunX = 986;
   const sunY = 746;
@@ -296,7 +319,7 @@ export const V2D01_OrbitalSystem: React.FC<V2D01Props> = ({
             x={1586}
             y={476}
             textAnchor="middle"
-            fill="#F4F236"
+            fill={getEngineTheme(theme).signalPrimary}
             fontFamily="'Barlow Condensed', sans-serif"
             fontWeight={500}
             fontSize={38}
@@ -319,7 +342,7 @@ export const V2D01_OrbitalSystem: React.FC<V2D01Props> = ({
           fontWeight: 700,
           fontSize: 64,
           lineHeight: 1.0,
-          color: '#ECEA22',
+          color: getEngineTheme(theme).signalPrimary,
           letterSpacing: '0.01em',
           textShadow: '0 2px 14px rgba(236, 234, 34, 0.28)',
         }}

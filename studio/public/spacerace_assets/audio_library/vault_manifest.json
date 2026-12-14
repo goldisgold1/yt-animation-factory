@@ -1,0 +1,160 @@
+{
+  "vault_version": "1.0.0",
+  "license": "100% Original Commercial-Safe AI Generated Audio (ElevenLabs Music v2.5 + ElevenLabs Sound Effects v3)",
+  "music_stems": [
+    {
+      "file": "01_deep_cosmos_cello_piano_hook.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 47.525,
+      "rms_db": -22.7,
+      "mid_150_800_db": -25.1,
+      "sub_20_120_db": -27.9,
+      "bed_mid_to_sub_db": 2.8,
+      "warmth_pass": true
+    },
+    {
+      "file": "02_orbital_mystery_analog_pad.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 7.5442,
+      "rms_db": -15.3,
+      "mid_150_800_db": -19.2,
+      "sub_20_120_db": -18.4,
+      "bed_mid_to_sub_db": -0.8,
+      "warmth_pass": true
+    },
+    {
+      "file": "03_engineering_pulse_minimal.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 29.7262,
+      "rms_db": -19.1,
+      "mid_150_800_db": -20.1,
+      "sub_20_120_db": -29.1,
+      "bed_mid_to_sub_db": 9.0,
+      "warmth_pass": true
+    },
+    {
+      "file": "04_historical_archive_tape_warm.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 37.5047,
+      "rms_db": -17.94,
+      "mid_150_800_db": -18.6,
+      "sub_20_120_db": -30.7,
+      "bed_mid_to_sub_db": 12.1,
+      "warmth_pass": true
+    },
+    {
+      "file": "05_anomaly_tension_sub_drone.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 47.6338,
+      "rms_db": -22.22,
+      "mid_150_800_db": -30.8,
+      "sub_20_120_db": -23.6,
+      "bed_mid_to_sub_db": -7.2,
+      "warmth_pass": true
+    },
+    {
+      "file": "06_cosmic_revelation_outro_lift.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 60.029,
+      "peak_time_s": 48.058,
+      "rms_db": -20.67,
+      "mid_150_800_db": -22.7,
+      "sub_20_120_db": -27.1,
+      "bed_mid_to_sub_db": 4.4,
+      "warmth_pass": true
+    }
+  ],
+  "sfx": [
+    {
+      "file": "sub_boom_soft.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 6.0,
+      "peak_time_s": 0.0133,
+      "rms_db": -16.18
+    },
+    {
+      "file": "orbital_riser_1_5s.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 1.48,
+      "peak_time_s": 1.4797,
+      "rms_db": -31.07
+    },
+    {
+      "file": "silence_vacuum_drop.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 6.0,
+      "peak_time_s": 2.3577,
+      "rms_db": -35.3
+    },
+    {
+      "file": "ui_analog_tick.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 0.48,
+      "peak_time_s": 0.0267,
+      "rms_db": -39.83
+    },
+    {
+      "file": "caliper_snap_soft.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 0.48,
+      "peak_time_s": 0.0778,
+      "rms_db": -35.27
+    },
+    {
+      "file": "highlighter_marker_sweep.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 5.0,
+      "peak_time_s": 0.1234,
+      "rms_db": -44.7
+    },
+    {
+      "file": "paper_slide_warm.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 3.0,
+      "peak_time_s": 1.4045,
+      "rms_db": -49.82
+    },
+    {
+      "file": "rgb_whip_glitch.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 0.48,
+      "peak_time_s": 0.1657,
+      "rms_db": -18.78
+    },
+    {
+      "file": "lunar_thruster_rumble.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 15.0,
+      "peak_time_s": 2.2276,
+      "rms_db": -24.45
+    },
+    {
+      "file": "rock_thud_low.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_s": 5.0,
+      "peak_time_s": 1.3443,
+      "rms_db": -33.56
+    }
+  ]
+}

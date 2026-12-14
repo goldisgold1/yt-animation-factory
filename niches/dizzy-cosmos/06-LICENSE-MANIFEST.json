@@ -123,6 +123,22 @@
       "url": "https://images.nasa.gov/",
       "license": "Public Domain (NASA Media Usage Guidelines)",
       "credit_required": "Credit: NASA"
+    },
+    {
+      "id": "dc_audio_vault_music_stems",
+      "file": "audio_library/music_stems/01..06_*.wav",
+      "source": "Higgsfield / ElevenLabs Music v2.5 (Jobs: 99f953a9, 2f283469, 63b44196, d3722b29, f28ddcfc, 4e1d9966)",
+      "url": "https://higgsfield.ai/",
+      "license": "Commercial-Safe Original AI Generated Instrumental Score (Reusable Channel Vault, 0% Content-ID)",
+      "credit_required": "Original Dizzy Cosmos Score (No external attribution required)"
+    },
+    {
+      "id": "dc_audio_vault_sfx",
+      "file": "audio_library/sfx/*.wav (10 reusable documentary foley SFX)",
+      "source": "ElevenLabs Sound Effects v3 (Flow v9pJbrVgCRFF7nXdKmA9, 10 generations: zNPGRIzDLHYnicGmBSX5..oZWf1zomycxf3euyMwYD)",
+      "url": "https://elevenlabs.io/",
+      "license": "Commercial-Safe Original AI Generated Sound Effects (Reusable Channel Vault, 0% Content-ID)",
+      "credit_required": "Original Dizzy Cosmos Sound Design (No external attribution required)"
     }
   ]
 }

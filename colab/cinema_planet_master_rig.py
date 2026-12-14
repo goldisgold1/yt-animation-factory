@@ -655,7 +655,7 @@ def build_shot2_jup_grs_transit(mode):
     rtr = rnt.nodes.new("ShaderNodeBsdfTransparent")
     rem = rnt.nodes.new("ShaderNodeEmission")
     rem.inputs["Color"].default_value = (0.78, 0.86, 0.98, 1.0)
-    rem.inputs["Strength"].default_value = 0.045
+    rem.inputs["Strength"].default_value = 0.0
     radd = rnt.nodes.new("ShaderNodeAddShader")
     rnt.links.new(rtr.outputs["BSDF"], radd.inputs[0])
     rnt.links.new(rem.outputs["Emission"], radd.inputs[1])

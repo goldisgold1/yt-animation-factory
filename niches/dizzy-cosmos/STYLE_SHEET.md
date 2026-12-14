@@ -34,10 +34,11 @@
 
 ---
 
-## 4. Verified Pixel Hex Swatches (Directly Sampled at `1080p`)
-- **Space / Orbital Vector Canvas:** Pure Space Black `#060606` / `#060612`, Deep Blueprint Navy `#041226`, Clean White `#FFFFFF`, Signal Accent Yellow `#EFEA1C`.
-- **Mechanical Scale Vector Canvas:** Vivid Physics Purple `#722AF6` / `#4E2ABA`, Pure White `#FFFFFF`, Signal Yellow `#EFEA1C`.
-- **Clean Matte Editorial / Cross-Section / Map Palette (Measured from `Mr. Science` `NX1_E9zndps`):** Warm Off-White `#F7F7F7`, Soft Sky `#EAEAEA`, Deep Teal `#164857`, Matte Slate Ocean `#1E3642`, Dark Slate Land `#122A36`, Dusty Slate Ice `#7E96AE` -> `#425A72`, Pale Ice `#B5D3DD`, Warm Sand `#DDA469`.
+## 4. Verified Pixel Hex Swatches & `Dizzy Cosmos` Brand Skin (`tokens.ts`)
+- **`Dizzy Cosmos` Custom 4-World Brand Skin (Default for Original Episodes `DC-01+` & Showcase):**
+  - Space Void `#03050A`, Cosmic Indigo Blueprint `#06132B` (grid `rgba(88, 166, 255, 0.36)`), Deep Electric Ultramarine Scale Stage `#1E38E8` / `#12229E`, Solar Amber Gold `#FFB800`, Cerenkov Cyan `#18E0FF`, Supernova Crimson `#FF2A54`, Warm Museum Parchment `#EAE4D7`, Ink `#181512`, Pure White `#FFFFFF`.
+- **1:1 `@TheSpaceRaceYT` Reference Calibration Mode (`spacerace_benchmark`):**
+  - Space Void `#04060A`, Deep Blueprint Navy `#04162E`, Physics Purple `#722AF6` / `#4E2ABA`, Signal Yellow `#EFEA1C`, Crimson `#F51946`, Vintage Archival Paper `#E6E2D8`, Pure White `#FFFFFF`.
 - **Typography:** Crisp bold condensed display (`Oswald` / `Barlow Condensed`) or clean humanist sans (`Space Grotesk`), `>= 36px` key labels, `>= 96px` safe margin, verified legible at `360px` phone width.
 
 ---

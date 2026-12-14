@@ -23,8 +23,8 @@ description: >-
 > 2. **Immediately wipe or archive all stale previous-benchmark files** (`STYLE_SHEET.md`, `studio-bible.json`, `channel-os.json`, `STYLE_STUDIO.html`, dead legacy `src/` folders, and obsolete proof artifacts) BEFORE writing new code so old specs can never silently hijack later sessions.
 > 3. Keep ONE live `STYLE_SHEET.md` per channel as the single source of truth.
 >
-> **LAW #4 - HOLISTIC ANTI-GOODHART STEP 5 BLIND JUDGING:**
-> Never grade a blind test only on the last bug fix (e.g., "zero boxes" or "zero flashes"). Every blind judge MUST natively watch Studio A vs Studio B side-by-side (`LEFT: STUDIO A` vs `RIGHT: STUDIO B`, zero version leaks) and answer ONE holistic question first: **"Do these two videos feel like the SAME studio, same medium ratio, same cut rhythm, and same craft level?"**
+> **LAW #4 - HOLISTIC ANTI-GOODHART STEP 5 BLIND JUDGING (TRUE 50/50 UNBIASED PROTOCOL):**
+> Never grade a blind test only on the last bug fix (e.g., "zero boxes" or "zero flashes"), and never leak identity via fixed Left/Right placement, one-sided audio, or one-sided 360px sheets. ALWAYS run `python tools/run_unbiased_blind_prep.py --ours <ours.mp4> --comp <comp.mp4> --out-dir <dir>` FIRST (~2s deterministic stream/cut/flash/budget/LUFS gate + true 50/50 coin-flip randomization into `LEFT: STUDIO 1` vs `RIGHT: STUDIO 2` with muted visual SBS and symmetric 360px phone sheets for BOTH studios, storing the mapping privately in `blind_key_DO_NOT_READ.json`). Then spawn ONE fast blind judge (`Model: "flash"`, max 250-word scorecard, `<= 60s`) with a neutral symmetric prompt: *"Studio 1 (Left) and Studio 2 (Right) are two muted space documentary clips. Do they feel like the same production tier? Rank Studio 1 vs Studio 2 out of 10 on Lighting/Craft, Pacing/Motion, Cleanliness, and 360px Legibility, and list at most 2 concrete visual differences."* Enforce Law #2 strict layer scope (never pad a 2D test with unrelated placeholder 3D clips) and a **Hard 2-Strike Cap** (at most 1 targeted polish pass before uploading to Google Drive for CEO review).
 > Enforce 4 Hard Auto-FAIL Traps measured directly against the benchmark beside it:
 > 1. **Unprompted Widget / SaaS-Box Auto-FAIL (`<= 5.5/10`):** Any rounded dark HUD rectangle, telemetry card, alert pill, sidebar progress bar, fake reticle, or bordered credit box that does not exist in the competitor's frames (`long_h_lines` violation).
 > 2. **Medium Mismatch Auto-FAIL (`<= 5.5/10`):** Putting 2D charts/text into a pure 3D/cinema zone, or stuffing static archival photos into a pure 2D vector explainer zone.
@@ -72,7 +72,7 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
 5. **Step 5 - Single-Topic 1:1 Side-by-Side Match Test & MANDATORY USER APPROVAL STOP:**
    - First get explicit user approval on **each individual layer** (e.g., Layer 1 3D Approved -> Layer 2 2D Vector Approved).
    - Only AFTER every visual layer is approved individually, assemble **ONE calm, single-topic 15-30s Match Test** combining the layers at the competitor's exact measured cut count and medium ratio.
-   - Put it 1:1 side-by-side (`LEFT: STUDIO A` vs `RIGHT: STUDIO B`, native FPS, BT.709 `tv` range) against a matching single-topic clip from the competitor, pass the **Holistic Anti-Goodhart Blind Judge (`>= 9.0/10`, gap `<= 0.3`, zero Auto-FAIL traps)**, and **STOP for explicit user approval**. Never publish Match Test footage and never start Episode 1 until the user says YES.
+   - Put it 1:1 side-by-side through `run_unbiased_blind_prep.py` (50/50 randomized `LEFT: STUDIO 1` vs `RIGHT: STUDIO 2`, muted visual SBS, symmetric 360px sheets for BOTH studios, native FPS, BT.709 `tv` range) against a matching single-topic clip from the competitor, run ONE neutral symmetric `Model: "flash"` blind judge (`<= 60s`, Hard 2-Strike Cap: at most 1 polish pass), and **STOP for explicit user approval**. Never publish Match Test footage and never start Episode 1 until the user says YES.
 
 6. **Step 6 - Lock Shared Config & Living Channel OS (`1080p` Verified Assets Only):**
    - Lock all approved palette, lighting, typography, camera, and motion settings into one shared token file (`tokens.ts` / `STYLE_SHEET.md`) and package into `/kich-ban-<channel>` + `/lam-video-<channel>`.
@@ -100,7 +100,7 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
 11. **Step 11 - 3-Pass Self-Recheck, Cold Watch & Holistic Market-Relative Blind QA:**
     - **Pass 1 (SOP Line-by-Line Audit):** Verify zero skipped gates, `06-LICENSE-MANIFEST.json` complete, `universal_anti_slop_audit.py == PASS`, `extract_negative_style_budget.py` within competitor bounds.
     - **Pass 2 (Unskipped Cold Watch + 100% Zoom + B&W + 360px Phone Check):** Watch `0:00` to final second with zero skipping; inspect 12-spot `1080p` frames + `100%` crops + `360px` phone check yourself first.
-    - **Pass 3 (Zero-Context Holistic Blind Judges to `>= 9.0/10`, gap `<= 0.3`):** Grade head-to-head against real full-channel benchmarks (zone-to-zone: Hook vs Hook, Body vs Body, Climax vs Climax) enforcing all 4 Auto-FAIL Traps and Law #4.
+    - **Pass 3 (Unbiased 50/50 Fast Blind Judge, `<= 60s`):** Run `run_unbiased_blind_prep.py` (2s deterministic telemetry + 50/50 randomized muted `STUDIO 1` vs `STUDIO 2` + symmetric 360px sheets for BOTH studios) followed by ONE neutral symmetric `Model: "flash"` blind judge (`<= 60s`, Hard 2-Strike Cap) enforcing all 4 Auto-FAIL Traps and Law #4.
 
 12. **Step 12 - Final `ffprobe`, Housekeeping Cleanup & Honest Delivery:**
     - Verify `final.mp4` streams, resolution, exact FPS, `yuv420p` BT.709 `tv`, duration, non-blank start, clean ending, license log, and platform AI-disclosure compliance.
