@@ -1,25 +1,50 @@
-﻿# Dizzy Cosmos Style Sheet (Shared Engine 1: 3-Layer Documentary Moat)
+﻿# Dizzy Cosmos (`@DizzyCosmos`) - Clean-Slate Master Style Sheet (Single Source of Truth)
 
-> Locked: 2026-12-11 | Calibrated 1:1 against 12 evergreen `@TheSpaceRaceYT` hits (25M+ views) + verified via Color, B&W Value Check, 100% Native Pixel Zoom, 360px Phone Readability Check, and Cold Blind Audits (`8.9/10` 12-Scene Full-Episode Deck).
+> **Status (2026-12-14 - Post-Housekeeping Reset):**
+> All legacy Dec 11 `Carter Studios` / wireframe specs, `V2` widget slices, and `V3.3` rapid-cut montage slices have been wiped. This file is the ONE active visual & audio spec for `niche/dizzy-cosmos`.
+> - **Layer 1 (3D Space Cinema - `40%`):** **DONE & VERIFIED (`V20b` Colab Cycles GPU OptiX, 10 `.mp4` shots `A1-D4` saved locally; Colab disconnected at `0` idle CU).**
+> - **Layer 2 (Continuous 2D Vector Explainers - `40%`):** **RESET TO STEP 4A** (must pass 1 Still 1:1 Side-by-Side -> 1 Unbroken 15-18s Motion Test 1:1 Side-by-Side -> Explicit CEO Approval before any mixed proof reel!).
+> - **Layer 3 (Archival + Calm Long-Take Edit Pacing - `20%`):** **LOCKED SPEC, PENDING LAYER 2 APPROVAL.**
 
-## 10-Row Production Style Specification
+---
 
-| Row | Locked Specification |
-| :--- | :--- |
-| **1. Basics** | `1920x1080` landscape, `30 fps`, H.264 strict `yuv420p`, AAC `48 kHz` `256 kbps` stereo, `12 to 20 min` evergreen runtime, English US documentary narration (`172 to 185 WPM`, exclusive ElevenLabs voice `YdX4MuLZR6k2eaF9OH8l`). |
-| **2. Look & Negative Budget** | Hybrid 3-Layer Documentary alternating between **Obsidian Space (`#000000`)** for 3D macro planets/spacetime/orbital simulations and **Deep Documentary Blueprint Navy (`#000816` to `#020F22`)** with whisper-faint gridlines for infographics, equations, comparisons, and primary-source proofs. Restrained negative space (`dominant_bg_pct ~ 78-80%`), **`long_h_lines == 0.0`** (zero SaaS HUD boxes or watermarks). Palette: Documentary Gold (`#FFD466`), Editorial Mint (`#36F5C4`), Ember Coral (`#FF6A7D`), Vivid Violet (`#C490FF`), Clean White (`#FFFFFF`), Journal Paper (`#E8E9E7`). |
-| **3. Light** | Harsh directional space sunlight from left/top-left (`[-0.74, -0.16, 0.65]`) with photographic terminator rolloff (`~6.8%` earthshine ambient so the dark limb remains subtly visible in Color and B&W), real 2K NASA Visible Earth swirling satellite cloud maps, muted photographic oceans & continents, razor-thin internal Rayleigh limb, and ZERO fake plastic specular hotspots or blurry outer halos. |
-| **4. Subjects & Assets** | Zero human character acting. Reusable code-driven asset pack: (1) Photoreal 3D ray-traced NASA-textured planets & moons (`earth_nasa.jpg` + `earth_clouds_overlay_nasa.jpg`, `moon_nasa_alt.jpg`, `sun_nasa.jpg`, `jupiter_nasa.jpg`, `europa_nasa.jpg`), (2) Deep-navy orbital, equation, speedometer, and curve infographics with crisp white date stamps (`1687`, `1971`, `2010`, `2015`), (3) Real NASA public-domain video footage (`apollo15_hammer_feather_nasa.mp4`) & authentic scientific journal proof plates (`Science`, `Physical Review Letters`) with animated highlight sweeps. |
-| **5. Camera** | Smooth slow orbital drift & continuous `1.00x -> 1.05x` documentary push on 3D space shots; steady locked editorial framing on deep-navy graphic plates. Zero handheld jitter. |
-| **6. Cuts** | Clean visual beat change every `6 to 12 seconds` (`77` word-synced beats across `14:44`). Smooth `0.24s` transitions or crisp hard cuts on chapter pivots. Zero dead static holds. |
-| **7. Movement** | Smooth `easeOutCubic` (`0.32-0.50s`) graphic reveals, continuous planetary rotation (`6-14 deg/s`), live orbital/clock/wave/geodesic physics motion, smooth highlighter sweeps on journal proofs, and `1.3s` held final beat with smooth audio fade-out. |
-| **8. Text** | `Inter` (weights `400/500/600/700`, SIL OFL 1.1). Punchy sentence-case headers (`52px`), crisp white year badges (`#F4F7FB` with `#020F22` ink), mobile-verified body/callout labels (`>= 26-32px`, legible at `360px` phone width, `>= 96px` safe margin, zero ALL-CAPS HUD clutter, zero em-dashes, zero duplicate words). |
-| **9. Sound** | ONE continuous warm mid-range documentary ambient bed (`146 Hz - 587 Hz`, `bed_mid_to_sub_db >= -12 dB` for phone speaker audibility) with gentle speech ducking, peak-aligned low-mid documentary SFX, single-pass `192 kHz` oversampled `alimiter` mastered to **`-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP`**, and verified **post-limiter** `>250 Hz` voice clarity `>= +18 dB` line / `>= +14 dB` 50ms. |
-| **10. Story** | Immediate paradox hook (`0:00-0:05`) -> concrete everyday stake (`0:05-0:30`) -> escalating 7-level proof ladder backed by real primary sources -> core revelation -> honest open frontier -> crisp binge bridge (zero generic subscribe begging). |
+## 1. Core Technical & Broadcast Format
+- **Resolution & FPS:** `1920x1080`, `24.000 fps` (`16:9`), H.264 `yuv420p`, strict `BT.709 tv` limited range (normalized via filtergraph concat; `-framerate 24` before `-loop 1`).
+- **Audio Master:** `48 kHz` stereo AAC `256 kbps`, `-14.0 +/- 0.5 LUFS`, `True Peak <= -1.0 dBTP` (single-pass `192 kHz` oversampled `alimiter`), `>250 Hz` voice clarity `>= +18 dB` per sentence and `>= +14 dB` per `0.05s` active speech slice.
+- **Narration:** Exclusive US documentary narrator (`ElevenLabs` voice `YdX4MuLZR6k2eaF9OH8l`), `172-185 WPM`, `0%` on-camera host.
 
-## 5 Hard Forbidden Elements
-1. Zero flat wireframe globes where photoreal 3D NASA planets belong.
-2. Zero rounded-rectangle SaaS HUD cards, glassmorphism widgets, or channel watermark footers.
-3. Zero AI-morphing faces, static AI slideshow loops, or em-dashes (`\u2014`).
-4. Zero unreadable sub-`26px` labels or overlapping text/axes at `360px` phone downscale.
-5. Zero chopped/looping-seam music clips or sub-bass-only hums that vanish on phone speakers.
+---
+
+## 2. Measured Step 2 Benchmarks (Zero Guessing - Real Pixel & Cut Data)
+
+| Documentary Zone | Benchmark Cut Count (`30s`) | Avg Shot Hold | `dominant_bg_pct` | `edge_density_pct` | `long_h_lines` (Boxes) | Medium & Choreography |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Opening Hook (`0:00-0:30`)** | **`0-2` hard cuts** (`3` soft dissolves) | `9-12s` | `76.7%` | `1.38%` | **`0.0`** | ONE unbroken dark 3D planetary world. Zero 2D charts or random photo collages. |
+| **2D Vector Science Explainer** | **`0-1` hard cut** | `10-19s` | `63-96%` | `0.6% - 9.4%` | **`0.0`** | Continuous animated 2D vector canvas (virtual camera pan/zoom, live-drawing orbits, flat cross-sections, zooming timelines, word-synced bare values). |
+| **Hybrid Scale & Aerospace** | **`2-3` hard cuts** | `15-18s` vector + `6-8s` 3D | `51-82%` | `3.0% - 6.5%` | `0.0-1.0` | Live-rescaling `0M-22M -> 0M-50M` 2D ruler camera choreography + unbroken 3D shot + clean vector physics. |
+
+---
+
+## 3. The 5 Most Important Style Traits
+1. **Unmistakable Clean 2D Vector Restraint:** `63-96%` calm open canvas, razor-thin `1-2px` vector strokes, bare floating typography (`0` dark HUD boxes, `0` alert pills, `0` telemetry sidebars).
+2. **Continuous Motion Inside Long Takes (Never Rapid Hard-Cut Spam):** Hold ONE visual world/diagram for `10-19s` while the virtual camera zooms/pans and vector elements animate on the exact spoken word (`words.json`).
+3. **Single-Topic Focus:** Stay on ONE coherent physical mechanism per `30-90s` beat so viewers absorb complex science effortlessly.
+4. **Cinematic Cycles 3D Lighting (`V20b` Standard):** Pure `RGB(0,0,0)` vacuum black, single physical solar angle across planets and moons, JunoCam cool teal-slate shadows (`Hue ~0.488`) against unclipped terracotta cores, whisper cyan sunlit Rayleigh rim, real NASA 8K-14K albedo + 16-bit DEMs + official `.glb` hardware.
+5. **Invisible Seamless Soundscape:** ONE continuous warm ambient documentary bed crossing chapter cuts (`bed_mid_to_sub_db >= -18 dB`), subtle peak-aligned SFX, and deliberate `0.5-2.0s` silence drops before twists or real NASA audio.
+
+---
+
+## 4. Verified Pixel Hex Swatches (Directly Sampled at `1080p`)
+- **Space / Orbital Vector Canvas:** Pure Space Black `#060606` / `#060612`, Deep Blueprint Navy `#041226`, Clean White `#FFFFFF`, Signal Accent Yellow `#EFEA1C`.
+- **Mechanical Scale Vector Canvas:** Vivid Physics Purple `#722AF6` / `#4E2ABA`, Pure White `#FFFFFF`, Signal Yellow `#EFEA1C`.
+- **Clean Matte Editorial / Cross-Section / Map Palette (Measured from `Mr. Science` `NX1_E9zndps`):** Warm Off-White `#F7F7F7`, Soft Sky `#EAEAEA`, Deep Teal `#164857`, Matte Slate Ocean `#1E3642`, Dark Slate Land `#122A36`, Dusty Slate Ice `#7E96AE` -> `#425A72`, Pale Ice `#B5D3DD`, Warm Sand `#DDA469`.
+- **Typography:** Crisp bold condensed display (`Oswald` / `Barlow Condensed`) or clean humanist sans (`Space Grotesk`), `>= 36px` key labels, `>= 96px` safe margin, verified legible at `360px` phone width.
+
+---
+
+## 5. The 5 Hard Forbidden Elements
+1. **Zero SaaS HUD Boxes & Sloppy Widgets:** No rounded rectangles around labels, no alert badges (`SIGNAL DETECTED` / `ANOMALY`), no sidebar progress bars, no fake radar reticles, no bordered credit cards.
+2. **Zero Static 4-Second PowerPoint 2D Slides:** Never drop a static chart with mild scale drift where a real `12-18s` animated vector choreography belongs.
+3. **Zero Rapid Footage Stuffing (`> competitor_cuts + 2`):** Never jam 5-7 random NASA stills or unrelated 3D shots into 30 seconds.
+4. **Zero Recycled Legacy Wireframes or Fake Quotes:** Never import `dizzy_cosmos_3d` / Carter wireframes and never fabricate synthetic journal quotes.
+5. **Zero Em-Dashes (`\u2014`), En-Dashes (`\u2013`), Watermarks, Frozen Tails, or Color-Range Flashes.**
