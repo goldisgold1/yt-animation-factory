@@ -415,8 +415,9 @@ def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     return mj
 
 
-def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strength=1.35):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=radius * 1.016, location=jup_obj.location)
+def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strength=0.72):
+    # Whisper-soft physical atmospheric limb scatter hugging the cloud tops (ZERO detached blue ring!)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=radius * 1.006, location=jup_obj.location)
     sh = bpy.context.active_object
     sh.name = jup_obj.name + "_RayleighShell"
     bpy.ops.object.shade_smooth()
@@ -431,24 +432,24 @@ def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strengt
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     trans = nt.nodes.new("ShaderNodeBsdfTransparent")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (0.36, 0.72, 1.0, 1.0)
+    em.inputs["Color"].default_value = (0.44, 0.76, 1.0, 1.0)
 
     lw = nt.nodes.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.26
+    lw.inputs["Blend"].default_value = 0.30
     in_r = nt.nodes.new("ShaderNodeMapRange")
     in_r.interpolation_type = 'SMOOTHSTEP'
-    in_r.inputs["From Min"].default_value = 0.56
-    in_r.inputs["From Max"].default_value = 0.86
+    in_r.inputs["From Min"].default_value = 0.62
+    in_r.inputs["From Max"].default_value = 0.90
     out_r = nt.nodes.new("ShaderNodeMapRange")
     out_r.interpolation_type = 'SMOOTHSTEP'
-    out_r.inputs["From Min"].default_value = 0.992
-    out_r.inputs["From Max"].default_value = 0.78
+    out_r.inputs["From Min"].default_value = 0.996
+    out_r.inputs["From Max"].default_value = 0.80
     nt.links.new(lw.outputs["Facing"], in_r.inputs["Value"])
     nt.links.new(lw.outputs["Facing"], out_r.inputs["Value"])
 
     spow = nt.nodes.new("ShaderNodeMath")
     spow.operation = 'POWER'
-    spow.inputs[1].default_value = 3.8
+    spow.inputs[1].default_value = 4.2
     nt.links.new(out_r.outputs["Result"], spow.inputs[0])
 
     senv = nt.nodes.new("ShaderNodeMath")
@@ -560,16 +561,15 @@ def render_output(scene, slug, hero_frame, f_start, f_end, mode):
 # Animated 0.53-deg eclipse sun sweeping 158 deg -> 78 deg + bold curved orbital sweep!
 # ==============================================================================
 def build_shot1_jup_eclipse(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 40, glare_thresh=1.02, glare_mix=-0.66)
+    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.02, glare_mix=-0.66)
     add_starfield_world(scene, strength=0.72)
 
-    # Precompute 13 sun direction keyframes sweeping from behind-right eclipse (158 deg) to sunlit 3/4 (78 deg)
+    # Precompute 13 sun direction keyframes sweeping from behind-right eclipse (154 deg) to sunlit 3/4 (74 deg)
     sun_kfs = []
     for k in range(13):
         f = 1 + int(round(k * (215 / 12.0)))
-        az = math.radians(156.0 - (k / 12.0) * 76.0)
+        az = math.radians(154.0 - (k / 12.0) * 80.0)
         el = math.radians(10.0 + (k / 12.0) * 8.0)
-        # Camera sits around -Y looking toward +Y; az=180 deg is directly behind Jupiter (+Y)
         sx = math.sin(az) * math.cos(el)
         sy = -math.cos(az) * math.cos(el)
         sz = math.sin(el)
@@ -581,35 +581,33 @@ def build_shot1_jup_eclipse(mode):
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_Eclipse", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=1.45)
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.78)
 
-    # Animate Sun Lamp matching exact sun_kfs
     sun = aim_sun(scene, "Sun_Eclipse", sun_kfs[0][1], energy=6.2, color=(1.0, 0.97, 0.92), angle_deg=0.53)
     for f, d in sun_kfs:
         sun.rotation_euler = (-Vector(d).normalized()).to_track_quat('-Z', 'Y').to_euler()
         sun.keyframe_insert("rotation_euler", frame=f)
     set_bezier(sun)
 
-    # Continuous planet spin showing cloud-band parallax
     jup.rotation_euler = (math.radians(-8), math.radians(4), math.radians(-26))
     jup.keyframe_insert("rotation_euler", frame=1)
     jup.rotation_euler = (math.radians(-8), math.radians(4), math.radians(-8))
     jup.keyframe_insert("rotation_euler", frame=216)
     set_bezier(jup)
 
-    # Bold sweeping orbital camera arc around Jupiter
-    cam, tgt = make_cam(scene, "Cam_Jup01", (-8.8, -23.6, -1.6), (1.4, 0.0, 0.2), lens=50.0)
-    cam.location = (-8.8, -23.6, -1.6)
+    # Majestic medium-wide sweeping orbital arc framing Jupiter with generous dark cosmic negative space
+    cam, tgt = make_cam(scene, "Cam_Jup01", (-11.0, -27.5, -1.8), (1.0, 0.0, 0.2), lens=38.0)
+    cam.location = (-11.0, -27.5, -1.8)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-1.6, -20.8, 0.1)
+    cam.location = (-2.2, -24.5, 0.0)
     cam.keyframe_insert("location", frame=108)
-    cam.location = (5.4, -17.6, 1.4)
+    cam.location = (6.2, -21.2, 1.4)
     cam.keyframe_insert("location", frame=216)
     set_bezier(cam)
 
-    tgt.location = (1.6, 0.0, 0.2)
+    tgt.location = (1.2, 0.0, 0.2)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (0.3, 0.0, -0.2)
+    tgt.location = (0.0, 0.0, -0.2)
     tgt.keyframe_insert("location", frame=216)
     set_bezier(tgt)
 
@@ -618,10 +616,10 @@ def build_shot1_jup_eclipse(mode):
 
 # ==============================================================================
 # SHOT 2: Jup_02_GRS_MoonTransit (216f = 9.00s)
-# Vivid GRS + Europa casting a REAL raytraced solar eclipse shadow across Jupiter's clouds + gossamer ring!
+# Medium-wide 3/4 orbital sweep showing Jupiter's curved sunlit globe + GRS + Europa + real raytraced eclipse shadow!
 # ==============================================================================
 def build_shot2_jup_grs_transit(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 40, glare_thresh=1.05, glare_mix=-0.68)
+    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.05, glare_mix=-0.68)
     add_starfield_world(scene, strength=0.72)
 
     sun_dir = Vector((16.0, -11.0, 5.5)).normalized()
@@ -633,9 +631,9 @@ def build_shot2_jup_grs_transit(mode):
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_GRS", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=1.32)
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.72)
 
-    # Gossamer sunlit Jovian dust ring plane catching grazing backlight
+    # Gossamer sunlit Jovian dust ring plane
     bpy.ops.mesh.primitive_circle_add(vertices=180, radius=13.5, fill_type='NOTHING', location=(0.0, 0.0, 0.0))
     ring_obj = bpy.context.active_object
     ring_obj.name = "Jupiter_GossamerRing"
@@ -657,15 +655,15 @@ def build_shot2_jup_grs_transit(mode):
     rtr = rnt.nodes.new("ShaderNodeBsdfTransparent")
     rem = rnt.nodes.new("ShaderNodeEmission")
     rem.inputs["Color"].default_value = (0.78, 0.86, 0.98, 1.0)
-    rem.inputs["Strength"].default_value = 0.055
+    rem.inputs["Strength"].default_value = 0.045
     radd = rnt.nodes.new("ShaderNodeAddShader")
     rnt.links.new(rtr.outputs["BSDF"], radd.inputs[0])
     rnt.links.new(rem.outputs["Emission"], radd.inputs[1])
     rnt.links.new(radd.outputs["Shader"], rout.inputs["Surface"])
     ring_obj.data.materials.append(mr)
 
-    # Europa positioned squarely between Sun and Jupiter's sunlit cloud deck so it casts a REAL raytraced eclipse shadow!
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.58, location=(5.2, -7.8, 1.45))
+    # Europa orbiting visibly in foreground AND casting a crisp raytraced solar eclipse shadow onto Jupiter's cloud bands!
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.62, location=(4.2, -9.8, 1.35))
     eur = bpy.context.active_object
     eur.name = "Europa_Transit"
     bpy.ops.object.shade_smooth()
@@ -673,31 +671,31 @@ def build_shot2_jup_grs_transit(mode):
     fix_terminator(eur, 0.10)
     eur.data.materials.append(build_europa_mat("M_Europa_Transit"))
 
-    eur.location = (6.6, -7.2, 1.85)
+    eur.location = (6.2, -9.2, 1.85)
     eur.keyframe_insert("location", frame=1)
-    eur.location = (3.4, -8.8, 0.95)
+    eur.location = (2.2, -10.4, 0.75)
     eur.keyframe_insert("location", frame=216)
     set_bezier(eur)
 
     aim_sun(scene, "Sun_GRS", sun_dir, energy=6.0, color=(1.0, 0.97, 0.92), angle_deg=0.53)
 
-    # Rotate Jupiter so the vivid Great Red Spot faces the camera in the lower-right third
-    jup.rotation_euler = (math.radians(-10), 0, math.radians(-22))
+    jup.rotation_euler = (math.radians(-10), 0, math.radians(-28))
     jup.keyframe_insert("rotation_euler", frame=1)
-    jup.rotation_euler = (math.radians(-10), 0, math.radians(-8))
+    jup.rotation_euler = (math.radians(-10), 0, math.radians(-14))
     jup.keyframe_insert("rotation_euler", frame=216)
     set_bezier(jup)
 
-    cam, tgt = make_cam(scene, "Cam_Jup02", (-6.2, -16.8, -1.6), (1.0, 0.0, -0.4), lens=56.0)
-    cam.location = (-6.2, -16.8, -1.6)
+    # Medium-wide cinema planetary shot (lens 42mm, y=-24.5..-21.5) framing full curved Jupiter + GRS + Europa + shadow!
+    cam, tgt = make_cam(scene, "Cam_Jup02", (-9.2, -24.8, -2.4), (0.6, 0.0, -0.2), lens=42.0)
+    cam.location = (-9.2, -24.8, -2.4)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (3.6, -15.2, -0.3)
+    cam.location = (3.8, -21.8, -0.4)
     cam.keyframe_insert("location", frame=216)
     set_bezier(cam)
 
-    tgt.location = (0.8, 0.0, -0.6)
+    tgt.location = (0.4, 0.0, -0.4)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (1.4, 0.0, 0.2)
+    tgt.location = (1.0, 0.0, 0.2)
     tgt.keyframe_insert("location", frame=216)
     set_bezier(tgt)
 
@@ -706,16 +704,15 @@ def build_shot2_jup_grs_transit(mode):
 
 # ==============================================================================
 # SHOT 3: Eur_03_FracturedIceFlyby (216f = 9.00s)
-# Sweeping low-orbit flyby over glistening Europa ice crust with giant crescent Jupiter looming above!
+# Sweeping low-orbit flyby over glistening Europa equatorial lineae (zero pole UV pinch!) with giant Jupiter looming!
 # ==============================================================================
 def build_shot3_europa_flyby(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 40, glare_thresh=1.05, glare_mix=-0.68)
+    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.05, glare_mix=-0.68)
     add_starfield_world(scene, strength=0.75)
 
     sun_dir = Vector((18.0, 6.0, 7.0)).normalized()
     sun_kfs = [(1, tuple(sun_dir)), (216, tuple(sun_dir))]
 
-    # Foreground giant Europa sphere (r=4.2) for dramatic curved icy horizon flyby
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=150, radius=4.2, location=(0.0, 0.0, -3.4))
     eur = bpy.context.active_object
     eur.name = "Europa_CloseFlyby"
@@ -723,20 +720,20 @@ def build_shot3_europa_flyby(mode):
     fix_terminator(eur, 0.12)
     eur.data.materials.append(build_europa_mat("M_Europa_Close"))
 
-    eur.rotation_euler = (math.radians(14), math.radians(-6), math.radians(-18))
+    # Tilt Europa 82 deg so camera flies over crisp equatorial fractured ice bands (eliminating north-pole UV stretch!)
+    eur.rotation_euler = (math.radians(82), math.radians(-8), math.radians(-18))
     eur.keyframe_insert("rotation_euler", frame=1)
-    eur.rotation_euler = (math.radians(14), math.radians(-6), math.radians(-2))
+    eur.rotation_euler = (math.radians(82), math.radians(-8), math.radians(-2))
     eur.keyframe_insert("rotation_euler", frame=216)
     set_bezier(eur)
 
-    # Giant sunlit crescent Jupiter looming majestically in upper-left background
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=140, radius=14.0, location=(-13.5, 29.0, 9.5))
     jup = bpy.context.active_object
     jup.name = "Jupiter_Horizon"
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_Horizon", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 14.0, sun_kfs, strength=1.40)
+    add_cinema_rayleigh_shell(scene, jup, 14.0, sun_kfs, strength=0.72)
 
     aim_sun(scene, "Sun_Europa", sun_dir, energy=5.8, color=(1.0, 0.97, 0.93), angle_deg=0.53)
 
@@ -758,14 +755,15 @@ def build_shot3_europa_flyby(mode):
 
 # ==============================================================================
 # SHOT 4: Lun_04_TallLanderCraterTouchdown (168f = 7.00s)
-# Real 20m/px NASA LOLA Shackleton Crater terrain + bespoke 3D Tall Gold-Kapton Lander descending with methalox plume!
+# Real 20m/px NASA LOLA Shackleton Crater terrain + properly jointed 3D Tall Gold-Kapton Lander descending with methalox plume!
 # ==============================================================================
 def build_shot4_lunar_lander(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 40, glare_thresh=0.95, glare_mix=-0.62)
+    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=0.95, glare_mix=-0.62)
     add_starfield_world(scene, strength=0.45)
 
-    # 1. Real 20m/px Shackleton DEM Terrain Mesh
+    # 1. Real 20m/px Shackleton DEM Terrain Mesh (mild Gaussian smoothing to eliminate DEM scanline banding)
     dem = np.load(f"{ASSETS}/shackleton_real_dem_400.npy")
+    dem = 0.5 * dem + 0.125 * (np.roll(dem, 1, 0) + np.roll(dem, -1, 0) + np.roll(dem, 1, 1) + np.roll(dem, -1, 1))
     ny, nx = dem.shape
     size = 56.0
     h_scale = 5.4
@@ -934,17 +932,31 @@ def build_shot4_lunar_lander(mode):
     plume.data.materials.append(m_plume)
     plume.parent = lander
 
-    # 4 Splayed Tubular Landing Struts + Circular Footpads
+    # 4 Properly Jointed Splayed Tubular Landing Struts + Diagonal Braces + Circular Footpads
     for leg_i in range(4):
         ang = math.radians(45 + leg_i * 90)
         cx, cy = math.cos(ang), math.sin(ang)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.055, depth=2.0, location=(cx * 1.35, cy * 1.35, 0.35))
+        p_top = Vector((cx * 1.02, cy * 1.02, 1.25))
+        p_bot = Vector((cx * 1.96, cy * 1.96, -0.52))
+        diff = p_bot - p_top
+        mid = (p_top + p_bot) * 0.5
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.055, depth=diff.length, location=tuple(mid))
         strut = bpy.context.active_object
-        strut.rotation_euler = (-cy * math.radians(32), cx * math.radians(32), 0)
+        strut.rotation_euler = diff.normalized().to_track_quat('Z', 'Y').to_euler()
         strut.data.materials.append(m_dark)
         strut.parent = lander
 
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.28, depth=0.08, location=(cx * 1.92, cy * 1.92, -0.52))
+        # Lower cross-brace from base of gold stage to mid-leg
+        p_br = Vector((cx * 1.02, cy * 1.02, 0.36))
+        p_bm = p_top.lerp(p_bot, 0.65)
+        bdiff = p_bm - p_br
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.035, depth=bdiff.length, location=tuple((p_br + p_bm) * 0.5))
+        brace = bpy.context.active_object
+        brace.rotation_euler = bdiff.normalized().to_track_quat('Z', 'Y').to_euler()
+        brace.data.materials.append(m_dark)
+        brace.parent = lander
+
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.30, depth=0.08, location=tuple(p_bot))
         pad = bpy.context.active_object
         pad.data.materials.append(m_gold)
         pad.parent = lander
@@ -960,7 +972,7 @@ def build_shot4_lunar_lander(mode):
     pl_obj.parent = lander
 
     # Animate Smooth Powered Descent Into Shackleton Crater
-    z_start = center_z + 7.2
+    z_start = center_z + 6.4
     z_end = center_z + 0.95
     lander.location = (0.0, 0.0, z_start)
     lander.keyframe_insert("location", frame=1)
@@ -972,17 +984,17 @@ def build_shot4_lunar_lander(mode):
     sun_dir = Vector((28.0, -8.0, 5.6)).normalized()
     aim_sun(scene, "Sun_Lunar", sun_dir, energy=6.8, color=(1.0, 0.98, 0.95), angle_deg=0.53)
 
-    # Sweeping low-angle tracking camera orbiting slowly around descending lander
-    cam, tgt = make_cam(scene, "Cam_Lun04", (-8.8, -11.5, center_z + 4.4), (0.0, 0.0, z_start + 1.5), lens=44.0)
-    cam.location = (-8.8, -11.5, center_z + 4.4)
+    # Sweeping wide cinema tracking camera framing full tall lander + plume + shadowed crater terrain
+    cam, tgt = make_cam(scene, "Cam_Lun04", (-13.2, -17.5, center_z + 6.4), (0.0, 0.0, z_start + 1.8), lens=36.0)
+    cam.location = (-13.2, -17.5, center_z + 6.4)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-3.4, -10.2, center_z + 2.8)
+    cam.location = (-6.2, -15.2, center_z + 4.0)
     cam.keyframe_insert("location", frame=168)
     set_bezier(cam)
 
-    tgt.location = (0.0, 0.0, z_start + 1.5)
+    tgt.location = (0.0, 0.0, z_start + 1.8)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (0.0, 0.0, z_end + 1.8)
+    tgt.location = (0.0, 0.0, z_end + 2.2)
     tgt.keyframe_insert("location", frame=168)
     set_bezier(tgt)
 
