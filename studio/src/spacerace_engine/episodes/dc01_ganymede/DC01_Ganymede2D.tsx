@@ -16,16 +16,15 @@ export const DC01_2D_01_PlanetScale: React.FC = () => (
     activeDurS={DC01_WORD_CUES['DC01-2D-01-PlanetScale'].dur_s}
     title="DIAMETER COMPARISON"
     unitSuffix="KM"
-    initialMaxVal={4400}
-    finalMaxVal={6200}
+    initialMaxVal={4200}
+    finalMaxVal={6000}
     items={[
-      { id: 'pluto', name: 'PLUTO', valueLabel: '2,377 KM', valueNum: 2377, x: 380, tex: 'spacerace_assets/textures/nasa_pluto_sputnik_t8.jpg', color: '#B4C0D8', enterP: 0.08 },
-      { id: 'moon', name: "EARTH'S MOON", valueLabel: '3,475 KM', valueNum: 3475, x: 750, tex: 'spacerace_assets/textures/nasa_lroc_color_2k.jpg', color: '#D0D8E4', enterP: 0.28 },
-      { id: 'mercury', name: 'MERCURY', valueLabel: '4,879 KM', valueNum: 4879, x: 1165, tex: 'spacerace_assets/textures/planet_t1_mercury.png', color: '#C0C5CE', enterP: 0.48 },
-      { id: 'ganymede', name: 'GANYMEDE', valueLabel: '5,268 KM', valueNum: 5268, x: 1585, tex: 'spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg', color: '#FFB800', enterP: 0.64, isHero: true },
+      { id: 'pluto', name: 'PLUTO', valueLabel: '2,377 KM', valueNum: 2377, x: 460, tex: 'spacerace_assets/textures/nasa_pluto_sputnik_t8.jpg', color: '#B4C0D8', enterP: 0.50 },
+      { id: 'moon', name: "EARTH'S MOON", valueLabel: '3,475 KM', valueNum: 3475, x: 930, tex: 'spacerace_assets/textures/nasa_lroc_color_2k.jpg', color: '#D0D8E4', enterP: 0.02 },
+      { id: 'ganymede', name: 'GANYMEDE', valueLabel: '5,268 KM', valueNum: 5268, x: 1470, tex: 'spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg', color: '#FFB800', enterP: 0.78, isHero: true },
     ]}
-    punchline="+389 KM WIDER THAN MERCURY"
-    caliperP={0.76}
+    punchline="5,268 KM · LARGER THAN MERCURY"
+    caliperP={0.86}
   />
 );
 

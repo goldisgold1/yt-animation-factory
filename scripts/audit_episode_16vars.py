@@ -18,7 +18,18 @@ FFMPEG = ensb.FFMPEG
 FFPROBE = FFMPEG.replace("ffmpeg.exe", "ffprobe.exe")
 REPO = Path(r"C:\Users\Administrator\.gemini\antigravity\scratch\yt-animation-factory")
 
-BANNED_PLANET_KEYWORDS = ("D1_cycles_earth", "A1_cycles_moon", "B1_cycles_nasa_lro", "C1_cycles_europa", "Lun_04")
+BANNED_PLANET_KEYWORDS = (
+    "D1_cycles_earth",
+    "D2_cycles_interstellar_anomaly",
+    "A1_cycles_moon",
+    "A2_cycles_shackleton",
+    "B1_cycles_nasa_lro",
+    "C2_cycles_lunar_base",
+    "D3_cycles_spacecraft_scale_lineup",
+    "Lun_04",
+    "juno_jiram_jupiter_ir",
+    "pioneer10_1973",
+)
 BANNED_THREEJS_KEYWORDS = ("DC01-3D-", "ThreeJS", "three_planet")
 
 
@@ -119,9 +130,19 @@ def main():
     pct_2d = float(manifest["category_pct"]["2d_vector"])
     pct_nasa = float(manifest["category_pct"]["nasa_archival"])
 
-    # CORE 2: 3D Space Cinema Mix
-    core2_ok = (35.0 <= pct_3d <= 45.0) and (wrong_planet == 0) and (threejs_3d == 0) and (max_3d_uses <= 3) and (adj_dups == 0)
-    core2_detail = f"{pct_3d:.2f}% 3D Cycles, max {max_3d_uses}x reuse, {adj_dups} adj dups, {wrong_planet} off-planet, {threejs_3d} Three.js"
+    # Subject-mismatch check: Io lava ONLY on Io narration; Europa cutaway ONLY on Europa narration
+    subj_bad = []
+    for s in segs:
+        cid = s["clip_id"]
+        nar = str(s.get("narration", "")).lower()
+        if "io_volcanic" in cid and ("io" not in nar and "volcan" not in nar):
+            subj_bad.append(f"{cid}@{s['start_s']}s")
+        if "europa_3d_cutaway" in cid and ("europa" not in nar):
+            subj_bad.append(f"{cid}@{s['start_s']}s")
+
+    # CORE 2: 3D Space Cinema Mix & Strict Subject Lock
+    core2_ok = (35.0 <= pct_3d <= 45.0) and (wrong_planet == 0) and (len(subj_bad) == 0) and (threejs_3d == 0) and (max_3d_uses <= 3) and (adj_dups == 0)
+    core2_detail = f"{pct_3d:.2f}% 3D Cycles, max {max_3d_uses}x reuse, {adj_dups} adj dups, {wrong_planet} off-planet, subj_bad={subj_bad}, {threejs_3d} Three.js"
 
     # CORE 3: Step-5 V2D Engine AST Check + Real 2fps Motion Check on EVERY 2D Scene!
     tsx_ep = (REPO / "studio" / "src" / "spacerace_engine" / "episodes" / "dc01_ganymede" / "DC01_Ganymede2D.tsx").read_text(encoding="utf-8")
@@ -164,9 +185,18 @@ def main():
     core4_ok = (max_2d_shot <= 18.5) and (max_consec_2d <= 22.0) and (hook_cuts <= 2)
     core4_detail = f"max_2d_shot={max_2d_shot:.2f}s (<=18.5s), max_consec_2d={max_consec_2d:.2f}s (<=22s), hook_hard_cuts={hook_cuts} (<=2)"
 
-    # CORE 5: Clean 16:9 NASA/ESA B-Roll (0 banned ugly Goddard/Ariane windows)
+    # CORE 5: Clean 16:9 NASA/ESA B-Roll + Min Native Resolution >= 850px
     broll_segs = [s for s in segs if s.get("kind") == "video_broll" and str(s.get("source", "")).lower().endswith(".mp4")]
     ugly_broll = []
+    low_res_src = []
+    for s in segs:
+        if s["category"] == "nasa_archival":
+            src_p = Path(s["source"])
+            if src_p.exists():
+                pr = probe_video(src_p)
+                w = int(pr["streams"][0].get("width", 0))
+                if w < 850:
+                    low_res_src.append(f"{s['clip_id']}({w}px)")
     for s in broll_segs:
         src_l = str(s.get("source", "")).lower()
         ss = float(s.get("params", {}).get("ss", -1.0))
@@ -174,8 +204,8 @@ def main():
             ugly_broll.append(f"{s['clip_id']}@{ss}s")
         if "ariane5_liftoff" in src_l and 194.0 <= ss <= 206.0:
             ugly_broll.append(f"{s['clip_id']}@{ss}s")
-    core5_ok = (16.0 <= pct_nasa <= 25.0) and (len(broll_segs) >= 5) and (len(ugly_broll) == 0)
-    core5_detail = f"{pct_nasa:.2f}% NASA/ESA, {len(broll_segs)} moving 16:9 .mp4 B-roll shots, banned_windows={len(ugly_broll)}"
+    core5_ok = (16.0 <= pct_nasa <= 25.0) and (len(broll_segs) >= 5) and (len(ugly_broll) == 0) and (len(low_res_src) == 0)
+    core5_detail = f"{pct_nasa:.2f}% NASA/ESA, {len(broll_segs)} moving 16:9 .mp4 B-roll shots, banned_windows={len(ugly_broll)}, low_res={low_res_src}"
 
     # CORE 6: Editorial Language (0 mid-sentence cuts, 100% xfade, V2D07 solid slabs, 11/11 landmarks)
     mid_cuts = sum(1 for seg in segs[:-1] if not is_between_sentences(float(seg["end_s"]), sentences, total_s))
@@ -241,6 +271,31 @@ def main():
     )
     core7_detail = f"1080p24 tv drift={drift:.3f}s, bg={dom_bg}%, edge={edge_d}%, hlines={h_lines}, 100%_QA_sheets={sheets_ok}"
 
+    # CORE 8: 100% Full-Runtime Multimodal Cold-Watch Proof + Chronological Word-Order Sync
+    import re as _re
+    m_pluto = _re.search(r"id:\s*'pluto'.*?enterP:\s*([0-9.]+)", tsx_ep)
+    m_moon = _re.search(r"id:\s*'moon'.*?enterP:\s*([0-9.]+)", tsx_ep)
+    m_gan = _re.search(r"id:\s*'ganymede'.*?enterP:\s*([0-9.]+)", tsx_ep)
+    word_order_ok = bool(m_pluto and m_moon and m_gan and float(m_moon.group(1)) < float(m_pluto.group(1)) < float(m_gan.group(1)))
+
+    cw_path = proj / "cold_watch_signoff.json"
+    cw_ok = False
+    cw_reason = "missing cold_watch_signoff.json"
+    if cw_path.exists():
+        cw = json.loads(cw_path.read_text(encoding="utf-8"))
+        st = mp4.stat()
+        size_match = int(cw.get("mp4_size", -1)) == int(st.st_size)
+        mtime_match = abs(float(cw.get("mp4_mtime", 0.0)) - float(st.st_mtime)) <= 5.0
+        cov_ok = float(cw.get("coverage_pct", 0.0)) >= 100.0
+        aud_ok = bool(cw.get("watched_with_audio", False))
+        ref_ok = bool(cw.get("compared_against_spacerace_refs", False))
+        def_ok = int(cw.get("unresolved_defects", 99)) == 0
+        cw_ok = size_match and mtime_match and cov_ok and aud_ok and ref_ok and def_ok
+        cw_reason = f"match={size_match and mtime_match}, cov={cw.get('coverage_pct')}%, audio={aud_ok}, refs={ref_ok}, unresolved={cw.get('unresolved_defects')}"
+
+    core8_ok = word_order_ok and cw_ok
+    core8_detail = f"word_order_sync={word_order_ok}, cold_watch=({cw_reason})"
+
     gates = [
         ("Core_1_Voice_Audio_LRA", core1_ok, core1_detail),
         ("Core_2_3D_Cycles_Mix", core2_ok, core2_detail),
@@ -249,23 +304,25 @@ def main():
         ("Core_5_Clean_16x9_Broll", core5_ok, core5_detail),
         ("Core_6_Editorial_Sync", core6_ok, core6_detail),
         ("Core_7_Broadcast_And_QA", core7_ok, core7_detail),
+        ("Core_8_Full_ColdWatch", core8_ok, core8_detail),
     ]
 
     passed = sum(1 for _, ok, _ in gates if ok)
+    total_gates = len(gates)
     print("=" * 96)
     for name, ok, detail in gates:
         print(f"[{'PASS' if ok else 'FAIL'}] {name:24s} | {detail}")
     print("=" * 96)
-    print(f"AUDIT RESULT: {passed}/7 CORE SPACE RACE GATES PASS")
+    print(f"AUDIT RESULT: {passed}/{total_gates} CORE SPACE RACE GATES PASS")
 
     payload = {
         "passed": passed,
-        "total": 7,
+        "total": total_gates,
         "gates": [{"name": n, "pass": ok, "detail": d} for n, ok, d in gates],
     }
     (proj / "dc01_v5_audit_7core.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     (proj / "dc01_v2_audit_16vars.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    if passed != 7:
+    if passed != total_gates:
         sys.exit(1)
 
 

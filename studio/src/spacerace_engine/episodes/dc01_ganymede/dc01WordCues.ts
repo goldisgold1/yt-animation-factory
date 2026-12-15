@@ -15,7 +15,7 @@ export const NASA_PLASMA_ENV_120: readonly number[] = [
 ];
 
 export const DC01_WORD_CUES = {
-  'DC01-2D-01-PlanetScale': { start_s: 65.66, dur_s: 17.50, render_s: 19.0 },
+  'DC01-2D-01-PlanetScale': { start_s: 72.51, dur_s: 10.65, render_s: 12.2 },
   'DC01-2D-02-DensityGauge': { start_s: 89.36, dur_s: 7.88, render_s: 9.5 },
   'DC01-2D-03-LaplaceOrbit': { start_s: 106.06, dur_s: 17.14, render_s: 18.8 },
   'DC01-2D-04-TerrainMosaic': { start_s: 168.94, dur_s: 14.90, render_s: 16.5 },

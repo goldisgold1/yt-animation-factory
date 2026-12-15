@@ -58,7 +58,8 @@ def main():
         (38.15, 49.71, "3d_cycles", "Jup_02_TerminatorDrift", "video_3d", C3D / "Jup_02_TerminatorDrift_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.60, None),
         (49.71, 58.62, "3d_cycles", "Jup_03_GRS_MoonTransit", "video_3d", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.60, None),
         (58.62, 65.66, "nasa_archival", "broll_juno_ganymede_approach", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 26.5, "src_dur": 7.5, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"}, "fade", 0.35, None),
-        (65.66, 83.16, "2d_vector", "DC01-2D-01-PlanetScale", "video_2d", CLIPS_DIR / "DC01-2D-01-PlanetScale.mp4", {}, "fade", 0.35, None),
+        (65.66, 72.51, "nasa_archival", "broll_juno_jupiter_dusk", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 165.0, "src_dur": 7.5, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"}, "fade", 0.35, None),
+        (72.51, 83.16, "2d_vector", "DC01-2D-01-PlanetScale", "video_2d", CLIPS_DIR / "DC01-2D-01-PlanetScale.mp4", {}, "fade", 0.35, None),
         (83.16, 89.36, "3d_cycles", "Jup_04_BacklitRingDust", "video_3d", C3D / "Jup_04_BacklitRingDust_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.35, None),
         (89.36, 97.24, "2d_vector", "DC01-2D-02-DensityGauge", "video_2d", CLIPS_DIR / "DC01-2D-02-DensityGauge.mp4", {}, "fade", 0.35, None),
         (97.24, 106.06, "3d_cycles", "Jup_03_GRS_MoonTransit", "video_3d", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", {"ss": 0.3, "zoom": 1.06}, "fade", 0.35, None),
@@ -75,9 +76,9 @@ def main():
         (183.84, 197.27, "nasa_archival", "kb_uruk_sulcus", "ken_burns", NASA_GAN / "ganymede_usgs_4k.jpg", {"mode": "pan_right", "credit": "Map: USGS / NASA Uruk Sulcus Tectonic Grooves"}, "fade", 0.55, None),
         (197.27, 207.05, "3d_cycles", "Gan_01_TerminatorApproach", "video_3d", C3D / "Gan_01_TerminatorApproach_1080p24.mp4", {"ss": 0.4, "zoom": 1.08, "grade": "cinema_dark"}, "fade", 0.35, None),
         (207.05, 219.12, "2d_vector", "DC01-2D-05A-FurrowBullseye", "video_2d", CLIPS_DIR / "DC01-2D-05A-FurrowBullseye.mp4", {}, "fade", 0.35, None),
-        (219.12, 225.02, "3d_cycles", "D2_cycles_interstellar_anomaly", "video_3d", V16 / "D2_cycles_interstellar_anomaly_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.35, None),
+        (219.12, 225.02, "nasa_archival", "broll_juno_dark_ganymede_rim", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 18.5, "src_dur": 6.4, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"}, "fade", 0.35, None),
         (225.02, 239.60, "2d_vector", "DC01-2D-05B-ImpactorScale", "video_2d", CLIPS_DIR / "DC01-2D-05B-ImpactorScale.mp4", {}, "fade", 0.35, None),
-        (239.60, 245.32, "3d_cycles", "D2_cycles_interstellar_anomaly", "video_3d", V16 / "D2_cycles_interstellar_anomaly_1080p24.mp4", {"ss": 0.6, "zoom": 1.08}, "fade", 0.55, None),
+        (239.60, 245.32, "nasa_archival", "broll_juno_crater_pass", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 28.5, "src_dur": 6.2, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"}, "fade", 0.55, None),
         (245.32, 254.85, "3d_cycles", "Gan_01_TerminatorApproach", "video_3d", C3D / "Gan_01_TerminatorApproach_1080p24.mp4", {"ss": 0.8, "zoom": 1.12, "grade": "cinema_dark"}, "fadeblack", 0.55, None),
 
         # === CH04 GALILEO 1996 MAGNETOSPHERE, PLASMA SOLO & IRON SNOW (254.85 -> 405.16s) ===
@@ -111,8 +112,8 @@ def main():
         (506.46, 520.85, "2d_vector", "DC01-2D-09-OceanVolumeBars", "video_2d", CLIPS_DIR / "DC01-2D-09-OceanVolumeBars.mp4", {}, "fadeblack", 0.50, None),
 
         # === CH06 ICE THAT SINKS, CLUB SANDWICH & JUNO/HUBBLE (520.85 -> 697.16s) ===
-        (520.85, 524.64, "3d_cycles", "D4_cycles_io_volcanic_caldera", "video_3d", V16 / "D4_cycles_io_volcanic_caldera_1080p24.mp4", {"ss": 1.0, "zoom": 1.08}, "fade", 0.50, None),
-        (524.64, 533.38, "3d_cycles", "Eur_05_AlabasterIceFlyby", "video_3d", C3D / "Eur_05_AlabasterIceFlyby_1080p24.mp4", {"ss": 0.2, "zoom": 1.05}, "fade", 0.35, None),
+        (520.85, 524.64, "3d_cycles", "Eur_05_AlabasterIceFlyby", "video_3d", C3D / "Eur_05_AlabasterIceFlyby_1080p24.mp4", {"ss": 0.2, "zoom": 1.05}, "fade", 0.50, None),
+        (524.64, 533.38, "3d_cycles", "C1_cycles_europa_3d_cutaway", "video_3d", V16 / "C1_cycles_europa_3d_cutaway_1080p24.mp4", {"ss": 0.2, "zoom": 1.04}, "fade", 0.35, None),
         (533.38, 548.69, "2d_vector", "DC01-2D-10A-Pressure15kAtm", "video_2d", CLIPS_DIR / "DC01-2D-10A-Pressure15kAtm.mp4", {}, "fade", 0.35, None),
         (548.69, 553.20, "3d_cycles", "Eur_05_AlabasterIceFlyby", "video_3d", C3D / "Eur_05_AlabasterIceFlyby_1080p24.mp4", {"ss": 1.0, "zoom": 1.12}, "fade", 0.35, None),
         (553.20, 563.23, "2d_vector", "DC01-2D-10B-SinkingIceTank", "video_2d", CLIPS_DIR / "DC01-2D-10B-SinkingIceTank.mp4", {}, "fade", 0.35, None),
@@ -126,13 +127,13 @@ def main():
         (633.98, 646.79, "nasa_archival", "broll_juno_pj34_flyby", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 36.0, "src_dur": 13.5, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (Juno PJ34)"}, "fade", 0.55,
          {"delay_s": 3.4, "dur_s": 5.0, "kicker": "NASA JUNO MISSION · PERIJOVE 34", "title": "1,038 KM GANYMEDE FLYBY", "sub": "JUNE 7, 2021 · JUNOCAM & JIRAM"}),
         (646.79, 653.95, "nasa_archival", "kb_tros_zoom", "ken_burns", NASA_GAN / "pia25015_junocam_close.jpg", {"mode": "tight_zoom", "credit": "Image: NASA / JunoCam Tros Ray Crater & Galileo Regio"}, "fade", 0.55, None),
-        (653.95, 663.38, "nasa_archival", "kb_juno_ir", "ken_burns", NASA_GEN / "juno_jiram_jupiter_ir_PIA21036.jpg", {"mode": "in", "credit": "Image: NASA / JPL-Caltech / ASI / INAF (JIRAM)"}, "fade", 0.35, None),
+        (653.95, 663.38, "nasa_archival", "broll_juno_ganymede_jiram_pass", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 49.0, "src_dur": 9.8, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (Juno PJ34)"}, "fade", 0.35, None),
         (663.38, 679.02, "2d_vector", "DC01-2D-11C-JiramSaltsHighlight", "video_2d", CLIPS_DIR / "DC01-2D-11C-JiramSaltsHighlight.mp4", {}, "fade", 0.35, None),
-        (679.02, 691.26, "nasa_archival", "broll_roth_hubble_vapor", "video_broll", NASA_GAN / "nasa_goddard_hubble_ganymede_silent.mp4", {"ss": 0.4, "src_dur": 9.5, "credit": "Animation: NASA Goddard / ESA Hubble / L. Roth (2021)"}, "fade", 0.55, None),
-        (691.26, 697.16, "3d_cycles", "D2_cycles_interstellar_anomaly", "video_3d", V16 / "D2_cycles_interstellar_anomaly_1080p24.mp4", {"ss": 0.4, "zoom": 1.12}, "fadeblack", 0.55, None),
+        (679.02, 691.26, "nasa_archival", "broll_roth_hubble_vapor", "video_broll", NASA_GAN / "nasa_goddard_hubble_ganymede_silent.mp4", {"ss": 0.4, "src_dur": 9.5, "crop_tl_zoom": 1.14, "credit": "Animation: NASA Goddard / ESA Hubble / L. Roth (2021)"}, "fade", 0.55, None),
+        (691.26, 697.16, "3d_cycles", "Gan_05_JuicePolarOrbit", "video_3d", C3D / "Gan_05_JuicePolarOrbit_1080p24.mp4", {"ss": 2.2, "zoom": 1.10}, "fadeblack", 0.55, None),
 
         # === CH07 ESA JUICE 2034 FINALE (697.16 -> 795.76s) ===
-        (697.16, 705.74, "3d_cycles", "D3_cycles_spacecraft_scale_lineup", "video_3d", V16 / "D3_cycles_spacecraft_scale_lineup_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.50, None),
+        (697.16, 705.74, "nasa_archival", "kb_galileo_spacecraft", "ken_burns", NASA_GAN / "pia00342_galileo_spacecraft.jpg", {"mode": "in", "credit": "Image: NASA / JPL Galileo Orbiter"}, "fade", 0.50, None),
         (705.74, 710.57, "nasa_archival", "broll_esa_juice_cleanroom", "video_broll", NASA_GAN / "esa_juice_ariane5_liftoff_silent.mp4", {"ss": 24.8, "src_dur": 6.2, "credit": "Footage: ESA JUICE Cleanroom Integration (CC BY-SA 3.0 IGO)"}, "fade", 0.50, None),
         (710.57, 722.58, "nasa_archival", "broll_esa_ariane5_pad", "video_broll", NASA_GAN / "esa_juice_ariane5_liftoff_silent.mp4", {"ss": 164.0, "src_dur": 6.8, "credit": "Footage: ESA / CNES / Arianespace (CC BY-SA 3.0 IGO)"}, "fade", 0.50,
          {"delay_s": 0.6, "dur_s": 5.0, "kicker": "EUROPEAN SPACE AGENCY · KOUROU LAUNCHPAD", "title": "JUICE MISSION LAUNCH", "sub": "APRIL 14, 2023 · 6,000 KG ORBITER"}),
@@ -140,7 +141,7 @@ def main():
         (729.13, 744.40, "2d_vector", "DC01-2D-12-JuiceScoreboard", "video_2d", CLIPS_DIR / "DC01-2D-12-JuiceScoreboard.mp4", {}, "fade", 0.35, None),
         (744.40, 760.02, "3d_cycles", "Gan_05_JuicePolarOrbit", "video_3d", C3D / "Gan_05_JuicePolarOrbit_1080p24.mp4", {"ss": 0.0, "zoom": 1.0}, "fade", 0.55, None),
         (760.02, 765.35, "nasa_archival", "broll_esa_juice_orbit_insert", "video_broll", NASA_GAN / "esa_juice_ganymede_tour_silent.mp4", {"ss": 226.5, "src_dur": 6.5, "credit": "Animation: ESA / ATG Medialab (CC BY-SA 3.0 IGO)"}, "fade", 0.55, None),
-        (765.35, 775.59, "nasa_archival", "kb_pioneer10", "ken_burns", NASA_GEN / "pioneer10_1973_nasa.jpg", {"mode": "out", "credit": "Image: NASA Ames Research Center (Pioneer 10, 1973)"}, "fade", 0.55, None),
+        (765.35, 775.59, "nasa_archival", "broll_juno_distant_jupiter_dot", "video_broll", NASA_GAN / "nasa_juno_ganymede_flyby_2021_silent.mp4", {"ss": 205.0, "src_dur": 10.6, "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (Juno Departure)"}, "fade", 0.55, None),
         (775.59, 783.52, "3d_cycles", "Gan_05_JuicePolarOrbit", "video_3d", C3D / "Gan_05_JuicePolarOrbit_1080p24.mp4", {"ss": 1.0, "zoom": 1.08}, "fade", 0.75, None),
         (783.52, total_s, "3d_cycles", "Jup_01_EclipseReveal", "video_3d", C3D / "Jup_01_EclipseReveal_1080p24.mp4", {"ss": 0.2, "zoom": 1.04, "fade_out": 1.45}, "none", 0.0, None),
     ]
@@ -217,7 +218,7 @@ def main():
     out = {
         "episode": "DC-01",
         "title": "What NASA Found Inside Jupiter's Largest Moon",
-        "version": "v5_step5_v2d_engine_7core",
+        "version": "v6_cold_watched_8core",
         "total_duration_s": total_s,
         "shot_count": len(shots),
         "mid_sentence_cuts": 0,

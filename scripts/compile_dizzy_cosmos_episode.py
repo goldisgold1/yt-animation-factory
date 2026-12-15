@@ -81,12 +81,12 @@ def render_lower_third_sequence(lt: dict, total_frames: int, out_dir: Path) -> t
     title = str(lt["title"]).upper()
     sub = str(lt["sub"]).upper()
 
-    # Measure tight slab widths capped <= 760px
+    # Measure tight slab widths capped <= 780px
     tmp = ImageDraw.Draw(Image.new("RGBA", (W, H), (0, 0, 0, 0)))
     kb = tmp.textbbox((0, 0), kicker, font=f_kicker)
     tb = tmp.textbbox((0, 0), title, font=f_title)
-    kw = min(740, (kb[2] - kb[0]) + 32)
-    tw = min(760, (tb[2] - tb[0]) + 44)
+    kw = min(760, (kb[2] - kb[0]) + 36)
+    tw = min(780, (tb[2] - tb[0]) + 48)
 
     # Pre-render full static 3-tier V2D07 graphic
     base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -156,17 +156,17 @@ def render_shot_segment(shot: dict, n_frames: int, dst: Path, work_dir: Path) ->
             x_expr, y_expr = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
         elif mode == "pan_left":
             z_expr = "1.22"
-            x_expr, y_expr = f"(iw-iw/zoom)*(0.25+0.50*on/{n_frames})", "ih*0.35-(ih/zoom/2)"
+            x_expr, y_expr = f"(iw-iw/zoom)*(0.25+0.50*on/{n_frames})", "max(0,min(ih-ih/zoom,ih*0.38-(ih/zoom/2)))"
         elif mode == "pan_right":
             z_expr = "1.26"
-            x_expr, y_expr = f"(iw-iw/zoom)*(0.75-0.50*on/{n_frames})", "ih*0.62-(ih/zoom/2)"
+            x_expr, y_expr = f"(iw-iw/zoom)*(0.75-0.50*on/{n_frames})", "max(0,min(ih-ih/zoom,ih*0.60-(ih/zoom/2)))"
         else:
             z_expr = f"1.18+0.18*on/{n_frames}"
-            x_expr, y_expr = "iw*0.54-(iw/zoom/2)", "ih*0.44-(ih/zoom/2)"
+            x_expr, y_expr = "iw*0.54-(iw/zoom/2)", "max(0,min(ih-ih/zoom,ih*0.44-(ih/zoom/2)))"
 
         input_args = ["-framerate", "24", "-loop", "1", "-i", str(src)]
         vf_chain.append(
-            f"scale=2400:-2,pad=max(iw\\,2400):max(ih\\,1350):(ow-iw)/2:(oh-ih)/2:black,"
+            f"scale='if(gte(a,16/9),-2,2400)':'if(gte(a,16/9),1350,-2)',"
             f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={n_frames}:s=1920x1080:fps=24"
         )
     elif kind == "video_broll":
@@ -180,6 +180,11 @@ def render_shot_segment(shot: dict, n_frames: int, dst: Path, work_dir: Path) ->
                 vf_chain.append(f"setpts={ratio:.5f}*PTS")
         else:
             input_args = ["-ss", f"{ss:.3f}", "-i", str(src)]
+        crop_tl_zoom = float(params.get("crop_tl_zoom", 1.0))
+        if crop_tl_zoom > 1.005:
+            zw = int(round(1920 * crop_tl_zoom)) // 2 * 2
+            zh = int(round(1080 * crop_tl_zoom)) // 2 * 2
+            vf_chain.append(f"scale={zw}:{zh},crop=1920:1080:0:0")
     elif kind == "video_2d":
         src_dur = probe_dur(src)
         assert src_dur >= dur_s - 0.05, f"2D clip {src.name} ({src_dur:.2f}s) shorter than needed {dur_s:.2f}s!"
@@ -343,6 +348,24 @@ def build_qa_sheets(final_mp4: Path, shots: list[dict], total_s: float, proj_dir
         for s in shots if s["category"] == "nasa_archival"
     ]
     render_grid_sheet(final_mp4, broll_items, [artifact_dir / "DC01_ALL_BROLL_SHEET.jpg", proj_dir / "DC01_ALL_BROLL_SHEET.jpg"], tmp_dir, cols=4)
+
+    # 4. MANDATORY 100% FULL-RUNTIME MULTIMODAL COLD-WATCH CHUNKS (0:00 -> final second with full audio)
+    cw_dir = proj_dir / "cold_watch_chunks"
+    if cw_dir.exists():
+        shutil.rmtree(cw_dir, ignore_errors=True)
+    cw_dir.mkdir(parents=True, exist_ok=True)
+    chunk_s = 100.0
+    n_chunks = max(1, math.ceil(total_s / chunk_s))
+    for ci in range(n_chunks):
+        st = ci * chunk_s
+        dur = min(chunk_s, total_s - st + 0.25)
+        out_c = cw_dir / f"watch_{ci+1:02d}_{int(st)//60:02d}m{int(st)%60:02d}s.mp4"
+        subprocess.run([
+            FFMPEG, "-y", "-v", "error", "-ss", f"{st:.2f}", "-t", f"{dur:.2f}", "-i", str(final_mp4),
+            "-vf", "scale=960:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25",
+            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_c),
+        ], check=True)
+    print(f"[QA] Generated {n_chunks} full-runtime Cold-Watch video+audio chunks in {cw_dir}", flush=True)
 
 
 def main():
