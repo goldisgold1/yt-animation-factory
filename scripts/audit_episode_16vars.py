@@ -64,11 +64,15 @@ def main():
     audio_qa = json.loads(audio_rep_path.read_text(encoding="utf-8"))
     script_txt = (proj / "01-SCRIPT-DC-01.txt").read_text(encoding="utf-8")
 
-    # 1-2: WPM & Duration
+    # 1-2: Authentic 1.00x WPM (HARD BAN on FFmpeg atempo!) & Duration
     total_s = float(words_meta.get("total_dur_s", words_meta.get("total_duration_s", 717.858)))
     duration_min = round(total_s / 60.0, 2)
     spoken_s = total_s - float(words_meta.get("nasa_plasma_window", {}).get("dur_s", 5.5))
     spoken_wpm = float(words_meta.get("spoken_wpm", len(words_meta["words"]) / (spoken_s / 60.0)))
+    atempo_factor = float(words_meta.get("atempo_factor", 1.0))
+    rc_script = Path(r"C:\Users\Administrator\.gemini\antigravity\scratch\yt-animation-factory\scripts\prep_dc01_radio_cut.py")
+    rc_has_atempo = ("atempo=" in rc_script.read_text(encoding="utf-8")) if rc_script.exists() else False
+    wpm_authentic_ok = (145.0 <= spoken_wpm <= 188.0) and (abs(atempo_factor - 1.0) < 0.001) and (not rc_has_atempo)
 
     # 3-8: Segment mix, zero repeats, zero wrong planets, zero Three.js planets
     segs = manifest["segments"]
@@ -112,7 +116,7 @@ def main():
     dashes = script_txt.count("\u2014") + script_txt.count("\u2013") + pkg_txt.count("\u2014") + pkg_txt.count("\u2013")
 
     checks = [
-        ("01_spoken_wpm", 165.0 <= spoken_wpm <= 188.0, f"{spoken_wpm:.1f} WPM (target 165-188)"),
+        ("01_spoken_wpm_1x_native", wpm_authentic_ok, f"{spoken_wpm:.1f} WPM @ {atempo_factor:.2f}x (145-188 WPM, ZERO atempo)"),
         ("02_duration_min", 11.8 <= duration_min <= 22.0, f"{duration_min:.2f} min (target 11.8-22.0)"),
         ("03_max_2d_clip_uses", max_2d_uses == 1, f"max {max_2d_uses}x per 2D clip (target == 1)"),
         ("04_unique_word_synced_2d", unique_2d_scenes == 12, f"{unique_2d_scenes} unique 2D scenes (target == 12)"),

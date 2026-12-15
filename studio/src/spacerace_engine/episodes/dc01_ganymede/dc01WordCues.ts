@@ -1,7 +1,7 @@
 // Auto-generated from DC-01 170 WPM words.json
 export const DC01_WORD_CUES = {
   "DC01-2D-01-PlanetScale24s": {
-    "start_s": 55.625,
+    "start_s": 58.509,
     "dur_s": 24.0,
     "cues": {
       "moon": 0.167,
@@ -12,7 +12,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-02-MassDensitySplit22s": {
-    "start_s": 76.4,
+    "start_s": 84.12,
     "dur_s": 22.0,
     "cues": {
       "bars": 0.12,
@@ -21,7 +21,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-03-LaplaceResonance26s": {
-    "start_s": 95.625,
+    "start_s": 98.509,
     "dur_s": 26.0,
     "cues": {
       "gan": 0.02,
@@ -31,7 +31,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-04-TerrainSplit24s": {
-    "start_s": 152.251,
+    "start_s": 165.676,
     "dur_s": 24.0,
     "cues": {
       "dark35": 0.02,
@@ -40,16 +40,16 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-05-ImpactFurrowMap26s": {
-    "start_s": 188.251,
+    "start_s": 201.676,
     "dur_s": 26.0,
     "cues": {
       "arcs": 0.18,
       "dino30x": 0.48,
-      "scar7800": 0.626
+      "scar7800": 0.803
     }
   },
   "DC01-2D-06-Galileo1996WorldShift28s": {
-    "start_s": 282.308,
+    "start_s": 315.538,
     "dur_s": 28.0,
     "cues": {
       "kivelson": 0.12,
@@ -59,7 +59,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-07-IronSnowDynamo22s": {
-    "start_s": 327.66,
+    "start_s": 364.36,
     "dur_s": 22.0,
     "cues": {
       "core700": 0.182,
@@ -68,7 +68,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-08-AuroraRocking26s": {
-    "start_s": 399.18,
+    "start_s": 437.675,
     "dur_s": 26.0,
     "cues": {
       "sixDeg": 0.16,
@@ -77,7 +77,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-09-OceanVolumeBars22s": {
-    "start_s": 437.74,
+    "start_s": 485.92,
     "dur_s": 22.0,
     "cues": {
       "depth100": 0.136,
@@ -86,7 +86,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-10-SinkingIcePhase24s": {
-    "start_s": 483.08,
+    "start_s": 536.54,
     "dur_s": 24.0,
     "cues": {
       "gpa15": 0.125,
@@ -95,7 +95,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-11-ClubSandwichCutaway26s": {
-    "start_s": 524.205,
+    "start_s": 575.506,
     "dur_s": 26.0,
     "cues": {
       "layers": 0.1,
@@ -104,7 +104,7 @@ export const DC01_WORD_CUES = {
     }
   },
   "DC01-2D-12-JuiceMissionTimeline24s": {
-    "start_s": 643.9,
+    "start_s": 713.92,
     "dur_s": 24.0,
     "cues": {
       "launch2023": 0.125,

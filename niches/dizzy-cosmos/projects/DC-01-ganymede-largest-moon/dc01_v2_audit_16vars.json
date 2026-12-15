@@ -3,14 +3,14 @@
   "total": 16,
   "checks": [
     {
-      "name": "01_spoken_wpm",
+      "name": "01_spoken_wpm_1x_native",
       "pass": true,
-      "detail": "170.9 WPM (target 165-188)"
+      "detail": "154.3 WPM @ 1.00x (145-188 WPM, ZERO atempo)"
     },
     {
       "name": "02_duration_min",
       "pass": true,
-      "detail": "11.96 min (target 11.8-22.0)"
+      "detail": "13.26 min (target 11.8-22.0)"
     },
     {
       "name": "03_max_2d_clip_uses",
@@ -35,17 +35,17 @@
     {
       "name": "07_pct_3d_cycles",
       "pass": true,
-      "detail": "39.1% 3D Cycles (target 35-45%)"
+      "detail": "41.2% 3D Cycles (target 35-45%)"
     },
     {
       "name": "08_pct_2d_vector",
       "pass": true,
-      "detail": "40.1% 2D Vector (target 35-45%)"
+      "detail": "36.6% 2D Vector (target 35-45%)"
     },
     {
       "name": "09_pct_nasa_archival",
       "pass": true,
-      "detail": "20.8% NASA Archival (target 16-25%)"
+      "detail": "22.1% NASA Archival (target 16-25%)"
     },
     {
       "name": "10_bt709_1080p24_tv",
@@ -60,12 +60,12 @@
     {
       "name": "12_dominant_bg_pct",
       "pass": true,
-      "detail": "70.4% dark void (target 55-94%)"
+      "detail": "63.4% dark void (target 55-94%)"
     },
     {
       "name": "13_edge_density_pct",
       "pass": true,
-      "detail": "8.31% edge density (target 0.8-10%)"
+      "detail": "5.81% edge density (target 0.8-10%)"
     },
     {
       "name": "14_long_h_lines",

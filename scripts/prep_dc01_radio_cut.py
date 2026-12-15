@@ -1,8 +1,10 @@
 """
-Stage 5 Radio Cut Assembly + Real NASA Ganymede Plasma-Wave Insert + Word-Level Alignment (words.json).
+Stage 5 True Studio Radio Cut (1.00x PURE NATIVE VOICE - ZERO atempo!)
++ Real NASA Ganymede Plasma-Wave Insert + Word-Level Alignment (words.json).
+Never time-stretches or speeds up speech; trims only dead internal silences >= 0.24s
+down to a natural 0.15s breath using 12ms cosine crossfades (zero clicks/pops).
 """
 import json
-import os
 import subprocess
 from pathlib import Path
 import numpy as np
@@ -12,7 +14,6 @@ FFMPEG = r"C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Packages\Gyan.F
 REPO = Path(r"C:\Users\Administrator\.gemini\antigravity\scratch\yt-animation-factory")
 PROJ = REPO / "niches" / "dizzy-cosmos" / "projects" / "DC-01-ganymede-largest-moon"
 AUD_DIR = PROJ / "audio"
-NASA_PLASMA = REPO / "studio" / "public" / "spacerace_assets" / "dc01_ganymede" / "galileo_ganymede_magnetosphere_1996.wav"
 SR = 48000
 
 CHAPTER_FILES = [
@@ -27,17 +28,91 @@ CHAPTER_FILES = [
 ]
 
 
-def mp3_to_trimmed_wav(mp3_path: Path, wav_path: Path, tempo: float = 1.27) -> np.ndarray:
+def radio_cut_silences(
+    arr: np.ndarray,
+    sr: int = SR,
+    thresh_db: float = -36.0,
+    min_sil_s: float = 0.24,
+    keep_s: float = 0.15,
+    xfade_ms: float = 12.0,
+) -> tuple[np.ndarray, float]:
+    """
+    Shorten dead silence spans (>= min_sil_s below thresh_db) to keep_s (first half + second half)
+    with a smooth cosine crossfade. 100% 1.00x untouched speech waveform.
+    """
+    mono = np.mean(np.abs(arr), axis=1)
+    win = max(1, int(0.015 * sr))
+    kernel = np.ones(win, dtype=np.float32) / win
+    env = np.convolve(mono, kernel, mode="same")
+    thresh = 10.0 ** (thresh_db / 20.0)
+    is_sil = env < thresh
+
+    # Find contiguous silence runs
+    padded = np.concatenate(([False], is_sil, [False]))
+    diff = np.diff(padded.astype(np.int8))
+    starts = np.where(diff == 1)[0]
+    ends = np.where(diff == -1)[0]
+
+    min_len = int(round(min_sil_s * sr))
+    half_keep = int(round((keep_s * 0.5) * sr))
+    xf = int(round((xfade_ms / 1000.0) * sr))
+
+    pieces = []
+    cursor = 0
+    trimmed_samples = 0
+
+    for s, e in zip(starts, ends):
+        if s == 0 or e == len(arr):
+            continue  # outer silence already trimmed
+        span = e - s
+        if span >= min_len and span > (2 * half_keep + xf):
+            cut_a = s + half_keep
+            cut_b = e - half_keep
+            # Append speech + first half of pause up to cut_a + xf
+            left_end = min(len(arr), cut_a + xf)
+            if left_end > cursor:
+                pieces.append((arr[cursor:left_end], True))
+            cursor = cut_b
+            trimmed_samples += (cut_b - cut_a)
+
+    if cursor < len(arr):
+        pieces.append((arr[cursor:], False))
+
+    if len(pieces) == 1:
+        return pieces[0][0], 0.0
+
+    # Splice pieces with equal-power cosine crossfade of length xf
+    out = pieces[0][0].copy()
+    for idx in range(1, len(pieces)):
+        nxt = pieces[idx][0]
+        ov = min(xf, len(out), len(nxt))
+        if ov > 8:
+            t = np.linspace(0.0, np.pi * 0.5, ov, dtype=np.float32)[:, None]
+            fade_out = np.cos(t)
+            fade_in = np.sin(t)
+            blended = out[-ov:] * fade_out + nxt[:ov] * fade_in
+            out = np.concatenate([out[:-ov], blended, nxt[ov:]], axis=0)
+        else:
+            out = np.concatenate([out, nxt], axis=0)
+
+    return out.astype(np.float32), trimmed_samples / sr
+
+
+def mp3_to_radio_cut_wav(mp3_path: Path, wav_path: Path) -> tuple[np.ndarray, float]:
+    raw_wav = wav_path.with_name(wav_path.stem + "_raw1x.wav")
     subprocess.run([
         FFMPEG, "-y", "-v", "error", "-i", str(mp3_path),
-        "-af", f"silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse,atempo={tempo:.3f}",
-        "-ar", str(SR), "-ac", "2", str(wav_path),
+        "-af", "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse",
+        "-ar", str(SR), "-ac", "2", str(raw_wav),
     ], check=True)
-    d, sr = sf.read(str(wav_path), dtype="float32")
+    d, sr = sf.read(str(raw_wav), dtype="float32")
+    raw_wav.unlink(missing_ok=True)
     assert sr == SR
     if d.ndim == 1:
         d = np.stack([d, d], axis=1)
-    return d
+    trimmed, saved_s = radio_cut_silences(d, sr=SR)
+    sf.write(str(wav_path), trimmed, SR, subtype="PCM_16")
+    return trimmed, saved_s
 
 
 def silence(sec: float) -> np.ndarray:
@@ -48,6 +123,7 @@ def main():
     timeline = []
     voice_chunks = []
     t = 0.0
+    total_saved = 0.0
 
     # 0.8s cinematic opening orchestral breath before narrator starts
     voice_chunks.append(silence(0.80))
@@ -59,7 +135,8 @@ def main():
         mp3_p = AUD_DIR / fn
         assert mp3_p.exists(), f"Missing {mp3_p}"
         wav_p = AUD_DIR / f"{ch_id}_48k.wav"
-        arr = mp3_to_trimmed_wav(mp3_p, wav_p)
+        arr, saved_s = mp3_to_radio_cut_wav(mp3_p, wav_p)
+        total_saved += saved_s
         dur = len(arr) / SR
         start_s = t
         end_s = t + dur
@@ -68,48 +145,46 @@ def main():
         t = end_s
 
         if ch_id == "ch01":
-            # Tight momentum into Ch02 (zero double-intro pause)
-            voice_chunks.append(silence(0.55))
-            t += 0.55
+            voice_chunks.append(silence(0.50))
+            t += 0.50
         elif ch_id == "ch04a":
-            # 1.2s pure vacuum silence -> 5.5s REAL NASA Ganymede plasma-wave audio solo -> 0.85s breath
-            voice_chunks.append(silence(1.20))
-            t += 1.20
+            voice_chunks.append(silence(1.10))
+            t += 1.10
             nasa_plasma_window = {"start_s": round(t, 3), "end_s": round(t + 5.50, 3), "dur_s": 5.50}
-            voice_chunks.append(silence(5.50))  # Voice track stays silent; master_dc01_audio places real NASA audio here!
+            voice_chunks.append(silence(5.50))
             t += 5.50
-            voice_chunks.append(silence(0.85))
-            t += 0.85
+            voice_chunks.append(silence(0.75))
+            t += 0.75
         elif ch_id == "ch07":
-            # 1.8s clean fade-to-black tail
-            voice_chunks.append(silence(1.80))
-            t += 1.80
+            voice_chunks.append(silence(1.60))
+            t += 1.60
         else:
-            voice_chunks.append(silence(0.95))
-            t += 0.95
+            voice_chunks.append(silence(0.75))
+            t += 0.75
 
     full_voice = np.concatenate(voice_chunks, axis=0)
     out_wav = AUD_DIR / "voice_dc01_radio_cut_48k.wav"
     sf.write(str(out_wav), full_voice, SR, subtype="PCM_16")
     total_dur = len(full_voice) / SR
-    print(f"[OK] Radio Cut WAV: {out_wav} | Total Duration: {total_dur:.2f}s ({total_dur/60.0:.2f} min)")
+    print(f"[OK] Pure 1.00x Radio Cut WAV: {out_wav} | Total: {total_dur:.2f}s ({total_dur/60.0:.2f} min) | Dead silence trimmed: {total_saved:.1f}s")
 
-    # Extract exact word timestamps via faster-whisper
     words = []
-    try:
-        from faster_whisper import WhisperModel
-        m = WhisperModel("base.en", device="cpu", compute_type="int8")
-        segs, _ = m.transcribe(str(out_wav), word_timestamps=True)
-        for s in segs:
-            for w in s.words:
-                words.append({"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)})
-        print(f"[OK] faster-whisper aligned {len(words)} words")
-    except Exception as e:
-        print(f"[WARN] faster-whisper failed: {e}")
+    from faster_whisper import WhisperModel
+    m = WhisperModel("base.en", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(str(out_wav), word_timestamps=True)
+    for s in segs:
+        for w in s.words:
+            words.append({"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)})
+    spoken_s = total_dur - nasa_plasma_window["dur_s"]
+    spoken_wpm = round(len(words) / (spoken_s / 60.0), 1)
+    print(f"[OK] faster-whisper aligned {len(words)} words -> {spoken_wpm} WPM (1.00x native voice, ZERO speed-up!)")
 
     meta = {
         "total_dur_s": round(total_dur, 3),
         "total_frames_24fps": int(round(total_dur * 24)),
+        "atempo_factor": 1.0,
+        "spoken_wpm": spoken_wpm,
+        "dead_silence_trimmed_s": round(total_saved, 2),
         "nasa_plasma_window": nasa_plasma_window,
         "chapters": timeline,
         "word_count": len(words),

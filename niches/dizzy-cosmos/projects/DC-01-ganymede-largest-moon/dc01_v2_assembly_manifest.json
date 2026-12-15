@@ -1,16 +1,16 @@
 {
   "episode": "DC-01",
   "version": "v2_market_exact",
-  "total_duration_s": 717.858,
+  "total_duration_s": 795.76,
   "category_seconds": {
-    "2d_vector": 288.0,
-    "3d_cycles": 280.855,
-    "nasa_archival": 149.003
+    "2d_vector": 291.389,
+    "3d_cycles": 328.223,
+    "nasa_archival": 176.148
   },
   "category_pct": {
-    "2d_vector": 40.12,
-    "3d_cycles": 39.12,
-    "nasa_archival": 20.76
+    "2d_vector": 36.62,
+    "3d_cycles": 41.25,
+    "nasa_archival": 22.14
   },
   "segments": [
     {
@@ -43,52 +43,52 @@
     {
       "index": 3,
       "start_s": 32.0,
-      "end_s": 38.0,
-      "dur_s": 6.0,
+      "end_s": 38.51,
+      "dur_s": 6.51,
       "category": "3d_cycles",
       "clip_id": "B2_cycles_jupiter_moons",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\B2_cycles_jupiter_moons_1080p24.mp4"
     },
     {
       "index": 4,
-      "start_s": 38.0,
-      "end_s": 46.0,
-      "dur_s": 8.0,
+      "start_s": 38.51,
+      "end_s": 47.0,
+      "dur_s": 8.49,
       "category": "3d_cycles",
       "clip_id": "Jup_03_GRS_MoonTransit",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_03_GRS_MoonTransit_1080p24.mp4"
     },
     {
       "index": 5,
-      "start_s": 46.0,
-      "end_s": 55.625,
-      "dur_s": 9.625,
+      "start_s": 47.0,
+      "end_s": 60.12,
+      "dur_s": 13.12,
       "category": "nasa_archival",
       "clip_id": "kb_juno_wide",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_juno_wide.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_juno_wide.mp4"
     },
     {
       "index": 6,
-      "start_s": 55.625,
-      "end_s": 76.4,
-      "dur_s": 20.775,
+      "start_s": 60.12,
+      "end_s": 84.12,
+      "dur_s": 24.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-01-PlanetScale24s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-01-PlanetScale24s.mp4"
     },
     {
       "index": 7,
-      "start_s": 76.4,
-      "end_s": 95.625,
-      "dur_s": 19.225,
+      "start_s": 84.12,
+      "end_s": 103.509,
+      "dur_s": 19.389,
       "category": "2d_vector",
       "clip_id": "DC01-2D-02-MassDensitySplit22s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-02-MassDensitySplit22s.mp4"
     },
     {
       "index": 8,
-      "start_s": 95.625,
-      "end_s": 121.625,
+      "start_s": 103.509,
+      "end_s": 129.509,
       "dur_s": 26.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-03-LaplaceResonance26s",
@@ -96,17 +96,17 @@
     },
     {
       "index": 9,
-      "start_s": 121.625,
-      "end_s": 131.625,
-      "dur_s": 10.0,
+      "start_s": 129.509,
+      "end_s": 139.0,
+      "dur_s": 9.491,
       "category": "3d_cycles",
       "clip_id": "D4_cycles_io_volcanic_caldera",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\D4_cycles_io_volcanic_caldera_1080p24.mp4"
     },
     {
       "index": 10,
-      "start_s": 131.625,
-      "end_s": 141.625,
+      "start_s": 139.0,
+      "end_s": 149.0,
       "dur_s": 10.0,
       "category": "3d_cycles",
       "clip_id": "Eur_05_AlabasterIceFlyby",
@@ -114,17 +114,17 @@
     },
     {
       "index": 11,
-      "start_s": 141.625,
-      "end_s": 152.251,
-      "dur_s": 10.626,
+      "start_s": 149.0,
+      "end_s": 165.676,
+      "dur_s": 16.676,
       "category": "nasa_archival",
       "clip_id": "kb_galileo_regio",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_galileo_regio.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_galileo_regio.mp4"
     },
     {
       "index": 12,
-      "start_s": 152.251,
-      "end_s": 176.251,
+      "start_s": 165.676,
+      "end_s": 189.676,
       "dur_s": 24.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-04-TerrainSplit24s",
@@ -132,17 +132,17 @@
     },
     {
       "index": 13,
-      "start_s": 176.251,
-      "end_s": 188.251,
+      "start_s": 189.676,
+      "end_s": 201.676,
       "dur_s": 12.0,
       "category": "nasa_archival",
       "clip_id": "kb_uruk_sulcus",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_uruk_sulcus.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_uruk_sulcus.mp4"
     },
     {
       "index": 14,
-      "start_s": 188.251,
-      "end_s": 214.251,
+      "start_s": 201.676,
+      "end_s": 227.676,
       "dur_s": 26.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-05-ImpactFurrowMap26s",
@@ -150,324 +150,351 @@
     },
     {
       "index": 15,
-      "start_s": 214.251,
-      "end_s": 225.251,
-      "dur_s": 11.0,
+      "start_s": 227.676,
+      "end_s": 238.0,
+      "dur_s": 10.324,
       "category": "3d_cycles",
       "clip_id": "D2_cycles_interstellar_anomaly",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\D2_cycles_interstellar_anomaly_1080p24.mp4"
     },
     {
       "index": 16,
-      "start_s": 225.251,
-      "end_s": 238.0,
-      "dur_s": 12.749,
+      "start_s": 238.0,
+      "end_s": 255.41,
+      "dur_s": 17.41,
       "category": "nasa_archival",
       "clip_id": "kb_tros_zoom",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_tros_zoom.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_tros_zoom.mp4"
     },
     {
       "index": 17,
-      "start_s": 238.0,
-      "end_s": 252.0,
-      "dur_s": 14.0,
+      "start_s": 255.41,
+      "end_s": 272.0,
+      "dur_s": 16.59,
       "category": "nasa_archival",
       "clip_id": "kb_galileo_craft",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_galileo_craft.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_galileo_craft.mp4"
     },
     {
       "index": 18,
-      "start_s": 252.0,
-      "end_s": 266.0,
-      "dur_s": 14.0,
+      "start_s": 272.0,
+      "end_s": 284.0,
+      "dur_s": 12.0,
       "category": "3d_cycles",
       "clip_id": "Gan_03_MagnetosphereFlyby",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_03_MagnetosphereFlyby_1080p24.mp4"
     },
     {
       "index": 19,
-      "start_s": 266.0,
-      "end_s": 282.308,
-      "dur_s": 16.308,
-      "category": "nasa_archival",
-      "clip_id": "kb_galileo_g1",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_galileo_g1.mp4"
+      "start_s": 284.0,
+      "end_s": 296.0,
+      "dur_s": 12.0,
+      "category": "3d_cycles",
+      "clip_id": "Gan_01_TerminatorApproach",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4"
     },
     {
       "index": 20,
-      "start_s": 282.308,
-      "end_s": 310.308,
+      "start_s": 296.0,
+      "end_s": 315.538,
+      "dur_s": 19.538,
+      "category": "nasa_archival",
+      "clip_id": "kb_galileo_g1",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_galileo_g1.mp4"
+    },
+    {
+      "index": 21,
+      "start_s": 315.538,
+      "end_s": 343.538,
       "dur_s": 28.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-06-Galileo1996WorldShift28s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-06-Galileo1996WorldShift28s.mp4"
     },
     {
-      "index": 21,
-      "start_s": 310.308,
-      "end_s": 318.8,
-      "dur_s": 8.492,
+      "index": 22,
+      "start_s": 343.538,
+      "end_s": 353.5,
+      "dur_s": 9.962,
       "category": "3d_cycles",
       "clip_id": "Jup_04_BacklitRingDust",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4"
     },
     {
-      "index": 22,
-      "start_s": 318.8,
-      "end_s": 327.66,
-      "dur_s": 8.86,
+      "index": 23,
+      "start_s": 353.5,
+      "end_s": 364.36,
+      "dur_s": 10.86,
       "category": "3d_cycles",
       "clip_id": "Gan_03_MagnetosphereFlyby",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_03_MagnetosphereFlyby_1080p24.mp4"
     },
     {
-      "index": 23,
-      "start_s": 327.66,
-      "end_s": 349.66,
+      "index": 24,
+      "start_s": 364.36,
+      "end_s": 386.36,
       "dur_s": 22.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-07-IronSnowDynamo22s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-07-IronSnowDynamo22s.mp4"
     },
     {
-      "index": 24,
-      "start_s": 349.66,
-      "end_s": 364.1,
-      "dur_s": 14.44,
+      "index": 25,
+      "start_s": 386.36,
+      "end_s": 396.0,
+      "dur_s": 9.64,
       "category": "3d_cycles",
       "clip_id": "Gan_01_TerminatorApproach",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4"
     },
     {
-      "index": 25,
-      "start_s": 364.1,
-      "end_s": 382.0,
-      "dur_s": 17.9,
-      "category": "nasa_archival",
-      "clip_id": "kb_hubble_jup",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_hubble_jup.mp4"
-    },
-    {
       "index": 26,
-      "start_s": 382.0,
-      "end_s": 391.0,
-      "dur_s": 9.0,
-      "category": "3d_cycles",
-      "clip_id": "Gan_02_PolarAuroraGlow",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_02_PolarAuroraGlow_1080p24.mp4"
-    },
-    {
-      "index": 27,
-      "start_s": 391.0,
-      "end_s": 399.18,
-      "dur_s": 8.18,
+      "start_s": 396.0,
+      "end_s": 405.68,
+      "dur_s": 9.68,
       "category": "3d_cycles",
       "clip_id": "Jup_02_TerminatorDrift",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_02_TerminatorDrift_1080p24.mp4"
     },
     {
+      "index": 27,
+      "start_s": 405.68,
+      "end_s": 425.0,
+      "dur_s": 19.32,
+      "category": "nasa_archival",
+      "clip_id": "kb_hubble_jup",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_hubble_jup.mp4"
+    },
+    {
       "index": 28,
-      "start_s": 399.18,
-      "end_s": 425.18,
+      "start_s": 425.0,
+      "end_s": 437.675,
+      "dur_s": 12.675,
+      "category": "3d_cycles",
+      "clip_id": "Gan_02_PolarAuroraGlow",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_02_PolarAuroraGlow_1080p24.mp4"
+    },
+    {
+      "index": 29,
+      "start_s": 437.675,
+      "end_s": 463.675,
       "dur_s": 26.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-08-AuroraRocking26s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-08-AuroraRocking26s.mp4"
     },
     {
-      "index": 29,
-      "start_s": 425.18,
-      "end_s": 437.74,
-      "dur_s": 12.56,
+      "index": 30,
+      "start_s": 463.675,
+      "end_s": 475.0,
+      "dur_s": 11.325,
       "category": "3d_cycles",
       "clip_id": "Gan_05_JuicePolarOrbit",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_05_JuicePolarOrbit_1080p24.mp4"
     },
     {
-      "index": 30,
-      "start_s": 437.74,
-      "end_s": 459.74,
-      "dur_s": 22.0,
-      "category": "2d_vector",
-      "clip_id": "DC01-2D-09-OceanVolumeBars22s",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-09-OceanVolumeBars22s.mp4"
-    },
-    {
       "index": 31,
-      "start_s": 459.74,
-      "end_s": 470.2,
-      "dur_s": 10.46,
+      "start_s": 475.0,
+      "end_s": 485.92,
+      "dur_s": 10.92,
       "category": "3d_cycles",
       "clip_id": "Jup_03_GRS_MoonTransit",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_03_GRS_MoonTransit_1080p24.mp4"
     },
     {
       "index": 32,
-      "start_s": 470.2,
-      "end_s": 483.08,
-      "dur_s": 12.88,
+      "start_s": 485.92,
+      "end_s": 507.92,
+      "dur_s": 22.0,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-09-OceanVolumeBars22s",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-09-OceanVolumeBars22s.mp4"
+    },
+    {
+      "index": 33,
+      "start_s": 507.92,
+      "end_s": 521.51,
+      "dur_s": 13.59,
       "category": "3d_cycles",
       "clip_id": "Gan_04_Cutaway3D",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4"
     },
     {
-      "index": 33,
-      "start_s": 483.08,
-      "end_s": 507.08,
+      "index": 34,
+      "start_s": 521.51,
+      "end_s": 529.0,
+      "dur_s": 7.49,
+      "category": "3d_cycles",
+      "clip_id": "Jup_04_BacklitRingDust",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4"
+    },
+    {
+      "index": 35,
+      "start_s": 529.0,
+      "end_s": 536.54,
+      "dur_s": 7.54,
+      "category": "3d_cycles",
+      "clip_id": "Gan_04_Cutaway3D",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4"
+    },
+    {
+      "index": 36,
+      "start_s": 536.54,
+      "end_s": 560.54,
       "dur_s": 24.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-10-SinkingIcePhase24s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-10-SinkingIcePhase24s.mp4"
     },
     {
-      "index": 34,
-      "start_s": 507.08,
-      "end_s": 515.6,
-      "dur_s": 8.52,
+      "index": 37,
+      "start_s": 560.54,
+      "end_s": 568.0,
+      "dur_s": 7.46,
       "category": "3d_cycles",
       "clip_id": "Gan_04_Cutaway3D",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4"
     },
     {
-      "index": 35,
-      "start_s": 515.6,
-      "end_s": 524.205,
-      "dur_s": 8.605,
-      "category": "3d_cycles",
-      "clip_id": "Jup_04_BacklitRingDust",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4"
-    },
-    {
-      "index": 36,
-      "start_s": 524.205,
-      "end_s": 550.205,
-      "dur_s": 26.0,
-      "category": "2d_vector",
-      "clip_id": "DC01-2D-11-ClubSandwichCutaway26s",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11-ClubSandwichCutaway26s.mp4"
-    },
-    {
-      "index": 37,
-      "start_s": 550.205,
-      "end_s": 570.0,
-      "dur_s": 19.795,
-      "category": "nasa_archival",
-      "clip_id": "kb_pioneer10",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_pioneer10.mp4"
-    },
-    {
       "index": 38,
-      "start_s": 570.0,
-      "end_s": 580.0,
-      "dur_s": 10.0,
+      "start_s": 568.0,
+      "end_s": 575.506,
+      "dur_s": 7.506,
       "category": "3d_cycles",
       "clip_id": "Gan_01_TerminatorApproach",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4"
     },
     {
       "index": 39,
-      "start_s": 580.0,
-      "end_s": 590.0,
-      "dur_s": 10.0,
+      "start_s": 575.506,
+      "end_s": 601.506,
+      "dur_s": 26.0,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-11-ClubSandwichCutaway26s",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11-ClubSandwichCutaway26s.mp4"
+    },
+    {
+      "index": 40,
+      "start_s": 601.506,
+      "end_s": 624.0,
+      "dur_s": 22.494,
+      "category": "nasa_archival",
+      "clip_id": "kb_pioneer10",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_pioneer10.mp4"
+    },
+    {
+      "index": 41,
+      "start_s": 624.0,
+      "end_s": 636.0,
+      "dur_s": 12.0,
+      "category": "3d_cycles",
+      "clip_id": "Gan_01_TerminatorApproach",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4"
+    },
+    {
+      "index": 42,
+      "start_s": 636.0,
+      "end_s": 648.0,
+      "dur_s": 12.0,
       "category": "3d_cycles",
       "clip_id": "Gan_03_MagnetosphereFlyby",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_03_MagnetosphereFlyby_1080p24.mp4"
     },
     {
-      "index": 40,
-      "start_s": 590.0,
-      "end_s": 610.0,
-      "dur_s": 20.0,
+      "index": 43,
+      "start_s": 648.0,
+      "end_s": 671.0,
+      "dur_s": 23.0,
       "category": "nasa_archival",
       "clip_id": "kb_juno_ir",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_juno_ir.mp4"
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_juno_ir.mp4"
     },
     {
-      "index": 41,
-      "start_s": 610.0,
-      "end_s": 620.0,
-      "dur_s": 10.0,
+      "index": 44,
+      "start_s": 671.0,
+      "end_s": 684.0,
+      "dur_s": 13.0,
       "category": "3d_cycles",
       "clip_id": "Gan_02_PolarAuroraGlow",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_02_PolarAuroraGlow_1080p24.mp4"
     },
     {
-      "index": 42,
-      "start_s": 620.0,
-      "end_s": 629.48,
-      "dur_s": 9.48,
+      "index": 45,
+      "start_s": 684.0,
+      "end_s": 697.71,
+      "dur_s": 13.71,
       "category": "3d_cycles",
       "clip_id": "Jup_02_TerminatorDrift",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_02_TerminatorDrift_1080p24.mp4"
     },
     {
-      "index": 43,
-      "start_s": 629.48,
-      "end_s": 637.0,
-      "dur_s": 7.52,
+      "index": 46,
+      "start_s": 697.71,
+      "end_s": 706.0,
+      "dur_s": 8.29,
       "category": "3d_cycles",
       "clip_id": "D3_cycles_spacecraft_scale_lineup",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\D3_cycles_spacecraft_scale_lineup_1080p24.mp4"
     },
     {
-      "index": 44,
-      "start_s": 637.0,
-      "end_s": 643.9,
-      "dur_s": 6.9,
+      "index": 47,
+      "start_s": 706.0,
+      "end_s": 713.92,
+      "dur_s": 7.92,
       "category": "3d_cycles",
       "clip_id": "B2_cycles_jupiter_moons",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\B2_cycles_jupiter_moons_1080p24.mp4"
     },
     {
-      "index": 45,
-      "start_s": 643.9,
-      "end_s": 667.9,
+      "index": 48,
+      "start_s": 713.92,
+      "end_s": 737.92,
       "dur_s": 24.0,
       "category": "2d_vector",
       "clip_id": "DC01-2D-12-JuiceMissionTimeline24s",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-12-JuiceMissionTimeline24s.mp4"
     },
     {
-      "index": 46,
-      "start_s": 667.9,
-      "end_s": 677.5,
-      "dur_s": 9.6,
-      "category": "3d_cycles",
-      "clip_id": "Gan_05_JuicePolarOrbit",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_05_JuicePolarOrbit_1080p24.mp4"
-    },
-    {
-      "index": 47,
-      "start_s": 677.5,
-      "end_s": 686.0,
-      "dur_s": 8.5,
-      "category": "3d_cycles",
-      "clip_id": "Gan_04_Cutaway3D",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4"
-    },
-    {
-      "index": 48,
-      "start_s": 686.0,
-      "end_s": 702.0,
-      "dur_s": 16.0,
-      "category": "nasa_archival",
-      "clip_id": "kb_juno_end",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v2_kb_juno_end.mp4"
-    },
-    {
       "index": 49,
-      "start_s": 702.0,
-      "end_s": 710.0,
-      "dur_s": 8.0,
+      "start_s": 737.92,
+      "end_s": 750.0,
+      "dur_s": 12.08,
       "category": "3d_cycles",
       "clip_id": "Gan_05_JuicePolarOrbit",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_05_JuicePolarOrbit_1080p24.mp4"
     },
     {
       "index": 50,
-      "start_s": 710.0,
-      "end_s": 717.858,
-      "dur_s": 7.858,
+      "start_s": 750.0,
+      "end_s": 762.0,
+      "dur_s": 12.0,
+      "category": "3d_cycles",
+      "clip_id": "Gan_04_Cutaway3D",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4"
+    },
+    {
+      "index": 51,
+      "start_s": 762.0,
+      "end_s": 778.0,
+      "dur_s": 16.0,
+      "category": "nasa_archival",
+      "clip_id": "kb_juno_end",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\v3_kb_juno_end.mp4"
+    },
+    {
+      "index": 52,
+      "start_s": 778.0,
+      "end_s": 786.0,
+      "dur_s": 8.0,
+      "category": "3d_cycles",
+      "clip_id": "Gan_05_JuicePolarOrbit",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_05_JuicePolarOrbit_1080p24.mp4"
+    },
+    {
+      "index": 53,
+      "start_s": 786.0,
+      "end_s": 795.76,
+      "dur_s": 9.76,
       "category": "3d_cycles",
       "clip_id": "Jup_01_EclipseReveal",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_01_EclipseReveal_1080p24.mp4"

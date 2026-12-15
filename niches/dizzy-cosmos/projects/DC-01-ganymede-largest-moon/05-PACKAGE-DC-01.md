@@ -1,6 +1,6 @@
 # Episode #1 (`DC-01`) Ready-to-Publish YouTube Upload Sheet (`05-PACKAGE-DC-01.md`)
 
-> **Status:** `READY_TO_PUBLISH` (`v2 Market-Exact 16/16 PASS`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `11:58` (`717.86s`, `170.3 WPM`, `1080p24`, `BT.709 tv`, `-14.0 LUFS / -1.7 dBTP`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
+> **Status:** `READY_TO_PUBLISH` (`v3 Pure 1.00x Radio Cut, 16/16 PASS`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `13:16` (`795.76s`, `154.3 WPM @ 1.00x native`, `1080p24`, `BT.709 tv`, `-14.0 LUFS / -1.7 dBTP`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
 
 ---
 
@@ -30,12 +30,12 @@ Orbiting 1.07 million kilometers from Jupiter sits a frozen moon larger than the
 
 Chapters:
 00:00 The Invisible Barrier Above Ganymede
-00:35 Bigger Than Mercury & The 1:2:4 Orbital Engine
-02:20 Galileo Regio & The 7,800-Kilometer Cataclysm
-03:51 June 1996: Galileo's 750-Nanotesla Shock & Real Plasma Audio
-06:04 Hubble's 2-Degree Aurora Test & The 100-Kilometer Ocean
-07:50 Ice That Sinks & NASA's Stacked Ocean Sandwich
-10:29 ESA JUICE 2034: The First Spacecraft to Orbit Another Moon
+00:38 Bigger Than Mercury & The 1:2:4 Orbital Engine
+02:33 Galileo Regio & The 7,800-Kilometer Cataclysm
+04:15 June 1996: Galileo's 750-Nanotesla Shock & Real Plasma Audio
+06:45 Hubble's 2-Degree Aurora Test & The 100-Kilometer Ocean
+08:41 Ice That Sinks & NASA's Stacked Ocean Sandwich
+11:37 ESA JUICE 2034: The First Spacecraft to Orbit Another Moon
 
 Primary Scientific Sources & Media Credits:
 - Kivelson, M. G. et al. (1996). Discovery of Ganymede's magnetic field by the Galileo spacecraft. Nature, 384, 537-541.
@@ -62,5 +62,5 @@ When ESA's JUICE spacecraft locks into permanent orbit 200 kilometers above Gany
 - [ ] Set **Altered or synthetic content** = **`Yes`**.
 - [ ] Set Language = **`English (United States)`**, Category = **`Science & Technology`** (or `Education`).
 - [ ] Load all 3 thumbnails (`Thumb A`, `Thumb B`, `Thumb C`) into **Test & Compare**.
-- [ ] Verify auto-chapters appear cleanly from `00:00` to `10:29`.
+- [ ] Verify auto-chapters appear cleanly from `00:00` to `11:37`.
 - [ ] Schedule / Publish in US prime window (`14:00 - 16:00 EST` = `02:00 - 04:00 ICT`).

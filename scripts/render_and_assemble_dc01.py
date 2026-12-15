@@ -173,17 +173,17 @@ def assemble_v2():
         if not p.exists():
             raise FileNotFoundError(f"Missing Colab Cycles Ganymede clip: {p}")
 
-    # 9 distinct NASA archival Ken-Burns clips (public domain)
-    kb_juno_wide = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v2_kb_juno_wide.mp4", 11.0, "Image: NASA / JPL-Caltech / SwRI / MSSS (JunoCam 2021)", "in")
-    kb_galileo_regio = build_ken_burns_clip(NASA_GAN / "ganymede_usgs_4k.jpg", CLIPS_DIR / "v2_kb_galileo_regio.mp4", 12.0, "Map: USGS / NASA Galileo-Voyager Global Mosaic", "pan_left")
-    kb_uruk_sulcus = build_ken_burns_clip(NASA_GAN / "ganymede_usgs_4k.jpg", CLIPS_DIR / "v2_kb_uruk_sulcus.mp4", 13.0, "Map: USGS / NASA Uruk Sulcus Tectonic Grooves", "pan_right")
-    kb_tros_zoom = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v2_kb_tros_zoom.mp4", 14.0, "Image: NASA / JunoCam Tros Impact Basin", "tight_zoom")
-    kb_galileo_craft = build_ken_burns_clip(NASA_GAN / "pia00342_galileo_spacecraft.jpg", CLIPS_DIR / "v2_kb_galileo_craft.mp4", 15.0, "Image: NASA / JPL Galileo Orbiter", "out")
-    kb_galileo_g1 = build_ken_burns_clip(NASA_GAN / "pia00716_galileo_ganymede.jpg", CLIPS_DIR / "v2_kb_galileo_g1.mp4", 17.5, "Image: NASA / JPL Galileo G1 Flyby (June 1996)", "in")
-    kb_hubble_jup = build_ken_burns_clip(NASA_GEN / "hubble_jupiter_nasa.jpg", CLIPS_DIR / "v2_kb_hubble_jup.mp4", 19.0, "Image: NASA / ESA Hubble Space Telescope", "in")
-    kb_pioneer10 = build_ken_burns_clip(NASA_GEN / "pioneer10_1973_nasa.jpg", CLIPS_DIR / "v2_kb_pioneer10.mp4", 21.0, "Image: NASA Ames Pioneer 10 (1973)", "out")
-    kb_juno_ir = build_ken_burns_clip(NASA_GEN / "juno_jiram_jupiter_ir_PIA21036.jpg", CLIPS_DIR / "v2_kb_juno_ir.mp4", 21.0, "Image: NASA / JPL-Caltech / SwRI / ASI / INAF (JIRAM)", "in")
-    kb_juno_end = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v2_kb_juno_end.mp4", 17.0, "Image: NASA / JPL-Caltech / JunoCam", "out")
+    # 10 distinct NASA archival Ken-Burns clips (public domain, matching exact 1.00x Radio Cut windows)
+    kb_juno_wide = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v3_kb_juno_wide.mp4", 14.0, "Image: NASA / JPL-Caltech / SwRI / MSSS (JunoCam 2021)", "in")
+    kb_galileo_regio = build_ken_burns_clip(NASA_GAN / "ganymede_usgs_4k.jpg", CLIPS_DIR / "v3_kb_galileo_regio.mp4", 17.5, "Map: USGS / NASA Galileo-Voyager Global Mosaic", "pan_left")
+    kb_uruk_sulcus = build_ken_burns_clip(NASA_GAN / "ganymede_usgs_4k.jpg", CLIPS_DIR / "v3_kb_uruk_sulcus.mp4", 13.0, "Map: USGS / NASA Uruk Sulcus Tectonic Grooves", "pan_right")
+    kb_tros_zoom = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v3_kb_tros_zoom.mp4", 18.0, "Image: NASA / JunoCam Tros Impact Basin", "tight_zoom")
+    kb_galileo_craft = build_ken_burns_clip(NASA_GAN / "pia00342_galileo_spacecraft.jpg", CLIPS_DIR / "v3_kb_galileo_craft.mp4", 17.5, "Image: NASA / JPL Galileo Orbiter", "out")
+    kb_galileo_g1 = build_ken_burns_clip(NASA_GAN / "pia00716_galileo_ganymede.jpg", CLIPS_DIR / "v3_kb_galileo_g1.mp4", 20.5, "Image: NASA / JPL Galileo G1 Flyby (June 1996)", "in")
+    kb_hubble_jup = build_ken_burns_clip(NASA_GEN / "hubble_jupiter_nasa.jpg", CLIPS_DIR / "v3_kb_hubble_jup.mp4", 20.5, "Image: NASA / ESA Hubble Space Telescope", "in")
+    kb_pioneer10 = build_ken_burns_clip(NASA_GEN / "pioneer10_1973_nasa.jpg", CLIPS_DIR / "v3_kb_pioneer10.mp4", 23.5, "Image: NASA Ames Pioneer 10 (1973)", "out")
+    kb_juno_ir = build_ken_burns_clip(NASA_GEN / "juno_jiram_jupiter_ir_PIA21036.jpg", CLIPS_DIR / "v3_kb_juno_ir.mp4", 24.0, "Image: NASA / JPL-Caltech / SwRI / ASI / INAF (JIRAM)", "in")
+    kb_juno_end = build_ken_burns_clip(NASA_GAN / "pia25015_junocam_close.jpg", CLIPS_DIR / "v3_kb_juno_end.mp4", 17.0, "Image: NASA / JPL-Caltech / JunoCam", "out")
 
     # Helper for 2D clips
     def c2d(name: str) -> Path:
@@ -192,79 +192,84 @@ def assemble_v2():
             raise FileNotFoundError(f"Missing 2D clip: {p}")
         return p
 
-    # Exact contiguous timeline (start_s, end_s, category, clip_id, path, fade_in, fade_out)
+    # Exact contiguous timeline for 1.00x Pure Radio Cut (795.76s / 13:16)
     # Every 2D clip appears 1x ONLY at its word-synced timestamp!
     timeline = [
-        # Ch01 Hook (0.00 -> 35.62s) - only 2 transitions in 0-30s (at 12.0s and 22.0s), 1.0x native playback
+        # Ch01 Hook (0.00 -> 38.51s) - only 2 transitions in 0-30s (at 12.0s and 22.0s), 1.0x native playback
         (0.000, 12.000, "3d_cycles", "Jup_01_EclipseReveal", C3D / "Jup_01_EclipseReveal_1080p24.mp4", 0.8, 0.0),
         (12.000, 22.000, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
         (22.000, 32.000, "3d_cycles", "Gan_02_PolarAuroraGlow", gan2, 0.0, 0.0),
-        (32.000, 38.000, "3d_cycles", "B2_cycles_jupiter_moons", V16 / "B2_cycles_jupiter_moons_1080p24.mp4", 0.0, 0.0),
-        (38.000, 46.000, "3d_cycles", "Jup_03_GRS_MoonTransit", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", 0.0, 0.0),
-        (46.000, 55.625, "nasa_archival", "kb_juno_wide", kb_juno_wide, 0.0, 0.0),
+        (32.000, 38.510, "3d_cycles", "B2_cycles_jupiter_moons", V16 / "B2_cycles_jupiter_moons_1080p24.mp4", 0.0, 0.0),
 
-        # Ch02 Word-Synced 2D Block (55.625 -> 121.625s)
-        (55.625, 76.400, "2d_vector", "DC01-2D-01-PlanetScale24s", c2d("DC01-2D-01-PlanetScale24s"), 0.0, 0.0),
-        (76.400, 95.625, "2d_vector", "DC01-2D-02-MassDensitySplit22s", c2d("DC01-2D-02-MassDensitySplit22s"), 0.0, 0.0),
-        (95.625, 121.625, "2d_vector", "DC01-2D-03-LaplaceResonance26s", c2d("DC01-2D-03-LaplaceResonance26s"), 0.0, 0.0),
+        # Ch02 Pre-2D (38.51 -> 60.12s)
+        (38.510, 47.000, "3d_cycles", "Jup_03_GRS_MoonTransit", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", 0.0, 0.0),
+        (47.000, 60.120, "nasa_archival", "kb_juno_wide", kb_juno_wide, 0.0, 0.0),
 
-        # Ch02 -> Ch03 Bridge (121.625 -> 152.251s)
-        (121.625, 131.625, "3d_cycles", "D4_cycles_io_volcanic_caldera", V16 / "D4_cycles_io_volcanic_caldera_1080p24.mp4", 0.0, 0.0),
-        (131.625, 141.625, "3d_cycles", "Eur_05_AlabasterIceFlyby", C3D / "Eur_05_AlabasterIceFlyby_1080p24.mp4", 0.0, 0.0),
-        (141.625, 152.251, "nasa_archival", "kb_galileo_regio", kb_galileo_regio, 0.0, 0.0),
+        # Ch02 Word-Synced 2D Block (60.120 -> 129.509s)
+        (60.120, 84.120, "2d_vector", "DC01-2D-01-PlanetScale24s", c2d("DC01-2D-01-PlanetScale24s"), 0.0, 0.0),
+        (84.120, 103.509, "2d_vector", "DC01-2D-02-MassDensitySplit22s", c2d("DC01-2D-02-MassDensitySplit22s"), 0.0, 0.0),
+        (103.509, 129.509, "2d_vector", "DC01-2D-03-LaplaceResonance26s", c2d("DC01-2D-03-LaplaceResonance26s"), 0.0, 0.0),
 
-        # Ch03 Surface (152.251 -> 238.000s)
-        (152.251, 176.251, "2d_vector", "DC01-2D-04-TerrainSplit24s", c2d("DC01-2D-04-TerrainSplit24s"), 0.0, 0.0),
-        (176.251, 188.251, "nasa_archival", "kb_uruk_sulcus", kb_uruk_sulcus, 0.0, 0.0),
-        (188.251, 214.251, "2d_vector", "DC01-2D-05-ImpactFurrowMap26s", c2d("DC01-2D-05-ImpactFurrowMap26s"), 0.0, 0.0),
-        (214.251, 225.251, "3d_cycles", "D2_cycles_interstellar_anomaly", V16 / "D2_cycles_interstellar_anomaly_1080p24.mp4", 0.0, 0.0),
-        (225.251, 238.000, "nasa_archival", "kb_tros_zoom", kb_tros_zoom, 0.0, 0.0),
+        # Ch02 -> Ch03 Bridge (129.509 -> 165.676s)
+        (129.509, 139.000, "3d_cycles", "D4_cycles_io_volcanic_caldera", V16 / "D4_cycles_io_volcanic_caldera_1080p24.mp4", 0.0, 0.0),
+        (139.000, 149.000, "3d_cycles", "Eur_05_AlabasterIceFlyby", C3D / "Eur_05_AlabasterIceFlyby_1080p24.mp4", 0.0, 0.0),
+        (149.000, 165.676, "nasa_archival", "kb_galileo_regio", kb_galileo_regio, 0.0, 0.0),
 
-        # Ch04a Galileo 1996 & Magnetosphere (238.000 -> 282.308s)
-        (238.000, 252.000, "nasa_archival", "kb_galileo_craft", kb_galileo_craft, 0.0, 0.0),
-        (252.000, 266.000, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
-        (266.000, 282.308, "nasa_archival", "kb_galileo_g1", kb_galileo_g1, 0.0, 0.0),
+        # Ch03 Surface (165.676 -> 255.410s)
+        (165.676, 189.676, "2d_vector", "DC01-2D-04-TerrainSplit24s", c2d("DC01-2D-04-TerrainSplit24s"), 0.0, 0.0),
+        (189.676, 201.676, "nasa_archival", "kb_uruk_sulcus", kb_uruk_sulcus, 0.0, 0.0),
+        (201.676, 227.676, "2d_vector", "DC01-2D-05-ImpactFurrowMap26s", c2d("DC01-2D-05-ImpactFurrowMap26s"), 0.0, 0.0),
+        (227.676, 238.000, "3d_cycles", "D2_cycles_interstellar_anomaly", V16 / "D2_cycles_interstellar_anomaly_1080p24.mp4", 0.0, 0.0),
+        (238.000, 255.410, "nasa_archival", "kb_tros_zoom", kb_tros_zoom, 0.0, 0.0),
 
-        # Ch04 Plasma Wave Solo (282.308 -> 310.308s, spans NASA audio solo 300.31-305.81s)
-        (282.308, 310.308, "2d_vector", "DC01-2D-06-Galileo1996WorldShift28s", c2d("DC01-2D-06-Galileo1996WorldShift28s"), 0.0, 0.0),
+        # Ch04a Galileo 1996 & Magnetosphere (255.410 -> 315.538s)
+        (255.410, 272.000, "nasa_archival", "kb_galileo_craft", kb_galileo_craft, 0.0, 0.0),
+        (272.000, 284.000, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
+        (284.000, 296.000, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
+        (296.000, 315.538, "nasa_archival", "kb_galileo_g1", kb_galileo_g1, 0.0, 0.0),
 
-        # Ch04b Iron Snow Dynamo (310.308 -> 364.100s)
-        (310.308, 318.800, "3d_cycles", "Jup_04_BacklitRingDust", C3D / "Jup_04_BacklitRingDust_1080p24.mp4", 0.0, 0.0),
-        (318.800, 327.660, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
-        (327.660, 349.660, "2d_vector", "DC01-2D-07-IronSnowDynamo22s", c2d("DC01-2D-07-IronSnowDynamo22s"), 0.0, 0.0),
-        (349.660, 364.100, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
+        # Ch04 Plasma Wave Solo (315.538 -> 343.538s, spans real NASA audio solo 333.54-339.04s)
+        (315.538, 343.538, "2d_vector", "DC01-2D-06-Galileo1996WorldShift28s", c2d("DC01-2D-06-Galileo1996WorldShift28s"), 0.0, 0.0),
 
-        # Ch05 Hubble Auroras & Subsurface Ocean (364.100 -> 470.200s)
-        (364.100, 382.000, "nasa_archival", "kb_hubble_jup", kb_hubble_jup, 0.0, 0.0),
-        (382.000, 391.000, "3d_cycles", "Gan_02_PolarAuroraGlow", gan2, 0.0, 0.0),
-        (391.000, 399.180, "3d_cycles", "Jup_02_TerminatorDrift", C3D / "Jup_02_TerminatorDrift_1080p24.mp4", 0.0, 0.0),
-        (399.180, 425.180, "2d_vector", "DC01-2D-08-AuroraRocking26s", c2d("DC01-2D-08-AuroraRocking26s"), 0.0, 0.0),
-        (425.180, 437.740, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
-        (437.740, 459.740, "2d_vector", "DC01-2D-09-OceanVolumeBars22s", c2d("DC01-2D-09-OceanVolumeBars22s"), 0.0, 0.0),
-        (459.740, 470.200, "3d_cycles", "Jup_03_GRS_MoonTransit", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", 0.0, 0.0),
+        # Ch04b Iron Snow Dynamo (343.538 -> 405.680s)
+        (343.538, 353.500, "3d_cycles", "Jup_04_BacklitRingDust", C3D / "Jup_04_BacklitRingDust_1080p24.mp4", 0.0, 0.0),
+        (353.500, 364.360, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
+        (364.360, 386.360, "2d_vector", "DC01-2D-07-IronSnowDynamo22s", c2d("DC01-2D-07-IronSnowDynamo22s"), 0.0, 0.0),
+        (386.360, 396.000, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
+        (396.000, 405.680, "3d_cycles", "Jup_02_TerminatorDrift", C3D / "Jup_02_TerminatorDrift_1080p24.mp4", 0.0, 0.0),
 
-        # Ch06 Club Sandwich Interior (470.200 -> 629.480s)
-        (470.200, 483.080, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
-        (483.080, 507.080, "2d_vector", "DC01-2D-10-SinkingIcePhase24s", c2d("DC01-2D-10-SinkingIcePhase24s"), 0.0, 0.0),
-        (507.080, 515.600, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
-        (515.600, 524.205, "3d_cycles", "Jup_04_BacklitRingDust", C3D / "Jup_04_BacklitRingDust_1080p24.mp4", 0.0, 0.0),
-        (524.205, 550.205, "2d_vector", "DC01-2D-11-ClubSandwichCutaway26s", c2d("DC01-2D-11-ClubSandwichCutaway26s"), 0.0, 0.0),
-        (550.205, 570.000, "nasa_archival", "kb_pioneer10", kb_pioneer10, 0.0, 0.0),
-        (570.000, 580.000, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
-        (580.000, 590.000, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
-        (590.000, 610.000, "nasa_archival", "kb_juno_ir", kb_juno_ir, 0.0, 0.0),
-        (610.000, 620.000, "3d_cycles", "Gan_02_PolarAuroraGlow", gan2, 0.0, 0.0),
-        (620.000, 629.480, "3d_cycles", "Jup_02_TerminatorDrift", C3D / "Jup_02_TerminatorDrift_1080p24.mp4", 0.0, 0.0),
+        # Ch05 Hubble Auroras & Subsurface Ocean (405.680 -> 521.510s)
+        (405.680, 425.000, "nasa_archival", "kb_hubble_jup", kb_hubble_jup, 0.0, 0.0),
+        (425.000, 437.675, "3d_cycles", "Gan_02_PolarAuroraGlow", gan2, 0.0, 0.0),
+        (437.675, 463.675, "2d_vector", "DC01-2D-08-AuroraRocking26s", c2d("DC01-2D-08-AuroraRocking26s"), 0.0, 0.0),
+        (463.675, 475.000, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
+        (475.000, 485.920, "3d_cycles", "Jup_03_GRS_MoonTransit", C3D / "Jup_03_GRS_MoonTransit_1080p24.mp4", 0.0, 0.0),
+        (485.920, 507.920, "2d_vector", "DC01-2D-09-OceanVolumeBars22s", c2d("DC01-2D-09-OceanVolumeBars22s"), 0.0, 0.0),
+        (507.920, 521.510, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
 
-        # Ch07 ESA JUICE 2034 Finale (629.480 -> total_s)
-        (629.480, 637.000, "3d_cycles", "D3_cycles_spacecraft_scale_lineup", V16 / "D3_cycles_spacecraft_scale_lineup_1080p24.mp4", 0.0, 0.0),
-        (637.000, 643.900, "3d_cycles", "B2_cycles_jupiter_moons", V16 / "B2_cycles_jupiter_moons_1080p24.mp4", 0.0, 0.0),
-        (643.900, 667.900, "2d_vector", "DC01-2D-12-JuiceMissionTimeline24s", c2d("DC01-2D-12-JuiceMissionTimeline24s"), 0.0, 0.0),
-        (667.900, 677.500, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
-        (677.500, 686.000, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
-        (686.000, 702.000, "nasa_archival", "kb_juno_end", kb_juno_end, 0.0, 0.0),
-        (702.000, 710.000, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
-        (710.000, total_s, "3d_cycles", "Jup_01_EclipseReveal", C3D / "Jup_01_EclipseReveal_1080p24.mp4", 0.0, 1.4),
+        # Ch06 Club Sandwich Interior (521.510 -> 697.710s)
+        (521.510, 529.000, "3d_cycles", "Jup_04_BacklitRingDust", C3D / "Jup_04_BacklitRingDust_1080p24.mp4", 0.0, 0.0),
+        (529.000, 536.540, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
+        (536.540, 560.540, "2d_vector", "DC01-2D-10-SinkingIcePhase24s", c2d("DC01-2D-10-SinkingIcePhase24s"), 0.0, 0.0),
+        (560.540, 568.000, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
+        (568.000, 575.506, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
+        (575.506, 601.506, "2d_vector", "DC01-2D-11-ClubSandwichCutaway26s", c2d("DC01-2D-11-ClubSandwichCutaway26s"), 0.0, 0.0),
+        (601.506, 624.000, "nasa_archival", "kb_pioneer10", kb_pioneer10, 0.0, 0.0),
+        (624.000, 636.000, "3d_cycles", "Gan_01_TerminatorApproach", gan1, 0.0, 0.0),
+        (636.000, 648.000, "3d_cycles", "Gan_03_MagnetosphereFlyby", gan3, 0.0, 0.0),
+        (648.000, 671.000, "nasa_archival", "kb_juno_ir", kb_juno_ir, 0.0, 0.0),
+        (671.000, 684.000, "3d_cycles", "Gan_02_PolarAuroraGlow", gan2, 0.0, 0.0),
+        (684.000, 697.710, "3d_cycles", "Jup_02_TerminatorDrift", C3D / "Jup_02_TerminatorDrift_1080p24.mp4", 0.0, 0.0),
+
+        # Ch07 ESA JUICE 2034 Finale (697.710 -> total_s)
+        (697.710, 706.000, "3d_cycles", "D3_cycles_spacecraft_scale_lineup", V16 / "D3_cycles_spacecraft_scale_lineup_1080p24.mp4", 0.0, 0.0),
+        (706.000, 713.920, "3d_cycles", "B2_cycles_jupiter_moons", V16 / "B2_cycles_jupiter_moons_1080p24.mp4", 0.0, 0.0),
+        (713.920, 737.920, "2d_vector", "DC01-2D-12-JuiceMissionTimeline24s", c2d("DC01-2D-12-JuiceMissionTimeline24s"), 0.0, 0.0),
+        (737.920, 750.000, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
+        (750.000, 762.000, "3d_cycles", "Gan_04_Cutaway3D", gan4, 0.0, 0.0),
+        (762.000, 778.000, "nasa_archival", "kb_juno_end", kb_juno_end, 0.0, 0.0),
+        (778.000, 786.000, "3d_cycles", "Gan_05_JuicePolarOrbit", gan5, 0.0, 0.0),
+        (786.000, total_s, "3d_cycles", "Jup_01_EclipseReveal", C3D / "Jup_01_EclipseReveal_1080p24.mp4", 0.0, 1.4),
     ]
 
     seg_dir = CLIPS_DIR / "v2_segs"
