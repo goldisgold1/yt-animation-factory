@@ -1,6 +1,6 @@
 ﻿---
 name: kich-ban-dizzy-cosmos
-description: Clean-Slate Engine 1 Documentary Script & 8-Stage Story Architecture Skill v4.0 for Dizzy Cosmos (@DizzyCosmos). Enforces Stage 1 Packaging-First Kill Gate (1 Title + 3 Thumbnails blind 320x180 test), Stage 2 Primary NASA/ESA Fact & Archival/Audio Mining with Zero-Fabrication Integrity, Stage 3 4-Unit Story Spine + Blind-Tested 0:00-0:30 Hook + Asset-First Chapter Mapping + 12-16 Min No-Filler Rule, Stage 4 Claude Opus Swarm Drafting + 3-Pass Ruthless Edit + script_human_audit.py, and Stage 5 Radio Cut Gate before GPU rendering.
+description: Clean-Slate Engine 1 Documentary Script & Lean Certified Episode Pipeline Skill v4.1 for Dizzy Cosmos (@DizzyCosmos). Enforces Stage 1 Batch Topic Queue (every 5-8 videos) + Gate A Packaging-First Kill Gate (1 Title + 3 Thumbnails at 320x180), Stage 2 Primary NASA/ESA Fact & Archival/Audio Mining with Zero-Fabrication Integrity, Stage 3 4-Unit Story Spine + Direct 3-Hook Benchmark + Reuse-First Asset Mapping + 12-16 Min No-Filler Rule, Stage 4 Single-Flow Drafting + Ruthless Edit + deterministic script_human_audit.py, and Stage 5 Single-Pass Radio Cut Gate before GPU rendering.
 ---
 
 # Clean-Slate Engine 1 Documentary Script & Story Skill (`Dizzy Cosmos` v4.0)
@@ -24,10 +24,10 @@ Always read before writing a single word:
 
 Never build forward (`Idea -> 3,500-word essay -> Thumbnail last`). Build backwards and kill weak angles at `$0` before spending render time.
 
-### Stage 1: Market Idea & Packaging Lock (`$0` Spent Yet)
-1. Pull demand-backed planetary/cosmic mystery topics via `skill-topic-hunter` (`@TheSpaceRaceYT` + `@astrumspace` outliers, `video_lab_idea_engine`, top viewer comments, and `get_video_ab_tests`).
+### Stage 1: Batch Topic Queue & Packaging Lock (`$0` Spent Yet - Human Checkpoint 1)
+1. Pull the next ranked topic from `niches/dizzy-cosmos/TOPIC_QUEUE.md` (run the full 4-source `skill-topic-hunter` NexLev batch scan once every **5-8 videos**, plus a fast 2-minute `<7d` outlier delta check per episode).
 2. **Design Packaging BEFORE Scripting:** Lock **1 Winning Title (`32-54 chars`, front-loaded curiosity in first 44 chars)** + **3 Monument/Horizon Thumbnails (`320x180` mobile check, `0-3` bold white all-caps words like `THIS IS EUROPA` / `3I/ATLAS`, zero title-word repetition)**.
-3. **Kill Gate (Gate A):** Place the 3 thumbnails unlabeled inside a 9-card dark-mode Home Feed next to 6 real `2M-7M` space winners. At least 1 card must place in the **Top 3 blind clicks** (`>= 9.0/10` craft). If none stop the scroll in `0.5s`, re-angle or kill the topic now.
+3. **Kill Gate (Gate A):** Place the 3 thumbnails unlabeled inside a 9-card dark-mode Home Feed next to 6 real `2M-7M` space winners. Confirm at least 1 card stops the scroll in `0.5s` at `320x180`, and get the user's 30-second Topic + Thumbnail pick BEFORE writing a single word of script.
 
 ### Stage 2: Deep Primary Fact & Archival Media Mining (`00-RESEARCH-PACK-<ID>.md`)
 Run `skill-researcher` to collect **6 to 10 genuine real scientific anomalies** from primary sources (`NASA`, `JPL`, `ESA`, `USGS`, `Nature`, `Science`, mission logs):
@@ -43,21 +43,20 @@ Map the entire documentary as a tight bullet spine (`00B-STORY-SPINE-<ID>.md`) a
 
 | Unit | Timestamp | Exact Retention Job & Rules |
 | :--- | :---: | :--- |
-| **Unit 1: Packaging + Hook** | `0:00-0:30` (`~85-95 words`) | Confirm the thumbnail/title on frame 1 (`0s` greeting). Open a concrete anomaly or myth-break within `3-7s` inside ONE unbroken space world (`0-2` hard cuts). Benchmark mechanics against `5-8` real `3M-7M` `@TheSpaceRaceYT` & `@astrumspace` `0:00-0:45` transcripts. Write 3 variants, blind-test them, and audition the winner out loud in ElevenLabs (`YdX4MuLZR6k2eaF9OH8l`) before drafting the body. |
+| **Unit 1: Packaging + Hook** | `0:00-0:30` (`~85-95 words`) | Confirm the thumbnail/title on frame 1 (`0s` greeting). Open a concrete anomaly or myth-break within `3-7s` inside ONE unbroken space world (`0-2` hard cuts). Benchmark mechanics against `5-8` real `3M-7M` `@TheSpaceRaceYT` & `@astrumspace` `0:00-0:45` transcripts, draft 3 tight variants, and pick the sharpest hook directly (no redundant Stage 3 LLM blind-judge loop or separate hook-only ElevenLabs pass). |
 | **Unit 2: The "First Domino"** | `0:30-2:00` | Survive the 2nd retention cliff (`0:45-2:00`). **Zero Double-Intro Trap:** Line 1 of `0:31` continues mid-momentum from `0:30` with zero reset. Deliver 1 fast visual proof + open the deeper macro mystery BEFORE any historical backstory. |
-| **Unit 3: Modular Mini-Mysteries + Mid-Video World Shift** | `2:00` to `-0:45` (`4-6` chapters of `2-3 min`) | **No-Filler Runtime Law:** Default to **`12-16 minutes` (`2,150-2,950 words` @ `172-185 WPM`)** matching proven planetary outliers; extend to `18-21 min` only when hard twists justify it with zero padding. Every chapter follows `Question -> Visual Proof -> Reveal -> Causal Twist`, mapped upfront to our 3D library (`A1-D4`), continuous 2D vector scenes, real NASA archival, and max `1-2` custom hero 3D shots. Include 1 deliberate **Mid-Video World Shift** around min `6-8` (e.g., historical archive + raw mission audio + `1.0s` silence drop). |
+| **Unit 3: Modular Mini-Mysteries + Mid-Video World Shift** | `2:00` to `-0:45` (`4-6` chapters of `2-3 min`) | **No-Filler Runtime Law:** Default to **`12-16 minutes` (`2,150-2,950 words` @ `172-185 WPM`)** matching proven planetary outliers; extend to `17-22 min` only when hard twists justify it with zero padding. Every chapter follows `Question -> Visual Proof -> Reveal -> Causal Twist`, mapped upfront under the **Reuse-First 3D Rule** (certified 3D library `A1-D4` + `'dizzy_cosmos'` 2D vector scenes + real NASA archival; max `0-1` custom Colab `A100` hero 3D shot only when truly needed). Include 1 deliberate **Mid-Video World Shift** around min `6-8` (e.g., historical archive + raw mission audio + `1.0s` silence drop). |
 | **Unit 4: Payoff + Outro Strategy** | `Last 45-60s` | Close the exact loop opened in Title, Thumbnail, and `0:00-0:30`. **Zero `"In conclusion"` and zero `"Don't forget to like and subscribe"`.** On Video #1, end on a chilling open cosmic twist right to the final 3 seconds. On Video #2+, resolve the main mystery and bridge directly into the End-Screen video. |
 
-### Stage 4: Full Script (`Claude Opus` Swarm) + 3-Pass Ruthless Edit
-1. Spawn the highest available **Claude Opus** `scriptwriter` worker via `swarm` with `dna.json`, `00-RESEARCH-PACK`, `00B-STORY-SPINE`, the winning locked `0:00-0:30` hook, and the Anti-AI-Slop rules. Kill the worker cleanly once `PASS`.
-2. Run **3 Mandatory Editorial Passes** on `01-SCRIPT-<ID>.txt`:
+### Stage 4: Direct Full Script Drafting + Ruthless Edit + Deterministic Audit (Lean Mode)
+1. Draft `01-SCRIPT-<ID>.txt` directly in one tight flow using `dna.json`, `00-RESEARCH-PACK`, `00B-STORY-SPINE`, the locked `0:00-0:30` hook, and Anti-AI-Slop rules (do NOT spawn `/swarm` for 1 sequential writer; reserve `/swarm` strictly for parallel 3-4 worker tasks).
+2. Run **2 Ruthless Editorial Passes** on `01-SCRIPT-<ID>.txt` (no redundant LLM blind prose judge):
    - **Pass A (Cut 10-15% Fat):** Cut throat-clearing transitions, repeated definitions, filler adjectives, and any reset at `0:31`.
    - **Pass B (Reverse Hook Rewrite):** Check minutes `4-12`; pull or tease any wilder verified measurement into `0:08-0:18` while preserving the deep explanation in its chapter.
-   - **Pass C (Blind Shuffled Market Transcript Test):** Shuffle `0:00-0:45` + one middle chapter unlabeled against 2 real `3M-7M` peer transcripts. Cold blind judge must score `>= 9.0/10` (`<= 0.3` gap).
-3. Run `python ../skill-script-humanizer/tools/script_human_audit.py <01-SCRIPT.txt>` -> must return **`VERDICT: PASS`** (`0` AI clichés, `0` em/en-dashes, `>= 2.5` numbers/min, `15-38%` short punch sentences `<= 5w`).
+3. Run `python ../skill-script-humanizer/tools/script_human_audit.py <01-SCRIPT.txt>` -> must return **`VERDICT: PASS`** (`2s` deterministic check: `0` AI cliches, `0` em/en-dashes, `>= 2.5` numbers/min, `15-38%` short punch sentences `<= 5w`).
 
-### Stage 5: The "Radio Cut" Gate (Lock Voiceover BEFORE Visual Rendering!)
-- Generate the full voiceover (`YdX4MuLZR6k2eaF9OH8l`) from `02-VOICE-TRON-<ID>.txt`, trim unnatural dead air (`>0.45s`), preserve deliberate `0.8-1.5s` silence drops, verify astronomy/spacecraft pronunciations, and **audit the voice track eyes-closed** before rendering a single frame.
+### Stage 5: The "Radio Cut" Gate (Single-Pass Voiceover Lock BEFORE Visual Rendering!)
+- Generate the full voiceover ONCE (`YdX4MuLZR6k2eaF9OH8l`) from `02-VOICE-TRON-<ID>.txt`, trim unnatural dead air (`>0.45s`), preserve deliberate `0.8-1.5s` silence drops, verify astronomy/spacecraft pronunciations, and **audit the voice track eyes-closed** before rendering a single frame.
 
 ---
 

@@ -1,6 +1,6 @@
 ﻿---
 name: lam-video-dizzy-cosmos
-description: Clean-Slate Engine 1 Documentary Video Production Skill v4.0 for Dizzy Cosmos (@DizzyCosmos, branch niche/dizzy-cosmos). Grounded strictly in Flodit Per-Layer Foundations (Layer 1 3D Cycles GPU + Layer 2 Continuous 2D Vector Explainers + Layer 3 Real Public-Domain NASA Archival & Long-Take Pacing). Enforces Zero Cross-Channel Leakage, Per-Layer 1-Still -> 1-Motion -> User Approval Gate, Single-Topic Proof Tests, Measured Cut-Count Parity, Holistic Anti-Goodhart Blind QA, Broadcast Audio (-14 LUFS, >250Hz >= +18 dB), and immediate Colab runtime.unassign() CU protection.
+description: Clean-Slate Engine 1 Documentary Video Production Skill v4.1 for Dizzy Cosmos (@DizzyCosmos, branch niche/dizzy-cosmos). Strictly separates New-Layer/Benchmark R&D Mode (full Per-Layer Step 4A Still -> Step 4B Motion -> Unbiased 50/50 Blind Studio 1 vs Studio 2 Judge -> Step 5 User Approval) from Post-Step-5 Certified Episode Mode (Lean 2-Hour SOP: Reuse-First 3D vault, Colab A100 via cua-driver only for max 0-1 new hero 3D shot + runtime.unassign(), internal 0:00-0:30 Mini-Pilot sanity check, deterministic -14 LUFS / 50ms >250Hz Python master gate + Cold Watch/12-Spot QA, 2 human checkpoints only).
 ---
 
 # Clean-Slate Engine 1 Documentary Video Production Skill (`Dizzy Cosmos` v4.0)
@@ -17,14 +17,14 @@ Always read before producing any asset, match test, or episode:
 
 ---
 
-## 1. Per-Layer Clean-Slate Architecture (`40 / 40 / 20` Split)
+## 1. Per-Layer R&D & New-Layer Certification Gate (`40 / 40 / 20` Split - 100% Preserved)
 
-Every layer MUST independently pass **Step 4A (1 Single 1080p Still 1:1 Side-by-Side)** -> **Step 4B (1 Single Unbroken Motion Test 1:1 Side-by-Side)** -> **Step 5 (Explicit User Approval)** BEFORE combining layers into full mixed proof reels or Episode 1.
+Whenever building a new visual layer or re-benchmarking a style, every layer MUST independently pass **Step 4A (1 Single 1080p Still 1:1 Side-by-Side)** -> **Step 4B (1 Single Unbroken Motion Test 1:1 Side-by-Side)** -> **Step 5 (Unbiased 50/50 Blind `Studio 1 vs Studio 2` Judge with 2-Strike Escalation + Explicit User Approval)** BEFORE combining layers into full mixed proof reels or Episode 1. (`Dizzy Cosmos` Engine 1 Layers 1, 2, and 3 passed Step 5 certification on Dec 15, 2026.)
 
 ### Layer 1: True Blender 4.3.2 Cycles GPU 3D Space Cinema (`40%` Runtime)
 - **Pipeline:** Colab Pro+ GPU (`OptiX`, `AgX` High Contrast, motion blur) + real NASA 8K-14K planetary maps, 16-bit/20m LOLA scientific DEMs, and official NASA `.glb` models (`LRO`, `Voyager`, `JWST`, `Z-2 Spacesuit`).
 - **Locked Cinematic Lighting Standard:** Pure `RGB(0,0,0)` vacuum black; single consistent physical solar phase angle across planets and transiting moons; JunoCam cool teal-slate shadows (`Hue ~0.488`) against unclipped terracotta storm cores (`Sat <= 1.18`); Minnaert limb darkening + front-facing (`1 - Backfacing`) whisper cyan Rayleigh atmospheric scattering along sunlit outer horizons; band-limited micro-relief (`Strength <= 0.30` on gas terminators; Gaussian-smoothed 16-bit DEMs); zero smooth un-beveled CG cylinders at 100% zoom.
-- **Reusable 10-Family Library:** `A1` Moon Terminator, `A2` Shackleton 20m DEM, `B1` LRO Flyby, `B2` 14K Jupiter + Europa Transit, `C1` 3D Planetary Cutaway, `C2` Geodesic Lunar Base + EVA, `D1` 8K Earth + Dipoles/Orbits, `D2` Interstellar Anomaly, `D3` True-Scale Spacecraft Lineup, `D4` Volcanic Caldera. Max `1-2` custom hero 3D shots per episode.
+- **Reuse-First 10-Family Library:** `A1` Moon Terminator, `A2` Shackleton 20m DEM, `B1` LRO Flyby, `B2` 14K Jupiter + Europa Transit, `C1` 3D Planetary Cutaway, `C2` Geodesic Lunar Base + EVA, `D1` 8K Earth + Dipoles/Orbits, `D2` Interstellar Anomaly, `D3` True-Scale Spacecraft Lineup, `D4` Volcanic Caldera. **Reuse-First Rule:** Map episodes to our certified 3D library + `'dizzy_cosmos'` 2D vectors + real NASA archival first (`0 min` Colab). Only boot Colab Pro+ **`A100`** (auto-switched via `cua-driver` from default `T4`) when the thumbnail/hook truly requires **max `0-1` brand-new hero 3D object**.
 - **Colab CU Protection:** Always pass Picture-First `1080p` still check before rendering video frames, verify Drive save, and **immediately execute `from google.colab import runtime; runtime.unassign()`**.
 
 ### Layer 2: Continuous Minimalist 2D Vector Motion Engine (`40%` Runtime)
@@ -45,20 +45,21 @@ Every layer MUST independently pass **Step 4A (1 Single 1080p Still 1:1 Side-by-
 
 ---
 
-## 2. Episode Production & Broadcast Mastering Workflow (Stages 5, 6 & 7)
+## 2. Certified Episode Production & Broadcast Mastering Workflow (Lean 2-Hour SOP: `DC-01+`)
+
+Only **2 human checkpoints** per episode: **(1)** Gate A 30-second Topic + Thumbnail pick at `$0`, and **(2)** Final `FINAL_1080p24.mp4` + 3 A/B thumbnails delivered to Google Drive.
 
 ### Stage 5 Prerequisite: Locked Radio Cut First
-- Verify `02-VOICE-TRON-<ID>` is generated with locked voice `YdX4MuLZR6k2eaF9OH8l`, tightened of unnatural dead air (`>0.45s` trimmed; deliberate `0.8-1.5s` silence drops preserved), acronym-verified, audited **eyes-closed**, and word-aligned (`words.json`).
+- Verify `02-VOICE-TRON-<ID>` is generated in one pass with locked voice `YdX4MuLZR6k2eaF9OH8l`, tightened of unnatural dead air (`>0.45s` trimmed; deliberate `0.8-1.5s` silence drops preserved), acronym-verified, audited **eyes-closed**, and word-aligned (`words.json`).
 
-### Stage 6: Visual Shot Plan + `0:00-0:30` Mini-Pilot First
-1. Map every spoken line of the locked Radio Cut cleanly into `03-HINH-<ID>.md` (`40%` 3D / `40%` Continuous 2D Vector / `20%` Real Archival) obeying the measured cut-count and single-topic pacing rules above.
-2. Render and fully mix **`0:00-0:30` end-to-end FIRST** and inspect natively before rendering remaining modular `2-3 min` chapters.
+### Stage 6: Visual Shot Plan + Internal `0:00-0:30` Mini-Pilot First
+1. Map every spoken line of the locked Radio Cut cleanly into `03-HINH-<ID>.md` (`40%` Reuse-First 3D / `40%` `'dizzy_cosmos'` Continuous 2D Vector / `20%` Real Archival) obeying the measured cut-count and single-topic pacing rules above.
+2. Render and mix **`0:00-0:30` end-to-end FIRST** as a fast 3-minute *internal* sanity check (NOT a human approval stop) before batch-rendering remaining modular `2-3 min` chapters.
 3. Always normalize all video segments via BT.709 `tv` filtergraph concat (`scale=1920:1080:in_range=auto:out_range=tv:out_color_matrix=bt709,setsar=1,format=yuv420p` + `-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`, `-framerate 24` before `-loop 1`) so pre-cut brightness flashes and stutter are mathematically impossible.
 
-### Stage 7: Broadcast Cinema Sound & Holistic Blind QA
+### Stage 7: Broadcast Cinema Sound & Deterministic Episode QA (No Competitor Blind-Judge Loops)
 1. **Continuous Warm Soundscape:** Keep ONE smooth dark ambient music bed crossing chapter boundaries (`bed_mid_to_sub_db >= -18 dB` for phone/TV translation); peak-align subtle tactile SFX; insert deliberate `0.5-2.0s` silence drops before major twists or raw NASA audio clips.
 2. **Speech Clarity & Mastering:** Verify `>250 Hz` clarity (`>= +18 dB` sentence / `>= +14 dB` `0.05s` window) BEFORE and AFTER single-pass `192 kHz` oversampled limiting to **`-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP`**, with `1.2-1.5s` clean tail fade.
-3. **3-Pass Self-Recheck & Holistic Blind Judge (`>= 9.0/10`, gap `<= 0.3`):**
-   - Pass 1: Line-by-line SOP audit + `extract_negative_style_budget.py` + `universal_anti_slop_audit.py` + `06-LICENSE-MANIFEST.json`.
-   - Pass 2: Unskipped Cold Watch (`0:00` to final second) + native `1080p` / `100%` zoom / B&W / `360px` phone inspection.
-   - Pass 3: Zero-context Holistic Blind Judge watching Studio A vs Studio B side-by-side (`LEFT: STUDIO A` vs `RIGHT: STUDIO B`) enforcing all 4 Auto-FAIL Traps from `recreate-animation-style/SKILL.md`.
+3. **2-Pass Certified Episode QA (Replaces R&D `Studio 1 vs Studio 2` Blind-Judge Loops):**
+   - **Pass 1 (2-Second Deterministic Python Broadcast Gate):** Run `extract_negative_style_budget.py`, `universal_anti_slop_audit.py`, `06-LICENSE-MANIFEST.json` check, zero em/en-dash check, `ffprobe` stream/BT.709 `tv` check, and `-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP` / `50ms` `>250 Hz` speech-clarity telemetry.
+   - **Pass 2 (Unskipped Cold Watch + 12-Spot Visual QA):** Inspect 12-spot `1080p` frames + `100%` zoom + `360px` phone legibility across shot transitions and watch the full master end-to-end before uploading to Google Drive (Human Checkpoint 2). *(Reserve `Studio 1 vs Studio 2` LLM blind video judging strictly for Section 1 R&D / New Visual Layer Certification.)*

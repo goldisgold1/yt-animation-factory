@@ -60,7 +60,7 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
 3. **Step 3 - Match Build Technology Per Layer & Build Empty Space First:**
    - Identify how each layer was genuinely made (True Blender Cycles 3D + official `.glb`/DEMs vs Clean 2D Vector Motion Graphics vs 2.5D/3D Rooms vs Real Public-Domain Archival). Never fake a 3D raytraced layer with flat 2D shaders, and never freehand geography/anatomy when real GeoJSON/NASA/Smithsonian/CC0 assets exist.
    - **4-Tier 3D Asset Hierarchy:** (1) Public Domain / CC0 (`NASA-3D-Resources`, `Smithsonian 3D`, `Poly Haven`, `AmbientCG`, `Quaternius/Kenney`) -> (2) Higgsfield 3D MCP -> (3) Blender `bpy` assembly/lighting/AgX -> (4) Pre-render `blender-asset-qa`.
-   - **2-Strike Escalation Rule:** If 2 iterations in one tool/method cannot close the gap against the benchmark (`>= 9.0/10`, gap `<= 0.3`), ban Strike 3 tweaks and switch methods immediately (e.g., escalate 3D to Colab Blender Cycles GPU with immediate `runtime.unassign()`).
+   - **2-Strike Escalation Rule:** 2 strikes without matching benchmark parity (`gap <= 0.3`, target `>= 8.5-9.0/10`) FORBIDS shipping `6-7/10` output and REQUIRES immediate asset/method escalation (official `.glb`, 3D cutouts, real GeoJSON, or Colab Blender Cycles GPU with immediate `runtime.unassign()`) instead of Strike 3 minor tweaks.
    - For 3D sets/environments, build and verify the empty scene (`3-4` camera views, grounded props, physical light source) before adding subjects.
 
 4. **Step 4 - Per-Layer Still Gate (`4A`) & Isolated Motion Gate (`4B`) (REPEAT FOR EVERY LAYER!):**
@@ -78,17 +78,18 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
    - Lock all approved palette, lighting, typography, camera, and motion settings into one shared token file (`tokens.ts` / `STYLE_SHEET.md`) and package into `/kich-ban-<channel>` + `/lam-video-<channel>`.
    - Build assets Just-In-Time for real episodes (only real `1080p` verified renders enter the vault; zero placeholder doodles).
 
-7. **Step 7 - Backwards Packaging-First Original Script & Shot Plan (`Originality == 5/5`):**
-   - **Packaging First (`$0` spent):** Lock Title + 3 `320x180` dark-mode thumbnails via Gate A blind 9-card Home Feed test BEFORE drafting the full script.
-   - **Primary Fact-Mining + 4-Unit Story Spine:** Lock `0:00-0:30` Hook (blind-tested against `5-8` real hits), `0:30-2:00` First Domino (zero double-intro reset), `4-6` Modular Chapters (asset-mapped upfront), and `Last 45s` Payoff/Binge-Bridge.
-   - **Scriptwriting & Human Audit:** Draft via Claude Opus `scriptwriter` worker (`swarm`), run 3 editorial passes (cut 10-15% fat, reverse hook rewrite, blind shuffled market transcript test), and pass `script_human_audit.py` (`0` em/en-dashes, `0` AI clichés).
+7. **Step 7 - Backwards Packaging-First Original Script & Shot Plan (`Originality == 5/5`, Lean Certified Episode Mode):**
+   - **Batch Topic Queue (`$0` spent):** Pull the next ranked topic from `niches/<slug>/TOPIC_QUEUE.md` (run the full 4-source NexLev hunt once every 5-8 videos, plus a 2-minute `<7d` outlier delta check per episode). Lock Gate A (`1 Title + 3 Thumbnails` checked at `320x180` inside the 9-card dark-mode Home Feed) BEFORE drafting the full script (Human Checkpoint 1).
+   - **Primary Fact-Mining + 4-Unit Story Spine:** Benchmark `5-8` real `3M-7M` openings -> write 3 hooks + 4-Unit Story Spine (`0:00-0:30` Hook, `0:30-2:00` First Domino with zero double-intro reset, `4-6` Modular Chapters mapped upfront to reusable assets, and `Last 45s` Payoff/Binge-Bridge).
+   - **Direct Scriptwriting & Deterministic Audit:** Draft and run the ruthless editorial cuts (`10-15%` fat cut, zero `0:31` reset, reverse-hook check) in one tight flow without spinning up `/swarm` for 1 writer or running double LLM prose blind judges (reserve `/swarm` strictly for parallel 3-4 worker builds). Pass deterministic `script_human_audit.py == PASS` (`2s`, `0` em/en-dashes, `0` AI cliches).
    - Map every spoken line: `Line | Key Word | What We See | Internal Action | Camera | Sound` enforcing: named items appear on cue, cause before reaction, persistent state, zero duplicate words on screen, `>= 96px` margins, `>= 32-36px` mobile/Smart-TV text floor.
 
 8. **Step 8 - Radio Cut Lock & Deterministic Word Clock:**
    - Generate consistent voiceover in one pass, trim unnatural dead air while keeping deliberate `0.8-1.5s` silence drops, audit eyes-closed as a standalone podcast, and extract `words.json`. Drive 100% of animation deterministically from video `frame` (zero `Date.now()` or unseeded `Math.random()`).
 
-9. **Step 9 - `0:00-0:30` Mini-Pilot First & GPU-Verified Modular Rendering:**
-   - Render and finish **`0:00-0:30` end-to-end FIRST** and inspect natively before batch-rendering remaining modular chapters.
+9. **Step 9 - Reuse-First 3D Vault, Internal `0:00-0:30` Mini-Pilot & GPU-Verified Modular Rendering:**
+   - **Reuse-First 3D Rule:** Map episodes first to the channel's certified 3D library + 2D vector engine + real public-domain archival (`0 min` Colab). Only boot Colab Pro+ **`A100`** (auto-switched via `cua-driver` + Picture-First still + immediate `runtime.unassign()`) when the thumbnail/hook truly demands `1` brand-new hero 3D object not in the vault.
+   - Render and finish **`0:00-0:30` end-to-end FIRST** as a fast 3-minute *internal* sanity check before batch-rendering remaining modular chapters (NOT a human waiting stop).
    - Run **only ONE heavy render at a time** (`--gl=angle --hardware-acceleration=if-possible`, confirm NOT `"SwiftShader"`, `-b:v 12M` on NVENC, uniform BT.709 `tv` `yuv420p` filtergraph concat).
    - **Colab CU Protection:** Immediately run `from google.colab import runtime; runtime.unassign()` after saving Colab outputs to Drive.
 
@@ -97,10 +98,12 @@ Read [FLODIT-ULTRA-MERGED-MANUAL.md](./references/FLODIT-ULTRA-MERGED-MANUAL.md)
     - Verify via `highpass=f=250,highpass=f=250,volumedetect`: non-voice audio must stay **`>= 18 dB` below voice per sentence** AND **`>= 14 dB` below voice per `0.05s` active speech slice**.
     - Master once fresh from `draft.mp4` (`aresample=192000,alimiter=limit=0.82:level=false,aresample=48000`, `-b:a 256k -ar 48000`) to **`-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP`**, re-verify `>250 Hz` clarity AFTER limiting, and hold `1.2-1.5s` clean tail fade after the final word.
 
-11. **Step 11 - 3-Pass Self-Recheck, Cold Watch & Holistic Market-Relative Blind QA:**
-    - **Pass 1 (SOP Line-by-Line Audit):** Verify zero skipped gates, `06-LICENSE-MANIFEST.json` complete, `universal_anti_slop_audit.py == PASS`, `extract_negative_style_budget.py` within competitor bounds.
-    - **Pass 2 (Unskipped Cold Watch + 100% Zoom + B&W + 360px Phone Check):** Watch `0:00` to final second with zero skipping; inspect 12-spot `1080p` frames + `100%` crops + `360px` phone check yourself first.
-    - **Pass 3 (Unbiased 50/50 Fast Blind Judge, `<= 60s`):** Run `run_unbiased_blind_prep.py` (2s deterministic telemetry + 50/50 randomized muted `STUDIO 1` vs `STUDIO 2` + symmetric 360px sheets for BOTH studios) followed by ONE neutral symmetric `Model: "flash"` blind judge (`<= 60s`, Hard 2-Strike Cap) enforcing all 4 Auto-FAIL Traps and Law #4.
+11. **Step 11 - Mode-Specific QA (`R&D Match Tests` vs `Post-Step-5 Certified Episodes`):**
+    - **Pass 1 (SOP & Deterministic Python Broadcast Gate, ~2s):** Verify zero skipped gates, `06-LICENSE-MANIFEST.json` complete, `universal_anti_slop_audit.py == PASS`, `extract_negative_style_budget.py` within competitor bounds, `-14.0 +/- 0.5 LUFS`, `<= -1.0 dBTP`, `50ms` `>250 Hz` voice clarity (`>= +18 dB` sentence / `>= +14 dB` slice), `BT.709 tv` zero seam flashes, and `0` em/en-dashes.
+    - **Pass 2 (Unskipped Cold Watch + 12-Spot `1080p` / `100%` Zoom / `360px` Phone Visual QA):** Watch `0:00` to final second with zero skipping; inspect 12-spot `1080p` frames + `100%` crops + `360px` phone check yourself first.
+    - **Pass 3 (Mode Split):**
+      - *R&D Mode (New Channel Engine, New Visual Layer, or Step 4B/5 Match Tests):* Keep the full **Unbiased 50/50 Fast Blind Judge (`<= 60s`)** via `run_unbiased_blind_prep.py` (`STUDIO 1` vs `STUDIO 2` + symmetric 360px sheets + ONE neutral `Model: "flash"` judge, Hard 2-Strike Cap) enforcing all 4 Auto-FAIL Traps and Law #4.
+      - *Post-Step-5 Certified Episode Mode (Original Episodes `EP-01+`):* Skip competitor side-by-side `Studio 1 vs Studio 2` LLM video blind judging (original topics are not 1:1 timestamp copies). Pass 1 deterministic broadcast/anti-slop telemetry + Pass 2 Cold Watch & 12-Spot visual check serve as the final QA gate before Checkpoint 2 delivery to Google Drive.
 
 12. **Step 12 - Final `ffprobe`, Housekeeping Cleanup & Honest Delivery:**
     - Verify `final.mp4` streams, resolution, exact FPS, `yuv420p` BT.709 `tv`, duration, non-blank start, clean ending, license log, and platform AI-disclosure compliance.
