@@ -177,19 +177,41 @@ def main():
     if p_drop_end + fade_drop < n:
         music[p_drop_end:p_drop_end + fade_drop] *= np.linspace(0.0, 1.0, fade_drop, dtype=np.float32)[:, None]
 
-    # Place subtle peak-aligned vault SFX on chapter transitions
+    # Place subtle peak-aligned vault SFX locked to exact 02-SHOT-LIST-DC-01.json transitions & lower-thirds
     sfx_bus = np.zeros((n, 2), dtype=np.float32)
-    place_sfx(sfx_bus, "sub_boom_soft.wav", 0.70, -18.0)
-    place_sfx(sfx_bus, "caliper_snap_soft.wav", chapters["ch02"]["start_s"] + 15.0, -20.0)
-    place_sfx(sfx_bus, "ui_analog_tick.wav", chapters["ch02"]["start_s"] + 42.0, -21.0)
-    place_sfx(sfx_bus, "rock_thud_low.wav", chapters["ch03"]["start_s"] + 55.0, -19.0)
-    place_sfx(sfx_bus, "paper_slide_warm.wav", chapters["ch04a"]["start_s"] + 0.2, -19.0)
-    place_sfx(sfx_bus, "highlighter_marker_sweep.wav", chapters["ch04a"]["start_s"] + 25.0, -20.0)
-    place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 1.0, -18.0)
-    place_sfx(sfx_bus, "sub_boom_soft.wav", chapters["ch04b"]["start_s"] - 0.2, -18.0)
-    place_sfx(sfx_bus, "ui_analog_tick.wav", chapters["ch05"]["start_s"] + 12.0, -21.0)
-    place_sfx(sfx_bus, "sub_boom_soft.wav", chapters["ch06"]["start_s"] + 30.0, -19.0)
-    place_sfx(sfx_bus, "orbital_riser_1_5s.wav", chapters["ch07"]["start_s"] - 0.5, -18.0)
+    shot_list_p = PROJ / "02-SHOT-LIST-DC-01.json"
+    place_sfx(sfx_bus, "sub_boom_soft.wav", 0.70, -18.5)
+    if shot_list_p.exists():
+        sl = json.loads(shot_list_p.read_text(encoding="utf-8"))
+        for sh in sl["shots"]:
+            t0 = float(sh["start_s"])
+            t1 = float(sh["end_s"])
+            cid = sh["clip_id"]
+            lt = sh.get("lower_third")
+            tr = sh.get("transition_out", {})
+            if lt:
+                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + float(lt.get("delay_s", 0.6)) + 0.10, -21.5)
+            if tr.get("type") == "fadeblack" and t1 < total_s - 5.0:
+                sfx_fn = "orbital_riser_1_5s.wav" if t1 > 650.0 else "sub_boom_soft.wav"
+                place_sfx(sfx_bus, sfx_fn, t1, -19.0)
+            if cid == "DC01-2D-01-PlanetScale24s":
+                place_sfx(sfx_bus, "caliper_snap_soft.wav", t0 + (t1 - t0) * 0.84, -20.0)
+            elif cid == "DC01-2D-03-LaplaceResonance26s":
+                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + (t1 - t0) * 0.64, -21.5)
+            elif cid == "DC01-2D-05-ImpactFurrowMap26s":
+                place_sfx(sfx_bus, "rock_thud_low.wav", 219.25, -19.0)
+            elif cid == "DC01-2D-06-Galileo1996WorldShift28s":
+                place_sfx(sfx_bus, "paper_slide_warm.wav", t0 + 0.25, -19.0)
+                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.06, -20.5)
+                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.15, -20.5)
+            elif cid == "DC01-2D-08-AuroraRocking26s":
+                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + (t1 - t0) * 0.71, -21.5)
+            elif cid == "DC01-2D-11-ClubSandwichCutaway26s":
+                place_sfx(sfx_bus, "sub_boom_soft.wav", t0 + (t1 - t0) * 0.79, -19.5)
+        place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 0.90, -18.5)
+    else:
+        place_sfx(sfx_bus, "caliper_snap_soft.wav", chapters["ch02"]["start_s"] + 15.0, -20.0)
+        place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 1.0, -18.0)
 
     other_bus = music + sfx_bus
     other_ducked = apply_50ms_lookahead_duck(voice, other_bus, min_margin_db=22.5)

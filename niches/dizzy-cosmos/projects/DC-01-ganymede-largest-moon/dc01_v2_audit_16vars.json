@@ -1,6 +1,6 @@
 {
-  "passed": 16,
-  "total": 16,
+  "passed": 22,
+  "total": 22,
   "checks": [
     {
       "name": "01_spoken_wpm_1x_native",
@@ -35,37 +35,37 @@
     {
       "name": "07_pct_3d_cycles",
       "pass": true,
-      "detail": "41.2% 3D Cycles (target 35-45%)"
+      "detail": "35.97% 3D Cycles (target 35-45%)"
     },
     {
       "name": "08_pct_2d_vector",
       "pass": true,
-      "detail": "36.6% 2D Vector (target 35-45%)"
+      "detail": "41.99% 2D Vector (target 35-45%)"
     },
     {
       "name": "09_pct_nasa_archival",
       "pass": true,
-      "detail": "22.1% NASA Archival (target 16-25%)"
+      "detail": "22.04% NASA/ESA Archival (target 16-25%)"
     },
     {
-      "name": "10_bt709_1080p24_tv",
+      "name": "10_bt709_1080p24_cfr_tv",
       "pass": true,
-      "detail": "1920x1080 yuv420p tv"
+      "detail": "1920x1080 24/1 tv drift=0.010s"
     },
     {
       "name": "11_hook_hard_cuts_30s",
       "pass": true,
-      "detail": "2 hard cuts in 0-30s (target <= 2)"
+      "detail": "0 hard cuts in 0-30s (target <= 2)"
     },
     {
       "name": "12_dominant_bg_pct",
       "pass": true,
-      "detail": "63.4% dark void (target 55-94%)"
+      "detail": "70.0% dark void (target 55-94%)"
     },
     {
       "name": "13_edge_density_pct",
       "pass": true,
-      "detail": "5.81% edge density (target 0.8-10%)"
+      "detail": "7.49% edge density (target 0.8-10%)"
     },
     {
       "name": "14_long_h_lines",
@@ -81,6 +81,36 @@
       "name": "16_zero_dashes",
       "pass": true,
       "detail": "0 em/en-dashes (target 0)"
+    },
+    {
+      "name": "17_zero_mid_sentence_cuts",
+      "pass": true,
+      "detail": "0/60 mid-sentence cuts (target 0)"
+    },
+    {
+      "name": "18_xfade_transitions",
+      "pass": true,
+      "detail": "60/60 xfade transitions (6 fadeblack resets)"
+    },
+    {
+      "name": "19_lower_thirds_2d07",
+      "pass": true,
+      "detail": "6 animated 2D-07 wipe lower-thirds (target >= 5)"
+    },
+    {
+      "name": "20_max_3d_clip_reuse",
+      "pass": true,
+      "detail": "max 3x per 3D clip, 0 adjacent dups (target <= 3x, 0 adj)"
+    },
+    {
+      "name": "21_moving_agency_broll",
+      "pass": true,
+      "detail": "9 real moving NASA/ESA video B-roll shots (target >= 5)"
+    },
+    {
+      "name": "22_semantic_visual_sync",
+      "pass": true,
+      "detail": "11/11 landmarks synced, 2D NASA spheres=True, 3D paper=True"
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    {
+      "name": "01_spoken_wpm_1x_native",
+      "pass": true,
+      "detail": "154.3 WPM @ 1.00x (145-188 WPM, ZERO atempo)"
+    },
+    {
+      "name": "02_duration_min",
+      "pass": true,
+      "detail": "13.26 min (target 11.8-22.0)"
+    },
+    {
+      "name": "03_max_2d_clip_uses",
+      "pass": true,
+      "detail": "max 1x per 2D clip (target == 1)"
+    },
+    {
+      "name": "04_unique_word_synced_2d",
+      "pass": true,
+      "detail": "12 unique 2D scenes (target == 12)"
+    },
+    {
+      "name": "05_wrong_planet_clips",
+      "pass": true,
+      "detail": "0 off-topic clips (target == 0)"
+    },
+    {
+      "name": "06_threejs_3d_planets",
+      "pass": true,
+      "detail": "0 Three.js 3D planet clips (target == 0)"
+    },
+    {
+      "name": "07_pct_3d_cycles",
+      "pass": true,
+      "detail": "35.97% 3D Cycles (target 35-45%)"
+    },
+    {
+      "name": "08_pct_2d_vector",
+      "pass": true,
+      "detail": "41.99% 2D Vector (target 35-45%)"
+    },
+    {
+      "name": "09_pct_nasa_archival",
+      "pass": true,
+      "detail": "22.04% NASA/ESA Archival (target 16-25%)"
+    },
+    {
+      "name": "10_bt709_1080p24_cfr_tv",
+      "pass": true,
+      "detail": "1920x1080 24/1 tv drift=0.010s"
+    },
+    {
+      "name": "11_hook_hard_cuts_30s",
+      "pass": true,
+      "detail": "0 hard cuts in 0-30s (target <= 2)"
+    },
+    {
+      "name": "12_dominant_bg_pct",
+      "pass": true,
+      "detail": "70.0% dark void (target 55-94%)"
+    },
+    {
+      "name": "13_edge_density_pct",
+      "pass": true,
+      "detail": "7.49% edge density (target 0.8-10%)"
+    },
+    {
+      "name": "14_long_h_lines",
+      "pass": true,
+      "detail": "0.0 HUD lines/frame (target 0.0)"
+    },
+    {
+      "name": "15_audio_master_clarity",
+      "pass": true,
+      "detail": "-14.0 LUFS, -1.7 dBTP, 0 slices <14dB"
+    },
+    {
+      "name": "16_zero_dashes",
+      "pass": true,
+      "detail": "0 em/en-dashes (target 0)"
+    },
+    {
+      "name": "17_zero_mid_sentence_cuts",
+      "pass": true,
+      "detail": "0/60 mid-sentence cuts (target 0)"
+    },
+    {
+      "name": "18_xfade_transitions",
+      "pass": true,
+      "detail": "60/60 xfade transitions (6 fadeblack resets)"
+    },
+    {
+      "name": "19_lower_thirds_2d07",
+      "pass": true,
+      "detail": "6 animated 2D-07 wipe lower-thirds (target >= 5)"
+    },
+    {
+      "name": "20_max_3d_clip_reuse",
+      "pass": true,
+      "detail": "max 3x per 3D clip, 0 adjacent dups (target <= 3x, 0 adj)"
+    },
+    {
+      "name": "21_moving_agency_broll",
+      "pass": true,
+      "detail": "9 real moving NASA/ESA video B-roll shots (target >= 5)"
+    },
+    {
+      "name": "22_semantic_visual_sync",
+      "pass": true,
+      "detail": "11/11 landmarks synced, 2D NASA spheres=True, 3D paper=True"
+    }
+  ]
+}

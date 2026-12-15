@@ -35,18 +35,35 @@ export const DC01_2D_01_PlanetScale24s: React.FC = () => {
   const camX = interpolate(p, [0, 1], [40, -25]);
 
   const bodies = [
-    { name: 'PLUTO', km: 2377, x: 290, r: 92, color: '#9DA8BE', enter: cues.pluto },
-    { name: "EARTH'S MOON", km: 3475, x: 640, r: 134, color: '#C9D0DC', enter: cues.moon },
-    { name: 'MERCURY', km: 4879, x: 1085, r: 188, color: '#B4B9C4', enter: cues.mercury },
-    { name: 'GANYMEDE', km: 5268, x: 1580, r: 204, color: '#FFB800', enter: cues.ganymede },
+    { id: 'pluto', name: 'PLUTO', km: 2377, x: 290, r: 92, color: '#9DA8BE', tex: 'spacerace_assets/textures/nasa_pluto_sputnik_t8.jpg', enter: cues.pluto },
+    { id: 'moon', name: "EARTH'S MOON", km: 3475, x: 640, r: 134, color: '#C9D0DC', tex: 'spacerace_assets/textures/nasa_lroc_color_2k.jpg', enter: cues.moon },
+    { id: 'merc', name: 'MERCURY', km: 4879, x: 1085, r: 188, color: '#B4B9C4', tex: 'spacerace_assets/textures/planet_t1_mercury.png', enter: cues.mercury },
+    { id: 'gan', name: 'GANYMEDE', km: 5268, x: 1580, r: 204, color: '#FFB800', tex: 'spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg', enter: cues.ganymede },
   ];
 
-  const caliperP = easeOut((p - cues.caliper) / 0.16);
-  const deltaOp = easeOut((p - (cues.caliper + 0.08)) / 0.12);
+  const caliperP = easeOut((p - cues.caliper) / 0.12);
+  const deltaOp = easeOut((p - (cues.caliper + 0.04)) / 0.10);
 
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${T.scaleStageBg} 0%, ${T.scaleStageDeep} 100%)`, overflow: 'hidden' }}>
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ transform: `translateX(${camX}px) scale(${camScale})`, transformOrigin: '50% 58%' }}>
+        <defs>
+          <radialGradient id="sphereShade" cx="34%" cy="32%" r="68%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.12)" />
+            <stop offset="62%" stopColor="rgba(0,0,0,0.15)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0.74)" />
+          </radialGradient>
+          {bodies.map((b) => {
+            const prog = easeOut((p - b.enter) / 0.11);
+            const curR = Math.max(1, b.r * prog);
+            const cy = 890 - curR;
+            return (
+              <clipPath key={`cp-${b.id}`} id={`cp-${b.id}`}>
+                <circle cx={b.x} cy={cy} r={curR} />
+              </clipPath>
+            );
+          })}
+        </defs>
         <line x1={120} y1={170} x2={120} y2={890} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
         {[0, 1500, 3000, 4500, 6000].map((val) => {
           const y = 890 - (val / 6000) * 690;
@@ -64,13 +81,22 @@ export const DC01_2D_01_PlanetScale24s: React.FC = () => {
           DIAMETER COMPARISON (KM)
         </text>
         {bodies.map((b) => {
-          const prog = easeOut((p - b.enter) / 0.12);
-          const curR = b.r * prog;
+          const prog = easeOut((p - b.enter) / 0.11);
+          const curR = Math.max(1, b.r * prog);
           const cy = 890 - curR;
           const isHero = b.name === 'GANYMEDE';
           return (
             <g key={b.name} opacity={prog}>
-              <circle cx={b.x} cy={cy} r={Math.max(1, curR)} fill={isHero ? 'rgba(255, 184, 0, 0.22)' : 'rgba(255,255,255,0.12)'} stroke={b.color} strokeWidth={isHero ? 5 : 3} />
+              <image
+                href={staticFile(b.tex)}
+                x={b.x - curR * 1.15}
+                y={cy - curR * 1.02}
+                width={curR * 2.3}
+                height={curR * 2.04}
+                preserveAspectRatio="xMidYMid slice"
+                clipPath={`url(#cp-${b.id})`}
+              />
+              <circle cx={b.x} cy={cy} r={curR} fill="url(#sphereShade)" stroke={b.color} strokeWidth={isHero ? 5 : 2.5} />
               <text x={b.x} y={945} textAnchor="middle" fill={isHero ? '#FFB800' : '#FFFFFF'} fontFamily={FONT_DISPLAY} fontSize={34} fontWeight={700}>
                 {b.name}
               </text>
@@ -325,7 +351,7 @@ export const DC01_2D_05_ImpactFurrowMap26s: React.FC = () => {
   );
 };
 
-/** 06. Word-Synced 1996 Galileo World Shift + Live Plasma Oscilloscope (28s = 672f) */
+/** 06. Word-Synced 3D-Tilted 1996 Nature Paper Camera Sweep + Live Highlighter & Plasma Oscilloscope (2D-06) */
 export const DC01_2D_06_Galileo1996WorldShift28s: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -336,12 +362,19 @@ export const DC01_2D_06_Galileo1996WorldShift28s: React.FC = () => {
   const highlight2 = easeOut((p - cues.gurnett) / 0.14);
   const waveActive = p >= cues.plasmaStart && p <= cues.plasmaEnd;
 
+  // Authentic Space Race 2D-06 3D perspective document sweep
+  const rotX = interpolate(p, [0, 0.5, 1], [10.5, 6.5, 3.5]);
+  const rotY = interpolate(p, [0, 0.5, 1], [-8.0, -3.5, 1.5]);
+  const rotZ = interpolate(p, [0, 1], [-1.6, 0.4]);
+  const camY = interpolate(p, [0, 0.55, 1], [35, -18, -55]);
+  const camScale = interpolate(p, [0, 0.5, 1], [1.04, 1.09, 1.05]);
+
   const wavePath = React.useMemo(() => {
     const pts: string[] = [];
     for (let i = 0; i <= 140; i++) {
       const x = 140 + (i / 140) * 1640;
       const t = i * 0.25 + frame * 0.58;
-      const amp = waveActive ? (48 + 38 * Math.sin(i * 0.15 + frame * 0.22)) : 4;
+      const amp = waveActive ? (52 + 40 * Math.sin(i * 0.15 + frame * 0.22)) : 5;
       const y = 805 + amp * Math.sin(t) * Math.cos(t * 0.37);
       pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
     }
@@ -349,38 +382,49 @@ export const DC01_2D_06_Galileo1996WorldShift28s: React.FC = () => {
   }, [frame, waveActive]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: T.vintagePaperBg, overflow: 'hidden' }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
-        <line x1={110} y1={105} x2={110} y2={955} stroke="#181512" strokeWidth={3} />
-        <text x={148} y={155} fill="#181512" fontFamily={FONT_MONO} fontSize={26} fontWeight={700} letterSpacing={2}>
-          JUNE 27, 1996  |  NASA GALILEO G1 FLYBY (835 KM ALTITUDE)
-        </text>
-        <text x={148} y={232} fill="#181512" fontFamily={FONT_DISPLAY} fontSize={62} fontWeight={700} letterSpacing={1.5}>
-          DISCOVERY OF GANYMEDE'S MAGNETIC FIELD
-        </text>
-        <text x={148} y={325} fill="#181512" fontFamily={FONT_SANS} fontSize={32} fontWeight={700}>
-          Kivelson et al. (1996) - Nature, Vol. 384, pp. 537-541
-        </text>
-        <rect x={144} y={352} width={1180 * highlight1} height={46} fill="rgba(255, 42, 84, 0.26)" />
-        <text x={148} y={386} fill="#181512" fontFamily={FONT_SANS} fontSize={30}>
-          Intrinsic equatorial dipole measured at ~750 nanoteslas (3x Mercury's surface field).
-        </text>
-        <text x={148} y={482} fill="#181512" fontFamily={FONT_SANS} fontSize={32} fontWeight={700}>
-          Gurnett et al. (1996) - Nature, Vol. 384, pp. 535-537
-        </text>
-        <rect x={144} y={508} width={1260 * highlight2} height={46} fill="rgba(255, 184, 0, 0.38)" />
-        <text x={148} y={542} fill="#181512" fontFamily={FONT_SANS} fontSize={30}>
-          Plasma Wave Subsystem (PWS) recorded intense magnetopause radio emissions.
-        </text>
-        <line x1={140} y1={805} x2={1780} y2={805} stroke="rgba(24,21,18,0.25)" strokeWidth={2} />
-        <path d={wavePath} fill="none" stroke={waveActive ? '#1E38E8' : '#181512'} strokeWidth={4.5} />
-        <text x={148} y={675} fill={waveActive ? '#1E38E8' : '#524B42'} fontFamily={FONT_DISPLAY} fontSize={38} fontWeight={700} letterSpacing={1.5}>
-          {waveActive ? 'REAL NASA PLASMA-WAVE MAGNETOPAUSE AUDIO (LIVE)' : 'MAGNETOMETER TELEMETRY STREAMING...'}
-        </text>
-        <text x={148} y={965} fill="#524B42" fontFamily={FONT_MONO} fontSize={22}>
-          Audio Credit: NASA / JPL-Caltech / SwRI / University of Iowa
-        </text>
-      </svg>
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, #D4CEC0 0%, #B4ADA0 100%)', overflow: 'hidden', perspective: '1400px' }}>
+      <div
+        style={{
+          width: 1920,
+          height: 1080,
+          backgroundColor: T.vintagePaperBg,
+          boxShadow: '0 42px 95px rgba(12, 10, 8, 0.36)',
+          transform: `translateY(${camY}px) scale(${camScale}) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
+          transformOrigin: '50% 48%',
+        }}
+      >
+        <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+          <line x1={110} y1={95} x2={110} y2={965} stroke="#181512" strokeWidth={3} />
+          <text x={148} y={145} fill="#524B42" fontFamily={FONT_MONO} fontSize={26} fontWeight={700} letterSpacing={2}>
+            NATURE  |  VOL. 384  |  12 DECEMBER 1996  |  GALILEO G1 FLYBY (835 KM)
+          </text>
+          <text x={148} y={228} fill="#181512" fontFamily={FONT_DISPLAY} fontSize={64} fontWeight={700} letterSpacing={1.5}>
+            DISCOVERY OF GANYMEDE&apos;S MAGNETIC FIELD
+          </text>
+          <text x={148} y={322} fill="#181512" fontFamily={FONT_SANS} fontSize={32} fontWeight={700}>
+            Kivelson, M. G. et al. (1996) - Nature 384, 537-541
+          </text>
+          <rect x={142} y={348} width={1210 * highlight1} height={50} fill="rgba(255, 42, 84, 0.28)" />
+          <text x={148} y={384} fill="#181512" fontFamily={FONT_SANS} fontSize={30}>
+            Intrinsic equatorial dipole measured at ~750 nanoteslas (3x Mercury&apos;s surface field).
+          </text>
+          <text x={148} y={482} fill="#181512" fontFamily={FONT_SANS} fontSize={32} fontWeight={700}>
+            Gurnett, D. A. et al. (1996) - Nature 384, 535-537
+          </text>
+          <rect x={142} y={508} width={1290 * highlight2} height={50} fill="rgba(255, 184, 0, 0.42)" />
+          <text x={148} y={544} fill="#181512" fontFamily={FONT_SANS} fontSize={30}>
+            Plasma Wave Subsystem (PWS) recorded intense magnetopause radio emissions.
+          </text>
+          <line x1={140} y1={805} x2={1780} y2={805} stroke="rgba(24,21,18,0.25)" strokeWidth={2} />
+          <path d={wavePath} fill="none" stroke={waveActive ? '#1E38E8' : '#181512'} strokeWidth={5} />
+          <text x={148} y={675} fill={waveActive ? '#1E38E8' : '#524B42'} fontFamily={FONT_DISPLAY} fontSize={40} fontWeight={700} letterSpacing={1.5}>
+            {waveActive ? 'REAL NASA PLASMA-WAVE MAGNETOPAUSE AUDIO (LIVE)' : 'GALILEO PWS MAGNETOPAUSE TELEMETRY'}
+          </text>
+          <text x={148} y={965} fill="#524B42" fontFamily={FONT_MONO} fontSize={22}>
+            Audio Credit: NASA / JPL-Caltech / SwRI / University of Iowa
+          </text>
+        </svg>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -644,20 +688,34 @@ export const DC01_2D_11_ClubSandwichCutaway26s: React.FC = () => {
   const pPillars = easeOut((p - cues.fourPillars) / 0.14);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#03050A', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 38% 52%, #091B3A 0%, #03050A 75%)', overflow: 'hidden' }}>
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ transform: `scale(${camScale})`, transformOrigin: '42% 52%' }}>
+        <defs>
+          <radialGradient id="coreGlow" cx="42%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#FFF0A8" />
+            <stop offset="55%" stopColor="#FF921C" />
+            <stop offset="100%" stopColor="#C43C00" />
+          </radialGradient>
+          <radialGradient id="layer3d" cx="35%" cy="32%" r="70%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
+            <stop offset="70%" stopColor="rgba(0,0,0,0.08)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0.42)" />
+          </radialGradient>
+        </defs>
         <text x={110} y={118} fill="#FFFFFF" fontFamily={FONT_DISPLAY} fontSize={46} fontWeight={700} letterSpacing={2}>
-          GANYMEDE "CLUB SANDWICH" INTERIOR (VANCE ET AL. 2014)
+          GANYMEDE &quot;CLUB SANDWICH&quot; INTERIOR (VANCE ET AL. 2014)
         </text>
-        {layers.map((l) => {
-          const op = easeOut((p - l.enter) / 0.12);
+        {layers.map((l, idx) => {
+          const op = easeOut((p - l.enter) / 0.11);
+          const isCore = idx === layers.length - 1;
           return (
             <g key={l.label} opacity={op}>
-              <circle cx={cx} cy={cy} r={l.r} fill={l.fill} stroke="rgba(255,255,255,0.28)" strokeWidth={2} />
-              <line x1={cx + l.r * 0.72} y1={l.yTxt} x2={1125} y2={l.yTxt} stroke={l.accent} strokeWidth={2} strokeDasharray="6 6" opacity={0.8} />
+              <circle cx={cx} cy={cy} r={l.r} fill={isCore ? 'url(#coreGlow)' : l.fill} stroke="rgba(255,255,255,0.34)" strokeWidth={2.5} />
+              {!isCore && <circle cx={cx} cy={cy} r={l.r} fill="url(#layer3d)" />}
+              <line x1={cx + l.r * 0.72} y1={l.yTxt} x2={1125} y2={l.yTxt} stroke={l.accent} strokeWidth={2} strokeDasharray="6 6" opacity={0.85} />
               <circle cx={cx + l.r * 0.72} cy={l.yTxt} r={6} fill={l.accent} />
               <text x={1148} y={l.yTxt + 8} fill={l.accent} fontFamily={FONT_DISPLAY} fontSize={34} fontWeight={700}>{l.label}</text>
-              <text x={1148} y={l.yTxt + 36} fill="#FFFFFF" fontFamily={FONT_MONO} fontSize={20} opacity={0.82}>{l.sub}</text>
+              <text x={1148} y={l.yTxt + 36} fill="#FFFFFF" fontFamily={FONT_MONO} fontSize={20} opacity={0.85}>{l.sub}</text>
             </g>
           );
         })}

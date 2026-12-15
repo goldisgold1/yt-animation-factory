@@ -195,6 +195,38 @@
       "url": "https://www.youtube.com/watch?v=iHQJ6B7DP0U",
       "license": "Public Domain (NASA / JPL-Caltech / University of Iowa)",
       "credit_required": "Audio Credit: NASA / JPL-Caltech / SwRI / University of Iowa"
+    },
+    {
+      "id": "dc01_nasa_juno_ganymede_flyby_video",
+      "file": "dc01_ganymede/nasa_juno_ganymede_flyby_2021_silent.mp4",
+      "source": "NASA / JPL-Caltech / SwRI / MSSS (Ride With Juno As It Flies Past Ganymede and Jupiter, CC7OJ7gFLvE)",
+      "url": "https://www.youtube.com/watch?v=CC7OJ7gFLvE",
+      "license": "Public Domain (NASA / JPL-Caltech / SwRI / MSSS)",
+      "credit_required": "Footage: NASA / JPL-Caltech / SwRI / MSSS"
+    },
+    {
+      "id": "dc01_nasa_goddard_hubble_ganymede_video",
+      "file": "dc01_ganymede/nasa_goddard_hubble_ganymede_silent.mp4",
+      "source": "NASA Goddard Space Flight Center / ESA Hubble (Hubble Finds First Evidence of Water Vapor at Ganymede, SxvJ3a0bCbY)",
+      "url": "https://www.youtube.com/watch?v=SxvJ3a0bCbY",
+      "license": "Public Domain (NASA Goddard / ESA / STScI)",
+      "credit_required": "Video: NASA Goddard / ESA / Hubble / J. Saur / L. Roth"
+    },
+    {
+      "id": "dc01_esa_juice_ariane5_liftoff_video",
+      "file": "dc01_ganymede/esa_juice_ariane5_liftoff_silent.mp4",
+      "source": "European Space Agency (Juice Launch Highlights on Ariane 5, April 14, 2023, 2ex4RkAN-aw)",
+      "url": "https://www.youtube.com/watch?v=2ex4RkAN-aw",
+      "license": "CC BY-SA 3.0 IGO (ESA Standard Open Media License)",
+      "credit_required": "Footage: ESA / CNES / Arianespace (CC BY-SA 3.0 IGO)"
+    },
+    {
+      "id": "dc01_esa_juice_ganymede_tour_video",
+      "file": "dc01_ganymede/esa_juice_ganymede_tour_silent.mp4",
+      "source": "European Space Agency / ATG Medialab (Juice's Journey and Ganymede Orbit Animation, Fw17N3rdN7s)",
+      "url": "https://www.youtube.com/watch?v=Fw17N3rdN7s",
+      "license": "CC BY-SA 3.0 IGO (ESA Standard Open Media License)",
+      "credit_required": "Animation: ESA / ATG Medialab (CC BY-SA 3.0 IGO)"
     }
   ]
 }

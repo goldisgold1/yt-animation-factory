@@ -1,6 +1,6 @@
 # Episode #1 (`DC-01`) Ready-to-Publish YouTube Upload Sheet (`05-PACKAGE-DC-01.md`)
 
-> **Status:** `READY_TO_PUBLISH` (`v3 Pure 1.00x Radio Cut, 16/16 PASS`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `13:16` (`795.76s`, `154.3 WPM @ 1.00x native`, `1080p24`, `BT.709 tv`, `-14.0 LUFS / -1.7 dBTP`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
+> **Status:** `READY_TO_PUBLISH` (`v4 Sentence-Locked Space Race Master, 22/22 PASS`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `13:16` (`795.76s`, `154.3 WPM @ 1.00x native`, `1080p24`, `BT.709 tv`, `-14.0 LUFS / <= -1.0 dBTP`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
 
 ---
 
@@ -45,7 +45,7 @@ Primary Scientific Sources & Media Credits:
 - Hirata, N. et al. (2020). A global system of furrows on Ganymede indicative of their creation in a single impact event. Icarus, 352, 113941.
 - Roth, L. et al. (2021). A sublimated water atmosphere on Ganymede detected from Hubble Space Telescope observations. Nature Astronomy, 5, 1043-1051.
 - Tosi, F. et al. (2023). Salts and organics on Ganymede's surface observed by the JIRAM spectrometer on Juno. Nature Astronomy, 8, 82-93.
-- Imagery & Audio: NASA / JPL-Caltech / SwRI / MSSS / DLR / USGS Astrogeology / University of Iowa (Public Domain); Ganymede & Jupiter global maps: Askaniy Anpilogov & Bjorn Jonsson (CC BY-SA 3.0/4.0).
+- Imagery, Video & Audio: NASA / JPL-Caltech / SwRI / MSSS / GSFC / DLR / USGS Astrogeology / University of Iowa (Public Domain); ESA / CNES / Arianespace / ATG Medialab JUICE footage (CC BY-SA 3.0 IGO); Ganymede & Jupiter global maps: Askaniy Anpilogov & Bjorn Jonsson (CC BY-SA 3.0/4.0).
 ```
 
 ---

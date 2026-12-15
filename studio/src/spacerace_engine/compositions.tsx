@@ -49,18 +49,18 @@ export const SpaceRaceRoot: React.FC = () => (
     <Composition id="Step4A-2D08-Still" component={Step4A_2D08_Still} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="WholeChannel-Layer2-MotionReel36s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'spacerace_benchmark' }} />
     <Composition id="DizzyCosmos-BrandSkin-Layer2-42s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'dizzy_cosmos' }} />
-    {/* Episode #1 (DC-01 v2 Market-Exact: 12 Unique Word-Synced 2D Vector Compositions = 294s / 40.9%) */}
-    <Composition id="DC01-2D-01-PlanetScale24s" component={DC01_2D_01_PlanetScale24s} durationInFrames={576} fps={24} width={1920} height={1080} />
+    {/* Episode #1 (DC-01 Sentence-Locked + xfade Buffer: 12 Unique Word-Synced 2D Compositions) */}
+    <Composition id="DC01-2D-01-PlanetScale24s" component={DC01_2D_01_PlanetScale24s} durationInFrames={456} fps={24} width={1920} height={1080} />
     <Composition id="DC01-2D-02-MassDensitySplit22s" component={DC01_2D_02_MassDensitySplit22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-03-LaplaceResonance26s" component={DC01_2D_03_LaplaceResonance26s} durationInFrames={624} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-04-TerrainSplit24s" component={DC01_2D_04_TerrainSplit24s} durationInFrames={576} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-05-ImpactFurrowMap26s" component={DC01_2D_05_ImpactFurrowMap26s} durationInFrames={624} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-06-Galileo1996WorldShift28s" component={DC01_2D_06_Galileo1996WorldShift28s} durationInFrames={672} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-03-LaplaceResonance26s" component={DC01_2D_03_LaplaceResonance26s} durationInFrames={756} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-04-TerrainSplit24s" component={DC01_2D_04_TerrainSplit24s} durationInFrames={696} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-05-ImpactFurrowMap26s" component={DC01_2D_05_ImpactFurrowMap26s} durationInFrames={816} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-06-Galileo1996WorldShift28s" component={DC01_2D_06_Galileo1996WorldShift28s} durationInFrames={864} fps={24} width={1920} height={1080} />
     <Composition id="DC01-2D-07-IronSnowDynamo22s" component={DC01_2D_07_IronSnowDynamo22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-08-AuroraRocking26s" component={DC01_2D_08_AuroraRocking26s} durationInFrames={624} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-09-OceanVolumeBars22s" component={DC01_2D_09_OceanVolumeBars22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-10-SinkingIcePhase24s" component={DC01_2D_10_SinkingIcePhase24s} durationInFrames={576} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-11-ClubSandwichCutaway26s" component={DC01_2D_11_ClubSandwichCutaway26s} durationInFrames={624} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-12-JuiceMissionTimeline24s" component={DC01_2D_12_JuiceMissionTimeline24s} durationInFrames={576} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-08-AuroraRocking26s" component={DC01_2D_08_AuroraRocking26s} durationInFrames={900} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-09-OceanVolumeBars22s" component={DC01_2D_09_OceanVolumeBars22s} durationInFrames={672} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-10-SinkingIcePhase24s" component={DC01_2D_10_SinkingIcePhase24s} durationInFrames={756} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-11-ClubSandwichCutaway26s" component={DC01_2D_11_ClubSandwichCutaway26s} durationInFrames={876} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-12-JuiceMissionTimeline24s" component={DC01_2D_12_JuiceMissionTimeline24s} durationInFrames={648} fps={24} width={1920} height={1080} />
   </>
 );
