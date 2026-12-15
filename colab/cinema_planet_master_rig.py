@@ -24,21 +24,27 @@ from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
 MODE = sys.argv[1] if len(sys.argv) > 1 else "stills"
-WORK = "/content/blender_work"
-ASSETS = f"{WORK}/assets"
-BLENDER_BIN = "/content/blender-4.3.2-linux-x64/blender"
+IS_WIN = (os.name == "nt")
+WORK = os.environ.get("DC_WORK_DIR", "/content/blender_work")
+ASSETS = os.environ.get("DC_ASSETS_DIR", os.path.join(WORK, "assets"))
+BLENDER_BIN = os.environ.get("DC_BLENDER_BIN", "/content/blender-4.3.2-linux-x64/blender")
 OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v3_out")
-OUT_STILLS = f"{OUT_ROOT}/stills"
-OUT_VIDEOS = f"{OUT_ROOT}/videos"
-ZIP_STILLS = "/content/cinema_v3_stills.zip"
-ZIP_VIDEOS = "/content/cinema_v3_videos.zip"
+OUT_STILLS = os.path.join(OUT_ROOT, "stills")
+OUT_VIDEOS = os.path.join(OUT_ROOT, "videos")
+DEFAULT_ZIP_STILLS = os.path.join(OUT_ROOT, "cinema_v3_stills.zip") if IS_WIN else "/content/cinema_v3_stills.zip"
+DEFAULT_ZIP_VIDEOS = os.path.join(OUT_ROOT, "cinema_v3_videos.zip") if IS_WIN else "/content/cinema_v3_videos.zip"
+ZIP_STILLS = os.environ.get("DC_ZIP_STILLS", DEFAULT_ZIP_STILLS)
+ZIP_VIDEOS = os.environ.get("DC_ZIP_VIDEOS", DEFAULT_ZIP_VIDEOS)
 
+os.makedirs(WORK, exist_ok=True)
 os.makedirs(ASSETS, exist_ok=True)
 os.makedirs(OUT_STILLS, exist_ok=True)
 os.makedirs(OUT_VIDEOS, exist_ok=True)
 
-# 1. Ensure Blender 4.3.2 is installed on Colab VM
+# 1. Ensure Blender 4.3.2 is installed on Colab VM (or present at DC_BLENDER_BIN on Windows)
 if not os.path.exists(BLENDER_BIN):
+    if IS_WIN:
+        raise FileNotFoundError(f"Blender binary not found at {BLENDER_BIN}. Set DC_BLENDER_BIN to your Windows blender.exe.")
     print(">>> Installing Blender 4.3.2 Linux x64 ...", flush=True)
     tb = "/content/blender-4.3.2-linux-x64.tar.xz"
     subprocess.run(
@@ -52,50 +58,72 @@ if not os.path.exists(BLENDER_BIN):
 DOWNLOADS = [
     ("jupiter_14k_cassini_juno.jpg", "https://upload.wikimedia.org/wikipedia/commons/6/6b/Jupiter_map_by_Askaniy.jpg"),
     ("europa_color_4k.jpg", "https://raw.githubusercontent.com/goldisgold1/yt-animation-factory/niche/dizzy-cosmos/studio/public/spacerace_assets/textures/europa_color_4k.jpg"),
-    ("lroc_color_8k.tif", "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif"),
-    ("ldem_85s_20m.jp2", "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/jp2/ldem_85s_20m.jp2"),
     ("Apollo_Lunar_Module.glb", "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb"),
 ]
+if not IS_WIN:
+    DOWNLOADS.extend([
+        ("lroc_color_8k.tif", "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif"),
+        ("ldem_85s_20m.jp2", "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/jp2/ldem_85s_20m.jp2"),
+    ])
 for fn, url in DOWNLOADS:
-    dst = f"{ASSETS}/{fn}"
+    dst = os.path.join(ASSETS, fn)
     if not os.path.exists(dst) or os.path.getsize(dst) < 80000:
         print(f">>> Downloading {fn} ...", flush=True)
         subprocess.run(["curl", "-s", "-L", "-f", "-A", "DizzyCosmosResearch/1.0", "-o", dst, url], check=True)
         print(f"    Saved {fn}: {os.path.getsize(dst):,} bytes", flush=True)
 
-# 3. Ensure 520x520 Float32 Shackleton Crater real 20m/px DEM exists
-dem_npy = f"{ASSETS}/shackleton_real_dem_520.npy"
+# 3. Ensure 520x520 Float32 Shackleton Crater real DEM exists
+dem_npy = os.path.join(ASSETS, "shackleton_real_dem_520.npy")
 if not os.path.exists(dem_npy):
-    if not shutil.which("gdalinfo"):
-        subprocess.run(["apt-get", "-qq", "update"], check=True)
-        subprocess.run(["apt-get", "-qq", "install", "-y", "gdal-bin"], check=True)
-    jp2_path = f"{ASSETS}/ldem_85s_20m.jp2"
-    info = subprocess.check_output(["gdalinfo", jp2_path], text=True)
-    m = re.search(r"Size is (\d+),\s*(\d+)", info)
-    W, H = int(m.group(1)), int(m.group(2))
-    crop = 2600
-    xoff = max(0, W // 2 - crop // 2 + 80)
-    yoff = max(0, H // 2 - crop // 2 - 80)
-    tif_f32 = f"{ASSETS}/shackleton_crop_520_f32.tif"
-    subprocess.run(
-        [
-            "gdal_translate", "-q", "-of", "GTiff", "-ot", "Float32",
-            "-srcwin", str(xoff), str(yoff), str(crop), str(crop),
-            "-outsize", "520", "520",
-            jp2_path, tif_f32,
-        ],
-        check=True,
-    )
-    arr = np.array(Image.open(tif_f32), dtype=np.float32)
-    valid = arr[(arr > -25000) & (arr < 25000) & np.isfinite(arr)]
-    med = float(np.median(valid))
-    arr = np.where((arr > -25000) & (arr < 25000) & np.isfinite(arr), arr, med)
-    lo, hi = np.percentile(arr, [0.5, 99.5])
-    norm = np.clip((arr - lo) / max(hi - lo, 1e-5), 0.0, 1.0).astype(np.float32)
-    np.save(dem_npy, norm)
+    if IS_WIN:
+        win_lola = os.environ.get(
+            "DC_WIN_LOLA_PNG",
+            r"C:\Users\Administrator\.gemini\antigravity\scratch\yt-animation-factory\studio\public\spacerace_assets\textures\nasa_lola_height_2k.png",
+        )
+        print(f">>> Generating 520x520 Shackleton DEM from {win_lola} ...", flush=True)
+        im = Image.open(win_lola).convert("F")
+        iw, ih = im.size
+        if iw >= 520 and ih >= 520:
+            x0 = (iw - 520) // 2
+            y0 = (ih - 520) // 2
+            im = im.crop((x0, y0, x0 + 520, y0 + 520))
+        else:
+            im = im.resize((520, 520), Image.Resampling.BILINEAR)
+        arr = np.array(im, dtype=np.float32)
+        lo, hi = np.percentile(arr, [0.5, 99.5])
+        norm = np.clip((arr - lo) / max(hi - lo, 1e-5), 0.0, 1.0).astype(np.float32)
+        np.save(dem_npy, norm)
+    else:
+        if not shutil.which("gdalinfo"):
+            subprocess.run(["apt-get", "-qq", "update"], check=True)
+            subprocess.run(["apt-get", "-qq", "install", "-y", "gdal-bin"], check=True)
+        jp2_path = os.path.join(ASSETS, "ldem_85s_20m.jp2")
+        info = subprocess.check_output(["gdalinfo", jp2_path], text=True)
+        m = re.search(r"Size is (\d+),\s*(\d+)", info)
+        W, H = int(m.group(1)), int(m.group(2))
+        crop = 2600
+        xoff = max(0, W // 2 - crop // 2 + 80)
+        yoff = max(0, H // 2 - crop // 2 - 80)
+        tif_f32 = os.path.join(ASSETS, "shackleton_crop_520_f32.tif")
+        subprocess.run(
+            [
+                "gdal_translate", "-q", "-of", "GTiff", "-ot", "Float32",
+                "-srcwin", str(xoff), str(yoff), str(crop), str(crop),
+                "-outsize", "520", "520",
+                jp2_path, tif_f32,
+            ],
+            check=True,
+        )
+        arr = np.array(Image.open(tif_f32), dtype=np.float32)
+        valid = arr[(arr > -25000) & (arr < 25000) & np.isfinite(arr)]
+        med = float(np.median(valid))
+        arr = np.where((arr > -25000) & (arr < 25000) & np.isfinite(arr), arr, med)
+        lo, hi = np.percentile(arr, [0.5, 99.5])
+        norm = np.clip((arr - lo) / max(hi - lo, 1e-5), 0.0, 1.0).astype(np.float32)
+        np.save(dem_npy, norm)
 
 # 4. Write internal Blender bpy script
-bpy_path = f"{WORK}/cinema_planet_master_bpy.py"
+bpy_path = os.path.join(WORK, "cinema_planet_master_bpy.py")
 bpy_src = r'''
 import bpy
 import bmesh
@@ -106,14 +134,23 @@ import sys
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 
-ASSETS = "/content/blender_work/assets"
+ASSETS = os.environ.get("DC_ASSETS_DIR", "/content/blender_work/assets")
 OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v3_out")
-OUT_STILLS = f"{OUT_ROOT}/stills"
-OUT_VIDEOS = f"{OUT_ROOT}/videos"
+OUT_STILLS = os.path.join(OUT_ROOT, "stills")
+OUT_VIDEOS = os.path.join(OUT_ROOT, "videos")
 MODE = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "stills"
+ONLY_RAW = os.environ.get("DC_ONLY_SHOTS", "").strip()
+ONLY_TOKENS = [t.strip().lower() for t in ONLY_RAW.split(",") if t.strip()]
 
 os.makedirs(OUT_STILLS, exist_ok=True)
 os.makedirs(OUT_VIDEOS, exist_ok=True)
+
+
+def should_run_shot(slug):
+    if not ONLY_TOKENS:
+        return True
+    sl = slug.lower()
+    return any(sl == tok or sl.startswith(tok) for tok in ONLY_TOKENS)
 
 
 def fix_terminator(obj, val=0.12):
@@ -156,7 +193,7 @@ def setup_cycles_gpu(
     motion_blur=True,
     glare_thresh=1.08,
     glare_mix=-0.72,
-    exposure=-0.28,
+    exposure=0.26,
 ):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -203,7 +240,16 @@ def setup_cycles_gpu(
             print(f">>> CYCLES GPU LOCKED: {backend} -> {[d.name for d in matching]}", flush=True)
             break
     if not gpu_locked:
-        raise RuntimeError(f"NO NVIDIA GPU LOCKED! Devices: {[(d.name, d.type) for d in prefs.devices]}")
+        if os.environ.get("DC_ALLOW_CPU") == "1":
+            scene.cycles.device = 'CPU'
+            scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+            if hasattr(scene.cycles, "denoising_use_gpu"):
+                scene.cycles.denoising_use_gpu = False
+            scene.cycles.samples = min(samples, 32)
+            scene.cycles.adaptive_threshold = 0.028
+            print(f">>> CYCLES CPU FALLBACK ACTIVE (DC_ALLOW_CPU=1, samples={scene.cycles.samples})", flush=True)
+        else:
+            raise RuntimeError(f"NO NVIDIA GPU LOCKED! Devices: {[(d.name, d.type) for d in prefs.devices]}")
 
     world = bpy.data.worlds.new("SpaceVoid")
     scene.world = world
@@ -641,8 +687,8 @@ def build_europa_backlit_transit_mat(name):
     ti.image = bpy.data.images.load(f"{ASSETS}/europa_color_4k.jpg")
     hs = nt.nodes.new("ShaderNodeHueSaturation")
     hs.inputs["Hue"].default_value = 0.525
-    hs.inputs["Saturation"].default_value = 0.45
-    hs.inputs["Value"].default_value = 0.045
+    hs.inputs["Saturation"].default_value = 0.58
+    hs.inputs["Value"].default_value = 0.88
     nt.links.new(ti.outputs["Color"], hs.inputs["Color"])
     nt.links.new(hs.outputs["Color"], bs.inputs["Base Color"])
 
@@ -668,7 +714,7 @@ def build_europa_backlit_transit_mat(name):
 
     rim_str = nt.nodes.new("ShaderNodeMath")
     rim_str.operation = 'MULTIPLY'
-    rim_str.inputs[1].default_value = 0.92
+    rim_str.inputs[1].default_value = 0.14
     nt.links.new(rim_pow.outputs["Value"], rim_str.inputs[0])
 
     em = nt.nodes.new("ShaderNodeEmission")
@@ -712,7 +758,7 @@ def build_shot1_jup_eclipse(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=1.06,
         glare_mix=-0.70,
-        exposure=-0.28,
+        exposure=0.26,
     )
     add_starfield_world(scene, strength=0.22)
 
@@ -776,7 +822,7 @@ def build_shot2_jup_terminator(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=1.08,
         glare_mix=-0.72,
-        exposure=-0.28,
+        exposure=0.26,
     )
     add_starfield_world(scene, strength=0.35)
 
@@ -828,7 +874,7 @@ def build_shot3_jup_grs_transit(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=1.08,
         glare_mix=-0.72,
-        exposure=-0.28,
+        exposure=0.26,
     )
     add_starfield_world(scene, strength=0.38)
 
@@ -843,8 +889,8 @@ def build_shot3_jup_grs_transit(mode):
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_GRS", sun_kfs))
     add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
 
-    # Dark backlit foreground Europa (r=0.52, y=-11.5) with warm Jupiter-shine rim and ZERO shadow cast
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.52, location=(-0.6, -11.5, -0.55))
+    # Foreground Europa (r=0.27, y=-11.5) sunlit right crescent + warm Jupiter-shine fill and ZERO shadow cast
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.27, location=(-0.45, -11.5, -0.95))
     eur = bpy.context.active_object
     eur.name = "Europa_BacklitTransit"
     bpy.ops.object.shade_smooth()
@@ -852,11 +898,24 @@ def build_shot3_jup_grs_transit(mode):
     fix_terminator(eur, 0.10)
     eur.data.materials.append(build_europa_backlit_transit_mat("M_Europa_BacklitTransit"))
 
-    eur.location = (1.35, -11.5, -0.25)
+    eur.location = (1.25, -11.5, -0.75)
     eur.keyframe_insert("location", frame=1)
-    eur.location = (-2.35, -11.5, -0.85)
+    eur.location = (-2.15, -11.5, -1.15)
     eur.keyframe_insert("location", frame=192)
     set_bezier(eur)
+
+    # Soft warm Jupiter-shine area fill illuminating Europa's left shadow hemisphere so it never crushes to 0,0,0
+    js_d = bpy.data.lights.new("JupiterShine_Fill", type='AREA')
+    js_d.energy = 28.0
+    js_d.size = 2.8
+    js_d.color = (0.96, 0.76, 0.56)
+    js_o = bpy.data.objects.new("JupiterShine_Fill", js_d)
+    scene.collection.objects.link(js_o)
+    js_o.location = (0.4, -9.2, -0.8)
+    js_tr = js_o.constraints.new('TRACK_TO')
+    js_tr.target = eur
+    js_tr.track_axis = 'TRACK_NEGATIVE_Z'
+    js_tr.up_axis = 'UP_Y'
 
     aim_sun(scene, "Sun_GRS", sun_dir, energy=6.0, color=(1.0, 0.97, 0.92), angle_deg=0.53)
 
@@ -895,7 +954,7 @@ def build_shot4_jup_ring_dust(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=1.02,
         glare_mix=-0.68,
-        exposure=-0.28,
+        exposure=0.26,
     )
     add_starfield_world(scene, strength=0.35)
 
@@ -910,67 +969,84 @@ def build_shot4_jup_ring_dust(mode):
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_RingSweep", sun_kfs))
     add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
 
-    # 3D backlit gossamer ring particle field (~1,800 varied dust/ice grains in one fast merged mesh)
+    # 3D backlit gossamer ring particle field (5,200 fine smooth dust motes in centered equatorial veil)
     rng = np.random.default_rng(2026)
     ring_mesh = bpy.data.meshes.new("Jupiter_RingDustParticles")
     ring_obj = bpy.data.objects.new("Jupiter_RingDustParticles", ring_mesh)
     scene.collection.objects.link(ring_obj)
     bm = bmesh.new()
 
-    n_particles = 1800
-    for idx in range(n_particles):
-        # Concentrate 65% of grains in the front-facing flyby corridor so camera flies through rich parallax
-        if idx < int(n_particles * 0.65):
-            ang = rng.uniform(-math.radians(142.0), -math.radians(38.0))
-            rad = rng.uniform(9.4, 15.6)
-            z_off = rng.normal(0.0, 0.34)
+    cam_p0 = Vector((-7.6, -16.8, -0.20))
+    cam_p1 = Vector((-3.8, -15.6, 0.10))
+    cam_seg = cam_p1 - cam_p0
+    cam_seg_len2 = max(cam_seg.length_squared, 1e-6)
+
+    n_particles = 5200
+    created = 0
+    attempts = 0
+    while created < n_particles and attempts < n_particles * 3:
+        attempts += 1
+        # Concentrate 75% of fine dust grains across the front equatorial flyby corridor
+        if created < int(n_particles * 0.75):
+            ang = rng.uniform(-math.radians(145.0), -math.radians(35.0))
+            rad = rng.uniform(9.2, 15.8)
+            z_off = rng.normal(0.0, 0.13)
         else:
             ang = rng.uniform(0.0, 2.0 * math.pi)
-            rad = rng.uniform(9.2, 16.4)
-            z_off = rng.normal(0.0, 0.42)
+            rad = rng.uniform(9.0, 16.4)
+            z_off = rng.normal(0.0, 0.16)
         px = rad * math.cos(ang)
         py = rad * math.sin(ang)
         pz = z_off
-        g_rad = float(rng.uniform(0.014, 0.056) * (1.35 if rng.random() < 0.14 else 1.0))
+        p_vec = Vector((px, py, pz))
+        # Enforce >= 4.2u camera buffer so zero foreground grains blow up into polyhedra
+        t_proj = max(0.0, min(1.0, (p_vec - cam_p0).dot(cam_seg) / cam_seg_len2))
+        closest_cam = cam_p0 + cam_seg * t_proj
+        if (p_vec - closest_cam).length < 4.2:
+            continue
+        g_rad = float(rng.uniform(0.004, 0.013) * (1.25 if rng.random() < 0.10 else 1.0))
         rot_m = Euler((rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28)), 'XYZ').to_matrix().to_4x4()
         scl_m = Matrix.Diagonal((
-            g_rad * rng.uniform(0.7, 1.5),
-            g_rad * rng.uniform(0.7, 1.4),
-            g_rad * rng.uniform(0.5, 1.2),
+            g_rad * rng.uniform(0.8, 1.3),
+            g_rad * rng.uniform(0.8, 1.3),
+            g_rad * rng.uniform(0.6, 1.1),
             1.0,
         ))
         mat_xform = Matrix.Translation((px, py, pz)) @ rot_m @ scl_m
         bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=mat_xform)
+        created += 1
 
     bm.to_mesh(ring_mesh)
     bm.free()
+    if len(ring_mesh.polygons) > 0:
+        ring_mesh.polygons.foreach_set("use_smooth", [True] * len(ring_mesh.polygons))
     ring_obj.visible_shadow = False
-    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), 0.0)
+    ring_obj.rotation_euler = (math.radians(1.5), math.radians(-2.0), 0.0)
 
-    # Backlit ice/dust grain material catching grazing sun rim light
+    # Backlit fine warm-ivory dust grain material catching grazing sun rim light
     m_dust = bpy.data.materials.new("M_BacklitRingDust")
     m_dust.use_nodes = True
     dnt = m_dust.node_tree
     dnt.nodes.clear()
     dout = dnt.nodes.new("ShaderNodeOutputMaterial")
     dbs = dnt.nodes.new("ShaderNodeBsdfPrincipled")
-    dbs.inputs["Base Color"].default_value = (0.76, 0.84, 0.94, 1.0)
-    dbs.inputs["Roughness"].default_value = 0.38
-    dbs.inputs["Specular IOR Level"].default_value = 0.65
+    dbs.inputs["Base Color"].default_value = (0.84, 0.78, 0.72, 1.0)
+    dbs.inputs["Roughness"].default_value = 0.45
+    dbs.inputs["Specular IOR Level"].default_value = 0.45
 
     dlw = dnt.nodes.new("ShaderNodeLayerWeight")
-    dlw.inputs["Blend"].default_value = 0.35
+    dlw.inputs["Blend"].default_value = 0.32
     drim = dnt.nodes.new("ShaderNodeMath")
     drim.operation = 'POWER'
-    drim.inputs[1].default_value = 2.2
+    drim.inputs[1].default_value = 2.4
     dnt.links.new(dlw.outputs["Facing"], drim.inputs[0])
     dstr = dnt.nodes.new("ShaderNodeMath")
     dstr.operation = 'MULTIPLY'
-    dstr.inputs[1].default_value = 2.4
+    dstr.inputs[1].default_value = 0.95
     dnt.links.new(drim.outputs["Value"], dstr.inputs[0])
 
     dem = dnt.nodes.new("ShaderNodeEmission")
-    dem.inputs["Color"].default_value = (0.86, 0.92, 1.0, 1.0)
+    dem.inputs["Color"].default_value = (0.94, 0.88, 0.80, 1.0)
     dnt.links.new(dstr.outputs["Value"], dem.inputs["Strength"])
 
     dadd = dnt.nodes.new("ShaderNodeAddShader")
@@ -987,32 +1063,32 @@ def build_shot4_jup_ring_dust(mode):
     jup.keyframe_insert("rotation_euler", frame=192)
     set_bezier(jup)
 
-    # Slow orbital drift of ring field
-    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), math.radians(0.0))
+    # Slow orbital drift of centered equatorial dust veil
+    ring_obj.rotation_euler = (math.radians(1.5), math.radians(-2.0), math.radians(0.0))
     ring_obj.keyframe_insert("rotation_euler", frame=1)
-    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), math.radians(6.5))
+    ring_obj.rotation_euler = (math.radians(1.5), math.radians(-2.0), math.radians(5.5))
     ring_obj.keyframe_insert("rotation_euler", frame=192)
     set_bezier(ring_obj)
 
-    # Close equatorial sweep through ring plane with shallow DOF fstop=2.8
+    # Centered equatorial sweep across backlit ring veil with controlled DOF fstop=3.2
     cam, tgt = make_cam(
         scene,
         "Cam_Jup04",
-        (-7.6, -15.6, -0.65),
-        (1.4, -1.2, 0.35),
-        lens=46.0,
-        dof_fstop=2.8,
-        dof_dist=10.5,
+        (-7.6, -16.8, -0.20),
+        (0.4, 0.0, 0.0),
+        lens=48.0,
+        dof_fstop=3.2,
+        dof_dist=11.5,
     )
-    cam.location = (-7.6, -15.6, -0.65)
+    cam.location = (-7.6, -16.8, -0.20)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-1.6, -14.8, 0.45)
+    cam.location = (-3.8, -15.6, 0.10)
     cam.keyframe_insert("location", frame=192)
     set_bezier(cam)
 
-    tgt.location = (1.4, -1.2, 0.35)
+    tgt.location = (0.4, 0.0, 0.0)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (2.6, -0.6, 0.55)
+    tgt.location = (0.9, 0.0, 0.05)
     tgt.keyframe_insert("location", frame=192)
     set_bezier(tgt)
 
@@ -1029,7 +1105,7 @@ def build_shot5_europa_flyby(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=1.08,
         glare_mix=-0.72,
-        exposure=-0.28,
+        exposure=0.26,
     )
     add_starfield_world(scene, strength=0.45)
 
@@ -1425,7 +1501,7 @@ def add_three_layer_thruster_plume(scene, rig):
 
 def add_radial_ground_dust_sheet(scene, center_z, altitude_keyframes):
     # Subtle radial ground dust sheet fading in below altitude 2.5u
-    bpy.ops.mesh.primitive_circle_add(vertices=96, radius=6.4, fill_type='TRIANGLE_FAN', location=(0.0, 0.0, center_z + 0.06))
+    bpy.ops.mesh.primitive_circle_add(vertices=96, radius=6.4, fill_type='TRIFAN', location=(0.0, 0.0, center_z + 0.06))
     dust = bpy.context.active_object
     dust.name = "LunarGroundDustSheet"
     dust.visible_shadow = False
@@ -1670,7 +1746,7 @@ def build_shot6_lunar_descent_wide(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=0.98,
         glare_mix=-0.66,
-        exposure=-0.28,
+        exposure=0.10,
     )
     add_starfield_world(scene, strength=0.38)
 
@@ -1739,12 +1815,13 @@ def build_shot7_lunar_footpad_macro(mode):
         samples=112 if mode != "videos" else 32,
         glare_thresh=0.98,
         glare_mix=-0.66,
-        exposure=-0.28,
+        exposure=0.10,
     )
     add_starfield_world(scene, strength=0.35)
 
     _, center_z = build_shackleton_terrain_520(scene)
-    rig = import_and_qa_nasa_lander(scene, write_qa_report=False)
+    qa_missing = not os.path.exists(os.path.join(OUT_STILLS, "qa_lander_report.json"))
+    rig = import_and_qa_nasa_lander(scene, write_qa_report=qa_missing)
     add_three_layer_thruster_plume(scene, rig)
 
     # Final touchdown settling onto sunlit crater dust
@@ -1796,23 +1873,34 @@ def build_shot7_lunar_footpad_macro(mode):
     render_output(scene, "Lun_04B_FootpadMacro", hero_frame=68, f_start=1, f_end=96, mode=mode)
 
 
-print(f"=== DIZZY COSMOS CINEMA PLANET & LANDER MASTER RIG v3 (MODE={MODE}) ===", flush=True)
-build_shot1_jup_eclipse(MODE)
-build_shot2_jup_terminator(MODE)
-build_shot3_jup_grs_transit(MODE)
-build_shot4_jup_ring_dust(MODE)
-build_shot5_europa_flyby(MODE)
-build_shot6_lunar_descent_wide(MODE)
-build_shot7_lunar_footpad_macro(MODE)
-print("=== ALL 7 CINEMA SHOTS COMPLETE ===", flush=True)
+print(f"=== DIZZY COSMOS CINEMA PLANET & LANDER MASTER RIG v3 (MODE={MODE}, ONLY={ONLY_RAW or 'ALL'}) ===", flush=True)
+SHOT_BUILDERS = [
+    ("Jup_01_EclipseReveal", build_shot1_jup_eclipse),
+    ("Jup_02_TerminatorDrift", build_shot2_jup_terminator),
+    ("Jup_03_GRS_MoonTransit", build_shot3_jup_grs_transit),
+    ("Jup_04_BacklitRingDust", build_shot4_jup_ring_dust),
+    ("Eur_05_AlabasterIceFlyby", build_shot5_europa_flyby),
+    ("Lun_04A_DescentWide", build_shot6_lunar_descent_wide),
+    ("Lun_04B_FootpadMacro", build_shot7_lunar_footpad_macro),
+]
+ran_count = 0
+for shot_slug, shot_fn in SHOT_BUILDERS:
+    if should_run_shot(shot_slug):
+        shot_fn(MODE)
+        ran_count += 1
+print(f"=== COMPLETE ({ran_count}/{len(SHOT_BUILDERS)} SHOTS RENDERED) ===", flush=True)
 '''
 
 with open(bpy_path, "w", encoding="utf-8") as f:
     f.write(bpy_src)
 
+sub_env = os.environ.copy()
+sub_env["DC_ASSETS_DIR"] = ASSETS
+sub_env["DC_CINEMA_OUT"] = OUT_ROOT
+
 cmd = [BLENDER_BIN, "-b", "-P", bpy_path, "--", MODE]
-print(">>> Launching Blender Cycles GPU:", " ".join(cmd), flush=True)
-subprocess.run(cmd, check=True)
+print(">>> Launching Blender Cycles:", " ".join(cmd), flush=True)
+subprocess.run(cmd, check=True, env=sub_env)
 
 # 5. Zip outputs for download
 if MODE != "videos":
