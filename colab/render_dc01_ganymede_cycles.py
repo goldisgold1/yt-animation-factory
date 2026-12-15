@@ -555,11 +555,11 @@ def shot_04_cutaway_3d():
     scene.collection.objects.link(root)
 
     shells = [
-        ("OuterCrust", 2.00, build_ganymede_mat("M_CutCrust", 0.35), True, 0.000),
-        ("Ocean1", 1.84, simple_mat("M_Ocean1", (0.04, 0.42, 0.92), 0.12, (0.08, 0.72, 1.0), 0.45), True, 0.008),
+        ("OuterCrust", 2.00, build_ganymede_mat("M_CutCrust", 0.35), True, 0.032),
+        ("Ocean1", 1.84, simple_mat("M_Ocean1", (0.04, 0.42, 0.92), 0.12, (0.08, 0.72, 1.0), 0.45), True, 0.024),
         ("HighPressIce", 1.62, simple_mat("M_HP_Ice", (0.65, 0.85, 0.96), 0.25), True, 0.016),
-        ("Ocean2", 1.46, simple_mat("M_Ocean2", (0.03, 0.58, 0.88), 0.14, (0.10, 0.82, 1.0), 0.55), True, 0.024),
-        ("SilicateMantle", 1.24, simple_mat("M_Mantle", (0.28, 0.22, 0.19), 0.85), True, 0.032),
+        ("Ocean2", 1.46, simple_mat("M_Ocean2", (0.03, 0.58, 0.88), 0.14, (0.10, 0.82, 1.0), 0.55), True, 0.008),
+        ("SilicateMantle", 1.24, simple_mat("M_Mantle", (0.28, 0.22, 0.19), 0.85), True, 0.000),
         ("IronCore", 0.62, simple_mat("M_Core", (1.0, 0.42, 0.06), 0.25, (1.0, 0.48, 0.08), 1.65), False, 0.0),
     ]
     for nm, r, mt, do_cut, off in shells:
