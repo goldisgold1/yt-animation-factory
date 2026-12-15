@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { assertSceneClearance } from './layoutGuards';
 import { BrandThemeId, getEngineTheme } from '../tokens';
 import '@fontsource/oswald/700.css';
@@ -22,207 +22,45 @@ export const V2D02_PALETTE = {
 } as const;
 
 /**
- * UNIFIED ARCHITECTURAL 2.5D VECTOR SPACECRAFT FAMILY (All 4 craft share one clean Space-Race cel/architectural elevation craft!)
- * Craft #1: Wide Low-Profile Cargo Lander (2.0M tall x 4.5M wide -> W > H!)
+ * Photorealistic 3D-shaded tight-trimmed orthographic aerospace cutout with crisp floor contact shadow.
  */
-const WideLanderSVG: React.FC<{ pxPerM: number }> = ({ pxPerM }) => {
-  const h = 2.0 * pxPerM;
-  const w = 4.5 * pxPerM;
+const CraftCutout: React.FC<{
+  src: string;
+  metersW: number;
+  metersH: number;
+  pxPerM: number;
+  shadowScale?: number;
+}> = ({ src, metersW, metersH, pxPerM, shadowScale = 0.92 }) => {
+  const w = metersW * pxPerM;
+  const h = metersH * pxPerM;
+  const shW = w * shadowScale;
+  const shH = Math.max(4, Math.min(14, pxPerM * 0.14));
   return (
-    <svg width={w} height={h} viewBox="-112.5 -100 225 100" style={{ overflow: 'visible' }}>
-      <defs>
-        <linearGradient id="wlSilver" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#A6B0C0" />
-          <stop offset="45%" stopColor="#F2F6FC" />
-          <stop offset="100%" stopColor="#727C8E" />
-        </linearGradient>
-        <linearGradient id="wlGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFE26A" />
-          <stop offset="55%" stopColor="#D89E1E" />
-          <stop offset="100%" stopColor="#8A5C08" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={0} cy={0} rx={104} ry={4} fill="rgba(24,8,68,0.45)" />
-      {/* 4 Strut Landing Legs bounded strictly inside 4.5M width (-112.5..+112.5) */}
-      <line x1={-70} y1={-32} x2={-100} y2={-2} stroke="#DFE6F2" strokeWidth={4.2} />
-      <line x1={-56} y1={-32} x2={-82} y2={-2} stroke="#909CAE" strokeWidth={2.8} />
-      <line x1={70} y1={-32} x2={100} y2={-2} stroke="#DFE6F2" strokeWidth={4.2} />
-      <line x1={56} y1={-32} x2={82} y2={-2} stroke="#909CAE" strokeWidth={2.8} />
-      <rect x={-110} y={-5} width={20} height={5} rx={1.5} fill="#CFD7E4" />
-      <rect x={90} y={-5} width={20} height={5} rx={1.5} fill="#CFD7E4" />
-      <line x1={-28} y1={-30} x2={-38} y2={-2} stroke="#9AA5B8" strokeWidth={3.2} />
-      <line x1={28} y1={-30} x2={38} y2={-2} stroke="#9AA5B8" strokeWidth={3.2} />
-      <polygon points="-14,-30 -6,-14 6,-14 14,-30" fill="#464E5C" stroke="#222832" strokeWidth={1.5} />
-      <rect x={-76} y={-66} width={152} height={36} rx={3} fill="url(#wlSilver)" stroke="#384050" strokeWidth={1.8} />
-      <rect x={-64} y={-60} width={128} height={24} fill="url(#wlGold)" stroke="#7A4F08" strokeWidth={1.4} />
-      <polygon points="-86,-66 -52,-86 52,-86 86,-66" fill="#2E4266" stroke="#DCE6F5" strokeWidth={1.8} />
-      <line x1={-50} y1={-86} x2={-50} y2={-66} stroke="rgba(220,235,255,0.42)" strokeWidth={1.4} />
-      <line x1={0} y1={-86} x2={0} y2={-66} stroke="rgba(220,235,255,0.42)" strokeWidth={1.4} />
-      <line x1={50} y1={-86} x2={50} y2={-66} stroke="rgba(220,235,255,0.42)" strokeWidth={1.4} />
-      <line x1={-24} y1={-86} x2={-24} y2={-98} stroke="#E4ECF5" strokeWidth={2.8} />
-      <ellipse cx={-24} cy={-98} rx={13} ry={4.5} fill="#F4F7FC" stroke="#7E8A9E" strokeWidth={1.4} />
-      <rect x={12} y={-96} width={22} height={10} rx={1.5} fill="#E6ECF4" stroke="#5A6476" strokeWidth={1.4} />
-    </svg>
-  );
-};
-
-/**
- * Craft #2: Tall Compact Hexagonal Lander (4.3M tall x 1.6M wide -> H > W!)
- */
-const CompactTallLanderSVG: React.FC<{ pxPerM: number }> = ({ pxPerM }) => {
-  const h = 4.3 * pxPerM;
-  const w = 1.6 * pxPerM;
-  return (
-    <svg width={w} height={h} viewBox="-40 -215 80 215" style={{ overflow: 'visible' }}>
-      <defs>
-        <linearGradient id="tlHull" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#A0AAB8" />
-          <stop offset="42%" stopColor="#F8FAFE" />
-          <stop offset="100%" stopColor="#6D7688" />
-        </linearGradient>
-        <linearGradient id="tlGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFE678" />
-          <stop offset="55%" stopColor="#D89D1A" />
-          <stop offset="100%" stopColor="#7C5006" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={0} cy={0} rx={36} ry={3.5} fill="rgba(24,8,68,0.45)" />
-      {/* 4 Compact Legs strictly inside 1.6M (-40..+40) */}
-      <line x1={-18} y1={-60} x2={-35} y2={-2} stroke="#DFE6F2" strokeWidth={3.4} />
-      <line x1={18} y1={-60} x2={35} y2={-2} stroke="#DFE6F2" strokeWidth={3.4} />
-      <line x1={-10} y1={-58} x2={-18} y2={-2} stroke="#98A4B6" strokeWidth={2.6} />
-      <line x1={10} y1={-58} x2={18} y2={-2} stroke="#98A4B6" strokeWidth={2.6} />
-      <rect x={-40} y={-5} width={10} height={4} rx={1} fill="#D0D8E4" />
-      <rect x={30} y={-5} width={10} height={4} rx={1} fill="#D0D8E4" />
-      <polygon points="-9,-58 -5,-42 5,-42 9,-58" fill="#3B4250" />
-      <rect x={-22} y={-106} width={44} height={48} rx={3} fill="url(#tlGold)" stroke="#704806" strokeWidth={1.6} />
-      <rect x={-20} y={-194} width={40} height={90} rx={4} fill="url(#tlHull)" stroke="#485264" strokeWidth={1.6} />
-      <rect x={-16} y={-178} width={13} height={54} fill="#1E3052" stroke="#90B4E0" strokeWidth={1.1} />
-      <rect x={3} y={-178} width={13} height={54} fill="#1E3052" stroke="#90B4E0" strokeWidth={1.1} />
-      <polygon points="-20,-194 -13,-206 13,-206 20,-194" fill="#DCE4F0" stroke="#5A6476" strokeWidth={1.4} />
-      <line x1={0} y1={-206} x2={0} y2={-215} stroke="#FFFFFF" strokeWidth={2} />
-    </svg>
-  );
-};
-
-/**
- * Craft #3: Blue Moon MK1 Architectural 2.5D Vector Elevation (8.0M tall x 3.0M wide -> H > W!)
- * Physically exact 3.0M width matching its 3 M caliper with ZERO noisy raster clash or leg sprawl!
- */
-const BlueMoonMK1SVG: React.FC<{ pxPerM: number }> = ({ pxPerM }) => {
-  const h = 8.0 * pxPerM;
-  const w = 3.0 * pxPerM;
-  return (
-    <svg width={w} height={h} viewBox="-75 -400 150 400" style={{ overflow: 'visible' }}>
-      <defs>
-        <linearGradient id="bmCyl" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#949EAE" />
-          <stop offset="35%" stopColor="#F5F8FC" />
-          <stop offset="68%" stopColor="#DCE2EC" />
-          <stop offset="100%" stopColor="#6C7586" />
-        </linearGradient>
-        <linearGradient id="bmGold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#A67414" />
-          <stop offset="38%" stopColor="#FFE174" />
-          <stop offset="72%" stopColor="#D69E24" />
-          <stop offset="100%" stopColor="#7C530A" />
-        </linearGradient>
-        <linearGradient id="bmTank" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#8E96A6" />
-          <stop offset="40%" stopColor="#EEF2F8" />
-          <stop offset="100%" stopColor="#646D7D" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={0} cy={0} rx={72} ry={4.5} fill="rgba(24,8,68,0.45)" />
-      {/* 4 Compact Vertical Strut Legs strictly bounded within 3.0M (-75..+75) */}
-      <line x1={-46} y1={-95} x2={-66} y2={-3} stroke="#DFE6F2" strokeWidth={4.5} />
-      <line x1={46} y1={-95} x2={66} y2={-3} stroke="#DFE6F2" strokeWidth={4.5} />
-      <line x1={-24} y1={-88} x2={-32} y2={-3} stroke="#98A4B8" strokeWidth={3.5} />
-      <line x1={24} y1={-88} x2={32} y2={-3} stroke="#98A4B8" strokeWidth={3.5} />
-      <line x1={-56} y1={-42} x2={-28} y2={-42} stroke="#B8C2D4" strokeWidth={2.4} />
-      <line x1={56} y1={-42} x2={28} y2={-42} stroke="#B8C2D4" strokeWidth={2.4} />
-      <rect x={-74} y={-6} width={16} height={6} rx={1.5} fill="#C8D2E2" />
-      <rect x={58} y={-6} width={16} height={6} rx={1.5} fill="#C8D2E2" />
-      <rect x={-38} y={-6} width={12} height={6} rx={1.5} fill="#9AA5B8" />
-      <rect x={26} y={-6} width={12} height={6} rx={1.5} fill="#9AA5B8" />
-      {/* BE-7 Engine Bell */}
-      <polygon points="-16,-86 -24,-42 24,-42 16,-86" fill="#3E4656" stroke="#222832" strokeWidth={1.8} />
-      <line x1={-20} y1={-54} x2={20} y2={-54} stroke="#6A7488" strokeWidth={1.6} />
-      {/* Lower Core Propulsion Frame + Twin Cryo Side Pods */}
-      <rect x={-48} y={-208} width={96} height={122} rx={6} fill="url(#bmGold)" stroke="#6E4908" strokeWidth={1.8} />
-      <rect x={-56} y={-196} width={28} height={96} rx={12} fill="url(#bmTank)" stroke="#525B6D" strokeWidth={1.6} />
-      <rect x={28} y={-196} width={28} height={96} rx={12} fill="url(#bmTank)" stroke="#525B6D" strokeWidth={1.6} />
-      {/* Structural Truss Collar */}
-      <rect x={-52} y={-224} width={104} height={18} rx={2} fill="#505A6E" stroke="#2E3544" strokeWidth={1.5} />
-      {/* Upper Cylindrical White Cargo & Avionics Module */}
-      <rect x={-56} y={-378} width={112} height={154} rx={8} fill="url(#bmCyl)" stroke="#4E586B" strokeWidth={1.8} />
-      {/* Subtle Blue Origin Feather Accent & Avionics Band */}
-      <rect x={-56} y={-378} width={112} height={24} rx={4} fill="#8892A4" />
-      <path d="M 18 -336 Q 36 -312 24 -268 Q 14 -296 18 -336 Z" fill="#1854B8" opacity={0.85} />
-      <rect x={-42} y={-328} width={34} height={68} rx={3} fill="#253656" stroke="#A6B8D6" strokeWidth={1.4} />
-      {/* Top Payload Adapter Ring */}
-      <polygon points="-44,-378 -36,-394 36,-394 44,-378" fill="#DCE4F0" stroke="#5A6476" strokeWidth={1.6} />
-      <rect x={-26} y={-400} width={52} height={6} rx={1} fill="#8B96A8" />
-    </svg>
-  );
-};
-
-/**
- * Craft #4: Lunar Starship HLS Architectural 2.5D Vector Elevation (50.0M tall x 9.0M wide -> H > W!)
- * Physically exact 9.0M cylindrical width matching its 9 M caliper AND @TheSpaceRaceYT Still 12 sleek silhouette!
- */
-const LunarStarshipHLSSVG: React.FC<{ pxPerM: number }> = ({ pxPerM }) => {
-  const h = 50.0 * pxPerM;
-  const w = 9.0 * pxPerM;
-  return (
-    <svg width={w} height={h} viewBox="-45 -500 90 500" style={{ overflow: 'visible' }}>
-      <defs>
-        <linearGradient id="hlsBody" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#B8C0CE" />
-          <stop offset="28%" stopColor="#FFFFFF" />
-          <stop offset="68%" stopColor="#E6ECF4" />
-          <stop offset="100%" stopColor="#7C8596" />
-        </linearGradient>
-        <linearGradient id="hlsSkirt" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#7C8596" />
-          <stop offset="35%" stopColor="#C8D0DC" />
-          <stop offset="100%" stopColor="#525A6A" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={0} cy={0} rx={46} ry={3.5} fill="rgba(24,8,68,0.45)" />
-      {/* Main 50M Tall Ogive Nosecone + Cylindrical Hull strictly 9M wide (-45..+45) */}
-      <path
-        d="M -45 -4 L -45 -355 C -45 -422 -24 -474 0 -500 C 24 -474 45 -422 45 -355 L 45 -4 Z"
-        fill="url(#hlsBody)"
-        stroke="#5A6374"
-        strokeWidth={1.1}
+    <div style={{ position: 'relative', width: w, height: h }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: (w - shW) / 2,
+          bottom: -shH * 0.45,
+          width: shW,
+          height: shH,
+          borderRadius: '50%',
+          background: 'radial-gradient(ellipse at center, rgba(14,4,42,0.58) 0%, rgba(14,4,42,0.22) 58%, rgba(14,4,42,0) 100%)',
+          pointerEvents: 'none',
+        }}
       />
-      {/* Subtle Horizontal Weld Seams */}
-      {[-345, -260, -175, -90].map((sy) => (
-        <line key={sy} x1={-45} y1={sy} x2={45} y2={sy} stroke="rgba(75,85,105,0.22)" strokeWidth={1.1} />
-      ))}
-      {/* Subtle NASA Crimson Mark Near Upper Nose */}
-      <rect x={-10} y={-446} width={20} height={5} rx={1} fill="#C62038" opacity={0.85} />
-      {/* Crew Cabin Dark Thermal Windows */}
-      <rect x={-16} y={-392} width={6} height={15} rx={1.5} fill="#1E2432" />
-      <rect x={-7} y={-392} width={6} height={15} rx={1.5} fill="#1E2432" />
-      <rect x={2} y={-392} width={6} height={15} rx={1.5} fill="#1E2432" />
-      <rect x={11} y={-392} width={6} height={15} rx={1.5} fill="#1E2432" />
-      {/* Upper Solar Belt & Mid-Body Lunar Landing Thruster Ring */}
-      <rect x={-45} y={-322} width={90} height={24} fill="#253048" opacity={0.86} />
-      <rect x={-45} y={-246} width={90} height={12} fill="#6E788A" opacity={0.55} />
-      {[-30, -10, 10, 30].map((tx) => (
-        <rect key={tx} x={tx - 3} y={-244} width={6} height={8} rx={1} fill="#1B212E" />
-      ))}
-      {/* Compact Integrated Lunar Landing Leg Fairings (inside 9M footprint - matches Still 12!) */}
-      <path d="M -45 -44 L -33 -44 L -36 -2 L -45 -2 Z" fill="url(#hlsSkirt)" stroke="#485060" strokeWidth={1} />
-      <path d="M 33 -44 L 45 -44 L 45 -2 L 36 -2 Z" fill="url(#hlsSkirt)" stroke="#485060" strokeWidth={1} />
-      <path d="M -8 -36 L 8 -36 L 10 -2 L -10 -2 Z" fill="url(#hlsSkirt)" stroke="#485060" strokeWidth={1} />
-      {/* Subtle Landing Footpads Flush at Ground */}
-      <rect x={-47} y={-4} width={14} height={4} rx={1} fill="#3C4454" />
-      <rect x={33} y={-4} width={14} height={4} rx={1} fill="#3C4454" />
-      <rect x={-11} y={-4} width={22} height={4} rx={1} fill="#3C4454" />
-    </svg>
+      <Img
+        src={staticFile(src)}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: w,
+          height: h,
+          objectFit: 'fill',
+          display: 'block',
+        }}
+      />
+    </div>
   );
 };
 
@@ -264,11 +102,11 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
 
   const zoomT = interpolate(pxPerM, [15.6, 90.0], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  // Clean horizontal choreography with generous clearance at BOTH zoom extremes (0 overlap!)
-  const xWide = interpolate(zoomT, [0, 1], [768, 455]) + stagePanX;
-  const xTall = interpolate(zoomT, [0, 1], [858, 865]) + stagePanX;
-  const xBlue = interpolate(zoomT, [0, 1], [954, 1300]) + stagePanX;
-  const xStar = interpolate(zoomT, [0, 1], [1124, 2195]) + stagePanX;
+  // Clean horizontal choreography matching SR_SliceC_03s_size_0_8m.png 1:1 (Starship white wall anchored right edge x=1290..2100!)
+  const xWide = interpolate(zoomT, [0, 1], [768, 370]) + stagePanX;
+  const xTall = interpolate(zoomT, [0, 1], [858, 710]) + stagePanX;
+  const xBlue = interpolate(zoomT, [0, 1], [954, 1045]) + stagePanX;
+  const xStar = interpolate(zoomT, [0, 1], [1124, 1695]) + stagePanX;
 
   const wideH = 2.0 * pxPerM;
   const tallH = 4.3 * pxPerM;
@@ -300,15 +138,15 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
     assertSceneClearance(
       'V2D02_LiveSizeStage_8M',
       [
-        { id: 'wide_body', x: xWide - 212, y: groundY - wideH, w: 424, h: wideH },
-        { id: 'wide_cal', x: xWide + 228, y: groundY - wideH, w: 68, h: wideH },
-        { id: 'tall_body', x: xTall - 76, y: groundY - tallH, w: 152, h: tallH },
-        { id: 'tall_cal', x: xTall + 92, y: groundY - tallH, w: 86, h: tallH },
-        { id: 'blue_body', x: xBlue - 141, y: groundY - blueH, w: 282, h: blueH },
-        { id: 'blue_cal', x: xBlue + 160, y: groundY - blueH, w: 84, h: blueH },
+        { id: 'wide_body', x: xWide - 2.25 * pxPerM, y: groundY - wideH, w: 4.5 * pxPerM, h: wideH },
+        { id: 'wide_cal', x: xWide + 2.32 * pxPerM, y: groundY - wideH, w: 48, h: wideH },
+        { id: 'tall_body', x: xTall - 0.80 * pxPerM, y: groundY - tallH, w: 1.6 * pxPerM, h: tallH },
+        { id: 'tall_cal', x: xTall + 0.92 * pxPerM, y: groundY - tallH, w: 80, h: tallH },
+        { id: 'blue_body', x: xBlue - 1.50 * pxPerM, y: groundY - blueH, w: 3.0 * pxPerM, h: blueH },
+        { id: 'blue_cal', x: xBlue + 1.62 * pxPerM, y: groundY - blueH, w: 68, h: blueH },
       ],
       [],
-      12,
+      6,
       18
     );
   }
@@ -353,18 +191,18 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
         })}
       </svg>
 
-      {/* ALL 4 UNIFIED ARCHITECTURAL 2.5D VECTOR SPACECRAFT */}
+      {/* ALL 4 TIGHT-TRIMMED 3D-SHADED ORTHOGRAPHIC AEROSPACE CUTOUTS */}
       <div style={{ position: 'absolute', left: xWide, top: groundY, transform: 'translate(-50%, -100%)' }}>
-        <WideLanderSVG pxPerM={pxPerM} />
+        <CraftCutout src="spacerace_assets/cutouts_2d02/apex_cargo_4_5m_tight.png" metersW={4.5} metersH={2.0} pxPerM={pxPerM} />
       </div>
       <div style={{ position: 'absolute', left: xTall, top: groundY, transform: 'translate(-50%, -100%)' }}>
-        <CompactTallLanderSVG pxPerM={pxPerM} />
+        <CraftCutout src="spacerace_assets/cutouts_2d02/nova_c_1_6m_tight.png" metersW={1.6} metersH={4.3} pxPerM={pxPerM} />
       </div>
       <div style={{ position: 'absolute', left: xBlue, top: groundY, transform: 'translate(-50%, -100%)' }}>
-        <BlueMoonMK1SVG pxPerM={pxPerM} />
+        <CraftCutout src="spacerace_assets/cutouts_2d02/blue_moon_mk1_tight.png" metersW={3.0} metersH={8.0} pxPerM={pxPerM} />
       </div>
       <div style={{ position: 'absolute', left: xStar, top: groundY, transform: 'translate(-50%, -100%)' }}>
-        <LunarStarshipHLSSVG pxPerM={pxPerM} />
+        <CraftCutout src="spacerace_assets/cutouts_2d02/lunar_starship_hls_9m_tight.png" metersW={9.0} metersH={50.0} pxPerM={pxPerM} shadowScale={0.96} />
       </div>
 
       {/* SVG OVERLAY: Labels, Calipers, Dashed Sweep, and W > H Stability Reveal */}
@@ -379,9 +217,9 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
             </text>
             {smallCalAlpha > 0.02 && dashedSweepP < 0.05 && (
               <g opacity={smallCalAlpha}>
-                <line x1={xWide + 2.42 * pxPerM} y1={groundY - wideH} x2={xWide + 2.42 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
-                <line x1={xWide + 2.42 * pxPerM - 7} y1={groundY - wideH} x2={xWide + 2.42 * pxPerM + 7} y2={groundY - wideH} stroke="#FFFFFF" strokeWidth={2.2} />
-                <text x={xWide + 2.42 * pxPerM + 14} y={groundY - wideH * 0.44} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36}>
+                <line x1={xWide + 2.34 * pxPerM} y1={groundY - wideH} x2={xWide + 2.34 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
+                <line x1={xWide + 2.34 * pxPerM - 6} y1={groundY - wideH} x2={xWide + 2.34 * pxPerM + 6} y2={groundY - wideH} stroke="#FFFFFF" strokeWidth={2.2} />
+                <text x={xWide + 2.34 * pxPerM + 8} y={groundY - wideH * 0.42} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={30}>
                   2 M
                 </text>
                 <line x1={xWide - 2.25 * pxPerM} y1={groundY + 18} x2={xWide + 2.25 * pxPerM} y2={groundY + 18} stroke="#FFFFFF" strokeWidth={2.2} />
@@ -401,9 +239,9 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
             </text>
             {smallCalAlpha > 0.02 && dashedSweepP < 0.05 && (
               <g opacity={smallCalAlpha}>
-                <line x1={xTall + 1.04 * pxPerM} y1={groundY - tallH} x2={xTall + 1.04 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
-                <line x1={xTall + 1.04 * pxPerM - 7} y1={groundY - tallH} x2={xTall + 1.04 * pxPerM + 7} y2={groundY - tallH} stroke="#FFFFFF" strokeWidth={2.2} />
-                <text x={xTall + 1.04 * pxPerM + 14} y={groundY - tallH * 0.45} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36}>
+                <line x1={xTall + 0.96 * pxPerM} y1={groundY - tallH} x2={xTall + 0.96 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
+                <line x1={xTall + 0.96 * pxPerM - 7} y1={groundY - tallH} x2={xTall + 0.96 * pxPerM + 7} y2={groundY - tallH} stroke="#FFFFFF" strokeWidth={2.2} />
+                <text x={xTall + 0.96 * pxPerM + 10} y={groundY - tallH * 0.45} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={34}>
                   4+ M
                 </text>
                 <line x1={xTall - 0.80 * pxPerM} y1={groundY + 18} x2={xTall + 0.80 * pxPerM} y2={groundY + 18} stroke="#FFFFFF" strokeWidth={2.2} />
@@ -427,9 +265,9 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
           </text>
           {smallCalAlpha > 0.02 && dashedSweepP < 0.05 && (
             <g opacity={smallCalAlpha}>
-              <line x1={xBlue + 1.76 * pxPerM} y1={groundY - blueH} x2={xBlue + 1.76 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
-              <line x1={xBlue + 1.76 * pxPerM - 7} y1={groundY - blueH} x2={xBlue + 1.76 * pxPerM + 7} y2={groundY - blueH} stroke="#FFFFFF" strokeWidth={2.2} />
-              <text x={xBlue + 1.76 * pxPerM + 16} y={groundY - blueH * 0.48} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={38}>
+              <line x1={xBlue + 1.66 * pxPerM} y1={groundY - blueH} x2={xBlue + 1.66 * pxPerM} y2={groundY} stroke="#FFFFFF" strokeWidth={2.2} />
+              <line x1={xBlue + 1.66 * pxPerM - 7} y1={groundY - blueH} x2={xBlue + 1.66 * pxPerM + 7} y2={groundY - blueH} stroke="#FFFFFF" strokeWidth={2.2} />
+              <text x={xBlue + 1.66 * pxPerM + 10} y={groundY - blueH * 0.48} fill={th.signalPrimary} fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36}>
                 8 M
               </text>
               <line x1={xBlue - 1.50 * pxPerM} y1={groundY + 18} x2={xBlue + 1.50 * pxPerM} y2={groundY + 18} stroke="#FFFFFF" strokeWidth={2.2} />
@@ -553,27 +391,31 @@ export const V2D02_LiveSizeStage: React.FC<V2D02StageProps> = ({
  */
 export const V2D02_TippingPhysics: React.FC<{ localT: number; impactS?: number; theme?: BrandThemeId }> = ({
   localT,
-  impactS = 1.15,
+  impactS = 1.55,
   theme = 'spacerace_benchmark',
 }) => {
   const th = getEngineTheme(theme);
   const floorY = 664;
   const groundLine = floorY + 138;
-  const camScale = 1.0 + interpolate(localT, [0, 6.2], [0, 0.042], { extrapolateRight: 'clamp' });
+  const camScale = 1.0 + interpolate(localT, [0, 4.0], [0, 0.065], { extrapolateRight: 'clamp' });
 
+  // Tall lander CG test: slides 0..1.55s, slow 1/6g lunar tip 1.55..3.42s, lunar rebound settle 3.42..4.02s -> 0.00s frozen tail!
   const slideTall = interpolate(localT, [0, impactS], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
-  const rawTip = interpolate(localT, [impactS, impactS + 0.94], [0, 95.7], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic) });
+  const tipEndS = impactS + 1.87; // 3.42s
+  const settleEndS = tipEndS + 0.62; // 4.04s
+  const rawTip = interpolate(localT, [impactS, tipEndS], [0, 95.7], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic) });
   const bounceAfter =
-    localT > impactS + 0.94 && localT < impactS + 1.46
-      ? -Math.abs(Math.sin(((localT - (impactS + 0.94)) / 0.52) * Math.PI)) * 2.8 * (1 - (localT - (impactS + 0.94)) / 0.52)
+    localT > tipEndS && localT < settleEndS
+      ? -Math.abs(Math.sin(((localT - tipEndS) / 0.62) * Math.PI * 1.5)) * 4.2 * (1 - (localT - tipEndS) / 0.62)
       : 0;
   const tipAngle = Math.max(0, rawTip + bounceAfter);
 
-  const wideImpactS = impactS + 1.35;
+  // Wide low lander: slides 0..2.35s, damped suspension rock 2.35..4.00s -> ZERO frozen tail!
+  const wideImpactS = impactS + 0.80; // 2.35s
   const slideWide = interpolate(localT, [0, wideImpactS], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
   const lowJitter =
-    localT >= wideImpactS && localT < wideImpactS + 0.65
-      ? Math.sin((localT - wideImpactS) * 20) * 5.2 * (1 - (localT - wideImpactS) / 0.65)
+    localT >= wideImpactS && localT <= 4.05
+      ? Math.sin((localT - wideImpactS) * 14) * 5.2 * Math.max(0, 1 - (localT - wideImpactS) / 1.70)
       : 0;
 
   // Front face of tall block is at tallBaseX + 44 -> reaches 458 at impact (2px left of rock1 left edge 460)
@@ -594,8 +436,9 @@ export const V2D02_TippingPhysics: React.FC<{ localT: number; impactS?: number; 
   const shadowLen = 230 + (Math.min(rawTip, 95.7) / 95.7) * 210;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: th.blueprintNavy, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: th.spaceVoid, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${camScale.toFixed(4)})`, transformOrigin: '50% 62%' }}>
+        {/* Cratered Lunar Regolith Surface Horizon */}
         <div
           style={{
             position: 'absolute',
@@ -603,64 +446,120 @@ export const V2D02_TippingPhysics: React.FC<{ localT: number; impactS?: number; 
             right: 0,
             top: floorY,
             bottom: 0,
-            background: 'linear-gradient(180deg, #BFC1C6 0%, #D2D4D8 28%, #C4C6CC 100%)',
+            background: 'linear-gradient(180deg, #989DA8 0%, #BFC3CC 18%, #A8ADB8 62%, #858B96 100%)',
+            borderTop: '2px solid rgba(255,255,255,0.45)',
           }}
         />
         <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <linearGradient id="cgTallFront" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#5C20D6" />
+              <stop offset="32%" stopColor="#864BFF" />
+              <stop offset="72%" stopColor="#6D28EE" />
+              <stop offset="100%" stopColor="#4514AD" />
+            </linearGradient>
+            <linearGradient id="cgTallSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#3B1294" />
+              <stop offset="100%" stopColor="#24095E" />
+            </linearGradient>
+            <linearGradient id="cgWideFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FFF75C" />
+              <stop offset="45%" stopColor="#EFEA1C" />
+              <stop offset="100%" stopColor="#C2B80E" />
+            </linearGradient>
+            <linearGradient id="cgWideSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#B8AC0A" />
+              <stop offset="100%" stopColor="#7A7204" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle Lunar Horizon Craters & Regolith Grain */}
+          <ellipse cx={260} cy={740} rx={115} ry={16} fill="rgba(42,48,62,0.22)" />
+          <ellipse cx={760} cy={835} rx={170} ry={22} fill="rgba(42,48,62,0.18)" />
+          <ellipse cx={1210} cy={730} rx={130} ry={15} fill="rgba(42,48,62,0.20)" />
+          <ellipse cx={1710} cy={845} rx={155} ry={20} fill="rgba(42,48,62,0.22)" />
+          <ellipse cx={960} cy={955} rx={240} ry={26} fill="rgba(30,35,48,0.16)" />
+
+          {/* Clean Documentary Title & Gravity Callout (360px Legible) */}
+          <text x={86} y={102} fill={th.signalPrimary} fontFamily="'Oswald', sans-serif" fontWeight={700} fontSize={54} letterSpacing="0.02em">
+            CENTER OF GRAVITY TEST
+          </text>
+          <text x={86} y={144} fill="rgba(220,232,250,0.88)" fontFamily="'Barlow Condensed', sans-serif" fontWeight={600} fontSize={30} letterSpacing="0.08em">
+            LUNAR GRAVITY (1.62 M/S²)  |  TALL HULL VS WIDE BASE
+          </text>
+
           {/* Harsh Directional Long Cast Shadows */}
           <polygon
             points={`${tallBaseX + 44},${groundLine - 2} ${tallBaseX + 44 + shadowLen},${groundLine - 34} ${tallBaseX + 44 + shadowLen},${groundLine - 8} ${tallBaseX + 44},${groundLine + 8}`}
-            fill="rgba(16,20,34,0.32)"
+            fill="rgba(16,20,34,0.34)"
           />
           <polygon
             points={`${wideX + 184},${groundLine - 2} ${wideX + 380},${groundLine - 26} ${wideX + 380},${groundLine - 4} ${wideX + 184},${groundLine + 8}`}
-            fill="rgba(16,20,34,0.32)"
+            fill="rgba(16,20,34,0.34)"
           />
 
           {/* Two Bold 3D-Shaded Dark Lunar Rocks (100% visible & unswallowed at every frame!) */}
-          <ellipse cx={rock1X + 20} cy={groundLine + 2} rx={42} ry={7} fill="rgba(14,18,30,0.34)" />
+          <ellipse cx={rock1X + 20} cy={groundLine + 2} rx={42} ry={7} fill="rgba(14,18,30,0.36)" />
           <path
             d={`M ${rock1X - 26} ${groundLine + 2} L ${rock1X - 16} ${groundLine - 24} L ${rock1X + 4} ${groundLine - 30} L ${rock1X + 22} ${groundLine - 14} L ${rock1X + 28} ${groundLine + 2} Z`}
             fill="#242838"
             stroke="#0E111A"
             strokeWidth={2}
           />
-          <polygon points={`${rock1X - 16},${groundLine - 24} ${rock1X + 4},${groundLine - 30} ${rock1X + 6},${groundLine - 10} ${rock1X - 20},${groundLine - 4}`} fill="#3C4258" opacity={0.65} />
+          <polygon points={`${rock1X - 16},${groundLine - 24} ${rock1X + 4},${groundLine - 30} ${rock1X + 6},${groundLine - 10} ${rock1X - 20},${groundLine - 4}`} fill="#444C66" opacity={0.72} />
 
-          <ellipse cx={rock2X + 20} cy={groundLine + 2} rx={42} ry={7} fill="rgba(14,18,30,0.34)" />
+          <ellipse cx={rock2X + 20} cy={groundLine + 2} rx={42} ry={7} fill="rgba(14,18,30,0.36)" />
           <path
             d={`M ${rock2X - 26} ${groundLine + 2} L ${rock2X - 16} ${groundLine - 24} L ${rock2X + 4} ${groundLine - 30} L ${rock2X + 22} ${groundLine - 14} L ${rock2X + 28} ${groundLine + 2} Z`}
             fill="#242838"
             stroke="#0E111A"
             strokeWidth={2}
           />
-          <polygon points={`${rock2X - 16},${groundLine - 24} ${rock2X + 4},${groundLine - 30} ${rock2X + 6},${groundLine - 10} ${rock2X - 20},${groundLine - 4}`} fill="#3C4258" opacity={0.65} />
+          <polygon points={`${rock2X - 16},${groundLine - 24} ${rock2X + 4},${groundLine - 30} ${rock2X + 6},${groundLine - 10} ${rock2X - 20},${groundLine - 4}`} fill="#444C66" opacity={0.72} />
 
-          {/* TALL SKINNY TOWER (true two-stage rigid-body pivot over rock1 crest -> ZERO rock interpenetration!) */}
+          {/* TALL SKINNY LANDER HULL (metallic gradient + ribs + High CG crosshair -> ZERO rock interpenetration!) */}
           <g transform={tallTransform}>
             <polygon
               points={`${tallBaseX + 44},${groundLine - 324} ${tallBaseX + 64},${groundLine - 336} ${tallBaseX + 64},${groundLine - 12} ${tallBaseX + 44},${groundLine}`}
-              fill={th.blockTallSide}
+              fill="url(#cgTallSide)"
             />
-            <rect x={tallBaseX - 18} y={groundLine - 324} width={62} height={324} fill={th.blockTallMain} stroke={th.blockTallStroke} strokeWidth={1.6} />
+            <rect x={tallBaseX - 18} y={groundLine - 324} width={62} height={324} fill="url(#cgTallFront)" stroke="#C2A3FF" strokeWidth={1.6} />
+            <line x1={tallBaseX - 18} y1={groundLine - 216} x2={tallBaseX + 44} y2={groundLine - 216} stroke="rgba(255,255,255,0.28)" strokeWidth={1.4} />
+            <line x1={tallBaseX - 18} y1={groundLine - 108} x2={tallBaseX + 44} y2={groundLine - 108} stroke="rgba(255,255,255,0.28)" strokeWidth={1.4} />
+            <circle cx={tallBaseX + 13} cy={groundLine - 196} r={11} fill="none" stroke="#FFFFFF" strokeWidth={2.2} />
+            <line x1={tallBaseX + 13} y1={groundLine - 212} x2={tallBaseX + 13} y2={groundLine - 180} stroke="#FFFFFF" strokeWidth={1.8} />
+            <line x1={tallBaseX - 3} y1={groundLine - 196} x2={tallBaseX + 29} y2={groundLine - 196} stroke="#FFFFFF" strokeWidth={1.8} />
             <polygon
               points={`${tallBaseX - 18},${groundLine - 324} ${tallBaseX + 2},${groundLine - 336} ${tallBaseX + 64},${groundLine - 336} ${tallBaseX + 44},${groundLine - 324}`}
-              fill={th.blockTallTop}
+              fill="#B388FF"
             />
           </g>
 
-          {/* LOW WIDE PLATFORM (hits Rock #2 on beat 2 with damped recoil & stays dead steady!) */}
+          {/* LOW WIDE LANDER HULL (metallic anodized gold + ribs + Low CG crosshair -> stays dead steady!) */}
           <g transform={`translate(${wideX + 184}, ${groundLine}) rotate(${lowJitter.toFixed(2)}) translate(${-(wideX + 184)}, ${-groundLine})`}>
             <polygon
               points={`${wideX + 184},${groundLine - 86} ${wideX + 204},${groundLine - 98} ${wideX + 204},${groundLine - 12} ${wideX + 184},${groundLine}`}
-              fill={th.blockWideSide}
+              fill="url(#cgWideSide)"
             />
-            <rect x={wideX} y={groundLine - 86} width={184} height={86} fill={th.signalPrimary} stroke={th.blockWideStroke} strokeWidth={1.6} />
+            <rect x={wideX} y={groundLine - 86} width={184} height={86} fill="url(#cgWideFront)" stroke="#FFFBA8" strokeWidth={1.6} />
+            <line x1={wideX + 61} y1={groundLine - 86} x2={wideX + 61} y2={groundLine} stroke="rgba(20,18,6,0.22)" strokeWidth={1.6} />
+            <line x1={wideX + 122} y1={groundLine - 86} x2={wideX + 122} y2={groundLine} stroke="rgba(20,18,6,0.22)" strokeWidth={1.6} />
+            <circle cx={wideX + 92} cy={groundLine - 43} r={11} fill="none" stroke="#181608" strokeWidth={2.4} />
+            <line x1={wideX + 92} y1={groundLine - 58} x2={wideX + 92} y2={groundLine - 28} stroke="#181608" strokeWidth={2.0} />
+            <line x1={wideX + 77} y1={groundLine - 43} x2={wideX + 107} y2={groundLine - 43} stroke="#181608" strokeWidth={2.0} />
             <polygon
               points={`${wideX},${groundLine - 86} ${wideX + 20},${groundLine - 98} ${wideX + 204},${groundLine - 98} ${wideX + 184},${groundLine - 86}`}
-              fill={th.blockWideTop}
+              fill="#FFFCA0"
             />
           </g>
+
+          {/* Crisp 360px Bottom Telemetry Labels */}
+          <text x={480} y={884} textAnchor="middle" fill="#181C28" fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36} letterSpacing="0.05em">
+            HIGH CG (H &gt; W) : TIPS OVER
+          </text>
+          <text x={1420} y={884} textAnchor="middle" fill="#181C28" fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36} letterSpacing="0.05em">
+            LOW CG (W &gt; H) : STABLE
+          </text>
         </svg>
       </div>
     </AbsoluteFill>
@@ -739,76 +638,112 @@ export const V2D02_ThrustWeightGauge: React.FC<{
             <stop offset="82%" stopColor="#EEF4FC" />
             <stop offset="100%" stopColor="#323846" />
           </linearGradient>
-          <radialGradient id="plumeGlow" cx="50%" cy="18%" r="78%">
-            <stop offset="0%" stopColor="#FFFBE0" />
-            <stop offset="40%" stopColor="#FF9E1B" />
-            <stop offset="100%" stopColor="rgba(255,90,0,0)" />
+          <linearGradient id="steelColumn" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#E4EAF2" />
+            <stop offset="45%" stopColor="#A6B0C0" />
+            <stop offset="100%" stopColor="#464E5E" />
+          </linearGradient>
+          <linearGradient id="darkTruss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#282E3A" />
+            <stop offset="55%" stopColor="#141820" />
+            <stop offset="100%" stopColor="#0A0D12" />
+          </linearGradient>
+          <radialGradient id="plumeOuter" cx="50%" cy="16%" r="74%">
+            <stop offset="0%" stopColor="#FFE888" stopOpacity="0.82" />
+            <stop offset="32%" stopColor="#FF9214" stopOpacity="0.62" />
+            <stop offset="68%" stopColor="#E65200" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#FF4800" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id="plumeMid" cx="50%" cy="18%" r="68%">
+            <stop offset="0%" stopColor="#FFFCE6" stopOpacity="0.95" />
+            <stop offset="45%" stopColor="#FFB828" stopOpacity="0.84" />
+            <stop offset="85%" stopColor="#FF6B08" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#FF5500" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="plumeCore" cx="50%" cy="20%" r="60%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+            <stop offset="55%" stopColor="#FFF4B8" stopOpacity="0.90" />
+            <stop offset="100%" stopColor="#FFAC24" stopOpacity="0" />
+          </radialGradient>
+          <filter id="plumeSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
         </defs>
 
         {/* Grounded Solid Dark Horizon Deck Beneath Circular Launch Pad */}
-        <rect x={0} y={975} width={1920} height={105} fill="#081122" />
-        <line x1={0} y1={975} x2={1920} y2={975} stroke="rgba(196,214,244,0.45)" strokeWidth={2.5} />
+        <rect x={0} y={965} width={1920} height={115} fill="#050D1C" />
+        <line x1={0} y1={965} x2={1920} y2={965} stroke="rgba(196,214,244,0.38)" strokeWidth={2} />
 
-        {/* Perspective Circular Launch Pad + Crisp SpaceX X Marking */}
-        <ellipse cx={1360} cy={1035} rx={360} ry={108} fill="#252C3D" stroke="#7E8CA8" strokeWidth={3} />
-        <ellipse cx={1360} cy={1035} rx={290} ry={78} fill="#181F2E" stroke="rgba(255,255,255,0.34)" strokeWidth={2} />
-        <line x1={1240} y1={998} x2={1480} y2={1068} stroke="rgba(220,232,248,0.45)" strokeWidth={12} />
-        <line x1={1480} y1={998} x2={1240} y2={1068} stroke="rgba(220,232,248,0.45)" strokeWidth={12} />
+        {/* Clean Light-Grey Concrete Circular Launch Pad (#A2A8B4 / #858C9A) + Crisp White SpaceX X */}
+        <ellipse cx={1360} cy={1038} rx={368} ry={112} fill="#6E7582" />
+        <ellipse cx={1360} cy={1028} rx={362} ry={106} fill="#858C9A" stroke="#C0C6D2" strokeWidth={2.5} />
+        <ellipse cx={1360} cy={1028} rx={304} ry={84} fill="#A2A8B4" stroke="rgba(255,255,255,0.28)" strokeWidth={1.8} />
+        <polygon points="1224,994 1252,988 1496,1062 1468,1068" fill="#E6EBF2" opacity={0.92} />
+        <polygon points="1496,994 1468,988 1224,1062 1252,1068" fill="#E6EBF2" opacity={0.92} />
 
-        {/* Ascending Booster Assembly + Mach-Diamond Exhaust Plume */}
+        {/* Ascending Exhaust Plume Behind Photoreal 3D Chrome Super Heavy Booster */}
         <g transform={`translate(0, ${liftoffY.toFixed(2)})`}>
-          <ellipse cx={1360} cy={978 + (plumeExtend - 1) * 44} rx={48 * plumeFlicker} ry={98 * plumeFlicker * plumeExtend} fill="url(#plumeGlow)" />
-          <path d={`M 1336 896 Q 1360 ${(1052 + (plumeExtend - 1) * 110).toFixed(1)} 1384 896 Z`} fill="#FFC440" opacity={0.94} />
-          <path d={`M 1348 896 Q 1360 ${(988 + (plumeExtend - 1) * 65).toFixed(1)} 1372 896 Z`} fill="#FFFDF0" opacity={0.92} />
-
-          {/* Metallic Shaded Stainless-Steel Booster */}
-          <rect x={1314} y={0} width={92} height={885} fill="url(#steelBooster)" stroke="#242A36" strokeWidth={2} />
-          {[120, 240, 360, 480, 600, 720, 820].map((wy) => (
-            <line key={wy} x1={1314} y1={wy} x2={1406} y2={wy} stroke="rgba(20,28,44,0.32)" strokeWidth={1.5} />
-          ))}
-
-          {/* Articulated Lattice Grid-Fins Near Upper Booster Interstage */}
-          <g fill="#2A3346" stroke="#9EB0D0" strokeWidth={1.8}>
-            <rect x={1276} y={102} width={38} height={24} rx={2} />
-            <line x1={1286} y1={102} x2={1286} y2={126} />
-            <line x1={1296} y1={102} x2={1296} y2={126} />
-            <line x1={1276} y1={114} x2={1314} y2={114} />
-            <rect x={1406} y={102} width={38} height={24} rx={2} />
-            <line x1={1416} y1={102} x2={1416} y2={126} />
-            <line x1={1426} y1={102} x2={1426} y2={126} />
-            <line x1={1406} y1={114} x2={1444} y2={114} />
-          </g>
-
-          {/* Aerodynamic Chines & Multi-Nozzle Raptor Engine Skirt */}
-          <polygon points="1314,760 1280,888 1314,885" fill="#465064" stroke="#222834" strokeWidth={2} />
-          <polygon points="1406,760 1440,888 1406,885" fill="#7C879E" stroke="#222834" strokeWidth={2} />
-          <rect x={1312} y={874} width={96} height={14} fill="#262E3E" stroke="#6E7C98" strokeWidth={1.5} />
-          {[-34, -17, 0, 17, 34].map((dx) => (
-            <polygon
-              key={dx}
-              points={`${1360 + dx - 6},888 ${1360 + dx + 6},888 ${1360 + dx + 9},906 ${1360 + dx - 9},906`}
-              fill="#353E50"
-              stroke="#9EB0D0"
-              strokeWidth={1.3}
-            />
-          ))}
+          <ellipse cx={1360} cy={992 + (plumeExtend - 1) * 52} rx={96 * plumeFlicker} ry={128 * plumeFlicker * plumeExtend} fill="url(#plumeOuter)" filter="url(#plumeSoftBlur)" />
+          <ellipse cx={1360} cy={982 + (plumeExtend - 1) * 44} rx={54 * plumeFlicker} ry={102 * plumeFlicker * plumeExtend} fill="url(#plumeMid)" />
+          <ellipse cx={1360} cy={956 + (plumeExtend - 1) * 28} rx={26 * plumeFlicker} ry={66 * plumeFlicker * plumeExtend} fill="url(#plumeCore)" />
         </g>
 
-        {/* Right-Edge Architectural Mechazilla Launch Tower (High-Contrast Steel Edge Highlights for 360px B&W!) */}
-        <g stroke="#8DA0C4" fill="none">
-          <rect x={1790} y={0} width={104} height={975} fill="rgba(20,26,42,0.82)" strokeWidth={3.5} />
-          {[0, 96, 192, 288, 384, 480, 576, 672, 768, 864].map((ty) => (
-            <g key={ty}>
-              <line x1={1790} y1={ty} x2={1894} y2={ty + 96} strokeWidth={2.6} />
-              <line x1={1894} y1={ty} x2={1790} y2={ty + 96} strokeWidth={2.6} />
-              <line x1={1790} y1={ty} x2={1894} y2={ty} strokeWidth={2.6} />
-            </g>
-          ))}
-          {/* Catch Arms Extending Left */}
-          <polygon points="1790,158 1585,172 1585,204 1790,218" fill="rgba(26,34,54,0.92)" strokeWidth={2.8} />
-          <line x1={1790} y1={158} x2={1585} y2={204} strokeWidth={2.2} />
-          <line x1={1790} y1={218} x2={1585} y2={172} strokeWidth={2.2} />
+        {/* Right-Edge Solid Shaded Steel Mechazilla Launch Tower (Matching Still 15 Structural Depth) */}
+        <g>
+          {/* Rear Dark Steel Sub-Truss Layer (Creates 3D Depth Behind Front Bracing) */}
+          <rect x={1828} y={0} width={14} height={965} fill="#2A3140" />
+          <rect x={1874} y={0} width={12} height={965} fill="#1E2430" />
+          {Array.from({ length: 20 }).map((_, i) => {
+            const ty = 12 + i * 48;
+            const by = ty + 48;
+            return (
+              <g key={`rear-${i}`}>
+                <line x1={1835} y1={ty} x2={1882} y2={by} stroke="#363F52" strokeWidth={5.5} />
+                <line x1={1882} y1={ty} x2={1835} y2={by} stroke="#222938" strokeWidth={5.0} />
+              </g>
+            );
+          })}
+
+          {/* Front Lit Steel Lattice Columns & Solid Shaded Bracing Beams */}
+          <rect x={1806} y={0} width={15} height={965} fill="url(#steelColumn)" stroke="#242B38" strokeWidth={1.5} />
+          <rect x={1892} y={0} width={16} height={965} fill="url(#steelColumn)" stroke="#242B38" strokeWidth={1.5} />
+          {Array.from({ length: 20 }).map((_, i) => {
+            const ty = 12 + i * 48;
+            const by = ty + 48;
+            return (
+              <g key={`front-${i}`}>
+                <rect x={1812} y={ty - 3} width={86} height={7} fill="#BAC4D4" stroke="#363E4E" strokeWidth={1.2} />
+                <line x1={1814} y1={ty} x2={1894} y2={by} stroke="#6E788A" strokeWidth={6.5} />
+                <line x1={1814} y1={ty} x2={1894} y2={by} stroke="#DCE3EE" strokeWidth={2.2} />
+                <line x1={1894} y1={ty} x2={1814} y2={by} stroke="#4C5566" strokeWidth={6.0} />
+                <line x1={1894} y1={ty} x2={1814} y2={by} stroke="#A8B3C6" strokeWidth={1.8} />
+              </g>
+            );
+          })}
+
+          {/* Heavy Black-Steel Chopsticks Carriage & Solid Shaded Truss Catch Arms (Matching Still 15!) */}
+          <rect x={1794} y={108} width={32} height={210} fill="url(#darkTruss)" stroke="#626D82" strokeWidth={2} />
+          <rect x={1802} y={114} width={6} height={198} fill="#465064" opacity={0.7} />
+          {/* Top & Bottom Heavy Charcoal Catch-Arm Booms */}
+          <polygon points="1548,126 1798,120 1798,134 1554,136" fill="#181D26" stroke="#5A6478" strokeWidth={1.4} />
+          <polygon points="1566,184 1798,180 1798,194 1570,194" fill="#12161E" stroke="#4A5468" strokeWidth={1.4} />
+          <line x1={1550} y1={128} x2={1568} y2={192} stroke="#2A3242" strokeWidth={7} />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((bi) => {
+            const x0 = 1568 + bi * 28;
+            const x1 = x0 + 28;
+            return (
+              <g key={`chop-${bi}`}>
+                <line x1={x0} y1={130} x2={x1} y2={188} stroke="#161B24" strokeWidth={6.5} />
+                <line x1={x0} y1={130} x2={x1} y2={188} stroke="#5E687C" strokeWidth={1.6} />
+                <line x1={x1} y1={130} x2={x0} y2={188} stroke="#222936" strokeWidth={5.0} />
+              </g>
+            );
+          })}
+          {/* Heavy Diagonal Hydraulic Support Strut */}
+          <polygon points="1798,308 1786,314 1704,190 1718,186" fill="#141922" stroke="#566074" strokeWidth={1.5} />
+          {/* Secondary Black Quick-Disconnect Truss Arm */}
+          <polygon points="1798,348 1720,356 1720,378 1798,390" fill="#1A202C" stroke="#5A6478" strokeWidth={1.8} />
+          <line x1={1798} y1={352} x2={1720} y2={376} stroke="#4C566A" strokeWidth={3.5} />
         </g>
 
         {/* THRUST & WEIGHT GAUGES */}
@@ -827,6 +762,28 @@ export const V2D02_ThrustWeightGauge: React.FC<{
         <rect x={826} y={barY} width={68} height={barH + 40} rx={34} fill="rgba(208,214,234,0.82)" />
         <rect x={838} y={barY + 20 + (barH - wFill)} width={44} height={wFill} rx={22} fill={V2D02_PALETTE.navyWeight} />
       </svg>
+
+      {/* Photoreal 3D Chrome Super Heavy Booster Cutout (Tight-Trimmed Orthographic Render) */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 1360,
+          top: 906,
+          transform: `translate(-50%, calc(-100% + ${liftoffY.toFixed(2)}px))`,
+          height: 820,
+          pointerEvents: 'none',
+        }}
+      >
+        <Img
+          src={staticFile('spacerace_assets/cutouts_2d02/super_heavy_booster_tight.png')}
+          style={{
+            height: '100%',
+            width: 'auto',
+            display: 'block',
+            filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.45))',
+          }}
+        />
+      </div>
     </AbsoluteFill>
   );
 };
@@ -871,10 +828,11 @@ export const Step4B_2D02_Size18s: React.FC<{ timing?: V2D02TimingProps; theme?: 
   const t = frame / 24.0;
   const tm = timing;
 
+  // Continuous subtle camera drift across every hold so zero 5s static freezes occur
   const pxPerM = interpolate(
     t,
     [0, tm.zoomOutStartS, tm.zoomOutEndS, tm.zoomInStartS, tm.zoomInEndS, 18.5],
-    [90.0, 90.0, 15.6, 15.6, 90.0, 90.0],
+    [91.5, 88.0, 15.4, 16.5, 88.5, 92.0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) }
   );
 
@@ -910,5 +868,5 @@ export const Step4B_2D02_Size18s: React.FC<{ timing?: V2D02TimingProps; theme?: 
 
 export const Step4B_2D02_Physics4s: React.FC<{ theme?: BrandThemeId }> = ({ theme = 'spacerace_benchmark' }) => {
   const frame = useCurrentFrame();
-  return <V2D02_TippingPhysics localT={frame / 24.0} impactS={1.15} theme={theme} />;
+  return <V2D02_TippingPhysics localT={frame / 24.0} impactS={1.55} theme={theme} />;
 };
