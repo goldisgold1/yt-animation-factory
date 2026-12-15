@@ -1004,7 +1004,7 @@ def build_shot4_jup_ring_dust(mode):
         closest_cam = cam_p0 + cam_seg * t_proj
         if (p_vec - closest_cam).length < 4.2:
             continue
-        g_rad = float(rng.uniform(0.004, 0.013) * (1.25 if rng.random() < 0.10 else 1.0))
+        g_rad = float(rng.uniform(0.0024, 0.0080) * (1.25 if rng.random() < 0.10 else 1.0))
         rot_m = Euler((rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28)), 'XYZ').to_matrix().to_4x4()
         scl_m = Matrix.Diagonal((
             g_rad * rng.uniform(0.8, 1.3),
@@ -1042,7 +1042,7 @@ def build_shot4_jup_ring_dust(mode):
     dnt.links.new(dlw.outputs["Facing"], drim.inputs[0])
     dstr = dnt.nodes.new("ShaderNodeMath")
     dstr.operation = 'MULTIPLY'
-    dstr.inputs[1].default_value = 0.95
+    dstr.inputs[1].default_value = 1.25
     dnt.links.new(drim.outputs["Value"], dstr.inputs[0])
 
     dem = dnt.nodes.new("ShaderNodeEmission")
@@ -1052,7 +1052,13 @@ def build_shot4_jup_ring_dust(mode):
     dadd = dnt.nodes.new("ShaderNodeAddShader")
     dnt.links.new(dbs.outputs["BSDF"], dadd.inputs[0])
     dnt.links.new(dem.outputs["Emission"], dadd.inputs[1])
-    dnt.links.new(dadd.outputs["Shader"], dout.inputs["Surface"])
+
+    dtr = dnt.nodes.new("ShaderNodeBsdfTransparent")
+    dmix = dnt.nodes.new("ShaderNodeMixShader")
+    dmix.inputs["Fac"].default_value = 0.68
+    dnt.links.new(dadd.outputs["Shader"], dmix.inputs[1])
+    dnt.links.new(dtr.outputs["BSDF"], dmix.inputs[2])
+    dnt.links.new(dmix.outputs["Shader"], dout.inputs["Surface"])
     ring_obj.data.materials.append(m_dust)
 
     aim_sun(scene, "Sun_Ring", sun_dir, energy=6.4, color=(1.0, 0.97, 0.92), angle_deg=0.53)
@@ -1626,6 +1632,7 @@ def build_shackleton_terrain_520(scene):
     mesh.update()
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.shade_smooth()
+    fix_terminator(obj, 0.22)
     center_z = float(ZZ[ny // 2, nx // 2])
 
     # Crisp lunar regolith shader with sharp micro-crater bump
@@ -1781,9 +1788,9 @@ def build_shot6_lunar_descent_wide(mode):
         [(1, 5.6), (54, 2.7), (64, 2.4), (92, 1.3), (120, 0.65)],
     )
 
-    # Harsh 7.5-deg grazing lunar sunlight (long crisp black shadows)
-    el_rad = math.radians(7.5)
-    az_rad = math.radians(-18.0)
+    # Grazing 14.5-deg lunar sunlight clearing crater rim for sunlit floor & crisp long shadows
+    el_rad = math.radians(14.5)
+    az_rad = math.radians(-35.0)
     sun_dir = Vector((math.cos(el_rad) * math.cos(az_rad), math.cos(el_rad) * math.sin(az_rad), math.sin(el_rad))).normalized()
     aim_sun(scene, "Sun_LunarWide", sun_dir, energy=7.2, color=(1.0, 0.98, 0.95), angle_deg=0.53)
 
@@ -1842,31 +1849,43 @@ def build_shot7_lunar_footpad_macro(mode):
         [(1, 1.30), (48, 0.55), (72, 0.15), (96, 0.03)],
     )
 
-    # Harsh 7.5-deg grazing lunar sunlight raking across gold Kapton crinkles & dust
-    el_rad = math.radians(7.5)
-    az_rad = math.radians(-22.0)
+    # Sunlit 19.5-deg lunar raking light clearing crater rim across gold Kapton, footpad & dust
+    el_rad = math.radians(19.5)
+    az_rad = math.radians(-42.0)
     sun_dir = Vector((math.cos(el_rad) * math.cos(az_rad), math.cos(el_rad) * math.sin(az_rad), math.sin(el_rad))).normalized()
-    aim_sun(scene, "Sun_LunarMacro", sun_dir, energy=7.2, color=(1.0, 0.98, 0.95), angle_deg=0.53)
+    aim_sun(scene, "Sun_LunarMacro", sun_dir, energy=7.5, color=(1.0, 0.98, 0.95), angle_deg=0.53)
 
-    # Low-angle macro close-up right beside crinkled gold Kapton descent stage & footpad
+    # Subtle lunar regolith bounce fill so underside of gold Kapton & footpad reads cleanly
+    b_data = bpy.data.lights.new("LunarRegolithBounce", type='AREA')
+    b_data.energy = 65.0
+    b_data.size = 10.0
+    b_data.color = (0.96, 0.94, 0.90)
+    b_obj = bpy.data.objects.new("LunarRegolithBounce", b_data)
+    scene.collection.objects.link(b_obj)
+    b_loc = Vector((-1.0, -3.2, center_z + 0.08))
+    b_obj.location = b_loc
+    b_dir = (Vector((0.0, 0.0, center_z + 1.4)) - b_loc).normalized()
+    b_obj.rotation_euler = b_dir.to_track_quat('-Z', 'Y').to_euler()
+
+    # Low-angle macro close-up framing sunlit crinkled gold Kapton descent stage, leg & footpad touchdown
     cam, tgt = make_cam(
         scene,
         "Cam_Lun04B",
-        (3.4, -4.4, center_z + 0.92),
-        (0.25, -0.35, center_z + 1.15),
-        lens=54.0,
-        dof_fstop=3.2,
-        dof_dist=4.8,
+        (-2.6, -5.8, center_z + 1.45),
+        (0.45, -0.55, center_z + 1.15),
+        lens=44.0,
+        dof_fstop=4.0,
+        dof_dist=5.4,
     )
-    cam.location = (3.4, -4.4, center_z + 0.92)
+    cam.location = (-2.6, -5.8, center_z + 1.45)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (2.8, -3.7, center_z + 0.52)
+    cam.location = (-2.1, -5.1, center_z + 1.05)
     cam.keyframe_insert("location", frame=96)
     set_bezier(cam)
 
-    tgt.location = (0.25, -0.35, center_z + 1.15)
+    tgt.location = (0.45, -0.55, center_z + 1.15)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (0.20, -0.25, center_z + 0.72)
+    tgt.location = (0.45, -0.55, center_z + 0.65)
     tgt.keyframe_insert("location", frame=96)
     set_bezier(tgt)
 
