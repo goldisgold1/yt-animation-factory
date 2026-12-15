@@ -1,7 +1,7 @@
 {
   "channel": "Dizzy Cosmos",
   "engine": "Clean-Slate Engine 1 (Blender 4.3.2 Cycles GPU + Remotion 2D Editorial + NASA Archival)",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "license_policy": "Public Domain (NASA/ESA/Smithsonian) and CC-BY 4.0 (attributed in YouTube description). Zero unlicensed copyrighted assets.",
   "assets": [
     {
@@ -96,7 +96,7 @@
       "id": "galileo_europa_hires",
       "file": "nasa_galileo_europa_hires.jpg",
       "source": "NASA / JPL-Caltech / SETI Institute (Galileo Europa Mosaic)",
-      "url": "https://images.nasa.gov/",
+      "url": "https://images.nasa.gov/details/PIA19048",
       "license": "Public Domain (NASA / JPL-Caltech)",
       "credit_required": "Credit: NASA / JPL-Caltech / SETI Institute"
     },
@@ -120,9 +120,25 @@
       "id": "artemis1_pad39b_sls",
       "file": "artemis1_highlights.mp4",
       "source": "NASA Kennedy Space Center (Artemis I Launch Highlights)",
-      "url": "https://images.nasa.gov/",
+      "url": "https://images.nasa.gov/details/KSC-20221116-MH-NAS01-0001-Artemis_I_Launch-3329084",
       "license": "Public Domain (NASA Media Usage Guidelines)",
       "credit_required": "Credit: NASA"
+    },
+    {
+      "id": "nasa_apollo_lm_glb",
+      "file": "Apollo Lunar Module.glb",
+      "source": "NASA Official 3D Resources Repository (nasa/NASA-3D-Resources)",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA 3D Resources (Apollo Lunar Module)"
+    },
+    {
+      "id": "us_census_texas_geojson",
+      "file": "us-states.json",
+      "source": "PublicaMundi/MappingAPI (derived from US Census Bureau Cartographic Boundary Files)",
+      "url": "https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json",
+      "license": "Public Domain (US Census Bureau / PublicaMundi MappingAPI)",
+      "credit_required": "Map geometry: US Census Bureau / PublicaMundi MappingAPI (Public Domain)"
     },
     {
       "id": "dc_audio_vault_music_stems",
@@ -139,6 +155,46 @@
       "url": "https://elevenlabs.io/",
       "license": "Commercial-Safe Original AI Generated Sound Effects (Reusable Channel Vault, 0% Content-ID)",
       "credit_required": "Original Dizzy Cosmos Sound Design (No external attribution required)"
+    },
+    {
+      "id": "dc01_ganymede_global_map_4k",
+      "file": "dc01_ganymede/ganymede_usgs_4k.jpg",
+      "source": "Wikimedia Commons / Askaniy Anpilogov (derived from NASA Galileo & Voyager USGS Public Domain Global Mosaic)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ganymede_map_by_Askaniy.png",
+      "license": "CC BY-SA 4.0 (derived from NASA/JPL/USGS Public Domain data)",
+      "credit_required": "Ganymede map: Askaniy Anpilogov (CC BY-SA 4.0) / NASA JPL USGS"
+    },
+    {
+      "id": "dc01_juno_pj34_ganymede",
+      "file": "dc01_ganymede/pia25015_junocam_close.jpg",
+      "source": "NASA / JPL-Caltech / SwRI / MSSS (Juno Perijove 34 Ganymede Flyby, June 7, 2021)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_(51235573257).png",
+      "license": "Public Domain (NASA / JPL-Caltech / SwRI / MSSS)",
+      "credit_required": "Credit: NASA / JPL-Caltech / SwRI / MSSS"
+    },
+    {
+      "id": "dc01_galileo_ganymede_g1",
+      "file": "dc01_ganymede/pia00716_galileo_ganymede.jpg",
+      "source": "NASA / JPL / DLR (Galileo G1 Ganymede Global True-Color Portrait)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ganymede_g1_true-edit1.jpg",
+      "license": "Public Domain (NASA / JPL / DLR)",
+      "credit_required": "Credit: NASA / JPL / DLR"
+    },
+    {
+      "id": "dc01_galileo_spacecraft_archive",
+      "file": "dc01_ganymede/pia00342_galileo_spacecraft.jpg",
+      "source": "NASA Historical Archive (Galileo Spacecraft GPN-2000-001911)",
+      "url": "https://commons.wikimedia.org/wiki/File:Parachutes_-_Galileo_Spacecraft_-_GPN-2000-001911.jpg",
+      "license": "Public Domain (NASA)",
+      "credit_required": "Credit: NASA"
+    },
+    {
+      "id": "dc01_nasa_ganymede_plasma_audio",
+      "file": "dc01_ganymede/galileo_ganymede_magnetosphere_1996.wav",
+      "source": "NASA Jet Propulsion Laboratory / University of Iowa (Waves Instrument Ganymede Magnetosphere Audio, iHQJ6B7DP0U)",
+      "url": "https://www.youtube.com/watch?v=iHQJ6B7DP0U",
+      "license": "Public Domain (NASA / JPL-Caltech / University of Iowa)",
+      "credit_required": "Audio Credit: NASA / JPL-Caltech / SwRI / University of Iowa"
     }
   ]
 }

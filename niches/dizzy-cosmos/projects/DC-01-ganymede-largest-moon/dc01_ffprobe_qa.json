@@ -1,0 +1,19 @@
+{
+  "file": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\DC-01_FINAL_1080p24.mp4",
+  "size_mb": 661.78,
+  "duration_s": 907.33,
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "24/1",
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2
+  }
+}

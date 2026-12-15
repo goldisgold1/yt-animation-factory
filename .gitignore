@@ -25,3 +25,10 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Large episode render binaries
+niches/**/projects/**/*.mp4
+niches/**/projects/**/*.wav
+niches/**/projects/**/*.mp3
+niches/**/projects/**/clips_cache/
+

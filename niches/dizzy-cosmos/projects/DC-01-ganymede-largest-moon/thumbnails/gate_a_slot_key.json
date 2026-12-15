@@ -1,0 +1,38 @@
+{
+  "Slot_1": {
+    "id": "OURS_C",
+    "title": "What NASA Found Inside Jupiter's Largest Moon"
+  },
+  "Slot_2": {
+    "id": "OURS_A",
+    "title": "What NASA Found Inside Jupiter's Largest Moon"
+  },
+  "Slot_3": {
+    "id": "COMP_4_qQA",
+    "title": "Why is everyone going to this hole in the Moon"
+  },
+  "Slot_4": {
+    "id": "COMP_1_FXF",
+    "title": "Jupiter Is Not What You Think"
+  },
+  "Slot_5": {
+    "id": "COMP_3_s0m",
+    "title": "What NASA Found on Io"
+  },
+  "Slot_6": {
+    "id": "COMP_2_ASE",
+    "title": "Something Weird Is Happening On Europa"
+  },
+  "Slot_7": {
+    "id": "COMP_6_NiV",
+    "title": "What Voyager 1 Found Beyond the Edge of Our Solar System"
+  },
+  "Slot_8": {
+    "id": "COMP_5_pZh",
+    "title": "Uranus: The Weirdest Planet in the Solar System"
+  },
+  "Slot_9": {
+    "id": "OURS_B",
+    "title": "What NASA Found Inside Jupiter's Largest Moon"
+  }
+}

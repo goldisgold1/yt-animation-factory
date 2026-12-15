@@ -15,23 +15,23 @@
       "Audio Spec: >250Hz voice-over-SFX >= +18dB, -14.0 LUFS / <= -1.0 dBTP",
       "Voice: Exclusive US Documentary Narrator (ElevenLabs YdX4MuLZR6k2eaF9OH8l, 172-185 WPM)"
     ],
-    "variable_under_test": "Native 3-Thumbnail Concept Split on DC-01 (Thumb A Monument Horizon 'DEEP OCEAN' vs Thumb B Cutaway Scale '100 KM DEEP' vs Thumb C Stark Terminator Mystery 'ALIVE?')"
+    "variable_under_test": "Native 3-Thumbnail Concept Split on DC-01 Ganymede (Thumb A Monument Horizon 'BIGGER THAN MERCURY' vs Thumb B Multi-Ocean Cutaway '4 HIDDEN OCEANS' vs Thumb C Stark Orbital Mystery 'PLANET?')"
   },
   "episodes": [
     {
       "episode_id": "DC-01",
       "slot_type": "SEED_BASELINE",
       "genotype": {
-        "topic_archetype": "Concrete Curiosity Gap (What NASA Found Beneath Europa's Ice)",
-        "title": "What NASA Found Beneath Europa's Ice",
-        "title_chars": 36,
+        "topic_archetype": "Zero-Overlap Neighbor Pivot (What NASA Found Inside Jupiter's Largest Moon - Ganymede)",
+        "title": "What NASA Found Inside Jupiter's Largest Moon",
+        "title_chars": 45,
         "thumb_variants": [
-          "A: DEEP OCEAN (Monument Ice Horizon + Jupiter Looming)",
-          "B: 100 KM DEEP (3D Cryogenic Crust Cutaway + Subsurface Ocean)",
-          "C: ALIVE? (Stark Sunlit Tara Regio Terminator Anomaly)"
+          "A: BIGGER THAN MERCURY (Uruk Sulcus Ice Ridges + Polar Aurora + Jupiter Horizon)",
+          "B: 4 HIDDEN OCEANS (3D Multi-Decker Club-Sandwich Cutaway + Iron Dynamo Core)",
+          "C: PLANET? (Stark JunoCam PJ34 Limb + Galileo Regio Furrows + UV Aurora Arc)"
         ],
         "hook_gene": "HOOK-SPACERACE-30S-UNBROKEN",
-        "target_runtime_min": "14-16 min (zero-filler planetary mystery band)"
+        "target_runtime_min": "13.0-14.2 min (zero-filler planetary mystery band)"
       },
       "telemetry": {
         "published_at": null,
