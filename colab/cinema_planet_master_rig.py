@@ -1,20 +1,24 @@
 """
-Dizzy Cosmos Master Blender 4.3.2 Cycles Cinema Planet & Lander Rig (Colab Pro+ L4 OPTIX).
+Dizzy Cosmos Master Blender 4.3.2 Cycles Cinema Planet & Lander Rig v3 (Colab Pro+ L4 OPTIX).
 Usage:
-  python3 cinema_planet_master_rig.py stills   # Picture-First 1080p still gate (4 hero stills, ~45s on L4)
-  python3 cinema_planet_master_rig.py videos   # Full 4-shot 1080p24 cinema clips (~3-5 min on L4)
+  python3 cinema_planet_master_rig.py stills   # Picture-First 1080p still gate (7 hero stills + QA JSON -> /content/cinema_v3_stills.zip)
+  python3 cinema_planet_master_rig.py videos   # Full 7-shot 1080p24 cinema clips (-> /content/cinema_v3_videos.zip)
 
-4 Hero Cinema Shots:
-  1. Jup_01_EclipseReveal             (216f = 9.00s @ 24fps): Vivid 14K Juno Jupiter emerging from pure black via animated 0.53-deg eclipse sun + sunlit Rayleigh limb + sweeping orbital arc
-  2. Jup_02_GRS_MoonTransit           (216f = 9.00s @ 24fps): 3/4 orbital sweep over Great Red Spot + Europa casting a real raytraced eclipse shadow across Jupiter's cloud tops + gossamer ring dust
-  3. Eur_03_FracturedIceFlyby         (216f = 9.00s @ 24fps): Low-altitude flyby over glistening 4K Galileo Europa ice crust with giant sunlit Jupiter crescent looming on horizon
-  4. Lun_04_TallLanderCraterTouchdown (168f = 7.00s @ 24fps): Real 20m/px NASA LOLA Shackleton crater rim + tall gold-Kapton 3D lunar lander descending with blue-violet methalox thruster plume
+7 Hero Cinema Shots:
+  1. Jup_01_EclipseReveal      (216f = 9.00s @ 24fps): Pulled-back orbital eclipse reveal (88%-96% vacuum black) with animated 0.53-deg sun
+  2. Jup_02_TerminatorDrift    (192f = 8.00s @ 24fps): Medium-wide orbital terminator glide (72%-76% black) raking banded storm eddies
+  3. Jup_03_GRS_MoonTransit    (192f = 8.00s @ 24fps): Close GRS push-in (36%-42% black) with backlit foreground Europa + warm Jupiter-shine rim
+  4. Jup_04_BacklitRingDust    (192f = 8.00s @ 24fps): Equatorial orbital sweep (25%-32% black) through 1,800 3D backlit gossamer ring grains
+  5. Eur_05_AlabasterIceFlyby  (168f = 7.00s @ 24fps): Reusable vault flyby over crisp alabaster-white/pale-cyan Europa ice crust
+  6. Lun_04A_DescentWide       (120f = 5.00s @ 24fps): Official NASA Apollo Lunar Module .glb banked powered descent over 520x520 Shackleton DEM
+  7. Lun_04B_FootpadMacro      ( 96f = 4.00s @ 24fps): Low-angle macro close-up beside crinkled gold Kapton descent stage & footpad touchdown
 """
 import os
 import re
 import shutil
 import subprocess
 import sys
+import zipfile
 import numpy as np
 from PIL import Image
 
@@ -23,40 +27,44 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "stills"
 WORK = "/content/blender_work"
 ASSETS = f"{WORK}/assets"
 BLENDER_BIN = "/content/blender-4.3.2-linux-x64/blender"
-OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v2_out")
+OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v3_out")
 OUT_STILLS = f"{OUT_ROOT}/stills"
 OUT_VIDEOS = f"{OUT_ROOT}/videos"
+ZIP_STILLS = "/content/cinema_v3_stills.zip"
+ZIP_VIDEOS = "/content/cinema_v3_videos.zip"
+
 os.makedirs(ASSETS, exist_ok=True)
 os.makedirs(OUT_STILLS, exist_ok=True)
 os.makedirs(OUT_VIDEOS, exist_ok=True)
 
 # 1. Ensure Blender 4.3.2 is installed on Colab VM
 if not os.path.exists(BLENDER_BIN):
-    print(">>> Installing Blender 4.3.2 Linux x64 ...")
+    print(">>> Installing Blender 4.3.2 Linux x64 ...", flush=True)
     tb = "/content/blender-4.3.2-linux-x64.tar.xz"
     subprocess.run(
-        ["curl", "-s", "-L", "-o", tb, "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"],
+        ["curl", "-s", "-L", "-f", "-o", tb, "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"],
         check=True,
     )
     subprocess.run(["tar", "-xf", tb, "-C", "/content"], check=True)
     os.remove(tb)
 
-# 2. Pull verified NASA / 14K Juno / 4K Europa / 20m LOLA DEM assets if missing
+# 2. Pull verified NASA / 14K Juno / 4K Europa / 20m LOLA DEM / Official NASA Apollo LM .glb assets
 DOWNLOADS = [
     ("jupiter_14k_cassini_juno.jpg", "https://upload.wikimedia.org/wikipedia/commons/6/6b/Jupiter_map_by_Askaniy.jpg"),
     ("europa_color_4k.jpg", "https://raw.githubusercontent.com/goldisgold1/yt-animation-factory/niche/dizzy-cosmos/studio/public/spacerace_assets/textures/europa_color_4k.jpg"),
     ("lroc_color_8k.tif", "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif"),
     ("ldem_85s_20m.jp2", "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/jp2/ldem_85s_20m.jp2"),
+    ("Apollo_Lunar_Module.glb", "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb"),
 ]
 for fn, url in DOWNLOADS:
     dst = f"{ASSETS}/{fn}"
     if not os.path.exists(dst) or os.path.getsize(dst) < 80000:
-        print(f">>> Downloading {fn} ...")
-        subprocess.run(["curl", "-s", "-L", "-A", "DizzyCosmosResearch/1.0", "-o", dst, url], check=True)
-        print(f"    Saved {fn}: {os.path.getsize(dst):,} bytes")
+        print(f">>> Downloading {fn} ...", flush=True)
+        subprocess.run(["curl", "-s", "-L", "-f", "-A", "DizzyCosmosResearch/1.0", "-o", dst, url], check=True)
+        print(f"    Saved {fn}: {os.path.getsize(dst):,} bytes", flush=True)
 
-# 3. Ensure 400x400 Float32 Shackleton Crater real 20m/px DEM exists
-dem_npy = f"{ASSETS}/shackleton_real_dem_400.npy"
+# 3. Ensure 520x520 Float32 Shackleton Crater real 20m/px DEM exists
+dem_npy = f"{ASSETS}/shackleton_real_dem_520.npy"
 if not os.path.exists(dem_npy):
     if not shutil.which("gdalinfo"):
         subprocess.run(["apt-get", "-qq", "update"], check=True)
@@ -68,12 +76,12 @@ if not os.path.exists(dem_npy):
     crop = 2600
     xoff = max(0, W // 2 - crop // 2 + 80)
     yoff = max(0, H // 2 - crop // 2 - 80)
-    tif_f32 = f"{ASSETS}/shackleton_crop_f32.tif"
+    tif_f32 = f"{ASSETS}/shackleton_crop_520_f32.tif"
     subprocess.run(
         [
             "gdal_translate", "-q", "-of", "GTiff", "-ot", "Float32",
             "-srcwin", str(xoff), str(yoff), str(crop), str(crop),
-            "-outsize", "400", "400",
+            "-outsize", "520", "520",
             jp2_path, tif_f32,
         ],
         check=True,
@@ -91,14 +99,15 @@ bpy_path = f"{WORK}/cinema_planet_master_bpy.py"
 bpy_src = r'''
 import bpy
 import bmesh
+import json
 import math
 import os
 import sys
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix, Euler
 
 ASSETS = "/content/blender_work/assets"
-OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v2_out")
+OUT_ROOT = os.environ.get("DC_CINEMA_OUT", "/content/cinema_v3_out")
 OUT_STILLS = f"{OUT_ROOT}/stills"
 OUT_VIDEOS = f"{OUT_ROOT}/videos"
 MODE = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "stills"
@@ -124,7 +133,7 @@ def set_bezier(obj):
                 kp.handle_right_type = 'AUTO_CLAMPED'
 
 
-def add_cinema_compositor(scene, glare_thresh=1.05, glare_mix=-0.68, glare_size=7, fast_video=False):
+def add_cinema_compositor(scene, glare_thresh=1.08, glare_mix=-0.72, glare_size=7, fast_video=False):
     scene.use_nodes = True
     ct = scene.node_tree
     ct.nodes.clear()
@@ -135,18 +144,20 @@ def add_cinema_compositor(scene, glare_thresh=1.05, glare_mix=-0.68, glare_size=
     gl.threshold = glare_thresh
     gl.mix = glare_mix
     gl.size = glare_size
-    cb = ct.nodes.new("CompositorNodeColorBalance")
-    cb.correction_method = 'OFFSET_POWER_SLOPE'
-    cb.offset = (0.0, 0.0, 0.0)
-    cb.power = (1.02, 1.01, 1.00)
-    cb.slope = (1.04, 1.02, 1.00)
     comp = ct.nodes.new("CompositorNodeComposite")
     ct.links.new(rl.outputs["Image"], gl.inputs["Image"])
-    ct.links.new(gl.outputs["Image"], cb.inputs["Image"])
-    ct.links.new(cb.outputs["Image"], comp.inputs["Image"])
+    ct.links.new(gl.outputs["Image"], comp.inputs["Image"])
 
 
-def setup_cycles_gpu(samples=112, res_x=1920, res_y=1080, motion_blur=True, glare_thresh=1.05, glare_mix=-0.68):
+def setup_cycles_gpu(
+    samples=112,
+    res_x=1920,
+    res_y=1080,
+    motion_blur=True,
+    glare_thresh=1.08,
+    glare_mix=-0.72,
+    exposure=-0.28,
+):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     is_vid = (samples < 80)
@@ -163,7 +174,7 @@ def setup_cycles_gpu(samples=112, res_x=1920, res_y=1080, motion_blur=True, glar
         scene.render.use_persistent_data = True
     scene.cycles.volume_bounces = 0
     scene.cycles.max_bounces = 6 if is_vid else 8
-    scene.cycles.transparent_max_bounces = 12
+    scene.cycles.transparent_max_bounces = 16
     scene.cycles.sample_clamp_direct = 10.0
     scene.cycles.sample_clamp_indirect = 3.0
     scene.render.use_motion_blur = motion_blur
@@ -174,7 +185,7 @@ def setup_cycles_gpu(samples=112, res_x=1920, res_y=1080, motion_blur=True, glar
     scene.render.resolution_percentage = 100
     scene.view_settings.view_transform = 'AgX'
     scene.view_settings.look = 'AgX - High Contrast'
-    scene.view_settings.exposure = 0.0
+    scene.view_settings.exposure = exposure
 
     prefs = bpy.context.preferences.addons['cycles'].preferences
     gpu_locked = False
@@ -205,25 +216,25 @@ def setup_cycles_gpu(samples=112, res_x=1920, res_y=1080, motion_blur=True, glar
     return scene
 
 
-def add_starfield_world(scene, strength=0.75):
+def add_starfield_world(scene, strength=0.45):
     wn = scene.world.node_tree
     bg = wn.nodes.get("Background")
     tc = wn.nodes.new("ShaderNodeTexCoord")
 
     v1 = wn.nodes.new("ShaderNodeTexVoronoi")
-    v1.inputs["Scale"].default_value = 78.0
+    v1.inputs["Scale"].default_value = 84.0
     wn.links.new(tc.outputs["Generated"], v1.inputs["Vector"])
     r1 = wn.nodes.new("ShaderNodeMapRange")
     r1.interpolation_type = 'SMOOTHSTEP'
-    r1.inputs["From Min"].default_value = 0.022
+    r1.inputs["From Min"].default_value = 0.018
     r1.inputs["From Max"].default_value = 0.0
     wn.links.new(v1.outputs["Distance"], r1.inputs["Value"])
     sep1 = wn.nodes.new("ShaderNodeSeparateColor")
     wn.links.new(v1.outputs["Color"], sep1.inputs["Color"])
     sp1 = wn.nodes.new("ShaderNodeMapRange")
     sp1.interpolation_type = 'SMOOTHSTEP'
-    sp1.inputs["From Min"].default_value = 0.74
-    sp1.inputs["From Max"].default_value = 0.98
+    sp1.inputs["From Min"].default_value = 0.78
+    sp1.inputs["From Max"].default_value = 0.99
     wn.links.new(sep1.outputs["Red"], sp1.inputs["Value"])
     m1 = wn.nodes.new("ShaderNodeMath")
     m1.operation = 'MULTIPLY'
@@ -231,19 +242,19 @@ def add_starfield_world(scene, strength=0.75):
     wn.links.new(sp1.outputs["Result"], m1.inputs[1])
 
     v2 = wn.nodes.new("ShaderNodeTexVoronoi")
-    v2.inputs["Scale"].default_value = 185.0
+    v2.inputs["Scale"].default_value = 195.0
     wn.links.new(tc.outputs["Generated"], v2.inputs["Vector"])
     r2 = wn.nodes.new("ShaderNodeMapRange")
     r2.interpolation_type = 'SMOOTHSTEP'
-    r2.inputs["From Min"].default_value = 0.026
+    r2.inputs["From Min"].default_value = 0.020
     r2.inputs["From Max"].default_value = 0.0
     wn.links.new(v2.outputs["Distance"], r2.inputs["Value"])
     sep2 = wn.nodes.new("ShaderNodeSeparateColor")
     wn.links.new(v2.outputs["Color"], sep2.inputs["Color"])
     sp2 = wn.nodes.new("ShaderNodeMapRange")
     sp2.interpolation_type = 'SMOOTHSTEP'
-    sp2.inputs["From Min"].default_value = 0.55
-    sp2.inputs["From Max"].default_value = 0.96
+    sp2.inputs["From Min"].default_value = 0.62
+    sp2.inputs["From Max"].default_value = 0.97
     wn.links.new(sep2.outputs["Blue"], sp2.inputs["Value"])
     m2 = wn.nodes.new("ShaderNodeMath")
     m2.operation = 'MULTIPLY'
@@ -251,7 +262,7 @@ def add_starfield_world(scene, strength=0.75):
     wn.links.new(sp2.outputs["Result"], m2.inputs[1])
     m2d = wn.nodes.new("ShaderNodeMath")
     m2d.operation = 'MULTIPLY'
-    m2d.inputs[1].default_value = 0.35
+    m2d.inputs[1].default_value = 0.30
     wn.links.new(m2.outputs["Value"], m2d.inputs[0])
 
     add_s = wn.nodes.new("ShaderNodeMath")
@@ -268,11 +279,16 @@ def add_starfield_world(scene, strength=0.75):
     bg.inputs[1].default_value = strength
 
 
-def make_cam(scene, name, loc, target_loc, lens=50.0):
+def make_cam(scene, name, loc, target_loc, lens=50.0, dof_fstop=None, dof_dist=None):
     cd = bpy.data.cameras.new(name)
     cd.lens = lens
-    cd.clip_start = 0.05
+    cd.clip_start = 0.04
     cd.clip_end = 1500.0
+    if dof_fstop is not None:
+        cd.dof.use_dof = True
+        cd.dof.aperture_fstop = dof_fstop
+        if dof_dist is not None:
+            cd.dof.focus_distance = dof_dist
     co = bpy.data.objects.new(name, cd)
     scene.collection.objects.link(co)
     co.location = loc
@@ -294,7 +310,6 @@ def aim_sun(scene, name, direction_vec, energy=6.0, color=(1.0, 0.97, 0.93), ang
     ld.angle = math.radians(angle_deg)
     lo = bpy.data.objects.new(name, ld)
     scene.collection.objects.link(lo)
-    # Sun lamp shines along its local -Z; direction_vec points FROM planet TO sun
     rot_q = (-Vector(direction_vec).normalized()).to_track_quat('-Z', 'Y')
     lo.rotation_euler = rot_q.to_euler()
     return lo
@@ -311,6 +326,9 @@ def keyframe_sun_vec_node(comb_node, frame_to_dir):
         comb_node.inputs["Z"].keyframe_insert("default_value", frame=f)
 
 
+# ==============================================================================
+# 1. PIXEL-CALIBRATED JUNOCAM DUAL-MASK JUPITER MATERIAL
+# ==============================================================================
 def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     mj = bpy.data.materials.new(name)
     mj.use_nodes = True
@@ -318,58 +336,117 @@ def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Roughness"].default_value = 0.86
-    bs.inputs["Specular IOR Level"].default_value = 0.025
+    bs.inputs["Roughness"].default_value = 0.90
+    bs.inputs["Specular IOR Level"].default_value = 0.015
     bs.inputs["Subsurface Weight"].default_value = 0.0
 
     ti = nt.nodes.new("ShaderNodeTexImage")
     ti.image = bpy.data.images.load(f"{ASSETS}/jupiter_14k_cassini_juno.jpg")
 
-    # Vivid enhanced-color JunoCam grade: bright ivory zones, deep cobalt-slate belts, fiery terracotta GRS
+    # Separate R - B dual mask (warm_m 0.14..0.40) isolating terracotta storms from cool cobalt-teal belts
+    sep_c = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(ti.outputs["Color"], sep_c.inputs["Color"])
+    rb_sub = nt.nodes.new("ShaderNodeMath")
+    rb_sub.operation = 'SUBTRACT'
+    nt.links.new(sep_c.outputs["Red"], rb_sub.inputs[0])
+    nt.links.new(sep_c.outputs["Blue"], rb_sub.inputs[1])
+    warm_m = nt.nodes.new("ShaderNodeMapRange")
+    warm_m.interpolation_type = 'SMOOTHSTEP'
+    warm_m.inputs["From Min"].default_value = 0.14
+    warm_m.inputs["From Max"].default_value = 0.40
+    nt.links.new(rb_sub.outputs["Value"], warm_m.inputs["Value"])
+
+    # Gamma 1.64 base contrast lift
     gm = nt.nodes.new("ShaderNodeGamma")
-    gm.inputs["Gamma"].default_value = 1.18
-    hs = nt.nodes.new("ShaderNodeHueSaturation")
-    hs.inputs["Hue"].default_value = 0.50
-    hs.inputs["Saturation"].default_value = 1.24
-    hs.inputs["Value"].default_value = 0.96
-    bc = nt.nodes.new("ShaderNodeBrightContrast")
-    bc.inputs["Bright"].default_value = 0.0
-    bc.inputs["Contrast"].default_value = 0.20
-
+    gm.inputs["Gamma"].default_value = 1.64
     nt.links.new(ti.outputs["Color"], gm.inputs["Color"])
-    nt.links.new(gm.outputs["Color"], hs.inputs["Color"])
-    nt.links.new(hs.outputs["Color"], bc.inputs["Color"])
 
-    # 2-octave zonal turbulence cloud-deck relief catching grazing sunlight
+    # Cool belt branch: Hue=0.494, Sat=0.90, Val=0.76, multiplied (Factor=0.64) with cobalt-teal (0.38, 0.66, 0.98)
+    hs_cool = nt.nodes.new("ShaderNodeHueSaturation")
+    hs_cool.inputs["Hue"].default_value = 0.494
+    hs_cool.inputs["Saturation"].default_value = 0.90
+    hs_cool.inputs["Value"].default_value = 0.76
+    nt.links.new(gm.outputs["Color"], hs_cool.inputs["Color"])
+
+    cool_tint = nt.nodes.new("ShaderNodeMix")
+    cool_tint.data_type = 'RGBA'
+    cool_tint.blend_type = 'MULTIPLY'
+    cool_tint.inputs["Factor"].default_value = 0.64
+    cool_tint.inputs[7].default_value = (0.38, 0.66, 0.98, 1.0)
+    nt.links.new(hs_cool.outputs["Color"], cool_tint.inputs[6])
+
+    # Warm GRS/storm branch: Hue=0.484, Sat=1.12, Val=0.80
+    hs_warm = nt.nodes.new("ShaderNodeHueSaturation")
+    hs_warm.inputs["Hue"].default_value = 0.484
+    hs_warm.inputs["Saturation"].default_value = 1.12
+    hs_warm.inputs["Value"].default_value = 0.80
+    nt.links.new(gm.outputs["Color"], hs_warm.inputs["Color"])
+
+    # Combine cool and warm branches via R-B mask -> BrightContrast(Bright=-0.02, Contrast=0.32)
+    j_col_mix = nt.nodes.new("ShaderNodeMix")
+    j_col_mix.data_type = 'RGBA'
+    nt.links.new(warm_m.outputs["Result"], j_col_mix.inputs["Factor"])
+    nt.links.new(cool_tint.outputs[2], j_col_mix.inputs[6])
+    nt.links.new(hs_warm.outputs["Color"], j_col_mix.inputs[7])
+
+    bc = nt.nodes.new("ShaderNodeBrightContrast")
+    bc.inputs["Bright"].default_value = -0.02
+    bc.inputs["Contrast"].default_value = 0.32
+    nt.links.new(j_col_mix.outputs[2], bc.inputs["Color"])
+
+    # 2-octave zonal turbulence overlay (Factor=0.14)
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (24.0, 80.0, 1.0)
-    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
-    nturb = nt.nodes.new("ShaderNodeTexNoise")
-    nturb.inputs["Scale"].default_value = 5.4
-    nturb.inputs["Detail"].default_value = 12.0
-    nturb.inputs["Distortion"].default_value = 2.4
-    nt.links.new(mp.outputs["Vector"], nturb.inputs["Vector"])
+    mp1 = nt.nodes.new("ShaderNodeMapping")
+    mp1.inputs["Scale"].default_value = (22.0, 76.0, 1.0)
+    nt.links.new(tc.outputs["UV"], mp1.inputs["Vector"])
+    nturb1 = nt.nodes.new("ShaderNodeTexNoise")
+    nturb1.inputs["Scale"].default_value = 5.8
+    nturb1.inputs["Detail"].default_value = 14.0
+    nturb1.inputs["Distortion"].default_value = 2.6
+    nt.links.new(mp1.outputs["Vector"], nturb1.inputs["Vector"])
+
+    mp2 = nt.nodes.new("ShaderNodeMapping")
+    mp2.inputs["Scale"].default_value = (48.0, 152.0, 1.0)
+    nt.links.new(tc.outputs["UV"], mp2.inputs["Vector"])
+    nturb2 = nt.nodes.new("ShaderNodeTexNoise")
+    nturb2.inputs["Scale"].default_value = 9.2
+    nturb2.inputs["Detail"].default_value = 12.0
+    nturb2.inputs["Distortion"].default_value = 1.9
+    nt.links.new(mp2.outputs["Vector"], nturb2.inputs["Vector"])
+
+    turb_mix = nt.nodes.new("ShaderNodeMix")
+    turb_mix.data_type = 'RGBA'
+    turb_mix.inputs["Factor"].default_value = 0.35
+    nt.links.new(nturb1.outputs["Color"], turb_mix.inputs[6])
+    nt.links.new(nturb2.outputs["Color"], turb_mix.inputs[7])
+
+    turb_fac = nt.nodes.new("ShaderNodeMath")
+    turb_fac.operation = 'MULTIPLY_ADD'
+    turb_fac.inputs[1].default_value = 0.35
+    nt.links.new(nturb2.outputs["Fac"], turb_fac.inputs[0])
+    nt.links.new(nturb1.outputs["Fac"], turb_fac.inputs[2])
 
     ov = nt.nodes.new("ShaderNodeMix")
     ov.data_type = 'RGBA'
     ov.blend_type = 'OVERLAY'
-    ov.inputs["Factor"].default_value = 0.12
+    ov.inputs["Factor"].default_value = 0.14
     nt.links.new(bc.outputs["Color"], ov.inputs[6])
-    nt.links.new(nturb.outputs["Color"], ov.inputs[7])
+    nt.links.new(turb_mix.outputs[2], ov.inputs[7])
 
-    # Minnaert gas-giant limb darkening
+    # Steep Minnaert gas-giant limb darkening
     lw = nt.nodes.new("ShaderNodeLayerWeight")
     lw.inputs["Blend"].default_value = 0.42
     ld_cr = nt.nodes.new("ShaderNodeValToRGB")
     ld_cr.color_ramp.elements[0].position = 0.0
     ld_cr.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)
     ld_cr.color_ramp.elements[1].position = 0.995
-    ld_cr.color_ramp.elements[1].color = (0.04, 0.06, 0.11, 1.0)
-    m1 = ld_cr.color_ramp.elements.new(0.58)
-    m1.color = (0.94, 0.94, 0.96, 1.0)
-    m2 = ld_cr.color_ramp.elements.new(0.84)
-    m2.color = (0.48, 0.52, 0.62, 1.0)
+    ld_cr.color_ramp.elements[1].color = (0.012, 0.018, 0.038, 1.0)
+    m1 = ld_cr.color_ramp.elements.new(0.52)
+    m1.color = (0.89, 0.90, 0.92, 1.0)
+    m2 = ld_cr.color_ramp.elements.new(0.80)
+    m2.color = (0.35, 0.39, 0.48, 1.0)
+    m3 = ld_cr.color_ramp.elements.new(0.93)
+    m3.color = (0.09, 0.12, 0.19, 1.0)
     nt.links.new(lw.outputs["Facing"], ld_cr.inputs["Fac"])
 
     ld_mix = nt.nodes.new("ShaderNodeMix")
@@ -389,8 +466,8 @@ def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     nt.links.new(sun_vec.outputs["Vector"], dt.inputs[1])
     tm_r = nt.nodes.new("ShaderNodeMapRange")
     tm_r.interpolation_type = 'SMOOTHSTEP'
-    tm_r.inputs["From Min"].default_value = -0.06
-    tm_r.inputs["From Max"].default_value = 0.08
+    tm_r.inputs["From Min"].default_value = -0.05
+    tm_r.inputs["From Max"].default_value = 0.09
     nt.links.new(dt.outputs["Value"], tm_r.inputs["Value"])
 
     day_col = nt.nodes.new("ShaderNodeMix")
@@ -400,14 +477,21 @@ def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     nt.links.new(ld_mix.outputs[2], day_col.inputs[7])
     nt.links.new(day_col.outputs[2], bs.inputs["Base Color"])
 
+    spec_m = nt.nodes.new("ShaderNodeMath")
+    spec_m.operation = 'MULTIPLY'
+    spec_m.inputs[1].default_value = 0.015
+    nt.links.new(tm_r.outputs["Result"], spec_m.inputs[0])
+    nt.links.new(spec_m.outputs["Value"], bs.inputs["Specular IOR Level"])
+
+    # Storm-eddy bump (Strength=0.24)
     mh = nt.nodes.new("ShaderNodeMath")
     mh.operation = 'MULTIPLY_ADD'
-    mh.inputs[1].default_value = 0.25
-    nt.links.new(nturb.outputs["Fac"], mh.inputs[0])
+    mh.inputs[1].default_value = 0.26
+    nt.links.new(turb_fac.outputs["Value"], mh.inputs[0])
     nt.links.new(ti.outputs["Color"], mh.inputs[2])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.18
-    bp.inputs["Distance"].default_value = 0.014
+    bp.inputs["Strength"].default_value = 0.24
+    bp.inputs["Distance"].default_value = 0.016
     nt.links.new(mh.outputs["Value"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
 
@@ -415,9 +499,9 @@ def build_cinema_jupiter_mat(name, sun_dir_keyframes):
     return mj
 
 
-def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strength=0.72):
-    # Whisper-soft physical atmospheric limb scatter hugging the cloud tops (ZERO detached blue ring!)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=radius * 1.006, location=jup_obj.location)
+def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strength=0.68):
+    # Sunlit-only Rayleigh cyan rim (strength=0.68, 0.000 on night side)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=120, radius=radius * 1.0055, location=jup_obj.location)
     sh = bpy.context.active_object
     sh.name = jup_obj.name + "_RayleighShell"
     bpy.ops.object.shade_smooth()
@@ -432,7 +516,7 @@ def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strengt
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     trans = nt.nodes.new("ShaderNodeBsdfTransparent")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (0.44, 0.76, 1.0, 1.0)
+    em.inputs["Color"].default_value = (0.36, 0.74, 1.0, 1.0)
 
     lw = nt.nodes.new("ShaderNodeLayerWeight")
     lw.inputs["Blend"].default_value = 0.30
@@ -465,10 +549,11 @@ def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strengt
     nt.links.new(gn.outputs["Normal"], sdot.inputs[0])
     nt.links.new(sun_vec.outputs["Vector"], sdot.inputs[1])
 
+    # Strictly 0.000 on night side (dot <= 0.03)
     sday = nt.nodes.new("ShaderNodeMapRange")
     sday.interpolation_type = 'SMOOTHSTEP'
-    sday.inputs["From Min"].default_value = 0.02
-    sday.inputs["From Max"].default_value = 0.48
+    sday.inputs["From Min"].default_value = 0.03
+    sday.inputs["From Max"].default_value = 0.46
     nt.links.new(sdot.outputs["Value"], sday.inputs["Value"])
 
     sfront = nt.nodes.new("ShaderNodeMath")
@@ -501,21 +586,26 @@ def add_cinema_rayleigh_shell(scene, jup_obj, radius, sun_dir_keyframes, strengt
 
 
 def build_europa_mat(name):
+    # Fixed Europa material: crisp icy alabaster-white/pale-cyan with rust lineae (zero yellow-olive cast)
     me = bpy.data.materials.new(name)
     me.use_nodes = True
     nt = me.node_tree
     bs = nt.nodes.get("Principled BSDF")
-    bs.inputs["Specular IOR Level"].default_value = 0.34
+    bs.inputs["Specular IOR Level"].default_value = 0.36
     bs.inputs["Subsurface Weight"].default_value = 0.05
     bs.inputs["Subsurface Scale"].default_value = 0.02
 
     ti = nt.nodes.new("ShaderNodeTexImage")
     ti.image = bpy.data.images.load(f"{ASSETS}/europa_color_4k.jpg")
+
     hs = nt.nodes.new("ShaderNodeHueSaturation")
-    hs.inputs["Saturation"].default_value = 1.12
-    hs.inputs["Value"].default_value = 0.94
+    hs.inputs["Hue"].default_value = 0.525
+    hs.inputs["Saturation"].default_value = 0.62
+    hs.inputs["Value"].default_value = 1.05
+
     bc = nt.nodes.new("ShaderNodeBrightContrast")
-    bc.inputs["Contrast"].default_value = 0.22
+    bc.inputs["Contrast"].default_value = 0.24
+
     nt.links.new(ti.outputs["Color"], hs.inputs["Color"])
     nt.links.new(hs.outputs["Color"], bc.inputs["Color"])
     nt.links.new(bc.outputs["Color"], bs.inputs["Base Color"])
@@ -523,16 +613,72 @@ def build_europa_mat(name):
     rm = nt.nodes.new("ShaderNodeMapRange")
     rm.inputs["From Min"].default_value = 0.25
     rm.inputs["From Max"].default_value = 0.85
-    rm.inputs["To Min"].default_value = 0.58
-    rm.inputs["To Max"].default_value = 0.24
+    rm.inputs["To Min"].default_value = 0.56
+    rm.inputs["To Max"].default_value = 0.22
     nt.links.new(ti.outputs["Color"], rm.inputs["Value"])
     nt.links.new(rm.outputs["Result"], bs.inputs["Roughness"])
 
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.18
+    bp.inputs["Strength"].default_value = 0.20
     bp.inputs["Distance"].default_value = 0.008
     nt.links.new(ti.outputs["Color"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
+    return me
+
+
+def build_europa_backlit_transit_mat(name):
+    # Dark backlit foreground moon transiting across Jupiter's bright GRS with subtle warm Jupiter-shine rim
+    me = bpy.data.materials.new(name)
+    me.use_nodes = True
+    nt = me.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bs.inputs["Roughness"].default_value = 0.72
+    bs.inputs["Specular IOR Level"].default_value = 0.04
+
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = bpy.data.images.load(f"{ASSETS}/europa_color_4k.jpg")
+    hs = nt.nodes.new("ShaderNodeHueSaturation")
+    hs.inputs["Hue"].default_value = 0.525
+    hs.inputs["Saturation"].default_value = 0.45
+    hs.inputs["Value"].default_value = 0.045
+    nt.links.new(ti.outputs["Color"], hs.inputs["Color"])
+    nt.links.new(hs.outputs["Color"], bs.inputs["Base Color"])
+
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.16
+    bp.inputs["Distance"].default_value = 0.006
+    nt.links.new(ti.outputs["Color"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
+
+    # Warm terracotta/amber Jupiter-shine grazing rim
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.28
+    rim_r = nt.nodes.new("ShaderNodeMapRange")
+    rim_r.interpolation_type = 'SMOOTHSTEP'
+    rim_r.inputs["From Min"].default_value = 0.68
+    rim_r.inputs["From Max"].default_value = 0.98
+    nt.links.new(lw.outputs["Facing"], rim_r.inputs["Value"])
+
+    rim_pow = nt.nodes.new("ShaderNodeMath")
+    rim_pow.operation = 'POWER'
+    rim_pow.inputs[1].default_value = 2.6
+    nt.links.new(rim_r.outputs["Result"], rim_pow.inputs[0])
+
+    rim_str = nt.nodes.new("ShaderNodeMath")
+    rim_str.operation = 'MULTIPLY'
+    rim_str.inputs[1].default_value = 0.92
+    nt.links.new(rim_pow.outputs["Value"], rim_str.inputs[0])
+
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.96, 0.64, 0.38, 1.0)
+    nt.links.new(rim_str.outputs["Value"], em.inputs["Strength"])
+
+    add_sh = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(bs.outputs["BSDF"], add_sh.inputs[0])
+    nt.links.new(em.outputs["Emission"], add_sh.inputs[1])
+    nt.links.new(add_sh.outputs["Shader"], out.inputs["Surface"])
     return me
 
 
@@ -558,18 +704,24 @@ def render_output(scene, slug, hero_frame, f_start, f_end, mode):
 
 # ==============================================================================
 # SHOT 1: Jup_01_EclipseReveal (216f = 9.00s)
-# Animated 0.53-deg eclipse sun sweeping 158 deg -> 78 deg + bold curved orbital sweep!
+# Camera pulled back (dist 34 -> 29, lens 40mm), 88%-96% pure RGB(0,0,0) black,
+# animated grazing 0.53-deg sun revealing a dramatic razor cobalt-teal & rust crescent.
 # ==============================================================================
 def build_shot1_jup_eclipse(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.02, glare_mix=-0.66)
-    add_starfield_world(scene, strength=0.72)
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=1.06,
+        glare_mix=-0.70,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.22)
 
-    # Precompute 13 sun direction keyframes sweeping from behind-right eclipse (154 deg) to sunlit 3/4 (74 deg)
+    # Animated grazing 0.53-deg sun sweeping from deep eclipse (164 deg) to razor crescent (124 deg)
     sun_kfs = []
     for k in range(13):
         f = 1 + int(round(k * (215 / 12.0)))
-        az = math.radians(154.0 - (k / 12.0) * 80.0)
-        el = math.radians(10.0 + (k / 12.0) * 8.0)
+        az = math.radians(164.0 - (k / 12.0) * 40.0)
+        el = math.radians(8.0 + (k / 12.0) * 6.0)
         sx = math.sin(az) * math.cos(el)
         sy = -math.cos(az) * math.cos(el)
         sz = math.sin(el)
@@ -581,7 +733,7 @@ def build_shot1_jup_eclipse(mode):
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_Eclipse", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.78)
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
 
     sun = aim_sun(scene, "Sun_Eclipse", sun_kfs[0][1], energy=6.2, color=(1.0, 0.97, 0.92), angle_deg=0.53)
     for f, d in sun_kfs:
@@ -589,41 +741,99 @@ def build_shot1_jup_eclipse(mode):
         sun.keyframe_insert("rotation_euler", frame=f)
     set_bezier(sun)
 
-    jup.rotation_euler = (math.radians(-8), math.radians(4), math.radians(-26))
+    jup.rotation_euler = (math.radians(-8), math.radians(5), math.radians(-30))
     jup.keyframe_insert("rotation_euler", frame=1)
-    jup.rotation_euler = (math.radians(-8), math.radians(4), math.radians(-8))
+    jup.rotation_euler = (math.radians(-8), math.radians(5), math.radians(-14))
     jup.keyframe_insert("rotation_euler", frame=216)
     set_bezier(jup)
 
-    # Majestic medium-wide sweeping orbital arc framing Jupiter with generous dark cosmic negative space
-    cam, tgt = make_cam(scene, "Cam_Jup01", (-11.0, -27.5, -1.8), (1.0, 0.0, 0.2), lens=38.0)
-    cam.location = (-11.0, -27.5, -1.8)
+    # Pulled back off-center orbital approach (dist ~ 34 -> 29, lens 40mm)
+    cam, tgt = make_cam(scene, "Cam_Jup01", (-11.5, -32.0, -1.6), (-2.6, 0.0, 0.4), lens=40.0)
+    cam.location = (-11.5, -32.0, -1.6)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-2.2, -24.5, 0.0)
+    cam.location = (-7.0, -30.5, -0.6)
     cam.keyframe_insert("location", frame=108)
-    cam.location = (6.2, -21.2, 1.4)
+    cam.location = (-2.0, -28.9, 0.5)
     cam.keyframe_insert("location", frame=216)
     set_bezier(cam)
 
-    tgt.location = (1.2, 0.0, 0.2)
+    tgt.location = (-2.6, 0.0, 0.4)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (0.0, 0.0, -0.2)
+    tgt.location = (-1.6, 0.0, 0.0)
     tgt.keyframe_insert("location", frame=216)
     set_bezier(tgt)
 
-    render_output(scene, "Jup_01_EclipseReveal", hero_frame=116, f_start=1, f_end=216, mode=mode)
+    render_output(scene, "Jup_01_EclipseReveal", hero_frame=138, f_start=1, f_end=216, mode=mode)
 
 
 # ==============================================================================
-# SHOT 2: Jup_02_GRS_MoonTransit (216f = 9.00s)
-# Medium-wide 3/4 orbital sweep showing Jupiter's curved sunlit globe + GRS + Europa + real raytraced eclipse shadow!
+# SHOT 2: Jup_02_TerminatorDrift (192f = 8.00s)
+# Medium-wide orbital terminator glide (black_pct ~ 72%-76%) raking sunlight
+# across banded storm eddies.
 # ==============================================================================
-def build_shot2_jup_grs_transit(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.05, glare_mix=-0.68)
-    add_starfield_world(scene, strength=0.72)
+def build_shot2_jup_terminator(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=1.08,
+        glare_mix=-0.72,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.35)
 
-    sun_dir = Vector((16.0, -11.0, 5.5)).normalized()
-    sun_kfs = [(1, tuple(sun_dir)), (216, tuple(sun_dir))]
+    # Raking side-behind sun angle creating dramatic terminator bisecting Jupiter's bands
+    sun_dir = Vector((16.0, 3.8, 3.2)).normalized()
+    sun_kfs = [(1, tuple(sun_dir)), (192, tuple(sun_dir))]
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=7.8, location=(0.0, 0.0, 0.0))
+    jup = bpy.context.active_object
+    jup.name = "Jupiter_Terminator"
+    bpy.ops.object.shade_smooth()
+    fix_terminator(jup, 0.12)
+    jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_Term", sun_kfs))
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
+
+    aim_sun(scene, "Sun_Term", sun_dir, energy=6.2, color=(1.0, 0.97, 0.92), angle_deg=0.53)
+
+    jup.rotation_euler = (math.radians(-9), math.radians(4), math.radians(-36))
+    jup.keyframe_insert("rotation_euler", frame=1)
+    jup.rotation_euler = (math.radians(-9), math.radians(4), math.radians(-22))
+    jup.keyframe_insert("rotation_euler", frame=192)
+    set_bezier(jup)
+
+    # Medium-wide orbital terminator glide framing curved lit limb against deep black void
+    cam, tgt = make_cam(scene, "Cam_Jup02", (-9.4, -22.2, -1.8), (-1.4, 0.0, 0.2), lens=44.0)
+    cam.location = (-9.4, -22.2, -1.8)
+    cam.keyframe_insert("location", frame=1)
+    cam.location = (-3.2, -20.6, 0.6)
+    cam.keyframe_insert("location", frame=192)
+    set_bezier(cam)
+
+    tgt.location = (-1.4, 0.0, 0.2)
+    tgt.keyframe_insert("location", frame=1)
+    tgt.location = (-0.4, 0.0, -0.2)
+    tgt.keyframe_insert("location", frame=192)
+    set_bezier(tgt)
+
+    render_output(scene, "Jup_02_TerminatorDrift", hero_frame=96, f_start=1, f_end=192, mode=mode)
+
+
+# ==============================================================================
+# SHOT 3: Jup_03_GRS_MoonTransit (192f = 8.00s)
+# Close cinema push-in onto swirling terracotta Great Red Spot (black_pct ~ 36%-42%).
+# Backlit foreground Europa (r=0.52, y=-11.5, cam y=-19.5) with subtle warm Jupiter-shine
+# rim and eur.visible_shadow = False (zero black oval sticker punched onto Jupiter).
+# ==============================================================================
+def build_shot3_jup_grs_transit(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=1.08,
+        glare_mix=-0.72,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.38)
+
+    sun_dir = Vector((16.0, -8.5, 4.2)).normalized()
+    sun_kfs = [(1, tuple(sun_dir)), (192, tuple(sun_dir))]
 
     bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=7.8, location=(0.0, 0.0, 0.0))
     jup = bpy.context.active_object
@@ -631,100 +841,212 @@ def build_shot2_jup_grs_transit(mode):
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_GRS", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.72)
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
 
-    # Gossamer sunlit Jovian dust ring plane
-    bpy.ops.mesh.primitive_circle_add(vertices=180, radius=13.5, fill_type='NOTHING', location=(0.0, 0.0, 0.0))
-    ring_obj = bpy.context.active_object
-    ring_obj.name = "Jupiter_GossamerRing"
-    bm = bmesh.new()
-    bm.from_mesh(ring_obj.data)
-    bmesh.ops.extrude_edge_only(bm, edges=bm.edges[:])
-    new_verts = [v for v in bm.verts if v.co.length > 0.1][180:]
-    for v in new_verts:
-        v.co *= 0.76
-    bm.to_mesh(ring_obj.data)
-    bm.free()
-    ring_obj.rotation_euler = (math.radians(8.0), math.radians(-5.0), 0.0)
-    ring_obj.visible_shadow = False
-    mr = bpy.data.materials.new("M_GossamerRing")
-    mr.use_nodes = True
-    rnt = mr.node_tree
-    rnt.nodes.clear()
-    rout = rnt.nodes.new("ShaderNodeOutputMaterial")
-    rtr = rnt.nodes.new("ShaderNodeBsdfTransparent")
-    rem = rnt.nodes.new("ShaderNodeEmission")
-    rem.inputs["Color"].default_value = (0.78, 0.86, 0.98, 1.0)
-    rem.inputs["Strength"].default_value = 0.0
-    radd = rnt.nodes.new("ShaderNodeAddShader")
-    rnt.links.new(rtr.outputs["BSDF"], radd.inputs[0])
-    rnt.links.new(rem.outputs["Emission"], radd.inputs[1])
-    rnt.links.new(radd.outputs["Shader"], rout.inputs["Surface"])
-    ring_obj.data.materials.append(mr)
-
-    # Europa orbiting visibly in foreground AND casting a crisp raytraced solar eclipse shadow onto Jupiter's cloud bands!
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.62, location=(4.2, -9.8, 1.35))
+    # Dark backlit foreground Europa (r=0.52, y=-11.5) with warm Jupiter-shine rim and ZERO shadow cast
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=100, radius=0.52, location=(-0.6, -11.5, -0.55))
     eur = bpy.context.active_object
-    eur.name = "Europa_Transit"
+    eur.name = "Europa_BacklitTransit"
     bpy.ops.object.shade_smooth()
-    eur.visible_shadow = True
+    eur.visible_shadow = False
     fix_terminator(eur, 0.10)
-    eur.data.materials.append(build_europa_mat("M_Europa_Transit"))
+    eur.data.materials.append(build_europa_backlit_transit_mat("M_Europa_BacklitTransit"))
 
-    eur.location = (6.2, -9.2, 1.85)
+    eur.location = (1.35, -11.5, -0.25)
     eur.keyframe_insert("location", frame=1)
-    eur.location = (2.2, -10.4, 0.75)
-    eur.keyframe_insert("location", frame=216)
+    eur.location = (-2.35, -11.5, -0.85)
+    eur.keyframe_insert("location", frame=192)
     set_bezier(eur)
 
     aim_sun(scene, "Sun_GRS", sun_dir, energy=6.0, color=(1.0, 0.97, 0.92), angle_deg=0.53)
 
-    jup.rotation_euler = (math.radians(-10), 0, math.radians(-28))
+    jup.rotation_euler = (math.radians(-11), 0.0, math.radians(-26))
     jup.keyframe_insert("rotation_euler", frame=1)
-    jup.rotation_euler = (math.radians(-10), 0, math.radians(-14))
-    jup.keyframe_insert("rotation_euler", frame=216)
+    jup.rotation_euler = (math.radians(-11), 0.0, math.radians(-15))
+    jup.keyframe_insert("rotation_euler", frame=192)
     set_bezier(jup)
 
-    # Medium-wide cinema planetary shot (lens 42mm, y=-24.5..-21.5) framing full curved Jupiter + GRS + Europa + shadow!
-    cam, tgt = make_cam(scene, "Cam_Jup02", (-9.2, -24.8, -2.4), (0.6, 0.0, -0.2), lens=42.0)
-    cam.location = (-9.2, -24.8, -2.4)
+    # Close cinema push-in passing through y=-19.5 at hero frame 96
+    cam, tgt = make_cam(scene, "Cam_Jup03", (-4.4, -20.8, -1.5), (0.3, 0.0, -0.5), lens=50.0)
+    cam.location = (-4.4, -20.8, -1.5)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (3.8, -21.8, -0.4)
-    cam.keyframe_insert("location", frame=216)
+    cam.location = (-2.4, -19.5, -1.0)
+    cam.keyframe_insert("location", frame=96)
+    cam.location = (-0.6, -18.2, -0.6)
+    cam.keyframe_insert("location", frame=192)
     set_bezier(cam)
 
-    tgt.location = (0.4, 0.0, -0.4)
+    tgt.location = (0.3, 0.0, -0.5)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (1.0, 0.0, 0.2)
-    tgt.keyframe_insert("location", frame=216)
+    tgt.location = (0.8, 0.0, -0.3)
+    tgt.keyframe_insert("location", frame=192)
     set_bezier(tgt)
 
-    render_output(scene, "Jup_02_GRS_MoonTransit", hero_frame=108, f_start=1, f_end=216, mode=mode)
+    render_output(scene, "Jup_03_GRS_MoonTransit", hero_frame=96, f_start=1, f_end=192, mode=mode)
 
 
 # ==============================================================================
-# SHOT 3: Eur_03_FracturedIceFlyby (216f = 9.00s)
-# Sweeping low-orbit flyby over glistening Europa equatorial lineae (zero pole UV pinch!) with giant Jupiter looming!
+# SHOT 4: Jup_04_BacklitRingDust (192f = 8.00s)
+# Close equatorial orbital sweep (black_pct ~ 25%-32%) flying past ~1,800 3D
+# backlit gossamer ring dust/ice grains with shallow DOF (fstop = 2.8).
 # ==============================================================================
-def build_shot3_europa_flyby(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=1.05, glare_mix=-0.68)
-    add_starfield_world(scene, strength=0.75)
+def build_shot4_jup_ring_dust(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=1.02,
+        glare_mix=-0.68,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.35)
 
-    sun_dir = Vector((18.0, 6.0, 7.0)).normalized()
-    sun_kfs = [(1, tuple(sun_dir)), (216, tuple(sun_dir))]
+    sun_dir = Vector((15.0, -6.0, 3.8)).normalized()
+    sun_kfs = [(1, tuple(sun_dir)), (192, tuple(sun_dir))]
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=240, ring_count=160, radius=7.8, location=(0.0, 0.0, 0.0))
+    jup = bpy.context.active_object
+    jup.name = "Jupiter_RingSweep"
+    bpy.ops.object.shade_smooth()
+    fix_terminator(jup, 0.12)
+    jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_RingSweep", sun_kfs))
+    add_cinema_rayleigh_shell(scene, jup, 7.8, sun_kfs, strength=0.68)
+
+    # 3D backlit gossamer ring particle field (~1,800 varied dust/ice grains in one fast merged mesh)
+    rng = np.random.default_rng(2026)
+    ring_mesh = bpy.data.meshes.new("Jupiter_RingDustParticles")
+    ring_obj = bpy.data.objects.new("Jupiter_RingDustParticles", ring_mesh)
+    scene.collection.objects.link(ring_obj)
+    bm = bmesh.new()
+
+    n_particles = 1800
+    for idx in range(n_particles):
+        # Concentrate 65% of grains in the front-facing flyby corridor so camera flies through rich parallax
+        if idx < int(n_particles * 0.65):
+            ang = rng.uniform(-math.radians(142.0), -math.radians(38.0))
+            rad = rng.uniform(9.4, 15.6)
+            z_off = rng.normal(0.0, 0.34)
+        else:
+            ang = rng.uniform(0.0, 2.0 * math.pi)
+            rad = rng.uniform(9.2, 16.4)
+            z_off = rng.normal(0.0, 0.42)
+        px = rad * math.cos(ang)
+        py = rad * math.sin(ang)
+        pz = z_off
+        g_rad = float(rng.uniform(0.014, 0.056) * (1.35 if rng.random() < 0.14 else 1.0))
+        rot_m = Euler((rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28)), 'XYZ').to_matrix().to_4x4()
+        scl_m = Matrix.Diagonal((
+            g_rad * rng.uniform(0.7, 1.5),
+            g_rad * rng.uniform(0.7, 1.4),
+            g_rad * rng.uniform(0.5, 1.2),
+            1.0,
+        ))
+        mat_xform = Matrix.Translation((px, py, pz)) @ rot_m @ scl_m
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=mat_xform)
+
+    bm.to_mesh(ring_mesh)
+    bm.free()
+    ring_obj.visible_shadow = False
+    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), 0.0)
+
+    # Backlit ice/dust grain material catching grazing sun rim light
+    m_dust = bpy.data.materials.new("M_BacklitRingDust")
+    m_dust.use_nodes = True
+    dnt = m_dust.node_tree
+    dnt.nodes.clear()
+    dout = dnt.nodes.new("ShaderNodeOutputMaterial")
+    dbs = dnt.nodes.new("ShaderNodeBsdfPrincipled")
+    dbs.inputs["Base Color"].default_value = (0.76, 0.84, 0.94, 1.0)
+    dbs.inputs["Roughness"].default_value = 0.38
+    dbs.inputs["Specular IOR Level"].default_value = 0.65
+
+    dlw = dnt.nodes.new("ShaderNodeLayerWeight")
+    dlw.inputs["Blend"].default_value = 0.35
+    drim = dnt.nodes.new("ShaderNodeMath")
+    drim.operation = 'POWER'
+    drim.inputs[1].default_value = 2.2
+    dnt.links.new(dlw.outputs["Facing"], drim.inputs[0])
+    dstr = dnt.nodes.new("ShaderNodeMath")
+    dstr.operation = 'MULTIPLY'
+    dstr.inputs[1].default_value = 2.4
+    dnt.links.new(drim.outputs["Value"], dstr.inputs[0])
+
+    dem = dnt.nodes.new("ShaderNodeEmission")
+    dem.inputs["Color"].default_value = (0.86, 0.92, 1.0, 1.0)
+    dnt.links.new(dstr.outputs["Value"], dem.inputs["Strength"])
+
+    dadd = dnt.nodes.new("ShaderNodeAddShader")
+    dnt.links.new(dbs.outputs["BSDF"], dadd.inputs[0])
+    dnt.links.new(dem.outputs["Emission"], dadd.inputs[1])
+    dnt.links.new(dadd.outputs["Shader"], dout.inputs["Surface"])
+    ring_obj.data.materials.append(m_dust)
+
+    aim_sun(scene, "Sun_Ring", sun_dir, energy=6.4, color=(1.0, 0.97, 0.92), angle_deg=0.53)
+
+    jup.rotation_euler = (math.radians(-6), math.radians(7), math.radians(-18))
+    jup.keyframe_insert("rotation_euler", frame=1)
+    jup.rotation_euler = (math.radians(-6), math.radians(7), math.radians(-6))
+    jup.keyframe_insert("rotation_euler", frame=192)
+    set_bezier(jup)
+
+    # Slow orbital drift of ring field
+    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), math.radians(0.0))
+    ring_obj.keyframe_insert("rotation_euler", frame=1)
+    ring_obj.rotation_euler = (math.radians(-6.0), math.radians(7.0), math.radians(6.5))
+    ring_obj.keyframe_insert("rotation_euler", frame=192)
+    set_bezier(ring_obj)
+
+    # Close equatorial sweep through ring plane with shallow DOF fstop=2.8
+    cam, tgt = make_cam(
+        scene,
+        "Cam_Jup04",
+        (-7.6, -15.6, -0.65),
+        (1.4, -1.2, 0.35),
+        lens=46.0,
+        dof_fstop=2.8,
+        dof_dist=10.5,
+    )
+    cam.location = (-7.6, -15.6, -0.65)
+    cam.keyframe_insert("location", frame=1)
+    cam.location = (-1.6, -14.8, 0.45)
+    cam.keyframe_insert("location", frame=192)
+    set_bezier(cam)
+
+    tgt.location = (1.4, -1.2, 0.35)
+    tgt.keyframe_insert("location", frame=1)
+    tgt.location = (2.6, -0.6, 0.55)
+    tgt.keyframe_insert("location", frame=192)
+    set_bezier(tgt)
+
+    render_output(scene, "Jup_04_BacklitRingDust", hero_frame=96, f_start=1, f_end=192, mode=mode)
+
+
+# ==============================================================================
+# SHOT 5: Eur_05_AlabasterIceFlyby (168f = 7.00s)
+# Reusable vault shot with fixed build_europa_mat (Hue=0.525, Sat=0.62, Val=1.05,
+# Contrast=0.24) for crisp icy alabaster-white/pale-cyan crust with rust lineae.
+# ==============================================================================
+def build_shot5_europa_flyby(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=1.08,
+        glare_mix=-0.72,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.45)
+
+    sun_dir = Vector((18.0, 5.5, 7.0)).normalized()
+    sun_kfs = [(1, tuple(sun_dir)), (168, tuple(sun_dir))]
 
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=150, radius=4.2, location=(0.0, 0.0, -3.4))
     eur = bpy.context.active_object
-    eur.name = "Europa_CloseFlyby"
+    eur.name = "Europa_AlabasterFlyby"
     bpy.ops.object.shade_smooth()
     fix_terminator(eur, 0.12)
-    eur.data.materials.append(build_europa_mat("M_Europa_Close"))
+    eur.data.materials.append(build_europa_mat("M_Europa_Alabaster"))
 
-    # Tilt Europa 82 deg so camera flies over crisp equatorial fractured ice bands (eliminating north-pole UV stretch!)
     eur.rotation_euler = (math.radians(82), math.radians(-8), math.radians(-18))
     eur.keyframe_insert("rotation_euler", frame=1)
-    eur.rotation_euler = (math.radians(82), math.radians(-8), math.radians(-2))
-    eur.keyframe_insert("rotation_euler", frame=216)
+    eur.rotation_euler = (math.radians(82), math.radians(-8), math.radians(-4))
+    eur.keyframe_insert("rotation_euler", frame=168)
     set_bezier(eur)
 
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=140, radius=14.0, location=(-13.5, 29.0, 9.5))
@@ -733,280 +1055,756 @@ def build_shot3_europa_flyby(mode):
     bpy.ops.object.shade_smooth()
     fix_terminator(jup, 0.12)
     jup.data.materials.append(build_cinema_jupiter_mat("M_Jup_Horizon", sun_kfs))
-    add_cinema_rayleigh_shell(scene, jup, 14.0, sun_kfs, strength=0.72)
+    add_cinema_rayleigh_shell(scene, jup, 14.0, sun_kfs, strength=0.68)
 
-    aim_sun(scene, "Sun_Europa", sun_dir, energy=5.8, color=(1.0, 0.97, 0.93), angle_deg=0.53)
+    aim_sun(scene, "Sun_Europa", sun_dir, energy=6.0, color=(1.0, 0.97, 0.93), angle_deg=0.53)
 
-    cam, tgt = make_cam(scene, "Cam_Eur03", (4.6, -6.4, 2.25), (-1.2, 2.0, 0.55), lens=42.0)
+    cam, tgt = make_cam(scene, "Cam_Eur05", (4.6, -6.4, 2.25), (-1.2, 2.0, 0.55), lens=42.0)
     cam.location = (4.6, -6.4, 2.25)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (1.2, -5.2, 1.95)
-    cam.keyframe_insert("location", frame=216)
+    cam.location = (1.4, -5.2, 1.95)
+    cam.keyframe_insert("location", frame=168)
     set_bezier(cam)
 
     tgt.location = (-1.2, 2.0, 0.55)
     tgt.keyframe_insert("location", frame=1)
     tgt.location = (-2.6, 4.0, 1.35)
-    tgt.keyframe_insert("location", frame=216)
+    tgt.keyframe_insert("location", frame=168)
     set_bezier(tgt)
 
-    render_output(scene, "Eur_03_FracturedIceFlyby", hero_frame=108, f_start=1, f_end=216, mode=mode)
+    render_output(scene, "Eur_05_AlabasterIceFlyby", hero_frame=84, f_start=1, f_end=168, mode=mode)
 
 
 # ==============================================================================
-# SHOT 4: Lun_04_TallLanderCraterTouchdown (168f = 7.00s)
-# Real 20m/px NASA LOLA Shackleton Crater terrain + properly jointed 3D Tall Gold-Kapton Lander descending with methalox plume!
+# SHARED LUNAR ENVIRONMENT & OFFICIAL NASA APOLLO LUNAR MODULE .GLB RIG + QA
 # ==============================================================================
-def build_shot4_lunar_lander(mode):
-    scene = setup_cycles_gpu(samples=112 if mode != "videos" else 32, glare_thresh=0.95, glare_mix=-0.62)
-    add_starfield_world(scene, strength=0.45)
+def build_kapton_mli_material(name="M_NASA_GoldKapton_MLI"):
+    # Quilted gold Kapton MLI with tape seam quilting + multi-scale crinkles
+    m_kapton = bpy.data.materials.new(name)
+    m_kapton.use_nodes = True
+    kt = m_kapton.node_tree
+    kb = kt.nodes.get("Principled BSDF")
+    kb.inputs["Metallic"].default_value = 0.95
+    kb.inputs["Roughness"].default_value = 0.21
 
-    # 1. Real 20m/px Shackleton DEM Terrain Mesh (mild Gaussian smoothing to eliminate DEM scanline banding)
-    dem = np.load(f"{ASSETS}/shackleton_real_dem_400.npy")
+    kg = kt.nodes.new("ShaderNodeNewGeometry")
+    kv1 = kt.nodes.new("ShaderNodeTexVoronoi")
+    kv1.feature = 'DISTANCE_TO_EDGE'
+    kv1.inputs["Scale"].default_value = 72.0
+    kv2 = kt.nodes.new("ShaderNodeTexVoronoi")
+    kv2.inputs["Scale"].default_value = 175.0
+    kn = kt.nodes.new("ShaderNodeTexNoise")
+    kn.inputs["Scale"].default_value = 95.0
+    kn.inputs["Detail"].default_value = 12.0
+    kn.inputs["Roughness"].default_value = 0.74
+
+    kseam = kt.nodes.new("ShaderNodeTexBrick")
+    kseam.offset = 0.0
+    kseam.inputs["Color1"].default_value = (0.86, 0.58, 0.10, 1.0)
+    kseam.inputs["Color2"].default_value = (0.80, 0.52, 0.09, 1.0)
+    kseam.inputs["Mortar"].default_value = (0.48, 0.30, 0.05, 1.0)
+    kseam.inputs["Scale"].default_value = 4.5
+    kseam.inputs["Mortar Size"].default_value = 0.022
+    kseam.inputs["Brick Width"].default_value = 0.65
+    kseam.inputs["Row Height"].default_value = 0.65
+
+    for nd in (kv1, kv2, kn, kseam):
+        kt.links.new(kg.outputs["Position"], nd.inputs["Vector"])
+    kt.links.new(kseam.outputs["Color"], kb.inputs["Base Color"])
+
+    km1 = kt.nodes.new("ShaderNodeMath")
+    km1.operation = 'MULTIPLY_ADD'
+    km1.inputs[1].default_value = 0.42
+    kt.links.new(kv1.outputs["Distance"], km1.inputs[0])
+    kt.links.new(kv2.outputs["Distance"], km1.inputs[2])
+
+    km2 = kt.nodes.new("ShaderNodeMath")
+    km2.operation = 'MULTIPLY_ADD'
+    km2.inputs[1].default_value = 0.35
+    kt.links.new(kn.outputs["Fac"], km2.inputs[0])
+    kt.links.new(km1.outputs["Value"], km2.inputs[2])
+
+    km3 = kt.nodes.new("ShaderNodeMath")
+    km3.operation = 'MULTIPLY_ADD'
+    km3.inputs[1].default_value = 0.55
+    kt.links.new(kseam.outputs["Fac"], km3.inputs[0])
+    kt.links.new(km2.outputs["Value"], km3.inputs[2])
+
+    kbp = kt.nodes.new("ShaderNodeBump")
+    kbp.inputs["Strength"].default_value = 0.36
+    kbp.inputs["Distance"].default_value = 0.008
+    kt.links.new(km3.outputs["Value"], kbp.inputs["Height"])
+    kt.links.new(kbp.outputs["Normal"], kb.inputs["Normal"])
+    return m_kapton
+
+
+def build_brushed_titanium_material(name="M_NASA_BrushedTitanium"):
+    m_ti = bpy.data.materials.new(name)
+    m_ti.use_nodes = True
+    nt = m_ti.node_tree
+    bs = nt.nodes.get("Principled BSDF")
+    bs.inputs["Base Color"].default_value = (0.58, 0.60, 0.64, 1.0)
+    bs.inputs["Metallic"].default_value = 0.88
+    bs.inputs["Roughness"].default_value = 0.30
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (6.0, 42.0, 6.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    ns = nt.nodes.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value = 16.0
+    ns.inputs["Detail"].default_value = 10.0
+    ns.inputs["Roughness"].default_value = 0.65
+    nt.links.new(mp.outputs["Vector"], ns.inputs["Vector"])
+
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.12
+    bp.inputs["Distance"].default_value = 0.004
+    nt.links.new(ns.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
+    return m_ti
+
+
+def upgrade_lander_materials(mesh_objs, m_kapton, m_titanium):
+    # Upgrade gold Kapton MLI bump & brushed titanium PBR while preserving image decals and filling empty slots
+    for obj in mesh_objs:
+        if len(obj.data.materials) == 0:
+            obj.data.materials.append(m_titanium)
+            continue
+        for idx, mat in enumerate(obj.data.materials):
+            if mat is None:
+                obj.data.materials[idx] = m_titanium
+                continue
+            mname = mat.name.lower()
+            has_img = False
+            is_warm_gold = False
+            if mat.use_nodes and mat.node_tree:
+                for nd in mat.node_tree.nodes:
+                    if nd.type == 'TEX_IMAGE' and nd.image is not None:
+                        has_img = True
+                bs = next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                if bs is not None:
+                    c = bs.inputs["Base Color"].default_value
+                    if c[0] > 0.42 and c[1] > 0.24 and c[0] > c[2] * 1.45:
+                        is_warm_gold = True
+
+            if any(k in mname for k in ("gold", "foil", "kapton", "mli", "amber", "yellow", "thermal")) or (
+                is_warm_gold and not has_img
+            ):
+                if not has_img:
+                    obj.data.materials[idx] = m_kapton
+                elif mat.use_nodes and mat.node_tree:
+                    # Inject Kapton crinkle bump onto textured gold foil material
+                    kt = mat.node_tree
+                    bs = next((n for n in kt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                    if bs is not None and not bs.inputs["Normal"].is_linked:
+                        bs.inputs["Metallic"].default_value = 0.92
+                        bs.inputs["Roughness"].default_value = 0.23
+                        kg = kt.nodes.new("ShaderNodeNewGeometry")
+                        kv = kt.nodes.new("ShaderNodeTexVoronoi")
+                        kv.feature = 'DISTANCE_TO_EDGE'
+                        kv.inputs["Scale"].default_value = 72.0
+                        kt.links.new(kg.outputs["Position"], kv.inputs["Vector"])
+                        kbp = kt.nodes.new("ShaderNodeBump")
+                        kbp.inputs["Strength"].default_value = 0.34
+                        kbp.inputs["Distance"].default_value = 0.008
+                        kt.links.new(kv.outputs["Distance"], kbp.inputs["Height"])
+                        kt.links.new(kbp.outputs["Normal"], bs.inputs["Normal"])
+            elif any(k in mname for k in ("metal", "alum", "titan", "silver", "strut", "leg", "dish", "antenna")) and not has_img:
+                obj.data.materials[idx] = m_titanium
+
+
+def import_and_qa_nasa_lander(scene, write_qa_report=True):
+    before_objs = set(bpy.data.objects)
+    glb_path = f"{ASSETS}/Apollo_Lunar_Module.glb"
+    bpy.ops.import_scene.gltf(filepath=glb_path)
+    bpy.context.view_layer.update()
+
+    new_objs = [o for o in bpy.data.objects if o not in before_objs]
+    mesh_objs = [o for o in new_objs if o.type == 'MESH']
+    if not mesh_objs:
+        raise RuntimeError(f"Failed to import any mesh objects from {glb_path}")
+
+    # Ensure zero negative scales on imported objects before bounding box normalization
+    for o in new_objs:
+        if any(s < 0.0 for s in o.scale):
+            o.scale = (abs(o.scale.x), abs(o.scale.y), abs(o.scale.z))
+    bpy.context.view_layer.update()
+
+    # Compute world-space bounding box of all imported meshes
+    min_v = Vector((1e9, 1e9, 1e9))
+    max_v = Vector((-1e9, -1e9, -1e9))
+    for obj in mesh_objs:
+        for corner in obj.bound_box:
+            wc = obj.matrix_world @ Vector(corner)
+            min_v.x = min(min_v.x, wc.x)
+            min_v.y = min(min_v.y, wc.y)
+            min_v.z = min(min_v.z, wc.z)
+            max_v.x = max(max_v.x, wc.x)
+            max_v.y = max(max_v.y, wc.y)
+            max_v.z = max(max_v.z, wc.z)
+
+    raw_height = max(max_v.z - min_v.z, 1e-4)
+    target_height = 4.2
+    norm_scale = target_height / raw_height
+    cx = 0.5 * (min_v.x + max_v.x)
+    cy = 0.5 * (min_v.y + max_v.y)
+
+    # Create LunarModuleRig (footpads at local Z=0.0, centered on XY)
+    rig = bpy.data.objects.new("LunarModuleRig", None)
+    scene.collection.objects.link(rig)
+
+    norm_empty = bpy.data.objects.new("LunarModuleNorm", None)
+    scene.collection.objects.link(norm_empty)
+    norm_empty.parent = rig
+    norm_empty.scale = (norm_scale, norm_scale, norm_scale)
+    norm_empty.location = (-cx * norm_scale, -cy * norm_scale, -min_v.z * norm_scale)
+
+    # Parent top-level imported objects cleanly to LunarModuleNorm
+    new_set = set(new_objs)
+    for o in new_objs:
+        if o.parent is None or o.parent not in new_set:
+            o.parent = norm_empty
+
+    bpy.context.view_layer.update()
+
+    # Upgrade gold Kapton MLI and brushed titanium PBR materials
+    m_kapton = build_kapton_mli_material()
+    m_titanium = build_brushed_titanium_material()
+    upgrade_lander_materials(mesh_objs, m_kapton, m_titanium)
+
+    # Embedded Blender Asset QA check
+    total_tris = 0
+    missing_mat_slots = 0
+    negative_scales = 0
+    inverted_normals = 0
+
+    for obj in mesh_objs:
+        total_tris += sum(max(0, len(p.vertices) - 2) for p in obj.data.polygons)
+        if len(obj.material_slots) == 0:
+            missing_mat_slots += 1
+        else:
+            missing_mat_slots += sum(1 for s in obj.material_slots if s.material is None)
+
+        wscale = obj.matrix_world.to_scale()
+        if any(v < 0.0 for v in wscale):
+            negative_scales += 1
+
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bad_edges = sum(1 for e in bm.edges if len(e.link_faces) == 2 and not e.is_contiguous)
+        if bad_edges > 0:
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(obj.data)
+            obj.data.update()
+            bad_edges = sum(1 for e in bm.edges if len(e.link_faces) == 2 and not e.is_contiguous)
+        inverted_normals += bad_edges
+        bm.free()
+
+    # Verify final normalized height
+    bpy.context.view_layer.update()
+    fmin_z, fmax_z = 1e9, -1e9
+    for obj in mesh_objs:
+        for corner in obj.bound_box:
+            wc = obj.matrix_world @ Vector(corner)
+            fmin_z = min(fmin_z, wc.z)
+            fmax_z = max(fmax_z, wc.z)
+    final_height = round(float(fmax_z - fmin_z), 4)
+
+    qa_report = {
+        "asset": "Apollo_Lunar_Module.glb",
+        "mesh_count": len(mesh_objs),
+        "total_triangles": int(total_tris),
+        "normalized_height": final_height,
+        "missing_material_slots": int(missing_mat_slots),
+        "inverted_normals": int(inverted_normals),
+        "negative_scales": int(negative_scales),
+        "passed": bool(
+            total_tris > 5000
+            and missing_mat_slots == 0
+            and inverted_normals == 0
+            and negative_scales == 0
+        ),
+    }
+
+    if write_qa_report:
+        qa_path = f"{OUT_STILLS}/qa_lander_report.json"
+        with open(qa_path, "w", encoding="utf-8") as qf:
+            json.dump(qa_report, qf, indent=2)
+        print(f">>> LANDER ASSET QA REPORT SAVED: {qa_path} -> {qa_report}", flush=True)
+
+    if total_tris <= 5000 or missing_mat_slots != 0 or negative_scales != 0:
+        raise RuntimeError(f"NASA Lander QA failed: {qa_report}")
+
+    return rig
+
+
+def add_three_layer_thruster_plume(scene, rig):
+    # Soft 3-layer translucent Fresnel thruster plume (alpha <= 0.30, visible_shadow=False)
+    specs = [
+        ("Plume_InnerCore", 0.42, 0.16, 1.55, (1.0, 0.50, 0.16, 1.0), 5.6, 0.28, -0.32),
+        ("Plume_MidSheath", 0.68, 0.24, 2.05, (1.0, 0.72, 0.42, 1.0), 3.0, 0.18, -0.52),
+        ("Plume_OuterVeil", 0.96, 0.32, 2.45, (0.44, 0.70, 1.0, 1.0), 2.0, 0.11, -0.68),
+    ]
+    plume_objs = []
+    for pname, r_bot, r_top, depth, col, em_str, max_alpha, z_pos in specs:
+        bpy.ops.mesh.primitive_cone_add(
+            vertices=48,
+            radius1=r_bot,
+            radius2=r_top,
+            depth=depth,
+            end_fill_type='NOTHING',
+            location=(0.0, 0.0, z_pos),
+        )
+        pobj = bpy.context.active_object
+        pobj.name = pname
+        bpy.ops.object.shade_smooth()
+        pobj.visible_shadow = False
+        pobj.parent = rig
+
+        mp = bpy.data.materials.new("M_" + pname)
+        mp.use_nodes = True
+        nt = mp.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = col
+        em.inputs["Strength"].default_value = em_str
+
+        # Soft Fresnel center-weighted falloff * vertical nozzle-to-tip fade
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.42
+        inv_f = nt.nodes.new("ShaderNodeMath")
+        inv_f.operation = 'SUBTRACT'
+        inv_f.inputs[0].default_value = 1.0
+        nt.links.new(lw.outputs["Facing"], inv_f.inputs[1])
+        fpow = nt.nodes.new("ShaderNodeMath")
+        fpow.operation = 'POWER'
+        fpow.inputs[1].default_value = 2.0
+        nt.links.new(inv_f.outputs["Value"], fpow.inputs[0])
+
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+        zfade = nt.nodes.new("ShaderNodeMapRange")
+        zfade.interpolation_type = 'SMOOTHSTEP'
+        zfade.inputs["From Min"].default_value = 0.0
+        zfade.inputs["From Max"].default_value = 0.85
+        nt.links.new(sep.outputs["Z"], zfade.inputs["Value"])
+
+        m1 = nt.nodes.new("ShaderNodeMath")
+        m1.operation = 'MULTIPLY'
+        nt.links.new(fpow.outputs["Value"], m1.inputs[0])
+        nt.links.new(zfade.outputs["Result"], m1.inputs[1])
+
+        m_alpha = nt.nodes.new("ShaderNodeMath")
+        m_alpha.operation = 'MULTIPLY'
+        m_alpha.inputs[1].default_value = max_alpha
+        nt.links.new(m1.outputs["Value"], m_alpha.inputs[0])
+
+        mix_s = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(m_alpha.outputs["Value"], mix_s.inputs["Fac"])
+        nt.links.new(tr.outputs["BSDF"], mix_s.inputs[1])
+        nt.links.new(em.outputs["Emission"], mix_s.inputs[2])
+        nt.links.new(mix_s.outputs["Shader"], out.inputs["Surface"])
+        pobj.data.materials.append(mp)
+        plume_objs.append(pobj)
+
+    # Subtle warm thruster bounce light on crater dust below lander
+    pl_data = bpy.data.lights.new("PlumeBounce", type='POINT')
+    pl_data.energy = 680.0
+    pl_data.color = (1.0, 0.66, 0.36)
+    pl_data.shadow_soft_size = 0.75
+    pl_obj = bpy.data.objects.new("PlumeBounce", pl_data)
+    scene.collection.objects.link(pl_obj)
+    pl_obj.location = (0.0, 0.0, -0.45)
+    pl_obj.parent = rig
+    return plume_objs
+
+
+def add_radial_ground_dust_sheet(scene, center_z, altitude_keyframes):
+    # Subtle radial ground dust sheet fading in below altitude 2.5u
+    bpy.ops.mesh.primitive_circle_add(vertices=96, radius=6.4, fill_type='TRIANGLE_FAN', location=(0.0, 0.0, center_z + 0.06))
+    dust = bpy.context.active_object
+    dust.name = "LunarGroundDustSheet"
+    dust.visible_shadow = False
+
+    md = bpy.data.materials.new("M_RadialGroundDust")
+    md.use_nodes = True
+    nt = md.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bs.inputs["Base Color"].default_value = (0.64, 0.62, 0.59, 1.0)
+    bs.inputs["Roughness"].default_value = 0.95
+    bs.inputs["Specular IOR Level"].default_value = 0.02
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    rad_len = nt.nodes.new("ShaderNodeVectorMath")
+    rad_len.operation = 'LENGTH'
+    nt.links.new(tc.outputs["Object"], rad_len.inputs[0])
+
+    # Donut radial profile: clear directly beneath engine, peak at r=1.8..3.8, smooth fade to 6.2
+    in_r = nt.nodes.new("ShaderNodeMapRange")
+    in_r.interpolation_type = 'SMOOTHSTEP'
+    in_r.inputs["From Min"].default_value = 0.55
+    in_r.inputs["From Max"].default_value = 2.1
+    nt.links.new(rad_len.outputs["Value"], in_r.inputs["Value"])
+
+    out_r = nt.nodes.new("ShaderNodeMapRange")
+    out_r.interpolation_type = 'SMOOTHSTEP'
+    out_r.inputs["From Min"].default_value = 6.2
+    out_r.inputs["From Max"].default_value = 2.4
+    nt.links.new(rad_len.outputs["Value"], out_r.inputs["Value"])
+
+    ring_m = nt.nodes.new("ShaderNodeMath")
+    ring_m.operation = 'MULTIPLY'
+    nt.links.new(in_r.outputs["Result"], ring_m.inputs[0])
+    nt.links.new(out_r.outputs["Result"], ring_m.inputs[1])
+
+    ns = nt.nodes.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value = 2.8
+    ns.inputs["Detail"].default_value = 8.0
+    ns.inputs["Distortion"].default_value = 0.9
+    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+
+    n_m = nt.nodes.new("ShaderNodeMath")
+    n_m.operation = 'MULTIPLY'
+    nt.links.new(ring_m.outputs["Value"], n_m.inputs[0])
+    nt.links.new(ns.outputs["Fac"], n_m.inputs[1])
+
+    # Keyframed altitude fade factor (0.0 above 2.5u, fading up to 0.28 near touchdown)
+    alt_val = nt.nodes.new("ShaderNodeValue")
+    for f, alt in altitude_keyframes:
+        fac = max(0.0, min(1.0, (2.5 - alt) / 2.5)) * 0.28
+        alt_val.outputs[0].default_value = fac
+        alt_val.outputs[0].keyframe_insert("default_value", frame=f)
+
+    final_fac = nt.nodes.new("ShaderNodeMath")
+    final_fac.operation = 'MULTIPLY'
+    nt.links.new(n_m.outputs["Value"], final_fac.inputs[0])
+    nt.links.new(alt_val.outputs[0], final_fac.inputs[1])
+
+    mix_s = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(final_fac.outputs["Value"], mix_s.inputs["Fac"])
+    nt.links.new(tr.outputs["BSDF"], mix_s.inputs[1])
+    nt.links.new(bs.outputs["BSDF"], mix_s.inputs[2])
+    nt.links.new(mix_s.outputs["Shader"], out.inputs["Surface"])
+    dust.data.materials.append(md)
+    return dust
+
+
+def build_shackleton_terrain_520(scene):
+    # 520x520 mesh combining real 20m/px NASA LOLA DEM outer walls + multi-scale procedural crater bowls
+    dem = np.load(f"{ASSETS}/shackleton_real_dem_520.npy")
     dem = 0.5 * dem + 0.125 * (np.roll(dem, 1, 0) + np.roll(dem, -1, 0) + np.roll(dem, 1, 1) + np.roll(dem, -1, 1))
     ny, nx = dem.shape
-    size = 56.0
-    h_scale = 5.4
-    mesh = bpy.data.meshes.new("Shackleton_DEM")
-    obj = bpy.data.objects.new("Shackleton_DEM", mesh)
+    size = 58.0
+    h_scale = 5.6
+
+    xs = np.linspace(-0.5 * size, 0.5 * size, nx, dtype=np.float32)
+    ys = np.linspace(-0.5 * size, 0.5 * size, ny, dtype=np.float32)
+    XX, YY = np.meshgrid(xs, ys)
+    RR = np.hypot(XX, YY)
+    rim_blend = np.clip((RR - 3.2) / 8.5, 0.0, 1.0)
+    ZZ = dem * h_scale * (0.22 + 0.78 * rim_blend)
+
+    # Multi-scale procedural crater bowls with raised ejecta rims (avoiding direct touchdown pad r < 2.4)
+    rng = np.random.default_rng(77)
+    craters = []
+    for _ in range(36):
+        ang = rng.uniform(0.0, 2.0 * math.pi)
+        dist = rng.uniform(3.4, 24.0)
+        cr = float(rng.uniform(0.65, 3.8))
+        if dist - cr < 2.2:
+            dist = 2.2 + cr + 0.4
+        cx = dist * math.cos(ang)
+        cy = dist * math.sin(ang)
+        depth = cr * float(rng.uniform(0.18, 0.28))
+        craters.append((cx, cy, cr, depth))
+
+    for cx, cy, cr, depth in craters:
+        d = np.hypot(XX - cx, YY - cy) / cr
+        bowl = np.where(d < 1.0, -depth * (1.0 - d * d), 0.0)
+        rim = np.where((d >= 0.85) & (d < 1.55), depth * 0.24 * np.exp(-((d - 1.05) / 0.22) ** 2), 0.0)
+        ZZ = ZZ + bowl + rim
+
+    # Subtle micro-undulation across landing zone
+    ZZ = ZZ + 0.035 * np.sin(XX * 1.4) * np.cos(YY * 1.3) * np.clip(RR / 3.0, 0.2, 1.0)
+
+    mesh = bpy.data.meshes.new("Shackleton_DEM_520")
+    obj = bpy.data.objects.new("Shackleton_DEM_520", mesh)
     scene.collection.objects.link(obj)
-    verts = []
-    faces = []
-    for j in range(ny):
-        y = (j / (ny - 1) - 0.5) * size
-        for i in range(nx):
-            x = (i / (nx - 1) - 0.5) * size
-            # Flatten a small landing bowl near (0,0) while preserving dramatic outer crater rim walls
-            r_center = math.hypot(x, y)
-            rim_blend = min(1.0, max(0.0, (r_center - 3.0) / 8.0))
-            z = float(dem[j, i]) * h_scale * (0.25 + 0.75 * rim_blend)
-            verts.append((x, y, z))
-    for j in range(ny - 1):
-        for i in range(nx - 1):
-            a = j * nx + i
-            faces.append((a, a + 1, a + nx + 1, a + nx))
+
+    verts = np.column_stack((XX.ravel(), YY.ravel(), ZZ.ravel())).tolist()
+    idx_grid = np.arange(ny * nx, dtype=np.int32).reshape(ny, nx)
+    a = idx_grid[:-1, :-1].ravel()
+    b = idx_grid[:-1, 1:].ravel()
+    c = idx_grid[1:, 1:].ravel()
+    d = idx_grid[1:, :-1].ravel()
+    faces = np.column_stack((a, b, c, d)).tolist()
+
     mesh.from_pydata(verts, [], faces)
     mesh.update()
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.shade_smooth()
-    center_z = float(dem[ny // 2, nx // 2]) * h_scale * 0.25
+    center_z = float(ZZ[ny // 2, nx // 2])
 
-    # Regolith material with harsh micro-grit bump
-    m_reg = bpy.data.materials.new("M_LunarRegolith")
+    # Crisp lunar regolith shader with sharp micro-crater bump
+    m_reg = bpy.data.materials.new("M_LunarRegolith_520")
     m_reg.use_nodes = True
     nt = m_reg.node_tree
     bs = nt.nodes.get("Principled BSDF")
     bs.inputs["Roughness"].default_value = 0.94
-    bs.inputs["Specular IOR Level"].default_value = 0.04
+    bs.inputs["Specular IOR Level"].default_value = 0.035
+
     tc = nt.nodes.new("ShaderNodeTexCoord")
     n1 = nt.nodes.new("ShaderNodeTexNoise")
-    n1.inputs["Scale"].default_value = 28.0
+    n1.inputs["Scale"].default_value = 24.0
     n1.inputs["Detail"].default_value = 14.0
+    n1.inputs["Roughness"].default_value = 0.68
     nt.links.new(tc.outputs["Object"], n1.inputs["Vector"])
+
+    n2 = nt.nodes.new("ShaderNodeTexNoise")
+    n2.inputs["Scale"].default_value = 110.0
+    n2.inputs["Detail"].default_value = 10.0
+    nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 14.0
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    pit = nt.nodes.new("ShaderNodeMapRange")
+    pit.interpolation_type = 'SMOOTHSTEP'
+    pit.inputs["From Min"].default_value = 0.0
+    pit.inputs["From Max"].default_value = 0.28
+    pit.inputs["To Min"].default_value = 0.0
+    pit.inputs["To Max"].default_value = 1.0
+    nt.links.new(vor.outputs["Distance"], pit.inputs["Value"])
+
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.25
-    cr.color_ramp.elements[0].color = (0.14, 0.145, 0.155, 1.0)
+    cr.color_ramp.elements[0].position = 0.22
+    cr.color_ramp.elements[0].color = (0.12, 0.125, 0.135, 1.0)
     cr.color_ramp.elements[1].position = 0.80
-    cr.color_ramp.elements[1].color = (0.42, 0.43, 0.44, 1.0)
+    cr.color_ramp.elements[1].color = (0.40, 0.41, 0.42, 1.0)
     nt.links.new(n1.outputs["Fac"], cr.inputs["Fac"])
     nt.links.new(cr.outputs["Color"], bs.inputs["Base Color"])
+
+    h1 = nt.nodes.new("ShaderNodeMath")
+    h1.operation = 'MULTIPLY_ADD'
+    h1.inputs[1].default_value = 0.45
+    nt.links.new(n2.outputs["Fac"], h1.inputs[0])
+    nt.links.new(n1.outputs["Fac"], h1.inputs[2])
+
+    h2 = nt.nodes.new("ShaderNodeMath")
+    h2.operation = 'MULTIPLY_ADD'
+    h2.inputs[1].default_value = 0.55
+    nt.links.new(pit.outputs["Result"], h2.inputs[0])
+    nt.links.new(h1.outputs["Value"], h2.inputs[2])
+
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.45
-    bp.inputs["Distance"].default_value = 0.08
-    nt.links.new(n1.outputs["Fac"], bp.inputs["Height"])
+    bp.inputs["Strength"].default_value = 0.62
+    bp.inputs["Distance"].default_value = 0.06
+    nt.links.new(h2.outputs["Value"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     obj.data.materials.append(m_reg)
 
-    # Scatter 14 angular lunar rocks around the landing zone
-    rng = np.random.default_rng(42)
-    for idx in range(14):
-        ang = rng.uniform(0, 2 * math.pi)
-        rad = rng.uniform(2.6, 11.0)
-        rx, ry = rad * math.cos(ang), rad * math.sin(ang)
+    # 45 high-detail displaced angular boulders in one fast merged mesh
+    b_mesh = bpy.data.meshes.new("LunarAngularBoulders_45")
+    b_obj = bpy.data.objects.new("LunarAngularBoulders_45", b_mesh)
+    scene.collection.objects.link(b_obj)
+    bbm = bmesh.new()
+
+    brng = np.random.default_rng(109)
+    for b_idx in range(45):
+        ang = brng.uniform(0.0, 2.0 * math.pi)
+        # Keep 12 hero angular boulders in 2.6..6.5u range for crisp close-up silhouettes
+        rad = brng.uniform(2.6, 6.5) if b_idx < 12 else brng.uniform(6.5, 19.5)
+        rx = rad * math.cos(ang)
+        ry = rad * math.sin(ang)
         gi = min(nx - 1, max(0, int((rx / size + 0.5) * (nx - 1))))
         gj = min(ny - 1, max(0, int((ry / size + 0.5) * (ny - 1))))
-        rz = float(dem[gj, gi]) * h_scale * (0.25 + 0.75 * min(1.0, max(0.0, (rad - 3.0) / 8.0)))
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rng.uniform(0.22, 0.68), location=(rx, ry, rz + 0.12))
-        rk = bpy.context.active_object
-        rk.scale = (rng.uniform(0.8, 1.4), rng.uniform(0.7, 1.3), rng.uniform(0.45, 0.85))
-        rk.rotation_euler = (rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3))
-        rk.data.materials.append(m_reg)
+        rz = float(ZZ[gj, gi])
+        brad = float(brng.uniform(0.14, 0.38) if b_idx < 12 else brng.uniform(0.24, 0.82))
 
-    # 2. Bespoke Multi-Part 3D Tall Cylindrical Lunar Lander Parent
-    lander = bpy.data.objects.new("TallLunarLander", None)
-    scene.collection.objects.link(lander)
+        tmp = bmesh.new()
+        bmesh.ops.create_icosphere(tmp, subdivisions=3, radius=brad)
+        # Displace vertices into sharp faceted angular lunar rocks
+        p1 = brng.uniform(0, 6.28, 3)
+        p2 = brng.uniform(0, 6.28, 3)
+        sx, sy, sz = brng.uniform(0.75, 1.45), brng.uniform(0.70, 1.35), brng.uniform(0.45, 0.90)
+        rot_m = Euler((brng.uniform(0, 6.28), brng.uniform(0, 6.28), brng.uniform(0, 6.28)), 'XYZ').to_matrix()
+        for v in tmp.verts:
+            d_n = v.co.normalized()
+            disp = (
+                1.0
+                + 0.24 * math.sin(d_n.x * 3.1 + p1[0]) * math.cos(d_n.y * 2.9 + p1[1])
+                + 0.14 * math.cos(d_n.z * 5.2 + p2[2]) * math.sin((d_n.x + d_n.y) * 4.3 + p2[0])
+            )
+            v.co = Vector((v.co.x * sx * disp, v.co.y * sy * disp, v.co.z * sz * disp))
+            v.co = rot_m @ v.co + Vector((rx, ry, rz + brad * 0.26))
+        v_map = {}
+        for v in tmp.verts:
+            v_map[v.index] = bbm.verts.new(v.co)
+        for f in tmp.faces:
+            try:
+                bbm.faces.new([v_map[v.index] for v in f.verts])
+            except ValueError:
+                pass
+        tmp.free()
 
-    # Materials: White Thermal Hull, Crinkled Gold Kapton Foil, Dark Titanium, Glowing Blue-Violet Methalox Plume
-    m_white = bpy.data.materials.new("M_LanderWhite")
-    m_white.use_nodes = True
-    wbs = m_white.node_tree.nodes.get("Principled BSDF")
-    wbs.inputs["Base Color"].default_value = (0.86, 0.88, 0.91, 1.0)
-    wbs.inputs["Metallic"].default_value = 0.25
-    wbs.inputs["Roughness"].default_value = 0.34
+    bbm.to_mesh(b_mesh)
+    bbm.free()
+    b_obj.data.materials.append(m_reg)
+    return obj, center_z
 
-    m_gold = bpy.data.materials.new("M_KaptonGold")
-    m_gold.use_nodes = True
-    gnt = m_gold.node_tree
-    gbs = gnt.nodes.get("Principled BSDF")
-    gbs.inputs["Base Color"].default_value = (0.94, 0.66, 0.14, 1.0)
-    gbs.inputs["Metallic"].default_value = 0.95
-    gbs.inputs["Roughness"].default_value = 0.22
-    gtc = gnt.nodes.new("ShaderNodeTexCoord")
-    gn1 = gnt.nodes.new("ShaderNodeTexNoise")
-    gn1.inputs["Scale"].default_value = 18.0
-    gn1.inputs["Detail"].default_value = 10.0
-    gn1.inputs["Roughness"].default_value = 0.65
-    gnt.links.new(gtc.outputs["Object"], gn1.inputs["Vector"])
-    gbp = gnt.nodes.new("ShaderNodeBump")
-    gbp.inputs["Strength"].default_value = 0.55
-    gbp.inputs["Distance"].default_value = 0.04
-    gnt.links.new(gn1.outputs["Fac"], gbp.inputs["Height"])
-    gnt.links.new(gbp.outputs["Normal"], gbs.inputs["Normal"])
 
-    m_dark = bpy.data.materials.new("M_TitaniumDark")
-    m_dark.use_nodes = True
-    dbs = m_dark.node_tree.nodes.get("Principled BSDF")
-    dbs.inputs["Base Color"].default_value = (0.10, 0.12, 0.16, 1.0)
-    dbs.inputs["Metallic"].default_value = 0.82
-    dbs.inputs["Roughness"].default_value = 0.38
+# ==============================================================================
+# SHOT 6: Lun_04A_DescentWide (120f = 5.00s)
+# Banked (17 deg -> 3 deg) powered descent across crisp 520x520 Shackleton regolith
+# under harsh 7.5-deg grazing sunlight (long crisp black shadows).
+# ==============================================================================
+def build_shot6_lunar_descent_wide(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=0.98,
+        glare_mix=-0.66,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.38)
 
-    m_plume = bpy.data.materials.new("M_MethaloxPlume")
-    m_plume.use_nodes = True
-    pnt = m_plume.node_tree
-    pnt.nodes.clear()
-    pout = pnt.nodes.new("ShaderNodeOutputMaterial")
-    ptr = pnt.nodes.new("ShaderNodeBsdfTransparent")
-    pem = pnt.nodes.new("ShaderNodeEmission")
-    pem.inputs["Color"].default_value = (0.48, 0.68, 1.0, 1.0)
-    pem.inputs["Strength"].default_value = 14.0
-    plw = pnt.nodes.new("ShaderNodeLayerWeight")
-    plw.inputs["Blend"].default_value = 0.45
-    pinv = pnt.nodes.new("ShaderNodeMath")
-    pinv.operation = 'SUBTRACT'
-    pinv.inputs[0].default_value = 1.0
-    pnt.links.new(plw.outputs["Facing"], pinv.inputs[1])
-    pmix = pnt.nodes.new("ShaderNodeMixShader")
-    pnt.links.new(pinv.outputs["Value"], pmix.inputs["Fac"])
-    pnt.links.new(ptr.outputs["BSDF"], pmix.inputs[1])
-    pnt.links.new(pem.outputs["Emission"], pmix.inputs[2])
-    pnt.links.new(pmix.outputs["Shader"], pout.inputs["Surface"])
+    _, center_z = build_shackleton_terrain_520(scene)
+    rig = import_and_qa_nasa_lander(scene, write_qa_report=True)
+    add_three_layer_thruster_plume(scene, rig)
 
-    # Upper Tall White Cylinder Habitat + Nose Dome
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.92, depth=3.4, location=(0, 0, 3.25))
-    hull = bpy.context.active_object
-    bpy.ops.object.shade_smooth()
-    hull.data.materials.append(m_white)
-    hull.parent = lander
+    # Banked (17 deg -> 3 deg) powered descent
+    z_start = center_z + 5.6
+    z_mid = center_z + 2.4
+    z_end = center_z + 0.65
 
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=0.92, location=(0, 0, 4.95))
-    nose = bpy.context.active_object
-    nose.scale = (1.0, 1.0, 0.65)
-    bpy.ops.object.shade_smooth()
-    nose.data.materials.append(m_white)
-    nose.parent = lander
+    rig.location = (-3.4, 1.6, z_start)
+    rig.rotation_euler = (math.radians(8.0), math.radians(15.0), math.radians(-18.0))
+    rig.keyframe_insert("location", frame=1)
+    rig.keyframe_insert("rotation_euler", frame=1)
 
-    # Dark Crew Windows Band Near Top
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.935, depth=0.36, location=(0, 0, 4.25))
-    win = bpy.context.active_object
-    win.data.materials.append(m_dark)
-    win.parent = lander
+    rig.location = (-1.4, 0.7, z_mid)
+    rig.rotation_euler = (math.radians(4.5), math.radians(8.5), math.radians(-14.0))
+    rig.keyframe_insert("location", frame=64)
+    rig.keyframe_insert("rotation_euler", frame=64)
 
-    # Lower Crinkled Gold Kapton Descent Stage
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1.12, depth=1.55, location=(0, 0, 1.10))
-    gold_stage = bpy.context.active_object
-    gold_stage.data.materials.append(m_gold)
-    gold_stage.parent = lander
+    rig.location = (0.0, 0.0, z_end)
+    rig.rotation_euler = (math.radians(1.5), math.radians(2.6), math.radians(-10.0))
+    rig.keyframe_insert("location", frame=120)
+    rig.keyframe_insert("rotation_euler", frame=120)
+    set_bezier(rig)
 
-    # Descent Engine Bell Nozzle
-    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.46, radius2=0.22, depth=0.68, location=(0, 0, 0.08))
-    nozzle = bpy.context.active_object
-    bpy.ops.object.shade_smooth()
-    nozzle.data.materials.append(m_dark)
-    nozzle.parent = lander
+    add_radial_ground_dust_sheet(
+        scene,
+        center_z,
+        [(1, 5.6), (54, 2.7), (64, 2.4), (92, 1.3), (120, 0.65)],
+    )
 
-    # Glowing Blue-Violet Methalox Thruster Plume Cone
-    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.95, radius2=0.34, depth=2.6, location=(0, 0, -1.45))
-    plume = bpy.context.active_object
-    plume.visible_shadow = False
-    bpy.ops.object.shade_smooth()
-    plume.data.materials.append(m_plume)
-    plume.parent = lander
+    # Harsh 7.5-deg grazing lunar sunlight (long crisp black shadows)
+    el_rad = math.radians(7.5)
+    az_rad = math.radians(-18.0)
+    sun_dir = Vector((math.cos(el_rad) * math.cos(az_rad), math.cos(el_rad) * math.sin(az_rad), math.sin(el_rad))).normalized()
+    aim_sun(scene, "Sun_LunarWide", sun_dir, energy=7.2, color=(1.0, 0.98, 0.95), angle_deg=0.53)
 
-    # 4 Properly Jointed Splayed Tubular Landing Struts + Diagonal Braces + Circular Footpads
-    for leg_i in range(4):
-        ang = math.radians(45 + leg_i * 90)
-        cx, cy = math.cos(ang), math.sin(ang)
-        p_top = Vector((cx * 1.02, cy * 1.02, 1.25))
-        p_bot = Vector((cx * 1.96, cy * 1.96, -0.52))
-        diff = p_bot - p_top
-        mid = (p_top + p_bot) * 0.5
-        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.055, depth=diff.length, location=tuple(mid))
-        strut = bpy.context.active_object
-        strut.rotation_euler = diff.normalized().to_track_quat('Z', 'Y').to_euler()
-        strut.data.materials.append(m_dark)
-        strut.parent = lander
-
-        # Lower cross-brace from base of gold stage to mid-leg
-        p_br = Vector((cx * 1.02, cy * 1.02, 0.36))
-        p_bm = p_top.lerp(p_bot, 0.65)
-        bdiff = p_bm - p_br
-        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.035, depth=bdiff.length, location=tuple((p_br + p_bm) * 0.5))
-        brace = bpy.context.active_object
-        brace.rotation_euler = bdiff.normalized().to_track_quat('Z', 'Y').to_euler()
-        brace.data.materials.append(m_dark)
-        brace.parent = lander
-
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.30, depth=0.08, location=tuple(p_bot))
-        pad = bpy.context.active_object
-        pad.data.materials.append(m_gold)
-        pad.parent = lander
-
-    # Thruster Plume Bounce Light Illuminating Crater Regolith Below Lander
-    pl_data = bpy.data.lights.new("PlumeBounce", type='POINT')
-    pl_data.energy = 1200.0
-    pl_data.color = (0.58, 0.78, 1.0)
-    pl_data.shadow_soft_size = 0.65
-    pl_obj = bpy.data.objects.new("PlumeBounce", pl_data)
-    scene.collection.objects.link(pl_obj)
-    pl_obj.location = (0, 0, -1.2)
-    pl_obj.parent = lander
-
-    # Animate Smooth Powered Descent Into Shackleton Crater
-    z_start = center_z + 6.4
-    z_end = center_z + 0.95
-    lander.location = (0.0, 0.0, z_start)
-    lander.keyframe_insert("location", frame=1)
-    lander.location = (0.0, 0.0, z_end)
-    lander.keyframe_insert("location", frame=168)
-    set_bezier(lander)
-
-    # Harsh 11-deg grazing lunar sunlight (long black crater shadows!)
-    sun_dir = Vector((28.0, -8.0, 5.6)).normalized()
-    aim_sun(scene, "Sun_Lunar", sun_dir, energy=6.8, color=(1.0, 0.98, 0.95), angle_deg=0.53)
-
-    # Sweeping wide cinema tracking camera framing full tall lander + plume + shadowed crater terrain
-    cam, tgt = make_cam(scene, "Cam_Lun04", (-13.2, -17.5, center_z + 6.4), (0.0, 0.0, z_start + 1.8), lens=36.0)
-    cam.location = (-13.2, -17.5, center_z + 6.4)
+    cam, tgt = make_cam(scene, "Cam_Lun04A", (-12.4, -15.2, center_z + 5.4), (-1.4, 0.6, z_start + 1.6), lens=36.0)
+    cam.location = (-12.4, -15.2, center_z + 5.4)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-6.2, -15.2, center_z + 4.0)
-    cam.keyframe_insert("location", frame=168)
+    cam.location = (-6.8, -13.6, center_z + 3.4)
+    cam.keyframe_insert("location", frame=120)
     set_bezier(cam)
 
-    tgt.location = (0.0, 0.0, z_start + 1.8)
+    tgt.location = (-2.8, 1.2, z_start + 1.5)
     tgt.keyframe_insert("location", frame=1)
-    tgt.location = (0.0, 0.0, z_end + 2.2)
-    tgt.keyframe_insert("location", frame=168)
+    tgt.location = (-1.2, 0.5, z_mid + 1.6)
+    tgt.keyframe_insert("location", frame=64)
+    tgt.location = (0.0, 0.0, z_end + 1.7)
+    tgt.keyframe_insert("location", frame=120)
     set_bezier(tgt)
 
-    render_output(scene, "Lun_04_TallLanderCraterTouchdown", hero_frame=112, f_start=1, f_end=168, mode=mode)
+    render_output(scene, "Lun_04A_DescentWide", hero_frame=68, f_start=1, f_end=120, mode=mode)
 
 
-print(f"=== DIZZY COSMOS CINEMA PLANET & LANDER MASTER RIG (MODE={MODE}) ===", flush=True)
+# ==============================================================================
+# SHOT 7: Lun_04B_FootpadMacro (96f = 4.00s)
+# Low-angle close-up camera right beside the crinkled gold Kapton descent stage
+# and landing footpad settling onto sunlit crater dust.
+# ==============================================================================
+def build_shot7_lunar_footpad_macro(mode):
+    scene = setup_cycles_gpu(
+        samples=112 if mode != "videos" else 32,
+        glare_thresh=0.98,
+        glare_mix=-0.66,
+        exposure=-0.28,
+    )
+    add_starfield_world(scene, strength=0.35)
+
+    _, center_z = build_shackleton_terrain_520(scene)
+    rig = import_and_qa_nasa_lander(scene, write_qa_report=False)
+    add_three_layer_thruster_plume(scene, rig)
+
+    # Final touchdown settling onto sunlit crater dust
+    rig.location = (0.0, 0.0, center_z + 1.30)
+    rig.rotation_euler = (math.radians(1.5), math.radians(2.6), math.radians(-10.0))
+    rig.keyframe_insert("location", frame=1)
+    rig.keyframe_insert("rotation_euler", frame=1)
+
+    rig.location = (0.0, 0.0, center_z + 0.03)
+    rig.rotation_euler = (0.0, 0.0, math.radians(-8.0))
+    rig.keyframe_insert("location", frame=96)
+    rig.keyframe_insert("rotation_euler", frame=96)
+    set_bezier(rig)
+
+    add_radial_ground_dust_sheet(
+        scene,
+        center_z,
+        [(1, 1.30), (48, 0.55), (72, 0.15), (96, 0.03)],
+    )
+
+    # Harsh 7.5-deg grazing lunar sunlight raking across gold Kapton crinkles & dust
+    el_rad = math.radians(7.5)
+    az_rad = math.radians(-22.0)
+    sun_dir = Vector((math.cos(el_rad) * math.cos(az_rad), math.cos(el_rad) * math.sin(az_rad), math.sin(el_rad))).normalized()
+    aim_sun(scene, "Sun_LunarMacro", sun_dir, energy=7.2, color=(1.0, 0.98, 0.95), angle_deg=0.53)
+
+    # Low-angle macro close-up right beside crinkled gold Kapton descent stage & footpad
+    cam, tgt = make_cam(
+        scene,
+        "Cam_Lun04B",
+        (3.4, -4.4, center_z + 0.92),
+        (0.25, -0.35, center_z + 1.15),
+        lens=54.0,
+        dof_fstop=3.2,
+        dof_dist=4.8,
+    )
+    cam.location = (3.4, -4.4, center_z + 0.92)
+    cam.keyframe_insert("location", frame=1)
+    cam.location = (2.8, -3.7, center_z + 0.52)
+    cam.keyframe_insert("location", frame=96)
+    set_bezier(cam)
+
+    tgt.location = (0.25, -0.35, center_z + 1.15)
+    tgt.keyframe_insert("location", frame=1)
+    tgt.location = (0.20, -0.25, center_z + 0.72)
+    tgt.keyframe_insert("location", frame=96)
+    set_bezier(tgt)
+
+    render_output(scene, "Lun_04B_FootpadMacro", hero_frame=68, f_start=1, f_end=96, mode=mode)
+
+
+print(f"=== DIZZY COSMOS CINEMA PLANET & LANDER MASTER RIG v3 (MODE={MODE}) ===", flush=True)
 build_shot1_jup_eclipse(MODE)
-build_shot2_jup_grs_transit(MODE)
-build_shot3_europa_flyby(MODE)
-build_shot4_lunar_lander(MODE)
-print("=== ALL 4 CINEMA SHOTS COMPLETE ===", flush=True)
+build_shot2_jup_terminator(MODE)
+build_shot3_jup_grs_transit(MODE)
+build_shot4_jup_ring_dust(MODE)
+build_shot5_europa_flyby(MODE)
+build_shot6_lunar_descent_wide(MODE)
+build_shot7_lunar_footpad_macro(MODE)
+print("=== ALL 7 CINEMA SHOTS COMPLETE ===", flush=True)
 '''
 
 with open(bpy_path, "w", encoding="utf-8") as f:
@@ -1015,3 +1813,19 @@ with open(bpy_path, "w", encoding="utf-8") as f:
 cmd = [BLENDER_BIN, "-b", "-P", bpy_path, "--", MODE]
 print(">>> Launching Blender Cycles GPU:", " ".join(cmd), flush=True)
 subprocess.run(cmd, check=True)
+
+# 5. Zip outputs for download
+if MODE != "videos":
+    with zipfile.ZipFile(ZIP_STILLS, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for fn in sorted(os.listdir(OUT_STILLS)):
+            full = os.path.join(OUT_STILLS, fn)
+            if os.path.isfile(full):
+                zf.write(full, arcname=fn)
+    print(f">>> ZIPPED STILLS: {ZIP_STILLS} ({os.path.getsize(ZIP_STILLS):,} bytes)", flush=True)
+else:
+    with zipfile.ZipFile(ZIP_VIDEOS, "w", compression=zipfile.ZIP_STORED) as zf:
+        for fn in sorted(os.listdir(OUT_VIDEOS)):
+            full = os.path.join(OUT_VIDEOS, fn)
+            if os.path.isfile(full):
+                zf.write(full, arcname=fn)
+    print(f">>> ZIPPED VIDEOS: {ZIP_VIDEOS} ({os.path.getsize(ZIP_VIDEOS):,} bytes)", flush=True)
