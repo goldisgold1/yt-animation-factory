@@ -19,20 +19,18 @@ import {
 } from './vector_explainer/V2D06_07_08_EditorialAndTransitions';
 import { WholeChannel_Layer2_MotionReel36s } from './vector_explainer/WholeChannelLayer2Showcase';
 import {
-  DC01_3D_GanymedeTerminator12s,
-  DC01_3D_GanymedeMagnetosphere14s,
-  DC01_3D_GanymedeAuroraClose12s,
-  DC01_3D_JuiceGanymedeOrbit12s,
-} from './episodes/dc01_ganymede/DC01_Ganymede3D';
-import {
-  DC01_2D_PlanetScale18s,
-  DC01_2D_LaplaceResonance18s,
-  DC01_2D_GalileoRegioMap16s,
-  DC01_2D_Galileo1996WorldShift22s,
-  DC01_2D_AuroraRocking18s,
-  DC01_2D_OceanVolumeBars15s,
-  DC01_2D_ClubSandwichCutaway22s,
-  DC01_2D_JuiceScoreboard16s,
+  DC01_2D_01_PlanetScale24s,
+  DC01_2D_02_MassDensitySplit22s,
+  DC01_2D_03_LaplaceResonance26s,
+  DC01_2D_04_TerrainSplit24s,
+  DC01_2D_05_ImpactFurrowMap26s,
+  DC01_2D_06_Galileo1996WorldShift28s,
+  DC01_2D_07_IronSnowDynamo22s,
+  DC01_2D_08_AuroraRocking26s,
+  DC01_2D_09_OceanVolumeBars22s,
+  DC01_2D_10_SinkingIcePhase24s,
+  DC01_2D_11_ClubSandwichCutaway26s,
+  DC01_2D_12_JuiceMissionTimeline24s,
 } from './episodes/dc01_ganymede/DC01_Ganymede2D';
 
 export const SpaceRaceRoot: React.FC = () => (
@@ -51,18 +49,18 @@ export const SpaceRaceRoot: React.FC = () => (
     <Composition id="Step4A-2D08-Still" component={Step4A_2D08_Still} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="WholeChannel-Layer2-MotionReel36s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'spacerace_benchmark' }} />
     <Composition id="DizzyCosmos-BrandSkin-Layer2-42s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'dizzy_cosmos' }} />
-    {/* Episode #1 (DC-01: Ganymede) Modular 3D & 2D Compositions */}
-    <Composition id="DC01-3D-GanymedeTerminator12s" component={DC01_3D_GanymedeTerminator12s} durationInFrames={288} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-3D-GanymedeMagnetosphere14s" component={DC01_3D_GanymedeMagnetosphere14s} durationInFrames={336} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-3D-GanymedeAuroraClose12s" component={DC01_3D_GanymedeAuroraClose12s} durationInFrames={288} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-3D-JuiceGanymedeOrbit12s" component={DC01_3D_JuiceGanymedeOrbit12s} durationInFrames={288} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-PlanetScale18s" component={DC01_2D_PlanetScale18s} durationInFrames={432} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-LaplaceResonance18s" component={DC01_2D_LaplaceResonance18s} durationInFrames={432} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-GalileoRegioMap16s" component={DC01_2D_GalileoRegioMap16s} durationInFrames={384} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-Galileo1996WorldShift22s" component={DC01_2D_Galileo1996WorldShift22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-AuroraRocking18s" component={DC01_2D_AuroraRocking18s} durationInFrames={432} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-OceanVolumeBars15s" component={DC01_2D_OceanVolumeBars15s} durationInFrames={360} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-ClubSandwichCutaway22s" component={DC01_2D_ClubSandwichCutaway22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-JuiceScoreboard16s" component={DC01_2D_JuiceScoreboard16s} durationInFrames={384} fps={24} width={1920} height={1080} />
+    {/* Episode #1 (DC-01 v2 Market-Exact: 12 Unique Word-Synced 2D Vector Compositions = 294s / 40.9%) */}
+    <Composition id="DC01-2D-01-PlanetScale24s" component={DC01_2D_01_PlanetScale24s} durationInFrames={576} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-02-MassDensitySplit22s" component={DC01_2D_02_MassDensitySplit22s} durationInFrames={528} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-03-LaplaceResonance26s" component={DC01_2D_03_LaplaceResonance26s} durationInFrames={624} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-04-TerrainSplit24s" component={DC01_2D_04_TerrainSplit24s} durationInFrames={576} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-05-ImpactFurrowMap26s" component={DC01_2D_05_ImpactFurrowMap26s} durationInFrames={624} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-06-Galileo1996WorldShift28s" component={DC01_2D_06_Galileo1996WorldShift28s} durationInFrames={672} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-07-IronSnowDynamo22s" component={DC01_2D_07_IronSnowDynamo22s} durationInFrames={528} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-08-AuroraRocking26s" component={DC01_2D_08_AuroraRocking26s} durationInFrames={624} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-09-OceanVolumeBars22s" component={DC01_2D_09_OceanVolumeBars22s} durationInFrames={528} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-10-SinkingIcePhase24s" component={DC01_2D_10_SinkingIcePhase24s} durationInFrames={576} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-11-ClubSandwichCutaway26s" component={DC01_2D_11_ClubSandwichCutaway26s} durationInFrames={624} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-12-JuiceMissionTimeline24s" component={DC01_2D_12_JuiceMissionTimeline24s} durationInFrames={576} fps={24} width={1920} height={1080} />
   </>
 );

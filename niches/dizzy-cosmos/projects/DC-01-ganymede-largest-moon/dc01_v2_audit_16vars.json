@@ -1,0 +1,86 @@
+{
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "name": "01_spoken_wpm",
+      "pass": true,
+      "detail": "170.9 WPM (target 165-188)"
+    },
+    {
+      "name": "02_duration_min",
+      "pass": true,
+      "detail": "11.96 min (target 11.8-22.0)"
+    },
+    {
+      "name": "03_max_2d_clip_uses",
+      "pass": true,
+      "detail": "max 1x per 2D clip (target == 1)"
+    },
+    {
+      "name": "04_unique_word_synced_2d",
+      "pass": true,
+      "detail": "12 unique 2D scenes (target == 12)"
+    },
+    {
+      "name": "05_wrong_planet_clips",
+      "pass": true,
+      "detail": "0 off-topic clips (target == 0)"
+    },
+    {
+      "name": "06_threejs_3d_planets",
+      "pass": true,
+      "detail": "0 Three.js 3D planet clips (target == 0)"
+    },
+    {
+      "name": "07_pct_3d_cycles",
+      "pass": true,
+      "detail": "39.1% 3D Cycles (target 35-45%)"
+    },
+    {
+      "name": "08_pct_2d_vector",
+      "pass": true,
+      "detail": "40.1% 2D Vector (target 35-45%)"
+    },
+    {
+      "name": "09_pct_nasa_archival",
+      "pass": true,
+      "detail": "20.8% NASA Archival (target 16-25%)"
+    },
+    {
+      "name": "10_bt709_1080p24_tv",
+      "pass": true,
+      "detail": "1920x1080 yuv420p tv"
+    },
+    {
+      "name": "11_hook_hard_cuts_30s",
+      "pass": true,
+      "detail": "2 hard cuts in 0-30s (target <= 2)"
+    },
+    {
+      "name": "12_dominant_bg_pct",
+      "pass": true,
+      "detail": "70.4% dark void (target 55-94%)"
+    },
+    {
+      "name": "13_edge_density_pct",
+      "pass": true,
+      "detail": "8.31% edge density (target 0.8-10%)"
+    },
+    {
+      "name": "14_long_h_lines",
+      "pass": true,
+      "detail": "0.0 HUD lines/frame (target 0.0)"
+    },
+    {
+      "name": "15_audio_master_clarity",
+      "pass": true,
+      "detail": "-14.0 LUFS, -1.7 dBTP, 0 slices <14dB"
+    },
+    {
+      "name": "16_zero_dashes",
+      "pass": true,
+      "detail": "0 em/en-dashes (target 0)"
+    }
+  ]
+}
