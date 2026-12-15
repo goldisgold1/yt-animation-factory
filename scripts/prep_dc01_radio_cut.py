@@ -27,10 +27,10 @@ CHAPTER_FILES = [
 ]
 
 
-def mp3_to_trimmed_wav(mp3_path: Path, wav_path: Path) -> np.ndarray:
+def mp3_to_trimmed_wav(mp3_path: Path, wav_path: Path, tempo: float = 1.27) -> np.ndarray:
     subprocess.run([
         FFMPEG, "-y", "-v", "error", "-i", str(mp3_path),
-        "-af", "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse",
+        "-af", f"silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-48dB,areverse,atempo={tempo:.3f}",
         "-ar", str(SR), "-ac", "2", str(wav_path),
     ], check=True)
     d, sr = sf.read(str(wav_path), dtype="float32")
