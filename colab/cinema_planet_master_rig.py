@@ -108,6 +108,7 @@ if not os.path.exists(dem_npy):
         subprocess.run(
             [
                 "gdal_translate", "-q", "-of", "GTiff", "-ot", "Float32",
+                "-r", "cubicspline",
                 "-srcwin", str(xoff), str(yoff), str(crop), str(crop),
                 "-outsize", "520", "520",
                 jp2_path, tif_f32,
@@ -1418,6 +1419,13 @@ def import_and_qa_nasa_lander(scene, write_qa_report=True):
     if total_tris <= 5000 or missing_mat_slots != 0 or negative_scales != 0:
         raise RuntimeError(f"NASA Lander QA failed: {qa_report}")
 
+    # Preserve crisp angular ascent-stage cabin seams while keeping curved dishes/nozzles smooth
+    for obj in mesh_objs:
+        es = obj.modifiers.new(name="EdgeSplit_35deg", type='EDGE_SPLIT')
+        es.use_edge_angle = True
+        es.split_angle = math.radians(35.0)
+        es.use_edge_sharp = True
+
     return rig
 
 
@@ -1493,14 +1501,20 @@ def add_three_layer_thruster_plume(scene, rig):
         pobj.data.materials.append(mp)
         plume_objs.append(pobj)
 
-    # Subtle warm thruster bounce light on crater dust below lander
-    pl_data = bpy.data.lights.new("PlumeBounce", type='POINT')
-    pl_data.energy = 680.0
-    pl_data.color = (1.0, 0.66, 0.36)
-    pl_data.shadow_soft_size = 0.75
+    # Tightly localized neutral-warm plume wash directly beneath nozzle (zero muddy brown shadow spill)
+    pl_data = bpy.data.lights.new("PlumeBounce", type='SPOT')
+    pl_data.energy = 150.0
+    pl_data.color = (1.0, 0.94, 0.85)
+    pl_data.shadow_soft_size = 0.40
+    pl_data.spot_size = math.radians(64.0)
+    pl_data.spot_blend = 0.78
+    if hasattr(pl_data, "use_custom_distance"):
+        pl_data.use_custom_distance = True
+        pl_data.cutoff_distance = 4.2
     pl_obj = bpy.data.objects.new("PlumeBounce", pl_data)
     scene.collection.objects.link(pl_obj)
-    pl_obj.location = (0.0, 0.0, -0.45)
+    pl_obj.location = (0.0, 0.0, -0.35)
+    pl_obj.rotation_euler = (0.0, 0.0, 0.0)
     pl_obj.parent = rig
     return plume_objs
 
@@ -1578,10 +1592,23 @@ def add_radial_ground_dust_sheet(scene, center_z, altitude_keyframes):
     return dust
 
 
+def _gaussian_blur_2d(arr, sigma=4.5):
+    radius = int(math.ceil(3.0 * sigma))
+    x = np.arange(-radius, radius + 1, dtype=np.float32)
+    k = np.exp(-0.5 * (x / sigma) ** 2)
+    k /= k.sum()
+    pad_x = np.pad(arr, ((0, 0), (radius, radius)), mode='edge')
+    tmp = np.apply_along_axis(lambda m: np.convolve(m, k, mode='valid'), axis=1, arr=pad_x)
+    pad_y = np.pad(tmp, ((radius, radius), (0, 0)), mode='edge')
+    out = np.apply_along_axis(lambda m: np.convolve(m, k, mode='valid'), axis=0, arr=pad_y)
+    return out.astype(np.float32)
+
+
 def build_shackleton_terrain_520(scene):
-    # 520x520 mesh combining real 20m/px NASA LOLA DEM outer walls + multi-scale procedural crater bowls
-    dem = np.load(f"{ASSETS}/shackleton_real_dem_520.npy")
-    dem = 0.5 * dem + 0.125 * (np.roll(dem, 1, 0) + np.roll(dem, -1, 0) + np.roll(dem, 1, 1) + np.roll(dem, -1, 1))
+    # 520x520 mesh combining Gaussian-smoothed real NASA LOLA DEM outer walls + continuous multi-scale procedural craters
+    dem = np.load(f"{ASSETS}/shackleton_real_dem_520.npy").astype(np.float32)
+    # Multi-pixel Gaussian smoothing (sigma=4.5) removes all quantized DEM stair-stepping and diagonal grid steps
+    dem = _gaussian_blur_2d(dem, sigma=4.5)
     ny, nx = dem.shape
     size = 58.0
     h_scale = 5.6
@@ -1593,28 +1620,35 @@ def build_shackleton_terrain_520(scene):
     rim_blend = np.clip((RR - 3.2) / 8.5, 0.0, 1.0)
     ZZ = dem * h_scale * (0.22 + 0.78 * rim_blend)
 
-    # Multi-scale procedural crater bowls with raised ejecta rims (avoiding direct touchdown pad r < 2.4)
+    # Smooth C2 multi-scale procedural crater bowls with raised ejecta rims (zero piecewise edge kinks)
     rng = np.random.default_rng(77)
     craters = []
-    for _ in range(36):
+    for idx in range(64):
         ang = rng.uniform(0.0, 2.0 * math.pi)
-        dist = rng.uniform(3.4, 24.0)
-        cr = float(rng.uniform(0.65, 3.8))
+        if idx < 36:
+            dist = rng.uniform(3.4, 24.0)
+            cr = float(rng.uniform(0.65, 3.8))
+        else:
+            dist = rng.uniform(2.6, 16.0)
+            cr = float(rng.uniform(0.32, 0.95))
         if dist - cr < 2.2:
-            dist = 2.2 + cr + 0.4
+            dist = 2.2 + cr + 0.35
         cx = dist * math.cos(ang)
         cy = dist * math.sin(ang)
-        depth = cr * float(rng.uniform(0.18, 0.28))
+        depth = cr * float(rng.uniform(0.16, 0.26))
         craters.append((cx, cy, cr, depth))
 
     for cx, cy, cr, depth in craters:
         d = np.hypot(XX - cx, YY - cy) / cr
-        bowl = np.where(d < 1.0, -depth * (1.0 - d * d), 0.0)
-        rim = np.where((d >= 0.85) & (d < 1.55), depth * 0.24 * np.exp(-((d - 1.05) / 0.22) ** 2), 0.0)
+        bowl = -depth * np.exp(-2.25 * (d ** 2))
+        rim = depth * 0.24 * np.exp(-((d - 1.08) / 0.25) ** 2)
         ZZ = ZZ + bowl + rim
 
-    # Subtle micro-undulation across landing zone
-    ZZ = ZZ + 0.035 * np.sin(XX * 1.4) * np.cos(YY * 1.3) * np.clip(RR / 3.0, 0.2, 1.0)
+    # Continuous multi-octave terrain micro-undulation for natural lunar slopes
+    ZZ = ZZ + (
+        0.040 * np.sin(XX * 0.85 + 0.4) * np.cos(YY * 0.78 - 0.3)
+        + 0.022 * np.sin(XX * 1.9 - YY * 1.4)
+    ) * np.clip(RR / 3.0, 0.2, 1.0)
 
     mesh = bpy.data.meshes.new("Shackleton_DEM_520")
     obj = bpy.data.objects.new("Shackleton_DEM_520", mesh)
@@ -1855,11 +1889,11 @@ def build_shot7_lunar_footpad_macro(mode):
     sun_dir = Vector((math.cos(el_rad) * math.cos(az_rad), math.cos(el_rad) * math.sin(az_rad), math.sin(el_rad))).normalized()
     aim_sun(scene, "Sun_LunarMacro", sun_dir, energy=7.5, color=(1.0, 0.98, 0.95), angle_deg=0.53)
 
-    # Subtle lunar regolith bounce fill so underside of gold Kapton & footpad reads cleanly
+    # Subtle neutral lunar regolith bounce fill so underside of gold Kapton & footpad reads cleanly
     b_data = bpy.data.lights.new("LunarRegolithBounce", type='AREA')
-    b_data.energy = 65.0
+    b_data.energy = 38.0
     b_data.size = 10.0
-    b_data.color = (0.96, 0.94, 0.90)
+    b_data.color = (0.95, 0.96, 0.98)
     b_obj = bpy.data.objects.new("LunarRegolithBounce", b_data)
     scene.collection.objects.link(b_obj)
     b_loc = Vector((-1.0, -3.2, center_z + 0.08))
