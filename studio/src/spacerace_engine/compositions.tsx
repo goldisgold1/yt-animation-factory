@@ -19,19 +19,32 @@ import {
 } from './vector_explainer/V2D06_07_08_EditorialAndTransitions';
 import { WholeChannel_Layer2_MotionReel36s } from './vector_explainer/WholeChannelLayer2Showcase';
 import {
-  DC01_2D_01_PlanetScale24s,
-  DC01_2D_02_MassDensitySplit22s,
-  DC01_2D_03_LaplaceResonance26s,
-  DC01_2D_04_TerrainSplit24s,
-  DC01_2D_05_ImpactFurrowMap26s,
-  DC01_2D_06_Galileo1996WorldShift28s,
-  DC01_2D_07_IronSnowDynamo22s,
-  DC01_2D_08_AuroraRocking26s,
-  DC01_2D_09_OceanVolumeBars22s,
-  DC01_2D_10_SinkingIcePhase24s,
-  DC01_2D_11_ClubSandwichCutaway26s,
-  DC01_2D_12_JuiceMissionTimeline24s,
+  DC01_2D_01_PlanetScale,
+  DC01_2D_02_DensityGauge,
+  DC01_2D_03_LaplaceOrbit,
+  DC01_2D_04_TerrainMosaic,
+  DC01_2D_05A_FurrowBullseye,
+  DC01_2D_05B_ImpactorScale,
+  DC01_2D_05C_Archive1979_1996,
+  DC01_2D_06A_Nature1996Paper,
+  DC01_2D_06B_PlasmaWaveLive,
+  DC01_2D_07A_IronSnowCore,
+  DC01_2D_07B_PolarAuroraMechanism,
+  DC01_2D_08A_Aurora6DegModel,
+  DC01_2D_08B_Aurora2DegBrake,
+  DC01_2D_08C_OceanDepth100km,
+  DC01_2D_09_OceanVolumeBars,
+  DC01_2D_10A_Pressure15kAtm,
+  DC01_2D_10B_SinkingIceTank,
+  DC01_2D_10C_Vance2014Paper,
+  DC01_2D_11A_SaltBrineFlip,
+  DC01_2D_11B_ClubSandwichCutaway,
+  DC01_2D_11C_JiramSaltsHighlight,
+  DC01_2D_12_JuiceScoreboard,
 } from './episodes/dc01_ganymede/DC01_Ganymede2D';
+import { DC01_WORD_CUES } from './episodes/dc01_ganymede/dc01WordCues';
+
+const f24 = (id: keyof typeof DC01_WORD_CUES) => Math.round(DC01_WORD_CUES[id].render_s * 24);
 
 export const SpaceRaceRoot: React.FC = () => (
   <>
@@ -49,18 +62,28 @@ export const SpaceRaceRoot: React.FC = () => (
     <Composition id="Step4A-2D08-Still" component={Step4A_2D08_Still} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="WholeChannel-Layer2-MotionReel36s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'spacerace_benchmark' }} />
     <Composition id="DizzyCosmos-BrandSkin-Layer2-42s" component={WholeChannel_Layer2_MotionReel36s} durationInFrames={1008} fps={24} width={1920} height={1080} defaultProps={{ theme: 'dizzy_cosmos' }} />
-    {/* Episode #1 (DC-01 Sentence-Locked + xfade Buffer: 12 Unique Word-Synced 2D Compositions) */}
-    <Composition id="DC01-2D-01-PlanetScale24s" component={DC01_2D_01_PlanetScale24s} durationInFrames={456} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-02-MassDensitySplit22s" component={DC01_2D_02_MassDensitySplit22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-03-LaplaceResonance26s" component={DC01_2D_03_LaplaceResonance26s} durationInFrames={756} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-04-TerrainSplit24s" component={DC01_2D_04_TerrainSplit24s} durationInFrames={696} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-05-ImpactFurrowMap26s" component={DC01_2D_05_ImpactFurrowMap26s} durationInFrames={816} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-06-Galileo1996WorldShift28s" component={DC01_2D_06_Galileo1996WorldShift28s} durationInFrames={864} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-07-IronSnowDynamo22s" component={DC01_2D_07_IronSnowDynamo22s} durationInFrames={528} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-08-AuroraRocking26s" component={DC01_2D_08_AuroraRocking26s} durationInFrames={900} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-09-OceanVolumeBars22s" component={DC01_2D_09_OceanVolumeBars22s} durationInFrames={672} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-10-SinkingIcePhase24s" component={DC01_2D_10_SinkingIcePhase24s} durationInFrames={756} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-11-ClubSandwichCutaway26s" component={DC01_2D_11_ClubSandwichCutaway26s} durationInFrames={876} fps={24} width={1920} height={1080} />
-    <Composition id="DC01-2D-12-JuiceMissionTimeline24s" component={DC01_2D_12_JuiceMissionTimeline24s} durationInFrames={648} fps={24} width={1920} height={1080} />
+    {/* Episode #1 (DC-01 v5 Step-5 V2D Engine: 22 Crisp <=17.5s Word-Synced Compositions) */}
+    <Composition id="DC01-2D-01-PlanetScale" component={DC01_2D_01_PlanetScale} durationInFrames={f24('DC01-2D-01-PlanetScale')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-02-DensityGauge" component={DC01_2D_02_DensityGauge} durationInFrames={f24('DC01-2D-02-DensityGauge')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-03-LaplaceOrbit" component={DC01_2D_03_LaplaceOrbit} durationInFrames={f24('DC01-2D-03-LaplaceOrbit')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-04-TerrainMosaic" component={DC01_2D_04_TerrainMosaic} durationInFrames={f24('DC01-2D-04-TerrainMosaic')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-05A-FurrowBullseye" component={DC01_2D_05A_FurrowBullseye} durationInFrames={f24('DC01-2D-05A-FurrowBullseye')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-05B-ImpactorScale" component={DC01_2D_05B_ImpactorScale} durationInFrames={f24('DC01-2D-05B-ImpactorScale')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-05C-Archive1979-1996" component={DC01_2D_05C_Archive1979_1996} durationInFrames={f24('DC01-2D-05C-Archive1979-1996')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-06A-Nature1996Paper" component={DC01_2D_06A_Nature1996Paper} durationInFrames={f24('DC01-2D-06A-Nature1996Paper')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-06B-PlasmaWaveLive" component={DC01_2D_06B_PlasmaWaveLive} durationInFrames={f24('DC01-2D-06B-PlasmaWaveLive')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-07A-IronSnowCore" component={DC01_2D_07A_IronSnowCore} durationInFrames={f24('DC01-2D-07A-IronSnowCore')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-07B-PolarAuroraMechanism" component={DC01_2D_07B_PolarAuroraMechanism} durationInFrames={f24('DC01-2D-07B-PolarAuroraMechanism')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-08A-Aurora6DegModel" component={DC01_2D_08A_Aurora6DegModel} durationInFrames={f24('DC01-2D-08A-Aurora6DegModel')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-08B-Aurora2DegBrake" component={DC01_2D_08B_Aurora2DegBrake} durationInFrames={f24('DC01-2D-08B-Aurora2DegBrake')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-08C-OceanDepth100km" component={DC01_2D_08C_OceanDepth100km} durationInFrames={f24('DC01-2D-08C-OceanDepth100km')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-09-OceanVolumeBars" component={DC01_2D_09_OceanVolumeBars} durationInFrames={f24('DC01-2D-09-OceanVolumeBars')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-10A-Pressure15kAtm" component={DC01_2D_10A_Pressure15kAtm} durationInFrames={f24('DC01-2D-10A-Pressure15kAtm')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-10B-SinkingIceTank" component={DC01_2D_10B_SinkingIceTank} durationInFrames={f24('DC01-2D-10B-SinkingIceTank')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-10C-Vance2014Paper" component={DC01_2D_10C_Vance2014Paper} durationInFrames={f24('DC01-2D-10C-Vance2014Paper')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-11A-SaltBrineFlip" component={DC01_2D_11A_SaltBrineFlip} durationInFrames={f24('DC01-2D-11A-SaltBrineFlip')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-11B-ClubSandwichCutaway" component={DC01_2D_11B_ClubSandwichCutaway} durationInFrames={f24('DC01-2D-11B-ClubSandwichCutaway')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-11C-JiramSaltsHighlight" component={DC01_2D_11C_JiramSaltsHighlight} durationInFrames={f24('DC01-2D-11C-JiramSaltsHighlight')} fps={24} width={1920} height={1080} />
+    <Composition id="DC01-2D-12-JuiceScoreboard" component={DC01_2D_12_JuiceScoreboard} durationInFrames={f24('DC01-2D-12-JuiceScoreboard')} fps={24} width={1920} height={1080} />
   </>
 );

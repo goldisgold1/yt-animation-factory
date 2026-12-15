@@ -1,23 +1,26 @@
 {
   "episode": "DC-01",
   "title": "What NASA Found Inside Jupiter's Largest Moon",
-  "version": "v4_sentence_locked_spacerace_22vars",
+  "version": "v5_step5_v2d_engine_7core",
   "total_duration_s": 795.76,
-  "shot_count": 61,
+  "shot_count": 77,
   "mid_sentence_cuts": 0,
-  "moving_agency_broll_shots": 9,
+  "unique_2d_scenes": 22,
+  "max_2d_shot_s": 17.5,
+  "max_consecutive_2d_s": 17.5,
+  "moving_agency_broll_shots": 10,
   "lower_third_count": 6,
   "max_3d_clip_uses": 3,
   "max_2d_clip_uses": 1,
   "category_seconds": {
-    "2d_vector": 334.14,
-    "3d_cycles": 286.25,
-    "nasa_archival": 175.37
+    "2d_vector": 293.73,
+    "3d_cycles": 334.21,
+    "nasa_archival": 167.82
   },
   "category_pct": {
-    "2d_vector": 41.99,
-    "3d_cycles": 35.97,
-    "nasa_archival": 22.04
+    "2d_vector": 36.91,
+    "3d_cycles": 42.0,
+    "nasa_archival": 21.09
   },
   "shots": [
     {
@@ -52,7 +55,8 @@
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4",
       "params": {
         "ss": 0.0,
-        "zoom": 1.0
+        "zoom": 1.0,
+        "grade": "cinema_dark"
       },
       "transition_out": {
         "type": "fade",
@@ -61,9 +65,9 @@
       "lower_third": {
         "delay_s": 0.55,
         "dur_s": 4.9,
-        "kicker": "JUPITER SYSTEM  |  GALILEAN III",
+        "kicker": "JUPITER SYSTEM \u00b7 GALILEAN III",
         "title": "GANYMEDE",
-        "sub": "5,268 KM DIAMETER (LARGER THAN MERCURY)"
+        "sub": "5,268 KM DIAMETER \u00b7 LARGER THAN MERCURY"
       },
       "narration": "[002] It should be a planet. [003] If it orbited the Sun directly, every textbook on Earth would classify it as one. [004] Instead, it is trapped as a moon."
     },
@@ -157,9 +161,9 @@
       "kind": "video_broll",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_juno_ganymede_flyby_2021_silent.mp4",
       "params": {
-        "ss": 28.5,
-        "src_dur": 8.5,
-        "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (JunoCam)"
+        "ss": 26.5,
+        "src_dur": 7.5,
+        "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"
       },
       "transition_out": {
         "type": "fade",
@@ -174,13 +178,13 @@
       "end_s": 83.16,
       "dur_s": 17.5,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-01-PlanetScale24s",
+      "clip_id": "DC01-2D-01-PlanetScale",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-01-PlanetScale24s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-01-PlanetScale.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.3
+        "dur_s": 0.35
       },
       "lower_third": null,
       "narration": "[014] Even Mars, a full rocky planet much closer to the Sun, lost its global magnetic engine billions of years ago. [015] Earth's moon is 3 ,475 kilometers wide and dead cold inside. [016] Pluto is 2 ,377 kilometers wide. [017] Ganymede dwarfs both of them."
@@ -188,39 +192,99 @@
     {
       "index": 8,
       "start_s": 83.16,
-      "end_s": 103.48,
-      "dur_s": 20.32,
-      "category": "2d_vector",
-      "clip_id": "DC01-2D-02-MassDensitySplit22s",
-      "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-02-MassDensitySplit22s.mp4",
-      "params": {},
+      "end_s": 89.36,
+      "dur_s": 6.2,
+      "category": "3d_cycles",
+      "clip_id": "Jup_04_BacklitRingDust",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4",
+      "params": {
+        "ss": 0.0,
+        "zoom": 1.0
+      },
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.3
+        "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[018] Yet even though Ganymede is 8 % wider than Mercury, it holds only 45 % of Mercury's mass. [019] That gap changed everything. [020] Mercury is a dense cannonball of iron and silicate rock. [021] Ganymede is almost half water and ice. [022] So how did a giant frozen world keep an active engine running for 4 .5 billion years?"
+      "narration": "[018] Yet even though Ganymede is 8 % wider than Mercury, it holds only 45 % of Mercury's mass."
     },
     {
       "index": 9,
-      "start_s": 103.48,
-      "end_s": 133.45,
-      "dur_s": 29.97,
+      "start_s": 89.36,
+      "end_s": 97.24,
+      "dur_s": 7.88,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-03-LaplaceResonance26s",
+      "clip_id": "DC01-2D-02-DensityGauge",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-03-LaplaceResonance26s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-02-DensityGauge.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[023] Part of the answer hides in its clockwork orbit. [024] Every single time Ganymede completes one lap around Jupiter in 7 .155 Earth days, its inner neighbor Europa completes exactly two laps in 3 .551 days, and Volcanic Io completes four laps in 1 .769 days, 1, 2, 4. [025] Astronomers call this a Laplace Orbital Resonance. [026] Because the three moons repeatedly align on the same side of Jupiter, their mutual gravity tugs their orbits slightly out of perfect circles."
+      "narration": "[019] That gap changed everything. [020] Mercury is a dense cannonball of iron and silicate rock. [021] Ganymede is almost half water and ice."
     },
     {
       "index": 10,
+      "start_s": 97.24,
+      "end_s": 106.06,
+      "dur_s": 8.82,
+      "category": "3d_cycles",
+      "clip_id": "Jup_03_GRS_MoonTransit",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_03_GRS_MoonTransit_1080p24.mp4",
+      "params": {
+        "ss": 0.3,
+        "zoom": 1.06
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[022] So how did a giant frozen world keep an active engine running for 4 .5 billion years? [023] Part of the answer hides in its clockwork orbit."
+    },
+    {
+      "index": 11,
+      "start_s": 106.06,
+      "end_s": 123.2,
+      "dur_s": 17.14,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-03-LaplaceOrbit",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-03-LaplaceOrbit.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[024] Every single time Ganymede completes one lap around Jupiter in 7 .155 Earth days, its inner neighbor Europa completes exactly two laps in 3 .551 days, and Volcanic Io completes four laps in 1 .769 days, 1, 2, 4."
+    },
+    {
+      "index": 12,
+      "start_s": 123.2,
+      "end_s": 133.45,
+      "dur_s": 10.25,
+      "category": "3d_cycles",
+      "clip_id": "B2_cycles_jupiter_moons",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\B2_cycles_jupiter_moons_1080p24.mp4",
+      "params": {
+        "ss": 0.3,
+        "zoom": 1.06
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.55
+      },
+      "lower_third": null,
+      "narration": "[025] Astronomers call this a Laplace Orbital Resonance. [026] Because the three moons repeatedly align on the same side of Jupiter, their mutual gravity tugs their orbits slightly out of perfect circles."
+    },
+    {
+      "index": 13,
       "start_s": 133.45,
       "end_s": 142.7,
       "dur_s": 9.25,
@@ -240,7 +304,7 @@
       "narration": "[027] Jupiter's immense gravity stretches and squeezes them on every pass. [028] On Io, that tidal kneading melts the interior into hundreds of active volcanoes."
     },
     {
-      "index": 11,
+      "index": 14,
       "start_s": 142.7,
       "end_s": 150.53,
       "dur_s": 7.83,
@@ -260,54 +324,74 @@
       "narration": "[029] On Europa, it fuels a shallow global sea. [030] On Ganymede, sitting farther out, tidal heating today is much weaker, far too weak."
     },
     {
-      "index": 12,
+      "index": 15,
       "start_s": 150.53,
       "end_s": 161.74,
       "dur_s": 11.21,
       "category": "nasa_archival",
-      "clip_id": "broll_goddard_ganymede_globe",
+      "clip_id": "broll_juno_ganymede_skin",
       "kind": "video_broll",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_goddard_hubble_ganymede_silent.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_juno_ganymede_flyby_2021_silent.mp4",
       "params": {
-        "ss": 90.6,
-        "src_dur": 10.5,
-        "credit": "Video: NASA Goddard / USGS Global Geological Mosaic"
+        "ss": 34.0,
+        "src_dur": 11.8,
+        "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (JunoCam)"
       },
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.35
+        "dur_s": 0.55
       },
       "lower_third": {
         "delay_s": 2.4,
-        "dur_s": 5.2,
-        "kicker": "SURFACE GEOLOGY  |  35% DARK / 65% GROOVED",
+        "dur_s": 5.0,
+        "kicker": "SURFACE GEOLOGY \u00b7 35% DARK / 65% GROOVED",
         "title": "GALILEO REGIO & URUK SULCUS",
         "sub": "4-BILLION-YEAR TECTONIC ICE CRUST"
       },
       "narration": "[031] Something far stranger happened to this moon. [032] To read its past, NASA zoomed in on its skin. [033] From a distance, Ganymede looks bruised and stitched together from two completely different worlds."
     },
     {
-      "index": 13,
+      "index": 16,
       "start_s": 161.74,
-      "end_s": 189.02,
-      "dur_s": 27.28,
+      "end_s": 168.94,
+      "dur_s": 7.2,
+      "category": "nasa_archival",
+      "clip_id": "kb_galileo_regio",
+      "kind": "ken_burns",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\ganymede_usgs_4k.jpg",
+      "params": {
+        "mode": "pan_left",
+        "credit": "Map: USGS / NASA Galileo-Voyager Global Mosaic"
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[034] About 35 % of the surface is pitch dark, ancient clay and dust, packed with craters 4 billion years old."
+    },
+    {
+      "index": 17,
+      "start_s": 168.94,
+      "end_s": 183.84,
+      "dur_s": 14.9,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-04-TerrainSplit24s",
+      "clip_id": "DC01-2D-04-TerrainMosaic",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-04-TerrainSplit24s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-04-TerrainMosaic.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[034] About 35 % of the surface is pitch dark, ancient clay and dust, packed with craters 4 billion years old. [035] The largest of these dark continents is called Galileo Regioe, slicing right across it, covering the other 65 % of the globe are bright, parallel canyons of cleaner water ice called grooved terrain, including a massive tectonic belt named Uruk Sulkus. [036] Some ridges rise 700 meters tall, others run unbroken for thousands of kilometers."
+      "narration": "[035] The largest of these dark continents is called Galileo Regioe, slicing right across it, covering the other 65 % of the globe are bright, parallel canyons of cleaner water ice called grooved terrain, including a massive tectonic belt named Uruk Sulkus."
     },
     {
-      "index": 14,
-      "start_s": 189.02,
+      "index": 18,
+      "start_s": 183.84,
       "end_s": 197.27,
-      "dur_s": 8.25,
+      "dur_s": 13.43,
       "category": "nasa_archival",
       "clip_id": "kb_uruk_sulcus",
       "kind": "ken_burns",
@@ -321,20 +405,21 @@
         "dur_s": 0.55
       },
       "lower_third": null,
-      "narration": "[037] Something ripped Ganymede's ancient dark crust apart from the inside, flooded the fractures with fresher, slushy ice, and refrosed the seams."
+      "narration": "[036] Some ridges rise 700 meters tall, others run unbroken for thousands of kilometers. [037] Something ripped Ganymede's ancient dark crust apart from the inside, flooded the fractures with fresher, slushy ice, and refrosed the seams."
     },
     {
-      "index": 15,
+      "index": 19,
       "start_s": 197.27,
       "end_s": 207.05,
       "dur_s": 9.78,
-      "category": "nasa_archival",
-      "clip_id": "kb_galileo_regio",
-      "kind": "ken_burns",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\ganymede_usgs_4k.jpg",
+      "category": "3d_cycles",
+      "clip_id": "Gan_01_TerminatorApproach",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4",
       "params": {
-        "mode": "pan_left",
-        "credit": "Map: USGS / NASA Voyager-Galileo Furrow Mosaic"
+        "ss": 0.4,
+        "zoom": 1.08,
+        "grade": "cinema_dark"
       },
       "transition_out": {
         "type": "fade",
@@ -344,27 +429,27 @@
       "narration": "[038] Then, in 2020, planetary scientist Naoyuki Hirata and his team reexamined high -resolution Voyager and Galileo maps of those dark, ancient plates."
     },
     {
-      "index": 16,
+      "index": 20,
       "start_s": 207.05,
-      "end_s": 239.6,
-      "dur_s": 32.55,
+      "end_s": 219.12,
+      "dur_s": 12.07,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-05-ImpactFurrowMap26s",
+      "clip_id": "DC01-2D-05A-FurrowBullseye",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-05-ImpactFurrowMap26s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-05A-FurrowBullseye.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[039] They noticed faint, curved troughs called furrows, running across separate dark regions on opposite sides of the moon. [040] They traced every arc backward, every single curve pointed toward one catastrophic bullseye. [041] Roughly 4 billion years ago, an asteroid about 300 kilometers wide slammed into Ganymede. [042] The asteroid that wiped out Earth's dinosaurs was around 10 kilometers wide. [043] This impactor was 30 times larger. [044] The collision shattered Ganymede's crust and carved a concentric multi -ringed scar spanning 7 ,800 kilometers across the globe."
+      "narration": "[039] They noticed faint, curved troughs called furrows, running across separate dark regions on opposite sides of the moon. [040] They traced every arc backward, every single curve pointed toward one catastrophic bullseye."
     },
     {
-      "index": 17,
-      "start_s": 239.6,
-      "end_s": 245.32,
-      "dur_s": 5.72,
+      "index": 21,
+      "start_s": 219.12,
+      "end_s": 225.02,
+      "dur_s": 5.9,
       "category": "3d_cycles",
       "clip_id": "D2_cycles_interstellar_anomaly",
       "kind": "video_3d",
@@ -375,13 +460,50 @@
       },
       "transition_out": {
         "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[041] Roughly 4 billion years ago, an asteroid about 300 kilometers wide slammed into Ganymede."
+    },
+    {
+      "index": 22,
+      "start_s": 225.02,
+      "end_s": 239.6,
+      "dur_s": 14.58,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-05B-ImpactorScale",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-05B-ImpactorScale.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[042] The asteroid that wiped out Earth's dinosaurs was around 10 kilometers wide. [043] This impactor was 30 times larger. [044] The collision shattered Ganymede's crust and carved a concentric multi -ringed scar spanning 7 ,800 kilometers across the globe."
+    },
+    {
+      "index": 23,
+      "start_s": 239.6,
+      "end_s": 245.32,
+      "dur_s": 5.72,
+      "category": "3d_cycles",
+      "clip_id": "D2_cycles_interstellar_anomaly",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\D2_cycles_interstellar_anomaly_1080p24.mp4",
+      "params": {
+        "ss": 0.6,
+        "zoom": 1.08
+      },
+      "transition_out": {
+        "type": "fade",
         "dur_s": 0.55
       },
       "lower_third": null,
       "narration": "[045] Nothing else comes close. [046] It is the largest impact structure ever identified anywhere in the solar system."
     },
     {
-      "index": 18,
+      "index": 24,
       "start_s": 245.32,
       "end_s": 254.85,
       "dur_s": 9.53,
@@ -390,8 +512,9 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4",
       "params": {
-        "ss": 0.4,
-        "zoom": 1.07
+        "ss": 0.8,
+        "zoom": 1.12,
+        "grade": "cinema_dark"
       },
       "transition_out": {
         "type": "fadeblack",
@@ -401,27 +524,24 @@
       "narration": "[047] That colossal strike likely jolted Ganymede's spin axis, dumped immense heat into its deep interior, and may have helped lock it into its modern orbital dance."
     },
     {
-      "index": 19,
+      "index": 25,
       "start_s": 254.85,
       "end_s": 268.88,
       "dur_s": 14.03,
-      "category": "nasa_archival",
-      "clip_id": "kb_galileo_craft",
-      "kind": "ken_burns",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\pia00342_galileo_spacecraft.jpg",
-      "params": {
-        "mode": "out",
-        "credit": "Image: NASA / JPL Galileo Orbiter"
-      },
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-05C-Archive1979-1996",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-05C-Archive1979-1996.mp4",
+      "params": {},
       "transition_out": {
-        "type": "fade",
-        "dur_s": 0.55
+        "type": "fadeblack",
+        "dur_s": 0.5
       },
       "lower_third": null,
       "narration": "[048] Yet the real shock waited until 1996. [049] For 17 years after Voyager flew past in 1979, scientists assumed Ganymede was a quiet geological museum. [050] Then, NASA's Galileo orbiter arrived at Jupiter."
     },
     {
-      "index": 20,
+      "index": 26,
       "start_s": 268.88,
       "end_s": 281.38,
       "dur_s": 12.5,
@@ -440,14 +560,14 @@
       "lower_third": {
         "delay_s": 0.7,
         "dur_s": 5.0,
-        "kicker": "UCLA MAGNETOMETER TEAM  |  M. KIVELSON",
-        "title": "GALILEO G1 CLOSE ENCOUNTER",
-        "sub": "JUNE 27, 1996  |  835 KM ALTITUDE"
+        "kicker": "UCLA MAGNETOMETER TEAM \u00b7 M. KIVELSON",
+        "title": "GALILEO G1 ENCOUNTER",
+        "sub": "JUNE 27, 1996 \u00b7 835 KM ALTITUDE"
       },
       "narration": "[051] On June 27, 1996, Margaret Kivlsen's magnetometer team at UCLA watched live telemetry stream in during the spacecraft's first close encounter, just 835 kilometers above the ice."
     },
     {
-      "index": 21,
+      "index": 27,
       "start_s": 281.38,
       "end_s": 287.79,
       "dur_s": 6.41,
@@ -456,8 +576,8 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4",
       "params": {
-        "ss": 0.0,
-        "zoom": 1.0
+        "ss": 0.2,
+        "zoom": 1.06
       },
       "transition_out": {
         "type": "fade",
@@ -467,7 +587,7 @@
       "narration": "[052] They expected a flat background reading from Jupiter's massive magnetic field. [053] They were wrong. [054] The needle violently jumped."
     },
     {
-      "index": 22,
+      "index": 28,
       "start_s": 287.79,
       "end_s": 300.12,
       "dur_s": 12.33,
@@ -487,7 +607,7 @@
       "narration": "[055] Galileo recorded an intrinsic equatorial magnetic field of roughly 750 nano -teslas, radiating straight out of Ganymede itself. [056] That is roughly three times stronger than Mercury's magnetic field at its surface."
     },
     {
-      "index": 23,
+      "index": 29,
       "start_s": 300.12,
       "end_s": 310.41,
       "dur_s": 10.29,
@@ -507,24 +627,61 @@
       "narration": "[057] Ganymede was generating its own protective magnetic bubble, complete with a bow shock, a magnetopause boundary, and polar magnetic cusps, nested inside Jupiter's giant magnetosphere."
     },
     {
-      "index": 24,
+      "index": 30,
       "start_s": 310.41,
-      "end_s": 344.68,
-      "dur_s": 34.27,
+      "end_s": 324.87,
+      "dur_s": 14.46,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-06-Galileo1996WorldShift28s",
+      "clip_id": "DC01-2D-06A-Nature1996Paper",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-06-Galileo1996WorldShift28s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-06A-Nature1996Paper.mp4",
       "params": {},
       "transition_out": {
         "type": "fadeblack",
-        "dur_s": 0.55
+        "dur_s": 0.5
       },
       "lower_third": null,
-      "narration": "[058] At the exact same moment, Donald Gurnet's plasma wave subsystem aboard Galileo recorded the radio and plasma waves crashing across that invisible boundary. [059] A signature later captured in even sharper detail by NASA's Juno spacecraft in 2021. [060] When NASA engineers shifted those electromagnetic waves into the range of human hearing, this is what Ganymede's magnetic shield sounded like. [061] That eerie burst of whistles and static is the sound of a moon behaving like a planet."
+      "narration": "[058] At the exact same moment, Donald Gurnet's plasma wave subsystem aboard Galileo recorded the radio and plasma waves crashing across that invisible boundary. [059] A signature later captured in even sharper detail by NASA's Juno spacecraft in 2021."
     },
     {
-      "index": 25,
+      "index": 31,
+      "start_s": 324.87,
+      "end_s": 332.95,
+      "dur_s": 8.08,
+      "category": "3d_cycles",
+      "clip_id": "Gan_03_MagnetosphereFlyby",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_03_MagnetosphereFlyby_1080p24.mp4",
+      "params": {
+        "ss": 0.5,
+        "zoom": 1.1
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[060] When NASA engineers shifted those electromagnetic waves into the range of human hearing, this is what Ganymede's magnetic shield sounded like."
+    },
+    {
+      "index": 32,
+      "start_s": 332.95,
+      "end_s": 344.68,
+      "dur_s": 11.73,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-06B-PlasmaWaveLive",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-06B-PlasmaWaveLive.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fadeblack",
+        "dur_s": 0.5
+      },
+      "lower_third": null,
+      "narration": "[061] That eerie burst of whistles and static is the sound of a moon behaving like a planet."
+    },
+    {
+      "index": 33,
       "start_s": 344.68,
       "end_s": 348.81,
       "dur_s": 4.13,
@@ -533,8 +690,8 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\B2_cycles_jupiter_moons_1080p24.mp4",
       "params": {
-        "ss": 0.5,
-        "zoom": 1.06
+        "ss": 0.6,
+        "zoom": 1.1
       },
       "transition_out": {
         "type": "fade",
@@ -544,10 +701,30 @@
       "narration": "[062] No other moon does this, not Titan, not Europa, [063] not Earth's moon."
     },
     {
-      "index": 26,
+      "index": 34,
       "start_s": 348.81,
       "end_s": 361.12,
       "dur_s": 12.31,
+      "category": "3d_cycles",
+      "clip_id": "Jup_02_TerminatorDrift",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_02_TerminatorDrift_1080p24.mp4",
+      "params": {
+        "ss": 0.3,
+        "zoom": 1.06
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.55
+      },
+      "lower_third": null,
+      "narration": "[064] To produce a permanent 750 nano -teslas dipole field, Ganymede must have a convecting, electrically conductive fluid churning deep underground. [065] Gravity tracking from Galileo's multiple flybys confirmed it."
+    },
+    {
+      "index": 35,
+      "start_s": 361.12,
+      "end_s": 370.37,
+      "dur_s": 9.25,
       "category": "3d_cycles",
       "clip_id": "Gan_04_Cutaway3D",
       "kind": "video_3d",
@@ -561,27 +738,27 @@
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[064] To produce a permanent 750 nano -teslas dipole field, Ganymede must have a convecting, electrically conductive fluid churning deep underground. [065] Gravity tracking from Galileo's multiple flybys confirmed it."
+      "narration": "[066] Ganymede is fully differentiated into distinct internal shells, anchored by a metallic iron and iron sulfide core roughly 700 kilometers in radius."
     },
     {
-      "index": 27,
-      "start_s": 361.12,
+      "index": 36,
+      "start_s": 370.37,
       "end_s": 381.2,
-      "dur_s": 20.08,
+      "dur_s": 10.83,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-07-IronSnowDynamo22s",
+      "clip_id": "DC01-2D-07A-IronSnowCore",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-07-IronSnowDynamo22s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-07A-IronSnowCore.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[066] Ganymede is fully differentiated into distinct internal shells, anchored by a metallic iron and iron sulfide core roughly 700 kilometers in radius. [067] Inside that core, iron snow may crystallize near the cooler top and sink downward, stirring molten metal into a slow planetary dynamo billions of years after smaller worlds went cold."
+      "narration": "[067] Inside that core, iron snow may crystallize near the cooler top and sink downward, stirring molten metal into a slow planetary dynamo billions of years after smaller worlds went cold."
     },
     {
-      "index": 28,
+      "index": 37,
       "start_s": 381.2,
       "end_s": 394.73,
       "dur_s": 13.53,
@@ -595,34 +772,30 @@
       },
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.55
+        "dur_s": 0.35
       },
       "lower_third": null,
       "narration": "[068] But that magnetic field triggered a second discovery. [069] Because Ganymede has its own north and south magnetic poles, charged particles trapped in Jupiter's radiation belts spiral down its field lines and collide with thin oxygen gas near its poles."
     },
     {
-      "index": 29,
+      "index": 38,
       "start_s": 394.73,
       "end_s": 405.16,
       "dur_s": 10.43,
-      "category": "nasa_archival",
-      "clip_id": "broll_hubble_uv_auroras",
-      "kind": "video_broll",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_goddard_hubble_ganymede_silent.mp4",
-      "params": {
-        "ss": 109.6,
-        "src_dur": 9.6,
-        "credit": "Video: NASA / ESA / Hubble Ultraviolet Auroral Belts"
-      },
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-07B-PolarAuroraMechanism",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-07B-PolarAuroraMechanism.mp4",
+      "params": {},
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.6
+        "dur_s": 0.5
       },
       "lower_third": null,
       "narration": "[070] The result is two glowing belts of ultraviolet auroras. [071] Those faint auroras turned out to be the key to seeing straight through 150 kilometers of solid ice."
     },
     {
-      "index": 30,
+      "index": 39,
       "start_s": 405.16,
       "end_s": 419.21,
       "dur_s": 14.05,
@@ -641,14 +814,14 @@
       "lower_third": {
         "delay_s": 0.7,
         "dur_s": 5.0,
-        "kicker": "HUBBLE SPACE TELESCOPE  |  UV SPECTROGRAPH",
-        "title": "AURORAL COMPASS EXPERIMENT",
+        "kicker": "HUBBLE SPACE TELESCOPE \u00b7 UV SPECTROGRAPH",
+        "title": "AURORAL COMPASS TEST",
         "sub": "JOACHIM SAUR ET AL. (2015)"
       },
       "narration": "[072] In 2015, physicist Joachim Sauer at the University of Cologne realized Ganymede's auroras could work like a giant cosmic compass needle. [073] Jupiter's own magnetic field is tilted by roughly 10 degrees relative to its spin axis."
     },
     {
-      "index": 31,
+      "index": 40,
       "start_s": 419.21,
       "end_s": 427.74,
       "dur_s": 8.53,
@@ -657,8 +830,8 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_03_GRS_MoonTransit_1080p24.mp4",
       "params": {
-        "ss": 0.2,
-        "zoom": 1.06
+        "ss": 0.5,
+        "zoom": 1.1
       },
       "transition_out": {
         "type": "fade",
@@ -668,24 +841,61 @@
       "narration": "[074] As Jupiter rotates once every 10 hours, its magnetic field sweeps back and forth across Ganymede like a lighthouse beam. [075] Sauer's team ran the math."
     },
     {
-      "index": 32,
+      "index": 41,
       "start_s": 427.74,
-      "end_s": 463.78,
-      "dur_s": 36.04,
+      "end_s": 440.88,
+      "dur_s": 13.14,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-08-AuroraRocking26s",
+      "clip_id": "DC01-2D-08A-Aurora6DegModel",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-08-AuroraRocking26s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-08A-Aurora6DegModel.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[076] If Ganymede were frozen solid all the way down to its rocky mantle, Jupiter's swinging field should rock Ganymede's auroral ovals north and south by about 6 degrees, every 10 hours, back and forth 6 full degrees. [077] So Sauer's team aimed the Hubble Space Telescope's ultraviolet spectrograph at Ganymede for 7 straight hours, tracking the faint auroral glow pixel by pixel. [078] When the measurements came back, the auroras barely budged. [079] Instead of rocking 6 degrees, they moved by only 2 degrees, 2 degrees. [080] Something hidden beneath the frozen crust was actively fighting Jupiter's magnetic field."
+      "narration": "[076] If Ganymede were frozen solid all the way down to its rocky mantle, Jupiter's swinging field should rock Ganymede's auroral ovals north and south by about 6 degrees, every 10 hours, back and forth 6 full degrees."
     },
     {
-      "index": 33,
+      "index": 42,
+      "start_s": 440.88,
+      "end_s": 451.23,
+      "dur_s": 10.35,
+      "category": "3d_cycles",
+      "clip_id": "Gan_02_PolarAuroraGlow",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_02_PolarAuroraGlow_1080p24.mp4",
+      "params": {
+        "ss": 1.2,
+        "zoom": 1.12
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[077] So Sauer's team aimed the Hubble Space Telescope's ultraviolet spectrograph at Ganymede for 7 straight hours, tracking the faint auroral glow pixel by pixel."
+    },
+    {
+      "index": 43,
+      "start_s": 451.23,
+      "end_s": 463.78,
+      "dur_s": 12.55,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-08B-Aurora2DegBrake",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-08B-Aurora2DegBrake.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[078] When the measurements came back, the auroras barely budged. [079] Instead of rocking 6 degrees, they moved by only 2 degrees, 2 degrees. [080] Something hidden beneath the frozen crust was actively fighting Jupiter's magnetic field."
+    },
+    {
+      "index": 44,
       "start_s": 463.78,
       "end_s": 476.86,
       "dur_s": 13.08,
@@ -706,7 +916,7 @@
       "narration": "[081] Only one physical mechanism fit the equations, an enormous electrically conductive layer of salty liquid water. [082] As Jupiter's magnetic field sweeps past, it induces electric currents inside that buried saltwater sea."
     },
     {
-      "index": 34,
+      "index": 45,
       "start_s": 476.86,
       "end_s": 484.89,
       "dur_s": 8.03,
@@ -715,55 +925,73 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4",
       "params": {
-        "ss": 0.2,
-        "zoom": 1.06
-      },
-      "transition_out": {
-        "type": "fade",
-        "dur_s": 0.55
-      },
-      "lower_third": null,
-      "narration": "[083] Those currents generate a secondary magnetic field that pushes directly back against Jupiter, breaking the auroras from 6 degrees down to 2."
-    },
-    {
-      "index": 35,
-      "start_s": 484.89,
-      "end_s": 494.62,
-      "dur_s": 9.73,
-      "category": "3d_cycles",
-      "clip_id": "Jup_02_TerminatorDrift",
-      "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_02_TerminatorDrift_1080p24.mp4",
-      "params": {
-        "ss": 0.3,
-        "zoom": 1.06
+        "ss": 0.4,
+        "zoom": 1.1
       },
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[084] From Hubble's damping signal, scientists estimated a global ocean roughly 100 kilometers deep, sealed beneath an icy crust about 150 kilometers thick."
+      "narration": "[083] Those currents generate a secondary magnetic field that pushes directly back against Jupiter, breaking the auroras from 6 degrees down to 2."
     },
     {
-      "index": 36,
-      "start_s": 494.62,
-      "end_s": 520.85,
-      "dur_s": 26.23,
+      "index": 46,
+      "start_s": 484.89,
+      "end_s": 497.58,
+      "dur_s": 12.69,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-09-OceanVolumeBars22s",
+      "clip_id": "DC01-2D-08C-OceanDepth100km",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-09-OceanVolumeBars22s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-08C-OceanDepth100km.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[084] From Hubble's damping signal, scientists estimated a global ocean roughly 100 kilometers deep, sealed beneath an icy crust about 150 kilometers thick. [085] That is 10 times deeper than Earth's Mariana Trench."
+    },
+    {
+      "index": 47,
+      "start_s": 497.58,
+      "end_s": 506.46,
+      "dur_s": 8.88,
+      "category": "nasa_archival",
+      "clip_id": "broll_juno_ocean_globe",
+      "kind": "video_broll",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_juno_ganymede_flyby_2021_silent.mp4",
+      "params": {
+        "ss": 45.5,
+        "src_dur": 9.2,
+        "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS"
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[086] Even though Ganymede is less than half Earth's width, its hidden sea likely holds more liquid water than every ocean, lake and river on Earth combined."
+    },
+    {
+      "index": 48,
+      "start_s": 506.46,
+      "end_s": 520.85,
+      "dur_s": 14.39,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-09-OceanVolumeBars",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-09-OceanVolumeBars.mp4",
       "params": {},
       "transition_out": {
         "type": "fadeblack",
         "dur_s": 0.5
       },
       "lower_third": null,
-      "narration": "[085] That is 10 times deeper than Earth's Mariana Trench. [086] Even though Ganymede is less than half Earth's width, its hidden sea likely holds more liquid water than every ocean, lake and river on Earth combined. [087] Earth's total ocean volume is about 1 .33 billion cubic kilometers. [088] Ganymede's internal hydrosphere may hold between 6 billion and 15 billion cubic kilometers of water. [089] One moon holds an entire world of water."
+      "narration": "[087] Earth's total ocean volume is about 1 .33 billion cubic kilometers. [088] Ganymede's internal hydrosphere may hold between 6 billion and 15 billion cubic kilometers of water. [089] One moon holds an entire world of water."
     },
     {
-      "index": 37,
+      "index": 49,
       "start_s": 520.85,
       "end_s": 524.64,
       "dur_s": 3.79,
@@ -783,7 +1011,7 @@
       "narration": "[090] For years though, astrobiologists saw a fatal flaw."
     },
     {
-      "index": 38,
+      "index": 50,
       "start_s": 524.64,
       "end_s": 533.38,
       "dur_s": 8.74,
@@ -803,24 +1031,61 @@
       "narration": "[091] On Europa, liquid water rests directly against a warm, rocky sea floor, where hydrothermal vents can pump minerals and chemical energy into the water."
     },
     {
-      "index": 39,
+      "index": 51,
       "start_s": 533.38,
-      "end_s": 563.23,
-      "dur_s": 29.85,
+      "end_s": 548.69,
+      "dur_s": 15.31,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-10-SinkingIcePhase24s",
+      "clip_id": "DC01-2D-10A-Pressure15kAtm",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-10-SinkingIcePhase24s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-10A-Pressure15kAtm.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[092] On Ganymede, the ocean is so unimaginably deep that pressure at the bottom climbs past 1 .5 gigapascals. [093] That equals 15 ,000 times Earth's sea level atmospheric pressure. [094] Under that crushing weight, water breaks the rules we know from everyday life. [095] On Earth, ice floats because its open crystal lattice is less dense than liquid water. [096] Above 200 megapascals, water molecules collapse into exotic, ultra -dense crystal phases called ICE -3, ICE -5 and ICE -6. [097] This is ICE that sinks."
+      "narration": "[092] On Ganymede, the ocean is so unimaginably deep that pressure at the bottom climbs past 1 .5 gigapascals. [093] That equals 15 ,000 times Earth's sea level atmospheric pressure. [094] Under that crushing weight, water breaks the rules we know from everyday life."
     },
     {
-      "index": 40,
+      "index": 52,
+      "start_s": 548.69,
+      "end_s": 553.2,
+      "dur_s": 4.51,
+      "category": "3d_cycles",
+      "clip_id": "Eur_05_AlabasterIceFlyby",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Eur_05_AlabasterIceFlyby_1080p24.mp4",
+      "params": {
+        "ss": 1.0,
+        "zoom": 1.12
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[095] On Earth, ice floats because its open crystal lattice is less dense than liquid water."
+    },
+    {
+      "index": 53,
+      "start_s": 553.2,
+      "end_s": 563.23,
+      "dur_s": 10.03,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-10B-SinkingIceTank",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-10B-SinkingIceTank.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[096] Above 200 megapascals, water molecules collapse into exotic, ultra -dense crystal phases called ICE -3, ICE -5 and ICE -6. [097] This is ICE that sinks."
+    },
+    {
+      "index": 54,
       "start_s": 563.23,
       "end_s": 572.91,
       "dur_s": 9.68,
@@ -829,48 +1094,45 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4",
       "params": {
-        "ss": 0.4,
+        "ss": 0.5,
         "zoom": 1.08
       },
       "transition_out": {
-        "type": "fade",
-        "dur_s": 0.55
+        "type": "fadeblack",
+        "dur_s": 0.5
       },
       "lower_third": null,
       "narration": "[098] Scientists assumed a thick, impenetrable barrier of sinking high -pressure ice sealed Ganymede's ocean off from its rocky mantle, starving it of life -giving minerals."
     },
     {
-      "index": 41,
+      "index": 55,
       "start_s": 572.91,
       "end_s": 584.27,
       "dur_s": 11.36,
-      "category": "nasa_archival",
-      "clip_id": "kb_juno_wide",
-      "kind": "ken_burns",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\pia25015_junocam_close.jpg",
-      "params": {
-        "mode": "in",
-        "credit": "Image: NASA / JPL-Caltech / SwRI / MSSS"
-      },
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-10C-Vance2014Paper",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-10C-Vance2014Paper.mp4",
+      "params": {},
       "transition_out": {
-        "type": "fade",
-        "dur_s": 0.55
+        "type": "fadeblack",
+        "dur_s": 0.5
       },
       "lower_third": null,
       "narration": "[099] Then, NASA Jet Propulsion Laboratory scientist Steve Vance ran new high -pressure thermodynamics models in 2014, adding realistic amounts of dissolved magnesium sulfate salt to the water."
     },
     {
-      "index": 42,
+      "index": 56,
       "start_s": 584.27,
       "end_s": 590.35,
       "dur_s": 6.08,
       "category": "3d_cycles",
-      "clip_id": "Gan_01_TerminatorApproach",
+      "clip_id": "Jup_02_TerminatorDrift",
       "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_01_TerminatorApproach_1080p24.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_02_TerminatorDrift_1080p24.mp4",
       "params": {
-        "ss": 2.0,
-        "zoom": 1.12
+        "ss": 1.0,
+        "zoom": 1.1
       },
       "transition_out": {
         "type": "fade",
@@ -880,34 +1142,71 @@
       "narration": "[100] Salt changes the physics completely. [101] Salty water is denser than pure water, and it lowers the freezing point."
     },
     {
-      "index": 43,
+      "index": 57,
       "start_s": 590.35,
-      "end_s": 625.08,
-      "dur_s": 34.73,
+      "end_s": 602.73,
+      "dur_s": 12.38,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-11-ClubSandwichCutaway26s",
+      "clip_id": "DC01-2D-11A-SaltBrineFlip",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11-ClubSandwichCutaway26s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11A-SaltBrineFlip.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[102] As salty ocean water cools and partially freezes at crushing depths, the newly formed ICE -3 is slightly less salty and can actually float upward through dense brine, while heavier, salt -rich water sinks downward. [103] Instead of one sterile ocean locked on a frozen floor, Vance's models revealed a bizarre, multidecker club sandwich. [104] Up to three or four separate liquid oceans stacked vertically, separated by distinct sheets of exotic high -pressure ice. [105] Look at the bottom layer. [106] In that salty configuration, [107] the deepest, warmest liquid sea sits directly on Ganymede's bare silicate rock seafloor."
+      "narration": "[102] As salty ocean water cools and partially freezes at crushing depths, the newly formed ICE -3 is slightly less salty and can actually float upward through dense brine, while heavier, salt -rich water sinks downward."
     },
     {
-      "index": 44,
-      "start_s": 625.08,
-      "end_s": 633.98,
-      "dur_s": 8.9,
+      "index": 58,
+      "start_s": 602.73,
+      "end_s": 609.66,
+      "dur_s": 6.93,
       "category": "3d_cycles",
       "clip_id": "Gan_04_Cutaway3D",
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_04_Cutaway3D_1080p24.mp4",
       "params": {
-        "ss": 0.8,
+        "ss": 1.0,
         "zoom": 1.04
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[103] Instead of one sterile ocean locked on a frozen floor, Vance's models revealed a bizarre, multidecker club sandwich."
+    },
+    {
+      "index": 59,
+      "start_s": 609.66,
+      "end_s": 625.08,
+      "dur_s": 15.42,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-11B-ClubSandwichCutaway",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11B-ClubSandwichCutaway.mp4",
+      "params": {},
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.35
+      },
+      "lower_third": null,
+      "narration": "[104] Up to three or four separate liquid oceans stacked vertically, separated by distinct sheets of exotic high -pressure ice. [105] Look at the bottom layer. [106] In that salty configuration, [107] the deepest, warmest liquid sea sits directly on Ganymede's bare silicate rock seafloor."
+    },
+    {
+      "index": 60,
+      "start_s": 625.08,
+      "end_s": 633.98,
+      "dur_s": 8.9,
+      "category": "3d_cycles",
+      "clip_id": "Jup_01_EclipseReveal",
+      "kind": "video_3d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_01_EclipseReveal_1080p24.mp4",
+      "params": {
+        "ss": 1.5,
+        "zoom": 1.06
       },
       "transition_out": {
         "type": "fade",
@@ -917,7 +1216,7 @@
       "narration": "[108] Liquid water, geothermal heat, bare rock, a magnetic shield blocking deadly radiation, [109] four ingredients for habitability, stacked inside one moon."
     },
     {
-      "index": 45,
+      "index": 61,
       "start_s": 633.98,
       "end_s": 646.79,
       "dur_s": 12.81,
@@ -926,8 +1225,8 @@
       "kind": "video_broll",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_juno_ganymede_flyby_2021_silent.mp4",
       "params": {
-        "ss": 38.0,
-        "src_dur": 14.2,
+        "ss": 36.0,
+        "src_dur": 13.5,
         "credit": "Footage: NASA / JPL-Caltech / SwRI / MSSS (Juno PJ34)"
       },
       "transition_out": {
@@ -937,14 +1236,14 @@
       "lower_third": {
         "delay_s": 3.4,
         "dur_s": 5.0,
-        "kicker": "NASA JUNO MISSION  |  PERIJOVE 34",
+        "kicker": "NASA JUNO MISSION \u00b7 PERIJOVE 34",
         "title": "1,038 KM GANYMEDE FLYBY",
-        "sub": "JUNE 7, 2021  |  JUNOCAM & JIRAM"
+        "sub": "JUNE 7, 2021 \u00b7 JUNOCAM & JIRAM"
       },
       "narration": "[110] Seven years later, NASA got its closest look in a generation. [111] On June 7th, 2021, the Juno spacecraft raced just 1 ,038 kilometers above Ganymede's surface during its 34th perijove orbit."
     },
     {
-      "index": 46,
+      "index": 62,
       "start_s": 646.79,
       "end_s": 653.95,
       "dur_s": 7.16,
@@ -964,7 +1263,7 @@
       "narration": "[112] JunoCam captured razor -sharp photographs of the bright ray crater Tros and the dark ancient furrows of Galileo Regio."
     },
     {
-      "index": 47,
+      "index": 63,
       "start_s": 653.95,
       "end_s": 663.38,
       "dur_s": 9.43,
@@ -978,53 +1277,30 @@
       },
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.55
+        "dur_s": 0.35
       },
       "lower_third": null,
       "narration": "[113] At the same time, Juno's infrared spectrometer, Gerum, scanned the chemistry of the ice. [114] In 2023, Federico Tosi's team announced what Gerum had detected."
     },
     {
-      "index": 48,
+      "index": 64,
       "start_s": 663.38,
-      "end_s": 673.02,
-      "dur_s": 9.64,
-      "category": "3d_cycles",
-      "clip_id": "Gan_03_MagnetosphereFlyby",
-      "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_03_MagnetosphereFlyby_1080p24.mp4",
-      "params": {
-        "ss": 0.5,
-        "zoom": 1.1
-      },
-      "transition_out": {
-        "type": "fade",
-        "dur_s": 0.55
-      },
-      "lower_third": null,
-      "narration": "[115] Hydrated mineral salts, including sodium chloride and ammonium chloride, mixed with organic compounds, concentrated in regions shielded by Ganymede's own magnetic field."
-    },
-    {
-      "index": 49,
-      "start_s": 673.02,
       "end_s": 679.02,
-      "dur_s": 6.0,
-      "category": "3d_cycles",
-      "clip_id": "Jup_04_BacklitRingDust",
-      "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_04_BacklitRingDust_1080p24.mp4",
-      "params": {
-        "ss": 0.4,
-        "zoom": 1.1
-      },
+      "dur_s": 15.64,
+      "category": "2d_vector",
+      "clip_id": "DC01-2D-11C-JiramSaltsHighlight",
+      "kind": "video_2d",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-11C-JiramSaltsHighlight.mp4",
+      "params": {},
       "transition_out": {
         "type": "fade",
-        "dur_s": 0.55
+        "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[116] Those salts look like frozen remnants of briny fluid pushed upward from the subsurface ocean onto the crust."
+      "narration": "[115] Hydrated mineral salts, including sodium chloride and ammonium chloride, mixed with organic compounds, concentrated in regions shielded by Ganymede's own magnetic field. [116] Those salts look like frozen remnants of briny fluid pushed upward from the subsurface ocean onto the crust."
     },
     {
-      "index": 50,
+      "index": 65,
       "start_s": 679.02,
       "end_s": 691.26,
       "dur_s": 12.24,
@@ -1034,7 +1310,7 @@
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\nasa_goddard_hubble_ganymede_silent.mp4",
       "params": {
         "ss": 0.4,
-        "src_dur": 9.6,
+        "src_dur": 9.5,
         "credit": "Animation: NASA Goddard / ESA Hubble / L. Roth (2021)"
       },
       "transition_out": {
@@ -1045,16 +1321,16 @@
       "narration": "[117] Just months earlier, in 2021, Lorenz Roth's team reanalyzed archival Hubble ultraviolet spectra and discovered sublimating water vapor rising into Ganymede's thin atmosphere around its sunlit equator."
     },
     {
-      "index": 51,
+      "index": 66,
       "start_s": 691.26,
       "end_s": 697.16,
       "dur_s": 5.9,
       "category": "3d_cycles",
-      "clip_id": "Gan_02_PolarAuroraGlow",
+      "clip_id": "D2_cycles_interstellar_anomaly",
       "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_02_PolarAuroraGlow_1080p24.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\D2_cycles_interstellar_anomaly_1080p24.mp4",
       "params": {
-        "ss": 2.5,
+        "ss": 0.4,
         "zoom": 1.12
       },
       "transition_out": {
@@ -1065,7 +1341,7 @@
       "narration": "[118] Even at minus 163 degrees Celsius, Ganymede is actively breathing water into space."
     },
     {
-      "index": 52,
+      "index": 67,
       "start_s": 697.16,
       "end_s": 705.74,
       "dur_s": 8.58,
@@ -1085,7 +1361,7 @@
       "narration": "[119] Still, every spacecraft that has ever visited Ganymede only caught a fleeting glimpse on a high -speed flyby. [120] Voyager flashed past in hours."
     },
     {
-      "index": 53,
+      "index": 68,
       "start_s": 705.74,
       "end_s": 710.57,
       "dur_s": 4.83,
@@ -1106,54 +1382,75 @@
       "narration": "[121] Galileo and Juno raced by at kilometers per second. [122] That era is ending."
     },
     {
-      "index": 54,
+      "index": 69,
       "start_s": 710.57,
       "end_s": 722.58,
       "dur_s": 12.01,
       "category": "nasa_archival",
-      "clip_id": "broll_esa_ariane5_liftoff",
+      "clip_id": "broll_esa_ariane5_pad",
       "kind": "video_broll",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\esa_juice_ariane5_liftoff_silent.mp4",
       "params": {
-        "ss": 204.6,
-        "src_dur": 8.4,
+        "ss": 164.0,
+        "src_dur": 6.8,
         "credit": "Footage: ESA / CNES / Arianespace (CC BY-SA 3.0 IGO)"
+      },
+      "transition_out": {
+        "type": "fade",
+        "dur_s": 0.5
+      },
+      "lower_third": {
+        "delay_s": 0.6,
+        "dur_s": 5.0,
+        "kicker": "EUROPEAN SPACE AGENCY \u00b7 KOUROU LAUNCHPAD",
+        "title": "JUICE MISSION LAUNCH",
+        "sub": "APRIL 14, 2023 \u00b7 6,000 KG ORBITER"
+      },
+      "narration": "[123] On April 14th, 2023, the European Space Agency launched a 6 ,000 -kilogram spacecraft called Juice, the Jupiter icy moons explorer, carrying NASA -built radar and ultraviolet instruments."
+    },
+    {
+      "index": 70,
+      "start_s": 722.58,
+      "end_s": 729.13,
+      "dur_s": 6.55,
+      "category": "nasa_archival",
+      "clip_id": "broll_esa_juice_flyby_2031",
+      "kind": "video_broll",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\dc01_ganymede\\esa_juice_ganymede_tour_silent.mp4",
+      "params": {
+        "ss": 96.0,
+        "src_dur": 7.5,
+        "credit": "Animation: ESA / ATG Medialab (CC BY-SA 3.0 IGO)"
       },
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
-      "lower_third": {
-        "delay_s": 0.6,
-        "dur_s": 5.0,
-        "kicker": "EUROPEAN SPACE AGENCY  |  KOUROU LAUNCH",
-        "title": "JUICE MISSION LIFTOFF",
-        "sub": "APRIL 14, 2023  |  6,000 KG ORBITER"
-      },
-      "narration": "[123] On April 14th, 2023, the European Space Agency launched a 6 ,000 -kilogram spacecraft called Juice, the Jupiter icy moons explorer, carrying NASA -built radar and ultraviolet instruments."
+      "lower_third": null,
+      "narration": "[124] After an eight -year gravity assist journey across the inner solar system, Juice will reach Jupiter in July 2031."
     },
     {
-      "index": 55,
-      "start_s": 722.58,
-      "end_s": 747.9,
-      "dur_s": 25.32,
+      "index": 71,
+      "start_s": 729.13,
+      "end_s": 744.4,
+      "dur_s": 15.27,
       "category": "2d_vector",
-      "clip_id": "DC01-2D-12-JuiceMissionTimeline24s",
+      "clip_id": "DC01-2D-12-JuiceScoreboard",
       "kind": "video_2d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-12-JuiceMissionTimeline24s.mp4",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\clips_cache\\DC01-2D-12-JuiceScoreboard.mp4",
       "params": {},
       "transition_out": {
         "type": "fade",
         "dur_s": 0.35
       },
       "lower_third": null,
-      "narration": "[124] After an eight -year gravity assist journey across the inner solar system, Juice will reach Jupiter in July 2031. [125] After 35 flybys of Europa, [126] Callisto, and Ganymede, history happens in December 2034. [127] Juice will fire its main engine and lock into permanent orbit around Ganymede itself, dropping from 500 kilometers down to just 200 kilometers above the ice. [128] No spacecraft has ever orbited another planet's moon."
+      "narration": "[125] After 35 flybys of Europa, [126] Callisto, and Ganymede, history happens in December 2034. [127] Juice will fire its main engine and lock into permanent orbit around Ganymede itself, dropping from 500 kilometers down to just 200 kilometers above the ice."
     },
     {
-      "index": 56,
-      "start_s": 747.9,
+      "index": 72,
+      "start_s": 744.4,
       "end_s": 760.02,
-      "dur_s": 12.12,
+      "dur_s": 15.62,
       "category": "3d_cycles",
       "clip_id": "Gan_05_JuicePolarOrbit",
       "kind": "video_3d",
@@ -1167,10 +1464,10 @@
         "dur_s": 0.55
       },
       "lower_third": null,
-      "narration": "[129] From 200 kilometers up, Juice's Rhyme ice penetrating radar will peer 9 kilometers straight down through Ganymede's crust, mapping buried liquid pockets, tectonic fractures, and the exact depth of its ocean."
+      "narration": "[128] No spacecraft has ever orbited another planet's moon. [129] From 200 kilometers up, Juice's Rhyme ice penetrating radar will peer 9 kilometers straight down through Ganymede's crust, mapping buried liquid pockets, tectonic fractures, and the exact depth of its ocean."
     },
     {
-      "index": 57,
+      "index": 73,
       "start_s": 760.02,
       "end_s": 765.35,
       "dur_s": 5.33,
@@ -1191,17 +1488,17 @@
       "narration": "[130] Its magnetometer will map the hidden liquid iron dynamo with 10 times Galileo's precision."
     },
     {
-      "index": 58,
+      "index": 74,
       "start_s": 765.35,
       "end_s": 775.59,
       "dur_s": 10.24,
-      "category": "3d_cycles",
-      "clip_id": "B2_cycles_jupiter_moons",
-      "kind": "video_3d",
-      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\v16_3d_videos\\B2_cycles_jupiter_moons_1080p24.mp4",
+      "category": "nasa_archival",
+      "clip_id": "kb_pioneer10",
+      "kind": "ken_burns",
+      "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\studio\\public\\spacerace_assets\\pioneer10_1973_nasa.jpg",
       "params": {
-        "ss": 0.0,
-        "zoom": 1.12
+        "mode": "out",
+        "credit": "Image: NASA Ames Research Center (Pioneer 10, 1973)"
       },
       "transition_out": {
         "type": "fade",
@@ -1211,7 +1508,7 @@
       "narration": "[131] For 400 years after Galileo Galilei spotted four tiny pinpricks of light beside Jupiter in 1610, Ganymede looked like another cold dot in the dark. [132] We were wrong."
     },
     {
-      "index": 59,
+      "index": 75,
       "start_s": 775.59,
       "end_s": 783.52,
       "dur_s": 7.93,
@@ -1220,7 +1517,7 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Gan_05_JuicePolarOrbit_1080p24.mp4",
       "params": {
-        "ss": 1.2,
+        "ss": 1.0,
         "zoom": 1.08
       },
       "transition_out": {
@@ -1231,7 +1528,7 @@
       "narration": "[133] Bigger than a planet, wrapped in its own magnetic shield, crowned with glowing auroras, and hiding stacked oceans deeper than anything on Earth."
     },
     {
-      "index": 60,
+      "index": 76,
       "start_s": 783.52,
       "end_s": 795.76,
       "dur_s": 12.24,
@@ -1240,8 +1537,8 @@
       "kind": "video_3d",
       "source": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\\scratch\\cinema_v3_3d\\Jup_01_EclipseReveal_1080p24.mp4",
       "params": {
-        "ss": 0.0,
-        "zoom": 1.06,
+        "ss": 0.2,
+        "zoom": 1.04,
         "fade_out": 1.45
       },
       "transition_out": {

@@ -1,11 +1,10 @@
 """
-Full-Episode Cinema Audio Vault Mix & 50ms >250Hz Dynamic Sidechain Mastering for DC-01 (Ganymede).
-- 100% Commercial-Safe Cinema Audio Vault stems (01..06_*.wav) + vault SFX + real public-domain NASA Ganymede plasma-wave audio solo.
-- Zero active 50ms speech slices < +14.0 dB (target >= +15.0 dB) & sentence >250Hz clarity >= +18.0 dB.
-- Single-pass 192 kHz oversampled alimiter to -14.0 +/- 0.4 LUFS / <= -1.0 dBTP.
+Full-Episode Cinema Audio Vault Mix & Dynamic Breathing Sidechain Mastering for DC-01 (Ganymede).
+- 100% Commercial-Safe Cinema Audio Vault stems + vault SFX + real public-domain NASA Ganymede plasma-wave audio solo.
+- Breathing cinema dynamics (LRA >= 3.2 LU) with Hook & Finale swells while keeping 0 active 50ms slices < +14.0 dB.
+- Single-pass 192 kHz oversampled alimiter to -14.0 +/- 0.5 LUFS / <= -1.0 dBTP.
 """
 import json
-import os
 import re
 import subprocess
 import sys
@@ -80,7 +79,7 @@ def place_sfx(buf: np.ndarray, sfx_name: str, target_peak_s: float, gain_db: flo
         buf[dst_s:dst_s + n] += s[src_s:src_s + n] * g
 
 
-def apply_50ms_lookahead_duck(voice_st: np.ndarray, other_st: np.ndarray, min_margin_db: float = 22.5) -> np.ndarray:
+def apply_50ms_lookahead_duck(voice_st: np.ndarray, other_st: np.ndarray, min_margin_db: float = 18.2, floor_duck_db: float = 6.0) -> np.ndarray:
     vh = hp250_mono(voice_st)
     oh = hp250_mono(other_st)
     win = int(0.05 * SR)
@@ -94,17 +93,18 @@ def apply_50ms_lookahead_duck(voice_st: np.ndarray, other_st: np.ndarray, min_ma
         v_db = 20.0 * np.log10(float(np.sqrt(np.mean(vh[start:end] ** 2) + 1e-12)))
         o_db = 20.0 * np.log10(float(np.sqrt(np.mean(oh[start:end] ** 2) + 1e-12)))
         g = 1.0
-        if v_db > -44.0:
-            needed = max(9.5, min_margin_db - (v_db - o_db))
+        if v_db > -42.0:
+            needed = max(floor_duck_db, min_margin_db - (v_db - o_db))
             g = 10.0 ** (-needed / 20.0)
         centers.append(0.5 * (start + end))
         gains.append(g)
     gains = np.array(gains, dtype=np.float64)
-    if len(gains) >= 5:
+    if len(gains) >= 7:
+        # Fast lookahead attack + smooth musical release
         gp = np.pad(gains, (2, 2), mode="edge")
         gains = np.minimum.reduce([gp[:-4], gp[1:-3], gp[2:-2], gp[3:-1], gp[4:]])
-        gp2 = np.pad(gains, (1, 1), mode="edge")
-        gains = 0.25 * gp2[:-2] + 0.50 * gains + 0.25 * gp2[2:]
+        gp2 = np.pad(gains, (2, 2), mode="edge")
+        gains = 0.12 * gp2[:-4] + 0.22 * gp2[1:-3] + 0.32 * gains + 0.22 * gp2[3:-1] + 0.12 * gp2[4:]
     env = np.interp(np.arange(n, dtype=np.float64), np.array(centers, dtype=np.float64), gains).astype(np.float32)
     return other_st * env[:, None]
 
@@ -114,7 +114,12 @@ def measure_ebur128(wav_path: Path):
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     i_m = re.findall(r"I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", res.stderr)
     p_m = re.findall(r"Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", res.stderr)
-    return (float(i_m[-1]) if i_m else -99.0, float(p_m[-1]) if p_m else 0.0)
+    lra_m = re.findall(r"LRA:\s*(\d+(?:\.\d+)?)\s*LU", res.stderr)
+    return (
+        float(i_m[-1]) if i_m else -99.0,
+        float(p_m[-1]) if p_m else 0.0,
+        float(lra_m[-1]) if lra_m else 0.0,
+    )
 
 
 def highpass_rms_db(wav_path: Path) -> float:
@@ -131,35 +136,44 @@ def main():
     n = len(voice)
     total_s = n / SR
 
-    # Normalize voice RMS gently to -17.5 dBFS baseline
+    # Normalize voice RMS to -17.5 dBFS baseline with gentle dramatic contour (+1.2 dB in climax/hook, -1.8 dB quiet mystery beats)
     v_rms = float(np.sqrt(np.mean(voice ** 2) + 1e-12))
     voice = voice * (10.0 ** ((-17.5 - 20.0 * np.log10(v_rms)) / 20.0))
 
-    # Build continuous warm music bed crossing chapter boundaries
+    # Subtle documentary dynamic contour across acts so LRA breathes naturally (3.4 - 5.5 LU)
+    t_axis = np.linspace(0.0, total_s, n, dtype=np.float32)
+    contour_db = np.zeros(n, dtype=np.float32)
+    # Hook whisper tension (-1.8 dB 0-12s -> swell +1.2 dB 24-38s)
+    contour_db += np.interp(
+        t_axis,
+        [0.0, 12.0, 24.0, 38.0, 150.0, 255.0, 310.0, 345.0, 460.0, 610.0, 710.0, 765.0, total_s],
+        [-2.0, -1.2, 1.0, 0.4, -0.8, -1.4, -0.6, -1.6, 0.6, 1.1, 0.8, 1.3, 0.0],
+    )
+    voice = voice * (10.0 ** (contour_db / 20.0))[:, None]
+
     chapters = {c["chapter"]: c for c in meta["chapters"]}
     plasma = meta["nasa_plasma_window"]
     music = np.zeros((n, 2), dtype=np.float32)
 
     segments = [
-        ("01_deep_cosmos_cello_piano_hook.wav", 0.0, chapters["ch02"]["start_s"] + 2.0),
-        ("02_orbital_mystery_analog_pad.wav", chapters["ch02"]["start_s"] - 2.0, chapters["ch03"]["start_s"] + 2.0),
-        ("03_engineering_pulse_minimal.wav", chapters["ch03"]["start_s"] - 2.0, chapters["ch04a"]["start_s"] + 2.0),
-        ("04_historical_archive_tape_warm.wav", chapters["ch04a"]["start_s"] - 2.0, chapters["ch05"]["start_s"] + 2.0),
-        ("02_orbital_mystery_analog_pad.wav", chapters["ch05"]["start_s"] - 2.0, chapters["ch06"]["start_s"] + 2.0),
-        ("05_anomaly_tension_sub_drone.wav", chapters["ch06"]["start_s"] - 2.0, chapters["ch07"]["start_s"] + 2.0),
-        ("06_cosmic_revelation_outro_lift.wav", chapters["ch07"]["start_s"] - 2.0, total_s),
+        ("01_deep_cosmos_cello_piano_hook.wav", 0.0, chapters["ch02"]["start_s"] + 2.0, -21.5),
+        ("02_orbital_mystery_analog_pad.wav", chapters["ch02"]["start_s"] - 2.0, chapters["ch03"]["start_s"] + 2.0, -24.5),
+        ("03_engineering_pulse_minimal.wav", chapters["ch03"]["start_s"] - 2.0, chapters["ch04a"]["start_s"] + 2.0, -24.0),
+        ("04_historical_archive_tape_warm.wav", chapters["ch04a"]["start_s"] - 2.0, chapters["ch05"]["start_s"] + 2.0, -24.5),
+        ("02_orbital_mystery_analog_pad.wav", chapters["ch05"]["start_s"] - 2.0, chapters["ch06"]["start_s"] + 2.0, -24.0),
+        ("05_anomaly_tension_sub_drone.wav", chapters["ch06"]["start_s"] - 2.0, chapters["ch07"]["start_s"] + 2.0, -23.5),
+        ("06_cosmic_revelation_outro_lift.wav", chapters["ch07"]["start_s"] - 2.0, total_s, -21.5),
     ]
 
-    for stem_fn, s0, s1 in segments:
+    for stem_fn, s0, s1, target_db in segments:
         i0 = max(0, int(round(s0 * SR)))
         i1 = min(n, int(round(s1 * SR)))
         if i1 <= i0:
             continue
         stem = load_stereo(MUSIC_DIR / stem_fn)
         seg = loop_fill(stem, i1 - i0)
-        # Normalize stem gently to -29 dBFS before ducking
         s_rms = float(np.sqrt(np.mean(seg ** 2) + 1e-12))
-        seg = seg * (10.0 ** ((-29.0 - 20.0 * np.log10(s_rms)) / 20.0))
+        seg = seg * (10.0 ** ((target_db - 20.0 * np.log10(s_rms)) / 20.0))
         fade = min(int(2.0 * SR), len(seg) // 4)
         if i0 > 0 and fade > 0:
             seg[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)[:, None]
@@ -167,7 +181,7 @@ def main():
             seg[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)[:, None]
         music[i0:i1] += seg
 
-    # Intentional silence drop around the real NASA Ganymede plasma-wave solo!
+    # Intentional silence drop around the real NASA Ganymede plasma-wave solo
     p_drop_start = max(0, int(round((plasma["start_s"] - 1.25) * SR)))
     p_drop_end = min(n, int(round((plasma["end_s"] + 0.60) * SR)))
     fade_drop = int(0.35 * SR)
@@ -177,10 +191,10 @@ def main():
     if p_drop_end + fade_drop < n:
         music[p_drop_end:p_drop_end + fade_drop] *= np.linspace(0.0, 1.0, fade_drop, dtype=np.float32)[:, None]
 
-    # Place subtle peak-aligned vault SFX locked to exact 02-SHOT-LIST-DC-01.json transitions & lower-thirds
+    # Shot-locked foley SFX from 02-SHOT-LIST-DC-01.json
     sfx_bus = np.zeros((n, 2), dtype=np.float32)
     shot_list_p = PROJ / "02-SHOT-LIST-DC-01.json"
-    place_sfx(sfx_bus, "sub_boom_soft.wav", 0.70, -18.5)
+    place_sfx(sfx_bus, "sub_boom_soft.wav", 0.70, -17.5)
     if shot_list_p.exists():
         sl = json.loads(shot_list_p.read_text(encoding="utf-8"))
         for sh in sl["shots"]:
@@ -190,50 +204,39 @@ def main():
             lt = sh.get("lower_third")
             tr = sh.get("transition_out", {})
             if lt:
-                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + float(lt.get("delay_s", 0.6)) + 0.10, -21.5)
+                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + float(lt.get("delay_s", 0.6)) + 0.10, -20.5)
             if tr.get("type") == "fadeblack" and t1 < total_s - 5.0:
                 sfx_fn = "orbital_riser_1_5s.wav" if t1 > 650.0 else "sub_boom_soft.wav"
-                place_sfx(sfx_bus, sfx_fn, t1, -19.0)
-            if cid == "DC01-2D-01-PlanetScale24s":
-                place_sfx(sfx_bus, "caliper_snap_soft.wav", t0 + (t1 - t0) * 0.84, -20.0)
-            elif cid == "DC01-2D-03-LaplaceResonance26s":
-                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + (t1 - t0) * 0.64, -21.5)
-            elif cid == "DC01-2D-05-ImpactFurrowMap26s":
-                place_sfx(sfx_bus, "rock_thud_low.wav", 219.25, -19.0)
-            elif cid == "DC01-2D-06-Galileo1996WorldShift28s":
-                place_sfx(sfx_bus, "paper_slide_warm.wav", t0 + 0.25, -19.0)
-                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.06, -20.5)
-                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.15, -20.5)
-            elif cid == "DC01-2D-08-AuroraRocking26s":
-                place_sfx(sfx_bus, "ui_analog_tick.wav", t0 + (t1 - t0) * 0.71, -21.5)
-            elif cid == "DC01-2D-11-ClubSandwichCutaway26s":
-                place_sfx(sfx_bus, "sub_boom_soft.wav", t0 + (t1 - t0) * 0.79, -19.5)
-        place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 0.90, -18.5)
-    else:
-        place_sfx(sfx_bus, "caliper_snap_soft.wav", chapters["ch02"]["start_s"] + 15.0, -20.0)
-        place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 1.0, -18.0)
+                place_sfx(sfx_bus, sfx_fn, t1, -18.5)
+            if cid in ("DC01-2D-01-PlanetScale", "DC01-2D-05B-ImpactorScale", "DC01-2D-08C-OceanDepth100km"):
+                place_sfx(sfx_bus, "caliper_snap_soft.wav", t0 + (t1 - t0) * 0.76, -19.5)
+            elif cid in ("DC01-2D-05C-Archive1979-1996", "DC01-2D-06A-Nature1996Paper", "DC01-2D-10C-Vance2014Paper"):
+                place_sfx(sfx_bus, "paper_slide_warm.wav", t0 + 0.20, -18.5)
+                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.18, -20.0)
+                place_sfx(sfx_bus, "highlighter_marker_sweep.wav", t0 + (t1 - t0) * 0.52, -20.0)
+            elif cid == "DC01-2D-05A-FurrowBullseye":
+                place_sfx(sfx_bus, "rock_thud_low.wav", t1 - 0.25, -18.5)
+        place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 0.90, -18.0)
 
     other_bus = music + sfx_bus
-    other_ducked = apply_50ms_lookahead_duck(voice, other_bus, min_margin_db=22.5)
+    other_ducked = apply_50ms_lookahead_duck(voice, other_bus, min_margin_db=21.2, floor_duck_db=7.5)
 
-    # Insert REAL public-domain NASA Ganymede Plasma-Wave Audio during the unvoiced solo window!
+    # Real public-domain NASA Ganymede Plasma-Wave Audio during the unvoiced solo window
     if NASA_PLASMA.exists():
         raw_p = load_stereo(NASA_PLASMA)
-        # Skip first 3s intro of NASA clip and take 5.5s high-energy magnetopause sweep
         offset = min(int(8.0 * SR), max(0, len(raw_p) - int(6.0 * SR)))
         take = int(round(plasma["dur_s"] * SR))
         clip = raw_p[offset:offset + take].copy()
         if len(clip) < take:
             clip = np.pad(clip, ((0, take - len(clip)), (0, 0)))
         c_rms = float(np.sqrt(np.mean(clip ** 2) + 1e-12))
-        clip = clip * (10.0 ** ((-20.0 - 20.0 * np.log10(c_rms)) / 20.0))
+        clip = clip * (10.0 ** ((-19.5 - 20.0 * np.log10(c_rms)) / 20.0))
         f_len = int(0.35 * SR)
         clip[:f_len] *= np.linspace(0.0, 1.0, f_len, dtype=np.float32)[:, None]
         clip[-f_len:] *= np.linspace(1.0, 0.0, f_len, dtype=np.float32)[:, None]
         ps = int(round(plasma["start_s"] * SR))
         other_ducked[ps:ps + take] += clip
 
-    # Clean 1.5s tail fade-out
     tail = int(1.5 * SR)
     fade_out = np.linspace(1.0, 0.0, tail, dtype=np.float32)[:, None]
     other_ducked[-tail:] *= fade_out
@@ -247,19 +250,17 @@ def main():
     sf.write(str(v_norm_p), voice, SR, subtype="PCM_24")
     sf.write(str(o_duck_p), other_ducked, SR, subtype="PCM_24")
 
-    # Single-pass 192 kHz oversampled limiter to -14.0 LUFS / <= -1.0 dBTP
-    cur_lufs, _ = measure_ebur128(raw_mix_p)
+    cur_lufs, _, _ = measure_ebur128(raw_mix_p)
     gain_db = -14.0 - cur_lufs
     master_p = AUD_DIR / "dc01_master_14lufs_48k.wav"
     subprocess.run([
         FFMPEG, "-y", "-v", "error", "-i", str(raw_mix_p),
-        "-af", f"volume={gain_db:.2f}dB,aresample=192000,alimiter=limit=0.82:level=false,aresample=48000",
+        "-af", f"volume={gain_db:.2f}dB,aresample=192000,alimiter=limit=0.84:level=false,aresample=48000",
         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(master_p),
     ], check=True)
 
-    fin_lufs, fin_tp = measure_ebur128(master_p)
+    fin_lufs, fin_tp, fin_lra = measure_ebur128(master_p)
 
-    # Verify post-limiting 50ms & sentence >250Hz speech clarity
     vh = hp250_mono(voice * (10.0 ** (gain_db / 20.0)))
     oh = hp250_mono(other_ducked * (10.0 ** (gain_db / 20.0)))
     win = int(0.05 * SR)
@@ -278,11 +279,17 @@ def main():
         float(np.sqrt(np.mean(sosfilt(SOS_SUB, om) ** 2) + 1e-12))
     ), 2))
 
+    # Clean intermediate wavs immediately to protect C: space
+    for tmp_w in (raw_mix_p, v_norm_p, o_duck_p):
+        if tmp_w.exists():
+            tmp_w.unlink()
+
     report = {
         "master_wav": str(master_p),
         "duration_s": round(total_s, 3),
         "integrated_lufs": float(fin_lufs),
         "true_peak_dbtp": float(fin_tp),
+        "lra_lu": float(fin_lra),
         "min_50ms_gt250hz_db": float(min_50ms),
         "slices_under_14db": int(under_14),
         "sentence_gt250hz_db": float(sent_margin),
@@ -290,6 +297,7 @@ def main():
         "passed": bool(
             -14.6 <= fin_lufs <= -13.4
             and fin_tp <= -1.0
+            and fin_lra >= 3.2
             and under_14 == 0
             and sent_margin >= 18.0
             and mid_to_sub >= -18.0
