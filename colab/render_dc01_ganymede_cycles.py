@@ -79,19 +79,18 @@ def setup_scene(samples=96, exposure=0.22, glare_thresh=0.95, glare_mix=-0.62):
     scene.cycles.device = 'GPU'
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.020 if is_vid else 0.010
+    scene.cycles.adaptive_threshold = 0.025 if is_vid else 0.010
     scene.cycles.use_denoising = True
     scene.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     if hasattr(scene.cycles, "denoising_use_gpu"):
         scene.cycles.denoising_use_gpu = True
     if hasattr(scene.render, "use_persistent_data"):
         scene.render.use_persistent_data = True
-    scene.cycles.max_bounces = 6
-    scene.cycles.transparent_max_bounces = 20
+    scene.cycles.max_bounces = 4
+    scene.cycles.transparent_max_bounces = 8
     scene.cycles.sample_clamp_direct = 10.0
     scene.cycles.sample_clamp_indirect = 3.0
-    scene.render.use_motion_blur = is_vid
-    scene.render.motion_blur_shutter = 0.40
+    scene.render.use_motion_blur = False
     scene.render.fps = 24
     scene.render.resolution_x = 1920
     scene.render.resolution_y = 1080
@@ -113,6 +112,11 @@ def setup_scene(samples=96, exposure=0.22, glare_thresh=0.95, glare_mix=-0.62):
             for d in prefs.devices:
                 d.use = (d.type == backend)
             gpu_ok = True
+            if backend == 'OPTIX':
+                try:
+                    scene.cycles.denoiser = 'OPTIX'
+                except Exception:
+                    pass
             print(f">>> GPU LOCKED ({backend}): {[d.name for d in matching]}", flush=True)
             break
     if not gpu_ok:
@@ -128,12 +132,14 @@ def setup_scene(samples=96, exposure=0.22, glare_thresh=0.95, glare_mix=-0.62):
 
     # Fog Glow compositor for authentic cinema bloom on UV auroras and sunlit horizons
     scene.use_nodes = True
+    if hasattr(scene.render, "compositor_device"):
+        scene.render.compositor_device = 'GPU'
     ct = scene.node_tree
     ct.nodes.clear()
     rl = ct.nodes.new("CompositorNodeRLayers")
     gl = ct.nodes.new("CompositorNodeGlare")
     gl.glare_type = 'FOG_GLOW'
-    gl.quality = 'MEDIUM' if is_vid else 'HIGH'
+    gl.quality = 'LOW' if is_vid else 'HIGH'
     gl.threshold = glare_thresh
     gl.mix = glare_mix
     gl.size = 7
@@ -412,7 +418,7 @@ def render_output(scene, slug, n_frames, still_frame):
 
 
 def shot_01_terminator():
-    scene = setup_scene(samples=48 if MODE == "videos" else 96, exposure=0.22)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.22)
     add_sun(scene, (1.0, -0.35, 0.25), energy=6.2)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=120, radius=2.0, location=(0, 0, 0))
     gan = bpy.context.active_object
@@ -430,17 +436,17 @@ def shot_01_terminator():
     gan.rotation_euler = (0.08, 0.0, -0.55)
     gan.keyframe_insert("rotation_euler", frame=1)
     gan.rotation_euler = (0.08, 0.0, 0.12)
-    gan.keyframe_insert("rotation_euler", frame=336)
+    gan.keyframe_insert("rotation_euler", frame=240)
 
     cam, _ = make_cam(scene, (0.9, -7.8, 0.55), (0.0, 0.0, 0.0), lens=62.0)
     cam.keyframe_insert("location", frame=1)
     cam.location = (-0.55, -5.85, 0.25)
-    cam.keyframe_insert("location", frame=336)
-    render_output(scene, "Gan_01_TerminatorApproach", 336, 168)
+    cam.keyframe_insert("location", frame=240)
+    render_output(scene, "Gan_01_TerminatorApproach", 240, 120)
 
 
 def shot_02_polar_aurora():
-    scene = setup_scene(samples=48 if MODE == "videos" else 96, exposure=0.20, glare_thresh=0.75, glare_mix=-0.45)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.20, glare_thresh=0.75, glare_mix=-0.45)
     add_sun(scene, (1.0, 0.15, 0.05), energy=5.8)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=120, radius=2.0, location=(0, 0, 0))
     gan = bpy.context.active_object
@@ -452,25 +458,25 @@ def shot_02_polar_aurora():
     add_soft_uv_aurora_curtain(scene, gan, 2.0, -1.0, 1.4)
 
     # Gentle 2.0-deg rocking of aurora oval matching Hubble Saur et al. 2015
-    for f in [1, 84, 168, 252, 336]:
-        deg = 2.0 * math.sin((f / 336.0) * 2.0 * math.pi)
+    for f in [1, 60, 120, 180, 240]:
+        deg = 2.0 * math.sin((f / 240.0) * 2.0 * math.pi)
         aur_n.rotation_euler = (math.radians(deg), 0.0, f * 0.002)
         aur_n.keyframe_insert("rotation_euler", frame=f)
 
     gan.rotation_euler = (0.0, 0.0, -0.25)
     gan.keyframe_insert("rotation_euler", frame=1)
     gan.rotation_euler = (0.0, 0.0, 0.35)
-    gan.keyframe_insert("rotation_euler", frame=336)
+    gan.keyframe_insert("rotation_euler", frame=240)
 
     cam, _ = make_cam(scene, (-1.8, -5.4, 2.15), (0.35, 0.0, 0.72), lens=58.0)
     cam.keyframe_insert("location", frame=1)
     cam.location = (-0.25, -4.65, 1.75)
-    cam.keyframe_insert("location", frame=336)
-    render_output(scene, "Gan_02_PolarAuroraGlow", 336, 168)
+    cam.keyframe_insert("location", frame=240)
+    render_output(scene, "Gan_02_PolarAuroraGlow", 240, 120)
 
 
 def shot_03_magnetosphere_flyby():
-    scene = setup_scene(samples=48 if MODE == "videos" else 96, exposure=0.22, glare_thresh=0.80, glare_mix=-0.50)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.22, glare_thresh=0.80, glare_mix=-0.50)
     add_sun(scene, (1.0, -0.40, 0.30), energy=6.4)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=120, radius=2.0, location=(0, 0, 0))
     gan = bpy.context.active_object
@@ -495,23 +501,23 @@ def shot_03_magnetosphere_flyby():
     probe_root.location = (-2.1, -4.8, -0.45)
     probe_root.keyframe_insert("location", frame=1)
     probe_root.location = (1.4, -4.4, 0.65)
-    probe_root.keyframe_insert("location", frame=336)
+    probe_root.keyframe_insert("location", frame=240)
 
     gan.rotation_euler = (0.05, 0.0, -0.15)
     gan.keyframe_insert("rotation_euler", frame=1)
     gan.rotation_euler = (0.05, 0.0, 0.45)
-    gan.keyframe_insert("rotation_euler", frame=336)
+    gan.keyframe_insert("rotation_euler", frame=240)
 
     cam, _ = make_cam(scene, (-0.8, -9.2, 1.45), (0.0, 0.0, 0.0), lens=50.0)
     cam.keyframe_insert("location", frame=1)
     cam.location = (0.65, -7.8, 0.85)
-    cam.keyframe_insert("location", frame=336)
-    render_output(scene, "Gan_03_MagnetosphereFlyby", 336, 168)
+    cam.keyframe_insert("location", frame=240)
+    render_output(scene, "Gan_03_MagnetosphereFlyby", 240, 120)
 
 
 def shot_04_cutaway_3d():
     """True raytraced 3D 90-degree wedge cutaway of Ganymede's stacked oceans & molten-iron core."""
-    scene = setup_scene(samples=48 if MODE == "videos" else 96, exposure=0.26, glare_thresh=0.85, glare_mix=-0.55)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.26, glare_thresh=0.85, glare_mix=-0.55)
     add_sun(scene, (0.85, -0.65, 0.45), energy=6.0)
     # Soft fill light inside cutaway cavity so layered oceans gleam cleanly
     ld = bpy.data.lights.new("CutawayFill", type='POINT')
@@ -531,13 +537,13 @@ def shot_04_cutaway_3d():
             bpy.ops.mesh.primitive_cube_add(size=5.0, location=(2.5 - offset, -2.5 + offset, 2.5 - offset))
             c = bpy.context.active_object
             c.name = f"Cutter_{name}"
-            c.hide_render = True
-            c.hide_viewport = True
             mod = o.modifiers.new("Cut", 'BOOLEAN')
             mod.operation = 'DIFFERENCE'
             mod.object = c
             mod.solver = 'EXACT'
-            c.parent = root
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier="Cut")
+            bpy.data.objects.remove(c, do_unlink=True)
         return o
 
     def simple_mat(name, col, rough=0.35, emit_col=None, emit_str=0.0):
@@ -569,17 +575,17 @@ def shot_04_cutaway_3d():
     root.rotation_euler = (0.12, 0.0, -0.35)
     root.keyframe_insert("rotation_euler", frame=1)
     root.rotation_euler = (0.12, 0.0, 0.15)
-    root.keyframe_insert("rotation_euler", frame=360)
+    root.keyframe_insert("rotation_euler", frame=240)
 
     cam, _ = make_cam(scene, (2.2, -6.9, 2.2), (0.0, 0.0, 0.0), lens=54.0)
     cam.keyframe_insert("location", frame=1)
     cam.location = (1.6, -5.6, 1.6)
-    cam.keyframe_insert("location", frame=360)
-    render_output(scene, "Gan_04_Cutaway3D", 360, 180)
+    cam.keyframe_insert("location", frame=240)
+    render_output(scene, "Gan_04_Cutaway3D", 240, 120)
 
 
 def shot_05_juice_orbit():
-    scene = setup_scene(samples=48 if MODE == "videos" else 96, exposure=0.22)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.22)
     add_sun(scene, (1.0, -0.25, 0.20), energy=6.3)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=120, radius=2.0, location=(0, 0, 0))
     gan = bpy.context.active_object
@@ -614,13 +620,13 @@ def shot_05_juice_orbit():
     gan.rotation_euler = (0.04, 0.0, 0.25)
     gan.keyframe_insert("rotation_euler", frame=1)
     gan.rotation_euler = (0.04, 0.0, 0.85)
-    gan.keyframe_insert("rotation_euler", frame=336)
+    gan.keyframe_insert("rotation_euler", frame=240)
 
     cam, _ = make_cam(scene, (-1.1, -6.4, 0.9), (0.2, 0.0, 0.0), lens=54.0)
     cam.keyframe_insert("location", frame=1)
     cam.location = (-2.2, -8.2, 1.4)
-    cam.keyframe_insert("location", frame=336)
-    render_output(scene, "Gan_05_JuicePolarOrbit", 336, 168)
+    cam.keyframe_insert("location", frame=240)
+    render_output(scene, "Gan_05_JuicePolarOrbit", 240, 120)
 
 
 if __name__ == "__main__":
