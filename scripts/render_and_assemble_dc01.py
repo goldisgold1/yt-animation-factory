@@ -314,11 +314,16 @@ def assemble_v2():
 
     audio_master = PROJ / "audio" / "dc01_master_14lufs_48k.wav"
     final_mp4 = PROJ / "DC-01_FINAL_1080p24.mp4"
+    # Final single-stream H.264 pass (eliminates concat SPS/PPS quirks for Drive/iOS/YouTube)
     subprocess.run([
         FFMPEG, "-y", "-v", "error",
         "-i", str(vid_only), "-i", str(audio_master),
         "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "copy", *AENC, "-shortest", "-movflags", "+faststart",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+        "-profile:v", "high", "-level:v", "4.1", "-pix_fmt", "yuv420p",
+        "-r", "24", "-fps_mode", "cfr", "-g", "48", "-bf", "2",
+        "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        *AENC, "-shortest", "-movflags", "+faststart",
         str(final_mp4),
     ], check=True)
     print(f"[FINAL OK] {final_mp4} ({final_mp4.stat().st_size / 1e6:.2f} MB)", flush=True)
