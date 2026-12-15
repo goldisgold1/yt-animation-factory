@@ -281,51 +281,63 @@ def add_soft_uv_aurora_curtain(scene, parent_obj, radius=2.0, pole_sign=1.0, pha
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["UV"], sep.inputs["Vector"])
 
-    # Vertical soft feather envelope: 0 at v=0, peak at v=0.28, smooth 0 at v=1.0
+    # Vertical soft feather envelope: 0 at v<=0.08, peak at v=0.38, smooth 0 at v>=0.95
     v_ramp = nt.nodes.new("ShaderNodeValToRGB")
     v_ramp.color_ramp.interpolation = 'B_SPLINE'
-    v_ramp.color_ramp.elements[0].position = 0.0
+    v_ramp.color_ramp.elements[0].position = 0.08
     v_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    e1 = v_ramp.color_ramp.elements.new(0.24)
+    v_ramp.color_ramp.elements[1].position = 0.96
+    v_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
+    e1 = v_ramp.color_ramp.elements.new(0.36)
     e1.color = (1.0, 1.0, 1.0, 1.0)
-    e2 = v_ramp.color_ramp.elements.new(0.65)
-    e2.color = (0.35, 0.35, 0.35, 1.0)
-    v_ramp.color_ramp.elements[-1].position = 1.0
-    v_ramp.color_ramp.elements[-1].color = (0.0, 0.0, 0.0, 1.0)
+    e2 = v_ramp.color_ramp.elements.new(0.68)
+    e2.color = (0.38, 0.38, 0.38, 1.0)
     nt.links.new(sep.outputs["Y"], v_ramp.inputs["Fac"])
 
     # Color gradient from Cerenkov cyan at bottom to UV violet at top
     c_ramp = nt.nodes.new("ShaderNodeValToRGB")
-    c_ramp.color_ramp.elements[0].position = 0.08
+    c_ramp.color_ramp.elements[0].position = 0.12
     c_ramp.color_ramp.elements[0].color = (0.10, 0.88, 1.0, 1.0)
     c_ramp.color_ramp.elements[1].position = 0.85
     c_ramp.color_ramp.elements[1].color = (0.48, 0.22, 1.0, 1.0)
     nt.links.new(sep.outputs["Y"], c_ramp.inputs["Fac"])
     nt.links.new(c_ramp.outputs["Color"], emi.inputs["Color"])
 
-    # Vertical ray filaments via stretched noise along U
+    # Fine vertical ray filaments via stretched noise along U
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (18.0, 1.2, 1.0)
+    mp.inputs["Scale"].default_value = (28.0, 0.55, 1.0)
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
     ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 3.5
-    ns.inputs["Detail"].default_value = 6.0
+    ns.inputs["Scale"].default_value = 3.2
+    ns.inputs["Detail"].default_value = 5.0
     nt.links.new(mp.outputs["Vector"], ns.inputs["Vector"])
     n_ramp = nt.nodes.new("ShaderNodeMapRange")
     n_ramp.interpolation_type = 'SMOOTHSTEP'
-    n_ramp.inputs["From Min"].default_value = 0.35
-    n_ramp.inputs["From Max"].default_value = 0.72
+    n_ramp.inputs["From Min"].default_value = 0.38
+    n_ramp.inputs["From Max"].default_value = 0.74
     nt.links.new(ns.outputs["Fac"], n_ramp.inputs["Value"])
 
-    # Multiply vertical envelope * ray filaments * 0.52 soft opacity
+    # Soft grazing-angle fade so curtain silhouettes never show hard mesh edges
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.35
+    f_inv = nt.nodes.new("ShaderNodeMath")
+    f_inv.operation = 'SUBTRACT'
+    f_inv.inputs[0].default_value = 1.0
+    nt.links.new(lw.outputs["Facing"], f_inv.inputs[1])
+
+    # Multiply vertical envelope * ray filaments * grazing softness * 0.36 opacity
     m1 = nt.nodes.new("ShaderNodeMath")
     m1.operation = 'MULTIPLY'
     nt.links.new(v_ramp.outputs["Color"], m1.inputs[0])
     nt.links.new(n_ramp.outputs["Result"], m1.inputs[1])
+    m1b = nt.nodes.new("ShaderNodeMath")
+    m1b.operation = 'MULTIPLY'
+    nt.links.new(m1.outputs["Value"], m1b.inputs[0])
+    nt.links.new(f_inv.outputs["Value"], m1b.inputs[1])
     m2 = nt.nodes.new("ShaderNodeMath")
     m2.operation = 'MULTIPLY'
-    m2.inputs[1].default_value = 0.55
-    nt.links.new(m1.outputs["Value"], m2.inputs[0])
+    m2.inputs[1].default_value = 0.36
+    nt.links.new(m1b.outputs["Value"], m2.inputs[0])
 
     nt.links.new(m2.outputs["Value"], mix.inputs["Fac"])
     nt.links.new(trn.outputs["BSDF"], mix.inputs[1])
@@ -346,23 +358,23 @@ def add_dipole_wisps(scene, parent_obj, radius=2.0):
     trn = nt.nodes.new("ShaderNodeBsdfTransparent")
     emi = nt.nodes.new("ShaderNodeEmission")
     emi.inputs["Color"].default_value = (0.10, 0.88, 1.0, 1.0)
-    emi.inputs["Strength"].default_value = 2.6
-    mix.inputs["Fac"].default_value = 0.26
+    emi.inputs["Strength"].default_value = 2.0
+    mix.inputs["Fac"].default_value = 0.14
     nt.links.new(trn.outputs["BSDF"], mix.inputs[1])
     nt.links.new(emi.outputs["Emission"], mix.inputs[2])
     nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
 
     for L in [3.8, 5.4]:
-        for a in range(10):
-            phi = (a / 10.0) * 2.0 * math.pi
+        for a in range(8):
+            phi = (a / 8.0) * 2.0 * math.pi
             cd = bpy.data.curves.new(f"Dip_{L}_{a}", 'CURVE')
             cd.dimensions = '3D'
-            cd.bevel_depth = 0.010
-            cd.bevel_resolution = 3
+            cd.bevel_depth = 0.004
+            cd.bevel_resolution = 4
             sp = cd.splines.new('POLY')
             pts = []
-            for i in range(41):
-                lat = -math.pi * 0.42 + (i / 40.0) * math.pi * 0.84
+            for i in range(65):
+                lat = -math.pi * 0.42 + (i / 64.0) * math.pi * 0.84
                 r = L * (math.cos(lat) ** 2)
                 if r < radius * 0.92:
                     continue
@@ -478,11 +490,11 @@ def shot_03_magnetosphere_flyby():
     for o in imported:
         if o.parent is None:
             o.parent = probe_root
-    probe_root.scale = (0.14, 0.14, 0.14)
+    probe_root.scale = (0.52, 0.52, 0.52)
     probe_root.rotation_euler = (0.35, 0.45, -0.5)
-    probe_root.location = (-2.4, -4.6, -0.55)
+    probe_root.location = (-2.1, -4.8, -0.45)
     probe_root.keyframe_insert("location", frame=1)
-    probe_root.location = (1.6, -4.1, 0.75)
+    probe_root.location = (1.4, -4.4, 0.65)
     probe_root.keyframe_insert("location", frame=336)
 
     gan.rotation_euler = (0.05, 0.0, -0.15)
@@ -509,23 +521,23 @@ def shot_04_cutaway_3d():
     scene.collection.objects.link(lo)
     lo.location = (1.8, -2.2, 1.4)
 
-    # Boolean cutter box for front-right-top octant
-    bpy.ops.mesh.primitive_cube_add(size=5.0, location=(2.5, -2.5, 2.5))
-    cutter = bpy.context.active_object
-    cutter.hide_render = True
-    cutter.hide_viewport = True
-
-    def make_shell(name, radius, mat, cut=True):
+    def make_shell(name, radius, mat, cut=True, offset=0.0):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=radius, location=(0, 0, 0))
         o = bpy.context.active_object
         o.name = name
         bpy.ops.object.shade_smooth()
         o.data.materials.append(mat)
         if cut:
+            bpy.ops.mesh.primitive_cube_add(size=5.0, location=(2.5 - offset, -2.5 + offset, 2.5 - offset))
+            c = bpy.context.active_object
+            c.name = f"Cutter_{name}"
+            c.hide_render = True
+            c.hide_viewport = True
             mod = o.modifiers.new("Cut", 'BOOLEAN')
             mod.operation = 'DIFFERENCE'
-            mod.object = cutter
-            mod.solver = 'FAST'
+            mod.object = c
+            mod.solver = 'EXACT'
+            c.parent = root
         return o
 
     def simple_mat(name, col, rough=0.35, emit_col=None, emit_str=0.0):
@@ -543,15 +555,15 @@ def shot_04_cutaway_3d():
     scene.collection.objects.link(root)
 
     shells = [
-        ("OuterCrust", 2.00, build_ganymede_mat("M_CutCrust", 0.35), True),
-        ("Ocean1", 1.84, simple_mat("M_Ocean1", (0.04, 0.42, 0.92), 0.12, (0.08, 0.72, 1.0), 0.55), True),
-        ("HighPressIce", 1.62, simple_mat("M_HP_Ice", (0.65, 0.85, 0.96), 0.25), True),
-        ("Ocean2", 1.46, simple_mat("M_Ocean2", (0.03, 0.58, 0.88), 0.14, (0.10, 0.82, 1.0), 0.70), True),
-        ("SilicateMantle", 1.24, simple_mat("M_Mantle", (0.24, 0.20, 0.18), 0.88), True),
-        ("IronCore", 0.62, simple_mat("M_Core", (1.0, 0.52, 0.10), 0.25, (1.0, 0.62, 0.14), 3.6), False),
+        ("OuterCrust", 2.00, build_ganymede_mat("M_CutCrust", 0.35), True, 0.000),
+        ("Ocean1", 1.84, simple_mat("M_Ocean1", (0.04, 0.42, 0.92), 0.12, (0.08, 0.72, 1.0), 0.45), True, 0.008),
+        ("HighPressIce", 1.62, simple_mat("M_HP_Ice", (0.65, 0.85, 0.96), 0.25), True, 0.016),
+        ("Ocean2", 1.46, simple_mat("M_Ocean2", (0.03, 0.58, 0.88), 0.14, (0.10, 0.82, 1.0), 0.55), True, 0.024),
+        ("SilicateMantle", 1.24, simple_mat("M_Mantle", (0.28, 0.22, 0.19), 0.85), True, 0.032),
+        ("IronCore", 0.62, simple_mat("M_Core", (1.0, 0.42, 0.06), 0.25, (1.0, 0.48, 0.08), 1.65), False, 0.0),
     ]
-    for nm, r, mt, do_cut in shells:
-        sh = make_shell(nm, r, mt, cut=do_cut)
+    for nm, r, mt, do_cut, off in shells:
+        sh = make_shell(nm, r, mt, cut=do_cut, offset=off)
         sh.parent = root
 
     root.rotation_euler = (0.12, 0.0, -0.35)
@@ -584,8 +596,9 @@ def shot_05_juice_orbit():
     # Glowing amber polar orbit path for ESA JUICE 2034
     bpy.ops.curve.primitive_bezier_circle_add(radius=2.55, location=(0, 0, 0))
     orb = bpy.context.active_object
+    orb.data.resolution_u = 64
     orb.rotation_euler = (math.radians(82), math.radians(15), 0)
-    orb.data.bevel_depth = 0.012
+    orb.data.bevel_depth = 0.010
     m_orb = bpy.data.materials.new("M_JuiceArc")
     m_orb.use_nodes = True
     nt = m_orb.node_tree
