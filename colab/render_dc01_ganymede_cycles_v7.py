@@ -114,12 +114,8 @@ def setup_scene(samples=96, exposure=0.18, glare_thresh=0.95, glare_mix=-0.60, b
             for d in prefs.devices:
                 d.use = (d.type == backend)
             gpu_ok = True
-            if backend == 'OPTIX':
-                try:
-                    scene.cycles.denoiser = 'OPTIX'
-                except Exception:
-                    pass
-            print(f">>> GPU LOCKED ({backend}): {[d.name for d in matching]}", flush=True)
+            scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+            print(f">>> GPU LOCKED ({backend}, OIDN): {[d.name for d in matching]}", flush=True)
             break
     if not gpu_ok:
         raise RuntimeError("NO NVIDIA GPU DETECTED IN BLENDER CYCLES!")
