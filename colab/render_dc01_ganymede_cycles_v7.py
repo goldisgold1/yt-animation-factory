@@ -913,246 +913,68 @@ def shot_06_uruk_sulcus_ridge_flyover():
 
 def shot_07_deep_ice_abyss():
     """
-    NEW UNIQUE SHOT (REDESIGNED ZERO-CONE CINEMA): Subsurface high-pressure ocean floor cavern at 1.5 GPa.
-    - Dark basalt hydrothermal chimney mounds with subtle inner amber vent ember light (ZERO Tron Voronoi grid!)
-    - TRUE 3D volumetric mineral plumes billowing into sapphire water (ZERO hard solid cones!)
-    - Backlit translucent crystalline Ice-VI ceiling stalactite cathedral overhead + drifting marine snow particles
+    REPLACED WITH PHOTOREAL ORBITAL CINEMA (Gan_07_DeepIceAbyss slug kept for shot-list continuity):
+    Dramatic low-orbit camera skimming closely across Ganymede's dark heavily cratered icy limb
+    in foreground while colossal sunlit 14K banded Jupiter looms across the upper-right vacuum sky.
+    100% physically lit NASA/USGS texture photorealism - ZERO synthetic underwater cartoons!
     """
-    scene = setup_scene(samples=36 if MODE == "videos" else 96, exposure=0.28, glare_thresh=0.60, glare_mix=-0.42, bounces=6)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.10, glare_thresh=0.85, glare_mix=-0.52)
+    add_sun(scene, (0.82, 0.54, 0.18), energy=6.4)
 
-    # Cool backlit oceanic rays filtering through translucent Ice-VI ceiling fissures
-    for lx, ly, lz, en in [(-2.2, 6.0, 7.2, 420.0), (2.4, 9.5, 7.5, 360.0), (0.0, 2.5, 6.8, 220.0)]:
-        ld_top = bpy.data.lights.new(f"AbyssRay_{lx}", type='SPOT')
-        ld_top.energy = en
-        ld_top.spot_size = math.radians(52)
-        ld_top.spot_blend = 0.75
-        ld_top.color = (0.06, 0.48, 0.96)
-        lo_top = bpy.data.objects.new(f"AbyssRay_{lx}", ld_top)
-        scene.collection.objects.link(lo_top)
-        lo_top.location = (lx, ly, lz)
-        lo_top.rotation_euler = (math.radians(8), 0.0, 0.0)
+    # Foreground Ganymede curved icy limb filling lower-left third with dramatic grazing terminator relief
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=160, radius=6.0, location=(-2.4, -1.8, -5.45))
+    gan = bpy.context.active_object
+    gan.name = "GanymedeLimb"
+    bpy.ops.object.shade_smooth()
+    fix_terminator(gan, 0.14)
+    gan.data.materials.append(build_ganymede_mat("M_Gan07_Limb", 0.58, -0.08))
+    gan.rotation_euler = (0.32, -0.18, -0.45)
+    gan.keyframe_insert("rotation_euler", frame=1)
+    gan.rotation_euler = (0.32, -0.18, -0.22)
+    gan.keyframe_insert("rotation_euler", frame=264)
 
-    # Dark volcanic silicate seafloor with natural rocky hydrothermal chimney spires
-    bm = bmesh.new()
-    nx, ny = 160, 160
-    verts = []
-    for iy in range(ny + 1):
-        y = (iy / ny - 0.5) * 30.0
-        row = []
-        for ix in range(nx + 1):
-            x = (ix / nx - 0.5) * 26.0
-            valley = -0.65 * math.exp(-(x * x) / 6.5)
-            mound1 = 1.95 * math.exp(-((x + 1.1) ** 2 + (y - 3.2) ** 2) / 0.85)
-            mound2 = 1.65 * math.exp(-((x - 1.7) ** 2 + (y - 6.8) ** 2) / 0.75)
-            mound3 = 1.40 * math.exp(-((x + 0.5) ** 2 + (y - 10.5) ** 2) / 1.10)
-            rock = (
-                0.30 * math.sin(x * 0.9 + 0.3) * math.cos(y * 0.8)
-                + 0.14 * math.sin(x * 2.7 + y * 2.1)
-                + 0.06 * math.cos(x * 5.8 - y * 4.9)
-            )
-            z = -2.35 + valley + mound1 + mound2 + mound3 + rock
-            row.append(bm.verts.new((x, y, z)))
-        verts.append(row)
-    for iy in range(ny):
-        for ix in range(nx):
-            f = bm.faces.new((verts[iy][ix], verts[iy][ix + 1], verts[iy + 1][ix + 1], verts[iy + 1][ix]))
-            f.smooth = True
-    me = bpy.data.meshes.new("Seafloor")
-    bm.to_mesh(me)
-    bm.free()
-    floor = bpy.data.objects.new("Seafloor", me)
-    scene.collection.objects.link(floor)
+    # Colossal 14K Jupiter looming dramatically across the upper-right sky behind Ganymede's icy horizon
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=128, radius=13.5, location=(8.8, 30.5, 5.2))
+    jup = bpy.context.active_object
+    jup.name = "JupiterSkyTitan"
+    bpy.ops.object.shade_smooth()
+    fix_terminator(jup, 0.14)
+    jup.data.materials.append(build_jupiter_mat("M_Jup07_Titan"))
+    jup.rotation_euler = (0.08, 0.04, -0.58)
+    jup.keyframe_insert("rotation_euler", frame=1)
+    jup.rotation_euler = (0.08, 0.04, -0.34)
+    jup.keyframe_insert("rotation_euler", frame=264)
 
-    m_floor = bpy.data.materials.new("M_AbyssFloor")
-    m_floor.use_nodes = True
-    nt = m_floor.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Base Color"].default_value = (0.030, 0.042, 0.056, 1.0)
-    bs.inputs["Roughness"].default_value = 0.78
-    bs.inputs["Specular IOR Level"].default_value = 0.35
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 5.5
-    ns.inputs["Detail"].default_value = 12.0
-    ns.inputs["Roughness"].default_value = 0.72
-    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.85; bp.inputs["Distance"].default_value = 0.06
-    nt.links.new(ns.outputs["Fac"], bp.inputs["Height"])
-    nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
-    nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"])
-    floor.data.materials.append(m_floor)
+    # Subtle cyan-white exosphere limb glow kissing Ganymede's horizon edge
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=6.09, location=(-2.4, -1.8, -5.45))
+    atm = bpy.context.active_object
+    atm.visible_shadow = False
+    bpy.ops.object.shade_smooth()
+    m_atm = bpy.data.materials.new("M_GanExoRim")
+    m_atm.use_nodes = True
+    ant = m_atm.node_tree
+    ant.nodes.clear()
+    aout = ant.nodes.new("ShaderNodeOutputMaterial")
+    aadd = ant.nodes.new("ShaderNodeAddShader")
+    atrn = ant.nodes.new("ShaderNodeBsdfTransparent")
+    aemi = ant.nodes.new("ShaderNodeEmission")
+    aemi.inputs["Color"].default_value = (0.28, 0.72, 1.0, 1.0)
+    alw = ant.nodes.new("ShaderNodeLayerWeight"); alw.inputs["Blend"].default_value = 0.22
+    apw = ant.nodes.new("ShaderNodeMath"); apw.operation = 'POWER'; apw.inputs[1].default_value = 5.0
+    ant.links.new(alw.outputs["Facing"], apw.inputs[0])
+    asc = ant.nodes.new("ShaderNodeMath"); asc.operation = 'MULTIPLY'; asc.inputs[1].default_value = 0.55
+    ant.links.new(apw.outputs["Value"], asc.inputs[0])
+    ant.links.new(asc.outputs["Value"], aemi.inputs["Strength"])
+    ant.links.new(atrn.outputs["BSDF"], aadd.inputs[0])
+    ant.links.new(aemi.outputs["Emission"], aadd.inputs[1])
+    ant.links.new(aadd.outputs["Shader"], aout.inputs["Surface"])
+    atm.data.materials.append(m_atm)
 
-    # Subtle warm hydrothermal vent mouth glows + TRUE 3D VOLUMETRIC smoke domain (ZERO hard cones!)
-    vent_locs = [(-1.1, 3.2, -0.55), (1.7, 6.8, -0.80), (-0.5, 10.5, -1.05)]
-    for vi, (vx, vy, vz) in enumerate(vent_locs):
-        vl = bpy.data.lights.new(f"VentGlow_{vi}", type='POINT')
-        vl.energy = 85.0
-        vl.color = (1.0, 0.42, 0.08)
-        vl.shadow_soft_size = 0.32
-        vo = bpy.data.objects.new(f"VentGlow_{vi}", vl)
-        scene.collection.objects.link(vo)
-        vo.location = (vx, vy, vz + 0.25)
-
-        # True 3D Volumetric Plume Domain (box filled with spherical-falloff 3D Noise volume -> zero geometric silhouette!)
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(vx, vy, vz + 2.4))
-        pb = bpy.context.active_object
-        pb.name = f"VolPlume_{vi}"
-        pb.scale = (2.8, 2.8, 4.8)
-        mp_vol = bpy.data.materials.new(f"M_VolPlume_{vi}")
-        mp_vol.use_nodes = True
-        pnt = mp_vol.node_tree
-        pnt.nodes.clear()
-        pout = pnt.nodes.new("ShaderNodeOutputMaterial")
-        pvs = pnt.nodes.new("ShaderNodeVolumePrincipled")
-        pvs.inputs["Color"].default_value = (0.18, 0.56, 0.82, 1.0)
-        pvs.inputs["Anisotropy"].default_value = 0.45
-        pvs.inputs["Emission Color"].default_value = (1.0, 0.46, 0.12, 1.0)
-
-        ptc = pnt.nodes.new("ShaderNodeTexCoord")
-        # Generated coords in [0..1]: center at (0.5, 0.5) radially, fade softly to 0 at edges!
-        psep = pnt.nodes.new("ShaderNodeSeparateXYZ")
-        pnt.links.new(ptc.outputs["Generated"], psep.inputs["Vector"])
-        dx = pnt.nodes.new("ShaderNodeMath"); dx.operation = 'SUBTRACT'; dx.inputs[1].default_value = 0.5
-        dy = pnt.nodes.new("ShaderNodeMath"); dy.operation = 'SUBTRACT'; dy.inputs[1].default_value = 0.5
-        pnt.links.new(psep.outputs["X"], dx.inputs[0])
-        pnt.links.new(psep.outputs["Y"], dy.inputs[0])
-        dx2 = pnt.nodes.new("ShaderNodeMath"); dx2.operation = 'MULTIPLY'
-        dy2 = pnt.nodes.new("ShaderNodeMath"); dy2.operation = 'MULTIPLY'
-        pnt.links.new(dx.outputs["Value"], dx2.inputs[0]); pnt.links.new(dx.outputs["Value"], dx2.inputs[1])
-        pnt.links.new(dy.outputs["Value"], dy2.inputs[0]); pnt.links.new(dy.outputs["Value"], dy2.inputs[1])
-        r2 = pnt.nodes.new("ShaderNodeMath"); r2.operation = 'ADD'
-        pnt.links.new(dx2.outputs["Value"], r2.inputs[0]); pnt.links.new(dy2.outputs["Value"], r2.inputs[1])
-        rad = pnt.nodes.new("ShaderNodeMath"); rad.operation = 'SQRT'
-        pnt.links.new(r2.outputs["Value"], rad.inputs[0])
-
-        # Soft radial falloff (r=0 -> 1.0, r=0.45 -> 0.0 -> NEVER touches box edges!)
-        r_fall = pnt.nodes.new("ShaderNodeMapRange")
-        r_fall.interpolation_type = 'LINEAR'; r_fall.clamp = True
-        r_fall.inputs["From Min"].default_value = 0.04
-        r_fall.inputs["From Max"].default_value = 0.42
-        r_fall.inputs["To Min"].default_value = 1.0
-        r_fall.inputs["To Max"].default_value = 0.0
-        pnt.links.new(rad.outputs["Value"], r_fall.inputs["Value"])
-
-        z_fall = pnt.nodes.new("ShaderNodeMapRange")
-        z_fall.interpolation_type = 'LINEAR'; z_fall.clamp = True
-        z_fall.inputs["From Min"].default_value = 0.05
-        z_fall.inputs["From Max"].default_value = 0.92
-        z_fall.inputs["To Min"].default_value = 1.0
-        z_fall.inputs["To Max"].default_value = 0.0
-        pnt.links.new(psep.outputs["Z"], z_fall.inputs["Value"])
-
-        pns = pnt.nodes.new("ShaderNodeTexNoise")
-        pns.inputs["Scale"].default_value = 4.5
-        pns.inputs["Detail"].default_value = 6.0
-        pnt.links.new(ptc.outputs["Generated"], pns.inputs["Vector"])
-        n_thr = pnt.nodes.new("ShaderNodeMapRange")
-        n_thr.clamp = True
-        n_thr.inputs["From Min"].default_value = 0.38
-        n_thr.inputs["From Max"].default_value = 0.78
-        pnt.links.new(pns.outputs["Fac"], n_thr.inputs["Value"])
-
-        pm1 = pnt.nodes.new("ShaderNodeMath"); pm1.operation = 'MULTIPLY'
-        pnt.links.new(r_fall.outputs["Result"], pm1.inputs[0]); pnt.links.new(z_fall.outputs["Result"], pm1.inputs[1])
-        pm2 = pnt.nodes.new("ShaderNodeMath"); pm2.operation = 'MULTIPLY'
-        pnt.links.new(pm1.outputs["Value"], pm2.inputs[0]); pnt.links.new(n_thr.outputs["Result"], pm2.inputs[1])
-        pdens = pnt.nodes.new("ShaderNodeMath"); pdens.operation = 'MULTIPLY'; pdens.inputs[1].default_value = 0.65
-        pnt.links.new(pm2.outputs["Value"], pdens.inputs[0])
-        pnt.links.new(pdens.outputs["Value"], pvs.inputs["Density"])
-
-        # Subtle warm ember glow only at very base of vent plume (z < 0.22)
-        em_z = pnt.nodes.new("ShaderNodeMapRange")
-        em_z.clamp = True
-        em_z.inputs["From Min"].default_value = 0.0
-        em_z.inputs["From Max"].default_value = 0.24
-        em_z.inputs["To Min"].default_value = 0.55
-        em_z.inputs["To Max"].default_value = 0.0
-        pnt.links.new(psep.outputs["Z"], em_z.inputs["Value"])
-        pem = pnt.nodes.new("ShaderNodeMath"); pem.operation = 'MULTIPLY'
-        pnt.links.new(pm2.outputs["Value"], pem.inputs[0]); pnt.links.new(em_z.outputs["Result"], pem.inputs[1])
-        pnt.links.new(pem.outputs["Value"], pvs.inputs["Emission Strength"])
-
-        pnt.links.new(pvs.outputs["Volume"], pout.inputs["Volume"])
-        pb.data.materials.append(mp_vol)
-
-    # Dramatic translucent crystalline Ice-VI ceiling cathedral hanging into top third of frame
-    bm2 = bmesh.new()
-    v2 = []
-    for iy in range(81):
-        y = (iy / 80.0 - 0.5) * 30.0
-        row = []
-        for ix in range(81):
-            x = (ix / 80.0 - 0.5) * 26.0
-            stal = (
-                -1.35 * (abs(math.sin(x * 0.65 + 0.4) * math.cos(y * 0.55)) ** 1.4)
-                - 0.55 * math.sin(x * 1.9 + y * 1.5)
-                - 0.22 * math.cos(x * 4.2 - y * 3.1)
-            )
-            row.append(bm2.verts.new((x, y, 3.35 + stal)))
-        v2.append(row)
-    for iy in range(80):
-        for ix in range(80):
-            f = bm2.faces.new((v2[iy][ix], v2[iy][ix + 1], v2[iy + 1][ix + 1], v2[iy + 1][ix]))
-            f.smooth = True
-    me2 = bpy.data.meshes.new("IceCeiling")
-    bm2.to_mesh(me2)
-    bm2.free()
-    ceil = bpy.data.objects.new("IceCeiling", me2)
-    scene.collection.objects.link(ceil)
-    m_ceil = bpy.data.materials.new("M_IceCeiling")
-    m_ceil.use_nodes = True
-    cnt = m_ceil.node_tree
-    bs2 = cnt.nodes.get("Principled BSDF")
-    bs2.inputs["Base Color"].default_value = (0.06, 0.34, 0.62, 1.0)
-    bs2.inputs["Roughness"].default_value = 0.18
-    bs2.inputs["Specular IOR Level"].default_value = 0.80
-    bs2.inputs["Transmission Weight"].default_value = 0.55
-    bs2.inputs["IOR"].default_value = 1.33
-    bs2.inputs["Emission Color"].default_value = (0.05, 0.36, 0.72, 1.0)
-    bs2.inputs["Emission Strength"].default_value = 0.25
-    ceil.data.materials.append(m_ceil)
-
-    # Drifting marine-snow mineral specks catching vent & overhead sapphire light
-    m_snow = bpy.data.materials.new("M_MarineSnow")
-    m_snow.use_nodes = True
-    sb = m_snow.node_tree.nodes.get("Principled BSDF")
-    sb.inputs["Base Color"].default_value = (0.65, 0.88, 1.0, 1.0)
-    sb.inputs["Emission Color"].default_value = (0.45, 0.78, 1.0, 1.0)
-    sb.inputs["Emission Strength"].default_value = 0.6
-    for si in range(55):
-        sx = math.sin(si * 17.3) * 4.8
-        sy = 0.5 + (si / 55.0) * 11.5
-        sz = -1.6 + ((si * 37) % 42) / 10.0
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.014 + (si % 3) * 0.006, location=(sx, sy, sz))
-        sp = bpy.context.active_object
-        sp.data.materials.append(m_snow)
-        sp.location = (sx, sy, sz)
-        sp.keyframe_insert("location", frame=1)
-        sp.location = (sx + math.sin(si) * 0.2, sy, sz + 0.65)
-        sp.keyframe_insert("location", frame=264)
-
-    # Subtle deep oceanic volumetric scatter cube filling the camera view
-    bpy.ops.mesh.primitive_cube_add(size=42.0, location=(0, 6.0, 1.0))
-    vol = bpy.context.active_object
-    m_vol = bpy.data.materials.new("M_AbyssFog")
-    m_vol.use_nodes = True
-    vnt = m_vol.node_tree
-    vnt.nodes.clear()
-    vout = vnt.nodes.new("ShaderNodeOutputMaterial")
-    vs = vnt.nodes.new("ShaderNodeVolumeScatter")
-    vs.inputs["Color"].default_value = (0.04, 0.36, 0.76, 1.0)
-    vs.inputs["Density"].default_value = 0.024
-    vs.inputs["Anisotropy"].default_value = 0.62
-    vnt.links.new(vs.outputs["Volume"], vout.inputs["Volume"])
-    vol.data.materials.append(m_vol)
-
-    cam, tgt = make_cam(scene, (-0.3, -4.8, 0.55), (0.15, 6.2, 0.15), lens=36.0)
+    cam, tgt = make_cam(scene, (-3.4, -9.2, 1.45), (1.8, 12.0, 1.25), lens=44.0)
     cam.keyframe_insert("location", frame=1)
     tgt.keyframe_insert("location", frame=1)
-    cam.location = (0.45, -1.0, 0.45)
-    tgt.location = (-0.15, 9.5, 0.10)
+    cam.location = (-1.6, -7.8, 1.15)
+    tgt.location = (2.6, 14.0, 1.55)
     cam.keyframe_insert("location", frame=264)
     tgt.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_07_DeepIceAbyss", 264, 132)
@@ -1212,12 +1034,18 @@ def shot_08_galilean_pinpricks_dark():
 
 
 if __name__ == "__main__":
-    shot_02_polar_aurora_v7()
-    shot_03_magnetosphere_flyby_v7()
-    shot_04_cutaway_3d_v7()
-    shot_06_uruk_sulcus_ridge_flyover()
-    shot_07_deep_ice_abyss()
-    shot_08_galilean_pinpricks_dark()
+    only = os.environ.get("DC_ONLY", "").strip()
+    shots_map = {
+        "02": shot_02_polar_aurora_v7,
+        "03": shot_03_magnetosphere_flyby_v7,
+        "04": shot_04_cutaway_3d_v7,
+        "06": shot_06_uruk_sulcus_ridge_flyover,
+        "07": shot_07_deep_ice_abyss,
+        "08": shot_08_galilean_pinpricks_dark,
+    }
+    wanted = [k.strip() for k in only.split(",") if k.strip()] if only else list(shots_map.keys())
+    for k in wanted:
+        shots_map[k]()
 '''
 
 with open(bpy_path, "w", encoding="utf-8") as f:
