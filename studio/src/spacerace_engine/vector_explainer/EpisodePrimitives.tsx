@@ -26,6 +26,37 @@ export function easeOut3(v: number): number {
   return 1 - Math.pow(1 - c, 3);
 }
 
+export function easeInOut3(v: number): number {
+  const c = Math.max(0, Math.min(1, v));
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+}
+
+export function easeOutBack(v: number): number {
+  const c = Math.max(0, Math.min(1, v));
+  const c1 = 1.45;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+}
+
+function animateMetricLabel(label: string, frac: number): string {
+  const m = label.match(/^([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(.*)$/);
+  if (!m) return label;
+  const rawNum = m[1];
+  const suffix = m[2];
+  const hasComma = rawNum.includes(',');
+  const decMatch = rawNum.match(/\.([0-9]+)/);
+  const dec = decMatch ? decMatch[1].length : 0;
+  const target = parseFloat(rawNum.replace(/,/g, ''));
+  if (!Number.isFinite(target)) return label;
+  const cur = target * Math.max(0, Math.min(1, frac));
+  const formatted = dec > 0
+    ? cur.toFixed(dec)
+    : hasComma
+      ? Math.round(cur).toLocaleString('en-US')
+      : String(Math.round(cur));
+  return `${formatted}${suffix}`;
+}
+
 /**
  * Shared drifting blueprint navy backdrop (Step-5 V2D03/V2D06 grammar).
  * Subtle grid alpha keeps Canny long_h_lines == 0.0 while continuous drift guarantees <10% frozen frames.
@@ -343,18 +374,30 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
   const frame = useCurrentFrame();
   const { t, p } = activeProgress(frame, activeDurS);
 
-  // Continuous live-rescaling ruler + smooth living camera push & pan (guarantees <10% frozen frames)
-  const scaleZoomP = easeOut3(Math.min(1, p * 1.15));
+  // True 2-phase Space Race elastic camera + Y-axis rescale choreography (modeled on SliceC):
+  // Phase 1: hold zoomed-in initialMaxVal while smaller peers pop in with subtle spring bounce.
+  // Phase 2: elastically zoom OUT ruler (initialMaxVal -> finalMaxVal) as hero giant enters, shrinking peers!
+  // Phase 3: elastic focus push on hero comparison + dashed yellow caliper sweep + subtle peer dim.
+  const heroItem = items[items.length - 1];
+  const prevItem = items[Math.max(0, items.length - 2)];
+  const rescaleStart = Math.max(0.24, Math.min(0.62, (heroItem?.enterP ?? 0.42) - 0.12));
+  const rescaleDur = Math.max(0.16, Math.min(0.28, caliperP - rescaleStart));
+  const scaleZoomP = easeInOut3((p - rescaleStart) / rescaleDur);
   const curMax = interpolate(scaleZoomP, [0, 1], [initialMaxVal, finalMaxVal]);
-  const stageDriftX = interpolate(t, [0, 18], [32, -48], { extrapolateRight: 'clamp' });
-  const stageCamScale = 1.0 + interpolate(t, [0, 18], [0, 0.055], { extrapolateRight: 'clamp' });
+
+  const calReveal = easeOut3((p - caliperP) / 0.14);
+  const calFocusPush = easeInOut3((p - (caliperP - 0.04)) / 0.24);
+  const stageDriftX =
+    interpolate(scaleZoomP, [0, 1], [82, -20])
+    + interpolate(calFocusPush, [0, 1], [0, -34])
+    - t * 5.2;
+  const stageCamScale =
+    interpolate(scaleZoomP, [0, 1], [1.072, 0.995])
+    + interpolate(calFocusPush, [0, 1], [0, 0.052])
+    + t * 0.0032;
   const floorY = 868;
   const topY = 200;
   const usableH = floorY - topY;
-
-  const calReveal = easeOut3((p - caliperP) / 0.14);
-  const heroItem = items[items.length - 1];
-  const prevItem = items[Math.max(0, items.length - 2)];
 
   const boxes: LayoutBox[] = [
     { id: 'stage_title', x: 160, y: 58, w: 980, h: 86 },
@@ -370,7 +413,7 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
       <div style={{ position: 'absolute', left: 0, right: 0, top: floorY, bottom: 0, backgroundColor: th.scaleStageFloor }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: floorY, height: 3, backgroundColor: 'rgba(255,255,255,0.65)' }} />
 
-      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, transform: `scale(${stageCamScale.toFixed(4)})`, transformOrigin: '50% 62%' }}>
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <radialGradient id="v2d02SphereShade" cx="34%" cy="30%" r="70%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
@@ -378,47 +421,54 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
             <stop offset="100%" stopColor="rgba(0,0,0,0.72)" />
           </radialGradient>
           {items.map((it) => {
-            const prog = easeOut3((p - it.enterP) / 0.14);
-            const pxH = Math.max(8, Math.min(usableH * 0.94, (it.valueNum / curMax) * usableH)) * prog;
-            const r = pxH / 2;
+            const rawP = (p - it.enterP) / 0.14;
+            const prog = easeOut3(rawP);
+            const bounce = rawP > 0 ? Math.min(1.035, easeOutBack(rawP)) : 0;
+            const pxH = Math.max(8, Math.min(usableH * 0.94, (it.valueNum / curMax) * usableH)) * bounce;
+            const r = Math.max(4, pxH / 2);
             const cx = it.x + stageDriftX;
             const cy = floorY - r;
             return (
               <clipPath key={`clip_${it.id}`} id={`clip_${it.id}`}>
-                <circle cx={cx} cy={cy} r={r} />
+                <circle cx={cx} cy={cy} r={prog > 0.01 ? r : 0.1} />
               </clipPath>
             );
           })}
         </defs>
 
-        {/* Left Live-Rescaling Y-Axis Ruler */}
-        <line x1={134} y1={topY} x2={134} y2={floorY} stroke="rgba(255,255,255,0.82)" strokeWidth={2.5} />
+        {/* Left Live-Rescaling Y-Axis Ruler (Pinned in Safe Margin - NEVER clips off left edge!) */}
+        <line x1={164} y1={topY} x2={164} y2={floorY} stroke="rgba(255,255,255,0.88)" strokeWidth={2.8} />
         {ticks.map((f) => {
           const y = floorY - f * usableH;
           const v = Math.round(curMax * f);
           const lbl = v >= 1000 ? `${(v / 1000).toFixed(1)}K ${unitSuffix}` : `${v} ${unitSuffix}`;
           return (
             <g key={f}>
-              <line x1={118} y1={y} x2={144} y2={y} stroke="#FFFFFF" strokeWidth={2.5} />
-              <line x1={144} y1={y} x2={1840} y2={y} stroke="rgba(255,255,255,0.14)" strokeWidth={1.2} />
-              <text x={110} y={y + 8} textAnchor="end" fill="#FFFFFF" fontFamily={F_COND} fontWeight={700} fontSize={23} opacity={0.92}>
+              <line x1={148} y1={y} x2={174} y2={y} stroke="#FFFFFF" strokeWidth={2.5} />
+              <line x1={174} y1={y} x2={1856} y2={y} stroke="rgba(255,255,255,0.14)" strokeWidth={1.2} />
+              <text x={140} y={y + 8} textAnchor="end" fill="#FFFFFF" fontFamily={F_COND} fontWeight={700} fontSize={23} opacity={0.94}>
                 {f === 0 ? '0' : lbl}
               </text>
             </g>
           );
         })}
 
-        {/* Planetary Spheres or Proportional Depth Pillars */}
+        {/* Planetary Spheres & Caliper on Living Camera Stage */}
+        <g transform={`translate(1060, ${floorY}) scale(${stageCamScale.toFixed(4)}) translate(-1060, ${-floorY})`}>
         {items.map((it) => {
-          const prog = easeOut3((p - it.enterP) / 0.14);
-          const pxH = Math.max(8, Math.min(usableH * 0.94, (it.valueNum / curMax) * usableH)) * prog;
-          const r = pxH / 2;
+          const rawP = (p - it.enterP) / 0.14;
+          const prog = easeOut3(rawP);
+          const bounce = rawP > 0 ? Math.min(1.035, easeOutBack(rawP)) : 0;
+          const pxH = Math.max(8, Math.min(usableH * 0.94, (it.valueNum / curMax) * usableH)) * bounce;
+          const r = Math.max(4, pxH / 2);
           const cx = it.x + stageDriftX;
           const cy = floorY - r;
+          const peerDim = it.isHero ? 1.0 : interpolate(calReveal, [0, 1], [1.0, 0.62]);
+          const shownVal = animateMetricLabel(it.valueLabel, prog);
           return (
-            <g key={it.id} opacity={prog}>
+            <g key={it.id} opacity={prog * peerDim}>
               {/* Grounded elliptical floor contact shadow */}
-              <ellipse cx={cx} cy={floorY + 6} rx={Math.max(24, r * 0.85)} ry={10} fill="rgba(6,8,36,0.52)" />
+              <ellipse cx={cx} cy={floorY + 6} rx={Math.max(24, r * 0.85)} ry={10} fill="rgba(6,8,36,0.55)" />
               {it.tex ? (
                 <>
                   <image
@@ -430,7 +480,7 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
                     preserveAspectRatio="xMidYMid slice"
                     clipPath={`url(#clip_${it.id})`}
                   />
-                  <circle cx={cx} cy={cy} r={r} fill="url(#v2d02SphereShade)" stroke={it.isHero ? th.signalPrimary : '#FFFFFF'} strokeWidth={it.isHero ? 5 : 2.5} />
+                  <circle cx={cx} cy={cy} r={r} fill="url(#v2d02SphereShade)" stroke={it.isHero ? th.signalPrimary : '#FFFFFF'} strokeWidth={it.isHero ? 5.5 : 2.5} />
                 </>
               ) : (
                 <rect
@@ -441,14 +491,14 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
                   rx={6}
                   fill={it.color}
                   stroke={it.isHero ? th.signalPrimary : '#FFFFFF'}
-                  strokeWidth={it.isHero ? 4 : 2}
+                  strokeWidth={it.isHero ? 4.5 : 2}
                 />
               )}
               <text x={cx} y={floorY + 52} textAnchor="middle" fill={it.isHero ? th.signalPrimary : '#FFFFFF'} fontFamily={F_DISP} fontWeight={700} fontSize={36}>
                 {it.name}
               </text>
               <text x={cx} y={floorY + 90} textAnchor="middle" fill="#FFFFFF" fontFamily={F_COND} fontWeight={700} fontSize={28} opacity={0.95}>
-                {it.valueLabel}
+                {shownVal}
               </text>
             </g>
           );
@@ -465,16 +515,19 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
           const calX = Math.min(1810, xHero + Math.max(120, hHero * 0.52));
           return (
             <g opacity={calReveal}>
-              <line x1={xPrev} y1={yPrev} x2={xPrev + (calX - xPrev) * calReveal} y2={yPrev} stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="10 8" />
-              <line x1={xHero} y1={yHero} x2={calX + 16} y2={yHero} stroke={th.signalPrimary} strokeWidth={3.5} />
-              <line x1={calX} y1={yHero} x2={calX} y2={yPrev} stroke={th.signalPrimary} strokeWidth={5} />
-              <line x1={calX - 12} y1={yPrev} x2={calX + 12} y2={yPrev} stroke={th.signalPrimary} strokeWidth={4} />
+              <line x1={xPrev} y1={yPrev} x2={xPrev + (calX - xPrev) * calReveal} y2={yPrev} stroke={th.signalPrimary} strokeWidth={3} strokeDasharray="12 8" strokeDashoffset={-frame * 2.0} />
+              <line x1={xHero} y1={yHero} x2={calX + 18} y2={yHero} stroke={th.signalPrimary} strokeWidth={4} />
+              <line x1={calX} y1={yHero} x2={calX} y2={yHero + (yPrev - yHero) * calReveal} stroke={th.signalPrimary} strokeWidth={5.5} />
+              <line x1={calX - 14} y1={yPrev} x2={calX + 14} y2={yPrev} stroke={th.signalPrimary} strokeWidth={4} />
+              <circle cx={xPrev} cy={yPrev} r={7} fill={th.signalPrimary} />
+              <circle cx={xHero} cy={yHero} r={7} fill={th.signalPrimary} />
             </g>
           );
         })()}
+        </g>
       </svg>
 
-      {/* Bold Yellow Title Top-Left + Punchline Top-Right */}
+      {/* Bold Yellow Title Top-Left + Spring Punchline Pill Top-Right */}
       <div style={{ position: 'absolute', left: 164, top: 62, fontFamily: F_DISP, fontWeight: 700, fontSize: 64, color: th.signalPrimary, lineHeight: 1.0, letterSpacing: '0.01em' }}>
         {title}
       </div>
@@ -490,7 +543,8 @@ export const V2D02_LiveScaleRulerScene: React.FC<{
           backgroundColor: th.signalPrimary,
           padding: '8px 24px',
           opacity: calReveal,
-          transform: `translateY(${((1 - calReveal) * 12).toFixed(1)}px)`,
+          transform: `scale(${(0.86 + 0.14 * easeOutBack(calReveal)).toFixed(4)}) translateY(${((1 - calReveal) * 14).toFixed(1)}px)`,
+          boxShadow: '0 8px 28px rgba(0,0,0,0.42)',
         }}
       >
         {punchline}
@@ -543,12 +597,19 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
   const maxBarH = 440;
   const startX = count === 2 ? 520 : 340;
   const stepX = count === 2 ? 660 : 520;
-  const shimmerOffset = (t * 90) % 120;
+  const shimmerOffset = (t * 95) % 120;
   const calloutIn = easeOut3((p - 0.62) / 0.16);
+  const sweepPan = easeInOut3((p - 0.18) / 0.44);
+  const settleWide = easeInOut3((p - 0.62) / 0.24);
+  const camX = interpolate(sweepPan, [0, 1], [68, -46]) * (1 - settleWide * 0.72);
+  const camScale = 1.048 - settleWide * 0.032 + t * 0.0014;
+  const firstColH = maxBarH * columns[0].fillRatio * easeOut3((p - columns[0].enterP) / 0.22);
+  const lastCol = columns[columns.length - 1];
+  const lastProg = easeOut3((p - lastCol.enterP) / 0.22);
 
   return (
     <V2D_BlueprintStage title={title} subtitle={subtitle} theme={theme}>
-      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, transform: `translateX(${camX.toFixed(1)}px) scale(${camScale.toFixed(4)})`, transformOrigin: '50% 62%' }}>
         <defs>
           <radialGradient id="gSphereShade" cx="35%" cy="30%" r="70%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
@@ -569,6 +630,21 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
 
         <line x1={180} y1={baseY} x2={1740} y2={baseY} stroke="rgba(255,255,255,0.55)" strokeWidth={3} />
 
+        {/* Dashed horizontal reference line from first column's peak across stage */}
+        {lastProg > 0.15 && (
+          <line
+            x1={startX + colW + 10}
+            y1={baseY - firstColH}
+            x2={startX + colW + 10 + ((startX + (count - 1) * stepX) - (startX + colW + 10)) * lastProg}
+            y2={baseY - firstColH}
+            stroke={th.signalPrimary}
+            strokeWidth={3}
+            strokeDasharray="12 8"
+            strokeDashoffset={-frame * 2.2}
+            opacity={0.78}
+          />
+        )}
+
         {columns.map((c, idx) => {
           const x = startX + idx * stepX;
           const cx = x + colW / 2;
@@ -576,12 +652,14 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
           const curH = Math.max(18, maxBarH * c.fillRatio * prog);
           const yTop = baseY - curH;
           const sy = yTop - 76;
+          const isLastHero = idx === count - 1;
+          const shownVal = animateMetricLabel(c.valueLabel, prog);
           return (
             <g key={c.id} opacity={0.15 + 0.85 * prog}>
               {/* Outer 3D gauge sleeve matching V2D02C */}
-              <rect x={x - 10} y={baseY - maxBarH - 12} width={colW + 20} height={maxBarH + 12} rx={18} fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.34)" strokeWidth={2.5} />
+              <rect x={x - 10} y={baseY - maxBarH - 12} width={colW + 20} height={maxBarH + 12} rx={18} fill="rgba(255,255,255,0.06)" stroke={isLastHero ? th.signalPrimary : 'rgba(255,255,255,0.34)'} strokeWidth={isLastHero ? 3.2 : 2.5} />
               {/* Rising liquid/data column */}
-              <rect x={x} y={yTop} width={colW} height={curH} rx={10} fill={c.color} opacity={0.9} />
+              <rect x={x} y={yTop} width={colW} height={curH} rx={10} fill={c.color} opacity={0.92} />
               {/* Living animated specular highlight stripe */}
               <rect x={x + 14} y={yTop + 8} width={16} height={Math.max(4, curH - 16)} rx={8} fill="rgba(255,255,255,0.28)" />
               <line
@@ -589,7 +667,7 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
                 y1={Math.max(yTop + 14, baseY - shimmerOffset - 40)}
                 x2={x + colW - 16}
                 y2={Math.max(yTop + 14, baseY - shimmerOffset - 40)}
-                stroke="rgba(255,255,255,0.35)"
+                stroke="rgba(255,255,255,0.38)"
                 strokeWidth={2}
               />
               {/* Planet sphere icon floating cleanly above column */}
@@ -599,9 +677,19 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
                   <circle cx={cx} cy={sy} r={48} fill="url(#gSphereShade)" stroke={c.color} strokeWidth={3} />
                 </g>
               )}
-              <text x={cx} y={c.tex ? sy - 64 : yTop - 22} textAnchor="middle" fill={c.color} fontFamily={F_DISP} fontWeight={700} fontSize={44}>
-                {c.valueLabel}
-              </text>
+              {prog > 0.05 && (
+                <text
+                  x={cx}
+                  y={c.tex ? sy - 64 : Math.min(yTop - 22, baseY - maxBarH - 28)}
+                  textAnchor="middle"
+                  fill={c.color}
+                  fontFamily={F_DISP}
+                  fontWeight={700}
+                  fontSize={44}
+                >
+                  {shownVal}
+                </text>
+              )}
               <text x={cx} y={baseY + 48} textAnchor="middle" fill="#FFFFFF" fontFamily={F_DISP} fontWeight={700} fontSize={36}>
                 {c.label}
               </text>
@@ -626,6 +714,7 @@ export const V2D02B_DualGaugeCompareScene: React.FC<{
           color: th.signalPrimary,
           letterSpacing: '0.04em',
           opacity: calloutIn,
+          transform: `translateY(${((1 - calloutIn) * 14).toFixed(1)}px)`,
         }}
       >
         {calloutText}
@@ -875,7 +964,7 @@ export const V2D03_CutawayPiPScene: React.FC<{
           const baseX = 590;
           const baseY = 670;
           const step = 8.4;
-          const soloActive = t >= 0.4 && t <= 6.2;
+          const soloActive = t >= 0.9 && t <= 6.6;
           const scrollIdx = Math.floor(t * 20);
           return (
             <g>
@@ -956,6 +1045,349 @@ export const V2D03_CutawayPiPScene: React.FC<{
             <div key={c.title} style={{ opacity: 0.12 + 0.88 * op, transform: `translateX(${((1 - op) * 24).toFixed(1)}px)` }}>
               <div style={{ fontFamily: F_DISP, fontWeight: 700, fontSize: 38, color: c.color, lineHeight: 1.05 }}>{c.title}</div>
               <div style={{ marginTop: 4, fontFamily: F_SANS, fontWeight: 500, fontSize: 23, color: 'rgba(235,242,252,0.90)' }}>{c.sub}</div>
+            </div>
+          );
+        })}
+      </div>
+    </V2D_BlueprintStage>
+  );
+};
+
+// ============================================================================
+// 4B. V2D03B_AuroraMagnetoStage (Full-Stage Polar Funnel / Sweeping Lighthouse / Side-by-Side Split)
+// Breaks 7x PiP layout repetition with zero small top-left PiP box or twin red circles.
+// ============================================================================
+export type AuroraStageVariant = 'polar_funnel' | 'lighthouse_sweep' | 'split_brake';
+
+export const V2D03B_AuroraMagnetoStage: React.FC<{
+  activeDurS: number;
+  variant: AuroraStageVariant;
+  title: string;
+  subtitle: string;
+  callouts?: { title: string; sub: string; color: string; enterP: number }[];
+  bottomBanner?: string;
+  theme?: BrandThemeId;
+}> = ({ activeDurS, variant, title, subtitle, callouts = [], bottomBanner = '', theme = DEFAULT_BRAND_THEME }) => {
+  const th = getEngineTheme(theme);
+  const frame = useCurrentFrame();
+  const { t, p } = activeProgress(frame, activeDurS);
+
+  const camZoom = 1.0 + interpolate(t, [0, 16], [0, 0.055], { extrapolateRight: 'clamp' });
+  const osc = Math.sin(t * 2.2);
+
+  if (variant === 'split_brake') {
+    assertSceneClearance(
+      'V2D03B_split_brake',
+      [
+        { id: 'hdr', x: 96, y: 58, w: 1200, h: 108 },
+        { id: 'left_half', x: 110, y: 220, w: 780, h: 660 },
+        { id: 'right_half', x: 1020, y: 220, w: 780, h: 660 },
+        { id: 'bottom_bar', x: 180, y: 940, w: 1560, h: 76 },
+      ],
+      [],
+      24,
+      20
+    );
+    const lCx = 490;
+    const rCx = 1410;
+    const cy = 540;
+    const rightReveal = easeOut3((p - 0.16) / 0.22);
+    const dimLeft = interpolate(p, [0.35, 0.65], [1.0, 0.50], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const rotSolid = 18.5 * osc;
+    const rotBraked = 5.2 * osc;
+    const bannerIn = easeOut3((p - 0.56) / 0.18);
+
+    return (
+      <V2D_BlueprintStage title={title} subtitle={subtitle} theme={theme}>
+        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, transform: `scale(${camZoom.toFixed(4)})`, transformOrigin: '50% 54%' }}>
+          <defs>
+            <clipPath id="splitLeftGan"><circle cx={lCx} cy={cy} r={210} /></clipPath>
+            <clipPath id="splitRightGan"><circle cx={rCx} cy={cy} r={210} /></clipPath>
+            <filter id="splitGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="8" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          {/* Center Vertical Divider */}
+          <line x1={960} y1={215} x2={960} y2={890} stroke="rgba(255,255,255,0.28)" strokeWidth={2.5} strokeDasharray="10 10" />
+
+          {/* LEFT: SOLID ICE MODEL (6.0 DEG WILD SWING) */}
+          <g opacity={dimLeft}>
+            <text x={lCx} y={248} textAnchor="middle" fill={th.dangerCrimson} fontFamily={F_DISP} fontWeight={700} fontSize={44}>
+              SOLID MODEL: 6.0 DEG SWING
+            </text>
+            {[-170, -85, 0, 85, 170].map((dy, idx) => (
+              <path key={idx} d={`M 160 ${cy + dy + osc * 40} Q ${lCx} ${cy + dy - osc * 48} 820 ${cy + dy + osc * 40}`} fill="none" stroke={th.dangerCrimson} strokeWidth={2.2} strokeDasharray="12 10" strokeDashoffset={-frame * 3.4} opacity={0.55} />
+            ))}
+            <image href={staticFile('spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg')} x={lCx - 220} y={cy - 220} width={440} height={440} preserveAspectRatio="xMidYMid slice" clipPath="url(#splitLeftGan)" />
+            <circle cx={lCx} cy={cy} r={210} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={2.5} />
+            <g transform={`translate(${lCx}, ${cy}) rotate(${rotSolid.toFixed(2)}) translate(${-lCx}, ${-cy})`}>
+              <ellipse cx={lCx} cy={cy - 128} rx={138} ry={28} fill="none" stroke={th.dangerCrimson} strokeWidth={8} filter="url(#splitGlow)" />
+              <ellipse cx={lCx} cy={cy + 128} rx={138} ry={28} fill="none" stroke={th.dangerCrimson} strokeWidth={8} filter="url(#splitGlow)" />
+              <line x1={lCx} y1={cy - 248} x2={lCx} y2={cy + 248} stroke={th.dangerCrimson} strokeWidth={3} strokeDasharray="8 6" />
+            </g>
+            <text x={lCx} y={854} textAnchor="middle" fill="rgba(240,220,225,0.88)" fontFamily={F_COND} fontWeight={700} fontSize={30}>
+              NO CONDUCTIVE OCEAN TO PUSH BACK
+            </text>
+          </g>
+
+          {/* RIGHT: HUBBLE MEASURED (2.0 DEG OCEAN BRAKE) */}
+          <g opacity={rightReveal}>
+            <text x={rCx} y={248} textAnchor="middle" fill={th.signalSecondary} fontFamily={F_DISP} fontWeight={700} fontSize={44}>
+              HUBBLE MEASURED: 2.0 DEG BRAKE
+            </text>
+            {/* Glowing saltwater counter-current eddy rings */}
+            {[232, 260, 288].map((rr, idx) => (
+              <circle
+                key={rr}
+                cx={rCx}
+                cy={cy}
+                r={rr}
+                fill="none"
+                stroke={th.signalSecondary}
+                strokeWidth={idx === 0 ? 5.5 : 2.5}
+                strokeDasharray={idx === 0 ? '26 12' : '12 16'}
+                strokeDashoffset={(idx % 2 === 0 ? -1 : 1) * frame * (2.6 + idx * 0.7)}
+                opacity={0.78 - idx * 0.18}
+                filter={idx === 0 ? 'url(#splitGlow)' : undefined}
+              />
+            ))}
+            <image href={staticFile('spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg')} x={rCx - 220} y={cy - 220} width={440} height={440} preserveAspectRatio="xMidYMid slice" clipPath="url(#splitRightGan)" />
+            <circle cx={rCx} cy={cy} r={210} fill="none" stroke={th.signalSecondary} strokeWidth={3.5} />
+            <g transform={`translate(${rCx}, ${cy}) rotate(${rotBraked.toFixed(2)}) translate(${-rCx}, ${-cy})`}>
+              <ellipse cx={rCx} cy={cy - 128} rx={138} ry={28} fill="none" stroke={th.signalSecondary} strokeWidth={9} filter="url(#splitGlow)" />
+              <ellipse cx={rCx} cy={cy + 128} rx={138} ry={28} fill="none" stroke={th.signalSecondary} strokeWidth={9} filter="url(#splitGlow)" />
+              <line x1={rCx} y1={cy - 248} x2={rCx} y2={cy + 248} stroke={th.signalPrimary} strokeWidth={3} strokeDasharray="8 6" />
+            </g>
+            <text x={rCx} y={854} textAnchor="middle" fill={th.signalPrimary} fontFamily={F_COND} fontWeight={700} fontSize={30}>
+              SALTWATER CURRENTS CANCEL 67% OF ROCKING
+            </text>
+          </g>
+        </svg>
+
+        {bottomBanner && (
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 42, textAlign: 'center', fontFamily: F_DISP, fontWeight: 700, fontSize: 40, color: th.signalPrimary, letterSpacing: '0.04em', opacity: bannerIn }}>
+            {bottomBanner}
+          </div>
+        )}
+      </V2D_BlueprintStage>
+    );
+  }
+
+  // polar_funnel (07B) or lighthouse_sweep (08A): Full-Stage Hero Sphere Left + Telemetry Right (ZERO PiP box!)
+  const cx = 560;
+  const cy = 585;
+  const isSweep = variant === 'lighthouse_sweep';
+  const swingDeg = isSweep ? 17.5 * osc : 4.5 * osc;
+  const readoutDeg = isSweep ? Math.abs(6.0 * osc).toFixed(1) : '2.0';
+
+  assertSceneClearance(
+    `V2D03B_${variant}`,
+    [
+      { id: 'hdr', x: 96, y: 58, w: 1200, h: 108 },
+      { id: 'hero_sphere', x: 140, y: 225, w: 840, h: 720 },
+      { id: 'telemetry_col', x: 1120, y: 250, w: 710, h: 680 },
+    ],
+    [],
+    24,
+    20
+  );
+
+  return (
+    <V2D_BlueprintStage title={title} subtitle={subtitle} theme={theme}>
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, transform: `scale(${camZoom.toFixed(4)})`, transformOrigin: '34% 55%' }}>
+        <defs>
+          <clipPath id="stageHeroGan"><circle cx={cx} cy={cy} r={275} /></clipPath>
+          <filter id="stageHeroGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="9" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        {/* Dipole funnel arcs or sweeping Jupiter magnetic lighthouse field */}
+        {!isSweep ? (
+          <>
+            {[1, -1].map((side) => (
+              <g key={side}>
+                <ellipse cx={cx + side * 215} cy={cy} rx={170} ry={325} fill="none" stroke={th.signalSecondary} strokeWidth={3.5} strokeDasharray="16 12" strokeDashoffset={-frame * 3.6} opacity={0.78} />
+                <ellipse cx={cx + side * 285} cy={cy} rx={220} ry={365} fill="none" stroke={th.signalSecondary} strokeWidth={2} strokeDasharray="10 14" strokeDashoffset={-frame * 2.5} opacity={0.42} />
+              </g>
+            ))}
+            {/* Animated charged Jovian particles spiraling into North & South poles */}
+            {Array.from({ length: 18 }).map((_, i) => {
+              const side = i % 2 === 0 ? 1 : -1;
+              const pole = i % 4 < 2 ? -1 : 1;
+              const prog = (t * 0.55 + i * 0.13) % 1.0;
+              const px = cx + side * (360 * (1 - prog) + 60 * prog);
+              const py = cy + pole * (40 + 185 * Math.pow(prog, 0.72));
+              return <circle key={i} cx={px} cy={py} r={5.5} fill={th.signalPrimary} opacity={(1 - prog * 0.4) * 0.92} />;
+            })}
+          </>
+        ) : (
+          <>
+            {[-240, -144, -48, 48, 144, 240].map((dy, idx) => (
+              <path key={idx} d={`M 110 ${cy + dy + osc * 62} Q ${cx} ${cy + dy - osc * 74} 1020 ${cy + dy + osc * 62}`} fill="none" stroke={th.dangerCrimson} strokeWidth={3} strokeDasharray="16 12" strokeDashoffset={-frame * 4.0} opacity={0.62} />
+            ))}
+            {/* Live Top Protractor Angle Gauge */}
+            <path d={`M ${cx - 120} ${cy - 315} A 160 160 0 0 1 ${cx + 120} ${cy - 315}`} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={3} />
+            <text x={cx} y={cy - 355} textAnchor="middle" fill={th.dangerCrimson} fontFamily={F_DISP} fontWeight={700} fontSize={44}>
+              SWING ANGLE: +/- {readoutDeg} DEG
+            </text>
+          </>
+        )}
+
+        <image href={staticFile('spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg')} x={cx - 285} y={cy - 285} width={570} height={570} preserveAspectRatio="xMidYMid slice" clipPath="url(#stageHeroGan)" />
+        <circle cx={cx} cy={cy} r={275} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={3} />
+
+        <g transform={`translate(${cx}, ${cy}) rotate(${swingDeg.toFixed(2)}) translate(${-cx}, ${-cy})`}>
+          <ellipse cx={cx} cy={cy - 172} rx={176} ry={36} fill="none" stroke={isSweep ? th.dangerCrimson : th.signalSecondary} strokeWidth={10} filter="url(#stageHeroGlow)" />
+          <ellipse cx={cx} cy={cy + 172} rx={176} ry={36} fill="none" stroke={isSweep ? th.dangerCrimson : th.signalSecondary} strokeWidth={10} filter="url(#stageHeroGlow)" />
+          <line x1={cx} y1={cy - 320} x2={cx} y2={cy + 320} stroke={th.signalPrimary} strokeWidth={3.2} strokeDasharray="10 8" />
+        </g>
+      </svg>
+
+      {/* Clean Right Telemetry Stack */}
+      <div style={{ position: 'absolute', left: 1130, top: 270, width: 690, display: 'flex', flexDirection: 'column', gap: 48 }}>
+        {callouts.map((c) => {
+          const op = easeOut3((p - c.enterP) / 0.16);
+          return (
+            <div key={c.title} style={{ borderLeft: `6px solid ${c.color}`, paddingLeft: 26, opacity: 0.14 + 0.86 * op, transform: `translateX(${((1 - op) * 28).toFixed(1)}px)` }}>
+              <div style={{ fontFamily: F_DISP, fontWeight: 700, fontSize: 44, color: c.color, lineHeight: 1.04 }}>{c.title}</div>
+              <div style={{ marginTop: 8, fontFamily: F_SANS, fontWeight: 500, fontSize: 26, color: 'rgba(236,244,255,0.92)', lineHeight: 1.35 }}>{c.sub}</div>
+            </div>
+          );
+        })}
+      </div>
+    </V2D_BlueprintStage>
+  );
+};
+
+// ============================================================================
+// 4C. V2D03C_DepthDescentScene (Full-Frame Vertical Depth & Pressure Elevator Cross-Section)
+// Used for 10B (Sinking Ice) and 11A (Salt Brine Flip) - ZERO left PiP box!
+// ============================================================================
+export const V2D03C_DepthDescentScene: React.FC<{
+  activeDurS: number;
+  mode: 'sinking_ice' | 'brine_convection';
+  title: string;
+  subtitle: string;
+  callouts: { title: string; sub: string; color: string; enterP: number }[];
+  theme?: BrandThemeId;
+}> = ({ activeDurS, mode, title, subtitle, callouts, theme = DEFAULT_BRAND_THEME }) => {
+  const th = getEngineTheme(theme);
+  const frame = useCurrentFrame();
+  const { t, p } = activeProgress(frame, activeDurS);
+
+  const descent = easeInOut3(Math.min(1, p * 1.05));
+  const curDepthKm = Math.round(descent * 800);
+  const curMpa = Math.round(descent * 1500);
+  const elevY = 230 + descent * 690;
+  const colDriftY = interpolate(descent, [0, 1], [18, -22]);
+
+  assertSceneClearance(
+    `V2D03C_${mode}`,
+    [
+      { id: 'hdr', x: 96, y: 58, w: 1200, h: 108 },
+      { id: 'depth_ruler', x: 76, y: 215, w: 200, h: 740 },
+      { id: 'ocean_column', x: 300, y: 215, w: 800, h: 760 },
+      { id: 'callouts', x: 1170, y: 240, w: 660, h: 700 },
+    ],
+    [],
+    24,
+    20
+  );
+
+  const marks = [
+    { km: '0 KM', mpa: '0 MPa', y: 230 },
+    { km: '150 KM', mpa: '200 MPa', y: 400 },
+    { km: '450 KM', mpa: '750 MPa', y: 650 },
+    { km: '800 KM', mpa: '1.5 GPa', y: 920 },
+  ];
+
+  return (
+    <V2D_BlueprintStage title={title} subtitle={subtitle} theme={theme}>
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        <defs>
+          <linearGradient id="abyssColGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1B7EE6" stopOpacity="0.58" />
+            <stop offset="48%" stopColor="#0A3A9C" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#041540" stopOpacity="0.92" />
+          </linearGradient>
+        </defs>
+
+        {/* Left Vertical Depth & Pressure Elevator Ruler */}
+        <line x1={250} y1={220} x2={250} y2={940} stroke="rgba(255,255,255,0.75)" strokeWidth={3} />
+        {marks.map((mk) => (
+          <g key={mk.km}>
+            <line x1={232} y1={mk.y} x2={264} y2={mk.y} stroke="#FFFFFF" strokeWidth={2.5} />
+            <text x={222} y={mk.y - 2} textAnchor="end" fill="#FFFFFF" fontFamily={F_DISP} fontWeight={700} fontSize={28}>{mk.km}</text>
+            <text x={222} y={mk.y + 24} textAnchor="end" fill={th.signalSecondary} fontFamily={F_COND} fontWeight={700} fontSize={22}>{mk.mpa}</text>
+          </g>
+        ))}
+
+        {/* Live Glowing Depth Marker Descending */}
+        <g transform={`translate(0, ${elevY.toFixed(1)})`}>
+          <polygon points="266,0 294,-13 294,13" fill={th.signalPrimary} />
+          <line x1={294} y1={0} x2={1100} y2={0} stroke={th.signalPrimary} strokeWidth={2.5} strokeDasharray="10 8" opacity={0.75} />
+          <rect x={82} y={-28} width={152} height={54} rx={8} fill={th.signalPrimary} />
+          <text x={158} y={-4} textAnchor="middle" fill="#06132B" fontFamily={F_DISP} fontWeight={700} fontSize={24}>{curDepthKm} KM</text>
+          <text x={158} y={20} textAnchor="middle" fill="#06132B" fontFamily={F_COND} fontWeight={700} fontSize={19}>{curMpa} MPa</text>
+        </g>
+
+        {/* Wide Stratified Ocean Cross-Section Column */}
+        <g transform={`translate(0, ${colDriftY.toFixed(1)})`}>
+          <rect x={312} y={220} width={776} height={736} rx={16} fill="url(#abyssColGrad)" stroke={th.signalSecondary} strokeWidth={3.5} />
+
+          {/* Top Floating Ice-I Crust */}
+          <rect x={316} y={224} width={768} height={96} rx={10} fill="#D6EEFF" opacity={0.92} />
+          <text x={700} y={282} textAnchor="middle" fill="#06132B" fontFamily={F_DISP} fontWeight={700} fontSize={34}>
+            ICE I FLOATING CRUST (0.92 G/CM3)
+          </text>
+
+          {/* 200 MPa Exotic Phase Threshold Band */}
+          <line x1={316} y1={400} x2={1084} y2={400} stroke={th.dangerCrimson} strokeWidth={3} strokeDasharray="14 10" opacity={0.82} />
+          <rect x={682} y={362} width={390} height={32} rx={6} fill="rgba(4,16,42,0.82)" />
+          <text x={1060} y={386} textAnchor="end" fill={th.signalPrimary} fontFamily={F_COND} fontWeight={700} fontSize={23}>
+            200 MPa HIGH-PRESSURE ICE THRESHOLD
+          </text>
+
+          {/* Bottom Hot Silicate Seafloor */}
+          <rect x={316} y={856} width={768} height={96} rx={10} fill="#4A3C34" stroke="#FF7A18" strokeWidth={2.5} />
+          <text x={700} y={914} textAnchor="middle" fill={th.signalPrimary} fontFamily={F_DISP} fontWeight={700} fontSize={32}>
+            HOT SILICATE ROCK SEAFLOOR (1.5 GPa)
+          </text>
+
+          {/* Dynamic Physics Particles: Sinking High-Pressure Ice VI vs Brine/Ice-III Counter-Convection */}
+          {Array.from({ length: 24 }).map((_, i) => {
+            const col = i % 6;
+            const row = Math.floor(i / 6);
+            const cycle = (t * 0.32 + ((i * 0.6180339) % 1.0)) % 1.0;
+            const isRisingIce = mode === 'brine_convection' && i % 2 === 0;
+            const cyPos = isRisingIce ? 830 - cycle * 475 : 345 + cycle * 475;
+            const cxPos = 376 + col * 126 + Math.sin(t * 2.0 + row * 1.7 + col * 1.1) * 20;
+            const cColor = isRisingIce ? '#9EE8FF' : mode === 'sinking_ice' ? '#FF2A54' : '#FFB800';
+            return (
+              <g key={i} transform={`translate(${cxPos.toFixed(1)}, ${cyPos.toFixed(1)}) rotate(${((t * 36 + i * 28) % 360).toFixed(1)})`}>
+                {mode === 'brine_convection' && !isRisingIce ? (
+                  <circle cx={0} cy={0} r={14} fill={cColor} opacity={0.86} stroke="#FFFFFF" strokeWidth={2} />
+                ) : (
+                  <polygon points="0,-20 18,-7 13,17 -13,17 -18,-7" fill={cColor} opacity={0.90} stroke="#FFFFFF" strokeWidth={2} />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+
+      {/* Depth-Synced Right Physics Callouts */}
+      <div style={{ position: 'absolute', left: 1175, top: 265, width: 650, display: 'flex', flexDirection: 'column', gap: 46 }}>
+        {callouts.map((c) => {
+          const op = easeOut3((p - c.enterP) / 0.16);
+          return (
+            <div key={c.title} style={{ borderLeft: `6px solid ${c.color}`, paddingLeft: 24, opacity: 0.14 + 0.86 * op, transform: `translateX(${((1 - op) * 26).toFixed(1)}px)` }}>
+              <div style={{ fontFamily: F_DISP, fontWeight: 700, fontSize: 42, color: c.color, lineHeight: 1.05 }}>{c.title}</div>
+              <div style={{ marginTop: 8, fontFamily: F_SANS, fontWeight: 500, fontSize: 25, color: 'rgba(235,243,255,0.92)', lineHeight: 1.35 }}>{c.sub}</div>
             </div>
           );
         })}

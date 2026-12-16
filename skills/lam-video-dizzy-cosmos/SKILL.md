@@ -1,4 +1,4 @@
-﻿---
+---
 name: lam-video-dizzy-cosmos
 description: Clean-Slate Engine 1 Documentary Video Production Skill v4.1 for Dizzy Cosmos (@DizzyCosmos, branch niche/dizzy-cosmos). Strictly separates New-Layer/Benchmark R&D Mode (full Per-Layer Step 4A Still -> Step 4B Motion -> Unbiased 50/50 Blind Studio 1 vs Studio 2 Judge -> Step 5 User Approval) from Post-Step-5 Certified Episode Mode (Lean 2-Hour SOP: Reuse-First 3D vault, Colab A100 via cua-driver only for max 0-1 new hero 3D shot + runtime.unassign(), internal 0:00-0:30 Mini-Pilot sanity check, deterministic -14 LUFS / 50ms >250Hz Python master gate + Cold Watch/12-Spot QA, 2 human checkpoints only).
 ---
@@ -50,7 +50,7 @@ Whenever building a new visual layer or re-benchmarking a style, every layer MUS
 Only **2 human checkpoints** per episode: **(1)** Gate A 30-second Topic + Thumbnail pick at `$0`, and **(2)** Final `FINAL_1080p24.mp4` + 3 A/B thumbnails delivered to Google Drive.
 
 ### Stage 5 Prerequisite: Locked Radio Cut First
-- Verify `02-VOICE-TRON-<ID>` is generated in one pass with locked voice `YdX4MuLZR6k2eaF9OH8l`, tightened of unnatural dead air (`>0.45s` trimmed; deliberate `0.8-1.5s` silence drops preserved), acronym-verified, audited **eyes-closed**, and word-aligned (`words.json`).
+- Verify `02-VOICE-TRON-<ID>` is generated in one pass with locked voice `Mark` (`UgBBYS2sOqTuMpoF3BR0`, `eleven_v4`), tightened of dead silence strictly at `-48 dB` (`min_sil_s >= 0.36s`, `keep_s >= 0.24s` so soft trailing consonants/words are NEVER clipped; deliberate `0.8-1.5s` silence drops preserved), acronym-verified, audited **eyes-closed**, and word-aligned (`words.json`).
 
 ### Stage 6: Sentence-Locked Shot Plan (`02-SHOT-LIST-<ID>.json`) & Step-5 `V2D` Episode Engine
 1. Extract exact spoken sentence boundaries (`cut_after_s`) from `words.json` first and build `02-SHOT-LIST-<ID>.json` obeying the **7-Core Space Race Law**:
@@ -63,7 +63,8 @@ Only **2 human checkpoints** per episode: **(1)** Gate A 30-second Topic + Thumb
 ### Stage 7: Broadcast Cinema Sound & Hard 7-Core Space Race Gate (Zero Count-Only Goodharting)
 1. **Breathing Cinema Soundscape & Shot-Locked Foley:** Keep ONE continuous dark ambient music bed (`LRA >= 3.2 LU` with Hook/Outro swells, relaxed `18.2 dB` lookahead duck so music breathes between sentences while keeping `0` 50ms speech slices `< 14 dB`); place vault SFX strictly on exact `02-SHOT-LIST-<ID>.json` transitions, `V2D07` lower-thirds, and paper highlights.
 2. **Speech Clarity & Mastering:** Single-pass `192 kHz` oversampled limiting to **`-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP`**, `>250 Hz` clarity `>= +18 dB` sentence / `0` 50ms slices `< 14 dB`, `1.2-1.5s` clean tail fade, and **ZERO `atempo`** (`1.00x` native voice only).
-3. **Hard 8-Core Pre-Upload Gate + Mandatory 100% Full-Runtime Multimodal Cold Watch:**
-   - **Stage 5 Voice Ear-Check FIRST:** Listen to `0:00-0:30` voiceover via `read_file` back-to-back against `@TheSpaceRaceYT` BEFORE building shot lists or rendering (`168-185 WPM` natural energy, `0` `atempo`; never widen a failing gate to force a pass).
-   - **100% Real Video+Audio Cold Watch (`0:00 -> Final Second`):** Static JPEG contact sheets CANNOT approve an upload. Watch and listen to EVERY chunk in `cold_watch_chunks/` via `read_file` alongside `@TheSpaceRaceYT` refs, checking spoken-word-to-visual chronological sync, off-planet leaks (`0` Earth/LRO/MAVEN/Jupiter-for-Ganymede), black bars, baked corner credits, and blurry `<850px` sources. Fix every defect caught, re-watch the fixed timestamps with audio, and record `cold_watch_signoff.json` locked to the compiled `.mp4` size & mtime.
+3. **Hard 8-Core Pre-Upload Gate + Mandatory 100% Full-Runtime Multimodal Cold Watch (Subagent-Isolated for `DC-02+`):**
+   - **Main-Thread Context Isolation (`DC-02+`):** Delegate heavy `cua-driver` Colab clicking/screenshot loops and multimodal video Cold Watch chunks (`cold_watch_chunks/*.mp4`) to dedicated subagents (`invoke_subagent` / `/swarm` workers) so heavy image/video tokens stay out of the main coordinator thread and disappear when each subagent returns its structured timestamped defect report.
+   - **Stage 5 Voice Ear-Check FIRST:** Listen to `0:00-0:30` voiceover via `read_file` back-to-back against `@TheSpaceRaceYT` BEFORE building shot lists or rendering (`160-185 WPM` natural energy, `0` `atempo`, `-48 dB` zero-clip trim; never widen a failing gate to force a pass).
+   - **100% Real Video+Audio Cold Watch (`0:00 -> Final Second`):** Static JPEG contact sheets CANNOT approve an upload. Watch and listen to EVERY chunk in `cold_watch_chunks/` natively via `read_file` alongside `@TheSpaceRaceYT` refs, checking spoken-word-to-visual chronological sync, clipped trailing words, off-planet leaks, black bars, baked corner credits, and blurry `<850px` sources. Fix every defect caught and re-watch the fixed timestamps with audio (zero self-written `cold_watch_signoff.json` theater).
    - Run `python scripts/audit_episode_16vars.py --project "<episode_dir>"` -> MUST exit `0` (**`AUDIT RESULT: 8/8 CORE SPACE RACE GATES PASS`**) BEFORE touching Google Drive, and proactively deliver an honest cold market rating vs `@TheSpaceRaceYT` in the report without waiting to be asked.

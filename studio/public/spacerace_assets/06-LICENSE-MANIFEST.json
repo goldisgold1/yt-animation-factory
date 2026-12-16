@@ -1,49 +1,160 @@
 {
-  "project": "Dizzy Cosmos - Clean-Slate SpaceRace 3D Engine (Match Test + Shared Engine 1)",
-  "generated_at": "2026-12-12",
-  "zero_recycling_confirmed": true,
+  "channel": "Dizzy Cosmos",
+  "engine": "Clean-Slate Engine 1 (Blender 4.3.2 Cycles GPU + Remotion 2D Editorial + NASA Archival)",
+  "updated_at": "2026-12-15",
+  "license_policy": "Public Domain (NASA/ESA/Smithsonian) and CC-BY 4.0 (attributed in YouTube description). Zero unlicensed copyrighted assets.",
   "assets": [
     {
-      "file": "nasa_admin_nelson_1080p.mp4",
-      "source": "NASA Image and Video Library (Artemis Q&A with NASA Administrator Bill Nelson)",
-      "url": "https://images-assets.nasa.gov/video/Artemis%20Q%26A%20with%20NASA%20Administrator%20Bill%20Nelson/Artemis%20Q%26A%20with%20NASA%20Administrator%20Bill%20Nelson~large.mp4",
-      "license": "Public Domain (NASA Media Usage Guidelines - US Government Work)",
-      "commercial_safe": true
+      "id": "lroc_color_8k",
+      "file": "lroc_color_poles_8k.tif",
+      "source": "NASA Scientific Visualization Studio (SVS #4720 CGI Moon Kit)",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_8k.tif",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA's Scientific Visualization Studio / LRO LROC"
     },
     {
-      "file": "nasa_moonbase_conf_1080p.mp4",
-      "source": "NASA Kennedy Space Center (NASA Moon Base: November 2026 Update)",
-      "url": "https://images-assets.nasa.gov/video/KSC-20261107-VP-FMX01-001-MOON-BASE-NEW-CONFERENCE-UPDATE-PROGRAM-1080-M27974/KSC-20261107-VP-FMX01-001-MOON-BASE-NEW-CONFERENCE-UPDATE-PROGRAM-1080-M27974~large.mp4",
-      "license": "Public Domain (NASA Media Usage Guidelines - US Government Work)",
-      "commercial_safe": true
+      "id": "ldem_16_uint",
+      "file": "ldem_16_uint.tif",
+      "source": "NASA Scientific Visualization Studio (SVS #4720 LOLA 16-bit Lunar Elevation)",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA / GSFC / LRO LOLA"
     },
     {
-      "file": "pioneer10_1973_nasa.jpg",
-      "source": "NASA Ames Research Center (ARC-1973-AC73-9279 Pioneer 10 Archival Photo)",
-      "url": "https://images-assets.nasa.gov/image/ARC-1973-AC73-9279/ARC-1973-AC73-9279~large.jpg",
-      "license": "Public Domain (NASA Media Usage Guidelines - US Government Work)",
-      "commercial_safe": true
+      "id": "ldem_85s_20m",
+      "file": "ldem_85s_20m.jp2",
+      "source": "NASA PDS Geosciences Node (LRO LOLA 20m/px South Pole / Shackleton DEM)",
+      "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/jp2/ldem_85s_20m.jp2",
+      "license": "Public Domain (NASA Planetary Data System)",
+      "credit_required": "Credit: NASA / PDS / LRO LOLA Science Team"
     },
     {
-      "file": "3d_models/nasa_lro_orbiter.glb",
-      "source": "NASA 3D Resources (Lunar Reconnaissance Orbiter (A))",
-      "url": "https://github.com/nasa/NASA-3D-Resources",
+      "id": "nasa_lro_glb",
+      "file": "Lunar Reconnaissance Orbiter (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(A)/Lunar%20Reconnaissance%20Orbiter%20(A).glb",
       "license": "Public Domain (NASA 3D Resources)",
-      "commercial_safe": true
+      "credit_required": "Credit: NASA 3D Resources"
     },
     {
-      "file": "3d_models/Voyager_and_JWST.glb",
-      "source": "NASA 3D Resources (Voyager & James Webb Space Telescope)",
-      "url": "https://github.com/nasa/NASA-3D-Resources",
+      "id": "voyager_glb",
+      "file": "Voyager Probe (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(A)/Voyager%20Probe%20(A).glb",
       "license": "Public Domain (NASA 3D Resources)",
-      "commercial_safe": true
+      "credit_required": "Credit: NASA / JPL-Caltech 3D Resources"
     },
     {
-      "file": "blender_3d_moon_crater_renders",
-      "source": "Original Procedural Blender 5.2 3D Scenes (Higgsfield Hosted 3D Jutsu 0-credit)",
-      "url": "https://higgsfield.ai/3d-jutsu/5c0a9bce-2b5f-4427-a87d-e36805fec8a1",
-      "license": "100% Original Author Work (Clean-Slate Engine 1)",
-      "commercial_safe": true
+      "id": "jwst_glb",
+      "file": "James Webb Space Telescope (A).glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20(A)/James%20Webb%20Space%20Telescope%20(A).glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA / GSFC / STScI 3D Resources"
+    },
+    {
+      "id": "jupiter_14k_cassini_juno",
+      "file": "Jupiter_map_by_Askaniy.jpg",
+      "source": "Wikimedia Commons / Björn Jónsson & Askaniy Anpilogov (NASA Cassini + Juno 14,400x7,200 Global Mosaic)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Jupiter_map_by_Askaniy.jpg",
+      "license": "CC BY-SA 3.0 (derived from NASA/JPL Cassini & Juno Public Domain data)",
+      "credit_required": "Jupiter map: Askaniy Anpilogov & Bjorn Jonsson (CC BY-SA 3.0) / NASA JPL Cassini & Juno"
+    },
+    {
+      "id": "nasa_z2_spacesuit_glb",
+      "file": "Z2 Spacesuit.glb",
+      "source": "NASA Official 3D Resources Repository",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Z2%20Spacesuit/Z2%20Spacesuit.glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA 3D Resources (Z-2 Planetary Spacesuit)"
+    },
+    {
+      "id": "europa_color_4k",
+      "file": "europa_color_4k.jpg",
+      "source": "NASA / JPL-Caltech / USGS Astrogeology Galileo-Voyager Global Mosaic",
+      "url": "https://raw.githubusercontent.com/goldisgold1/yt-animation-factory/niche/dizzy-cosmos/studio/public/spacerace_assets/textures/europa_color_4k.jpg",
+      "license": "Public Domain (NASA / JPL / USGS)",
+      "credit_required": "Credit: NASA / JPL-Caltech / USGS Astrogeology"
+    },
+    {
+      "id": "earth_8k_pack",
+      "file": "earth_8k_day.jpg, earth_8k_clouds.jpg, earth_8k_night.jpg, earth_8k_spec.tif",
+      "source": "Solar System Scope (derived from NASA Visible Earth Blue Marble Next Generation)",
+      "url": "https://www.solarsystemscope.com/textures/",
+      "license": "CC-BY 4.0 (Solar System Scope / NASA Visible Earth)",
+      "credit_required": "Earth textures: Solar System Scope (CC-BY 4.0) / NASA Visible Earth"
+    },
+    {
+      "id": "hubble_jupiter_aurora",
+      "file": "hubble-captures-vivid-auroras-in-jupiters-atmosphere_28000029525_o.jpg",
+      "source": "NASA / ESA Hubble Space Telescope (NASA Image Library)",
+      "url": "https://images.nasa.gov/details/hubble-captures-vivid-auroras-in-jupiters-atmosphere_28000029525_o",
+      "license": "Public Domain (NASA / ESA Hubble)",
+      "credit_required": "Credit: NASA, ESA, and J. Nichols (University of Leicester)"
+    },
+    {
+      "id": "galileo_europa_hires",
+      "file": "nasa_galileo_europa_hires.jpg",
+      "source": "NASA / JPL-Caltech / SETI Institute (Galileo Europa Mosaic)",
+      "url": "https://images.nasa.gov/details/PIA19048",
+      "license": "Public Domain (NASA / JPL-Caltech)",
+      "credit_required": "Credit: NASA / JPL-Caltech / SETI Institute"
+    },
+    {
+      "id": "pioneer_10_1972",
+      "file": "ARC-1972-AC72-2135.jpg",
+      "source": "NASA Ames Research Center Historical Archive (Pioneer 10, 1972)",
+      "url": "https://images.nasa.gov/details/ARC-1972-AC72-2135",
+      "license": "Public Domain (NASA Ames Research Center)",
+      "credit_required": "Credit: NASA Ames Research Center"
+    },
+    {
+      "id": "goldstone_dsn_pia23214",
+      "file": "PIA23214.jpg",
+      "source": "NASA / JPL-Caltech (Deep Space Network Goldstone Complex)",
+      "url": "https://images.nasa.gov/details/PIA23214",
+      "license": "Public Domain (NASA / JPL-Caltech)",
+      "credit_required": "Credit: NASA / JPL-Caltech"
+    },
+    {
+      "id": "artemis1_pad39b_sls",
+      "file": "artemis1_highlights.mp4",
+      "source": "NASA Kennedy Space Center (Artemis I Launch Highlights)",
+      "url": "https://images.nasa.gov/details/KSC-20221116-MH-NAS01-0001-Artemis_I_Launch-3329084",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA"
+    },
+    {
+      "id": "nasa_apollo_lm_glb",
+      "file": "Apollo Lunar Module.glb",
+      "source": "NASA Official 3D Resources Repository (nasa/NASA-3D-Resources)",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb",
+      "license": "Public Domain (NASA 3D Resources)",
+      "credit_required": "Credit: NASA 3D Resources (Apollo Lunar Module)"
+    },
+    {
+      "id": "us_census_texas_geojson",
+      "file": "us-states.json",
+      "source": "PublicaMundi/MappingAPI (derived from US Census Bureau Cartographic Boundary Files)",
+      "url": "https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json",
+      "license": "Public Domain (US Census Bureau / PublicaMundi MappingAPI)",
+      "credit_required": "Map geometry: US Census Bureau / PublicaMundi MappingAPI (Public Domain)"
+    },
+    {
+      "id": "dc_audio_vault_music_stems",
+      "file": "audio_library/music_stems/01..06_*.wav",
+      "source": "Higgsfield / ElevenLabs Music v2.5 (Jobs: 99f953a9, 2f283469, 63b44196, d3722b29, f28ddcfc, 4e1d9966)",
+      "url": "https://higgsfield.ai/",
+      "license": "Commercial-Safe Original AI Generated Instrumental Score (Reusable Channel Vault, 0% Content-ID)",
+      "credit_required": "Original Dizzy Cosmos Score (No external attribution required)"
+    },
+    {
+      "id": "dc_audio_vault_sfx",
+      "file": "audio_library/sfx/*.wav (10 reusable documentary foley SFX)",
+      "source": "ElevenLabs Sound Effects v3 (Flow v9pJbrVgCRFF7nXdKmA9, 10 generations: zNPGRIzDLHYnicGmBSX5..oZWf1zomycxf3euyMwYD)",
+      "url": "https://elevenlabs.io/",
+      "license": "Commercial-Safe Original AI Generated Sound Effects (Reusable Channel Vault, 0% Content-ID)",
+      "credit_required": "Original Dizzy Cosmos Sound Design (No external attribution required)"
     }
   ]
 }

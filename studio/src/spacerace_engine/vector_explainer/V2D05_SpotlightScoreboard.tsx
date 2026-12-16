@@ -104,7 +104,7 @@ const FlagIcon: React.FC<{ row: NationRow; x: number; y: number }> = ({ row, x, 
   if (row.flagStyle === 'china') {
     return (
       <g>
-        <rect x={x} y={y} width={w} height={h} rx={5} fill="#DE2910" />
+        <rect x={x} y={y} width={w} height={h} rx={0} fill="#DE2910" />
         <polygon points={`${x + 20},${y + 10} ${x + 23},${y + 18} ${x + 31},${y + 18} ${x + 24},${y + 23} ${x + 27},${y + 31} ${x + 20},${y + 26} ${x + 13},${y + 31} ${x + 16},${y + 23} ${x + 9},${y + 18} ${x + 17},${y + 18}`} fill="#FFDE00" />
         <circle cx={x + 38} cy={y + 12} r={2.4} fill="#FFDE00" />
         <circle cx={x + 43} cy={y + 20} r={2.4} fill="#FFDE00" />
@@ -116,7 +116,7 @@ const FlagIcon: React.FC<{ row: NationRow; x: number; y: number }> = ({ row, x, 
   if (row.flagStyle === 'japan') {
     return (
       <g>
-        <rect x={x} y={y} width={w} height={h} rx={5} fill="#F2F4F8" />
+        <rect x={x} y={y} width={w} height={h} rx={0} fill="#F2F4F8" />
         <circle cx={x + w / 2} cy={y + h / 2} r={16} fill="#BC002D" />
       </g>
     );
@@ -124,18 +124,18 @@ const FlagIcon: React.FC<{ row: NationRow; x: number; y: number }> = ({ row, x, 
   if (row.flagStyle === 'usa') {
     return (
       <g>
-        <rect x={x} y={y} width={w} height={h} rx={5} fill="#FFFFFF" />
+        <rect x={x} y={y} width={w} height={h} rx={0} fill="#FFFFFF" />
         {[0, 2, 4, 6, 8].map((s) => (
           <rect key={s} x={x} y={y + s * 6.8} width={w} height={6.8} fill="#B22234" />
         ))}
-        <rect x={x} y={y} width={44} height={34} rx={3} fill="#3C3B6E" />
+        <rect x={x} y={y} width={44} height={34} rx={0} fill="#3C3B6E" />
       </g>
     );
   }
   return (
     <g>
       <clipPath id={`fl_${row.flagStyle}`}>
-        <rect x={x} y={y} width={w} height={h} rx={5} />
+        <rect x={x} y={y} width={w} height={h} rx={0} />
       </clipPath>
       <g clipPath={`url(#fl_${row.flagStyle})`}>
         <rect x={x} y={y} width={w} height={h / 3} fill={row.flagColors[0]} />

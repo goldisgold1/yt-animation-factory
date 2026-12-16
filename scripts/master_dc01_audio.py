@@ -64,7 +64,7 @@ def loop_fill(stem: np.ndarray, n_samples: int, xfade_s: float = 2.0) -> np.ndar
 
 def hp250_mono(sig: np.ndarray) -> np.ndarray:
     m = np.mean(sig, axis=1) if sig.ndim > 1 else sig
-    return sosfilt(SOS_HP250, sosfilt(SOS_HP250, m)).astype(np.float64)
+    return sosfilt(SOS_HP250, sosfilt(SOS_HP250, m)).astype(np.float32)
 
 
 def place_sfx(buf: np.ndarray, sfx_name: str, target_peak_s: float, gain_db: float):
@@ -143,11 +143,12 @@ def main():
     # Subtle documentary dynamic contour across acts so LRA breathes naturally (3.4 - 5.5 LU)
     t_axis = np.linspace(0.0, total_s, n, dtype=np.float32)
     contour_db = np.zeros(n, dtype=np.float32)
-    # Hook whisper tension (-1.8 dB 0-12s -> swell +1.2 dB 24-38s)
+    # Proportional act contour (adapts cleanly to any natural 1.00x WPM runtime)
+    k = total_s / 795.75
     contour_db += np.interp(
         t_axis,
-        [0.0, 12.0, 24.0, 38.0, 150.0, 255.0, 310.0, 345.0, 460.0, 610.0, 710.0, 765.0, total_s],
-        [-2.0, -1.2, 1.0, 0.4, -0.8, -1.4, -0.6, -1.6, 0.6, 1.1, 0.8, 1.3, 0.0],
+        [0.0, 12.0 * k, 24.0 * k, 38.0 * k, 150.0 * k, 255.0 * k, 310.0 * k, 345.0 * k, 460.0 * k, 610.0 * k, 710.0 * k, 765.0 * k, total_s],
+        [-2.4, -1.4, 1.2, 0.5, -1.2, -1.9, -0.7, -2.1, 0.8, 1.4, 1.0, 1.6, 0.0],
     )
     voice = voice * (10.0 ** (contour_db / 20.0))[:, None]
 
@@ -155,13 +156,15 @@ def main():
     plasma = meta["nasa_plasma_window"]
     music = np.zeros((n, 2), dtype=np.float32)
 
+    # Space Race Dark Synth Thriller Score (05 Zimmer sub-drone Hook -> 02 brooding analog pad -> 03 precision engineering pulse -> 06 finale lift)
     segments = [
-        ("01_deep_cosmos_cello_piano_hook.wav", 0.0, chapters["ch02"]["start_s"] + 2.0, -21.5),
-        ("02_orbital_mystery_analog_pad.wav", chapters["ch02"]["start_s"] - 2.0, chapters["ch03"]["start_s"] + 2.0, -24.5),
-        ("03_engineering_pulse_minimal.wav", chapters["ch03"]["start_s"] - 2.0, chapters["ch04a"]["start_s"] + 2.0, -24.0),
-        ("04_historical_archive_tape_warm.wav", chapters["ch04a"]["start_s"] - 2.0, chapters["ch05"]["start_s"] + 2.0, -24.5),
-        ("02_orbital_mystery_analog_pad.wav", chapters["ch05"]["start_s"] - 2.0, chapters["ch06"]["start_s"] + 2.0, -24.0),
-        ("05_anomaly_tension_sub_drone.wav", chapters["ch06"]["start_s"] - 2.0, chapters["ch07"]["start_s"] + 2.0, -23.5),
+        ("05_anomaly_tension_sub_drone.wav", 0.0, 18.0, -21.0),
+        ("02_orbital_mystery_analog_pad.wav", 10.0, chapters["ch03"]["start_s"] + 2.0, -22.5),
+        ("05_anomaly_tension_sub_drone.wav", chapters["ch03"]["start_s"] - 2.0, chapters["ch04a"]["start_s"] + 2.0, -23.5),
+        ("03_engineering_pulse_minimal.wav", chapters["ch04a"]["start_s"] - 2.0, chapters["ch04b"]["start_s"] + 1.0, -23.5),
+        ("02_orbital_mystery_analog_pad.wav", chapters["ch04b"]["start_s"] - 1.0, chapters["ch05"]["start_s"] + 2.0, -23.5),
+        ("03_engineering_pulse_minimal.wav", chapters["ch05"]["start_s"] - 2.0, chapters["ch06"]["start_s"] + 2.0, -23.5),
+        ("05_anomaly_tension_sub_drone.wav", chapters["ch06"]["start_s"] - 2.0, chapters["ch07"]["start_s"] + 2.0, -23.0),
         ("06_cosmic_revelation_outro_lift.wav", chapters["ch07"]["start_s"] - 2.0, total_s, -21.5),
     ]
 
@@ -219,7 +222,9 @@ def main():
         place_sfx(sfx_bus, "silence_vacuum_drop.wav", plasma["start_s"] - 0.90, -18.0)
 
     other_bus = music + sfx_bus
+    del music, sfx_bus
     other_ducked = apply_50ms_lookahead_duck(voice, other_bus, min_margin_db=21.2, floor_duck_db=7.5)
+    del other_bus
 
     # Real public-domain NASA Ganymede Plasma-Wave Audio during the unvoiced solo window
     if NASA_PLASMA.exists():
@@ -247,6 +252,7 @@ def main():
     v_norm_p = AUD_DIR / "dc01_voice_norm_48k.wav"
     o_duck_p = AUD_DIR / "dc01_other_ducked_48k.wav"
     sf.write(str(raw_mix_p), mix_raw, SR, subtype="PCM_24")
+    del mix_raw
     sf.write(str(v_norm_p), voice, SR, subtype="PCM_24")
     sf.write(str(o_duck_p), other_ducked, SR, subtype="PCM_24")
 

@@ -1,46 +1,46 @@
 {
-  "passed": 8,
+  "passed": 7,
   "total": 8,
   "gates": [
     {
       "name": "Core_1_Voice_Audio_LRA",
       "pass": true,
-      "detail": "154.3 WPM @1.00x, 13.26m, -14.0 LUFS, -1.5 dBTP, LRA=3.3 LU (>=3.2), 0 <14dB, 0 dashes"
+      "detail": "146.1 WPM @1.00x, 13.88m, -14.2 LUFS, -1.5 dBTP, LRA=3.6 LU (>=3.2), 0 <14dB, 0 dashes"
     },
     {
       "name": "Core_2_3D_Cycles_Mix",
       "pass": true,
-      "detail": "39.46% 3D Cycles, max 3x reuse, 0 adj dups, 0 off-planet, subj_bad=[], 0 Three.js"
+      "detail": "39.70% 3D Cycles, max 2x reuse, 0 adj dups, 0 off-planet, subj_bad=[], 0 Three.js"
     },
     {
       "name": "Core_3_Step5_V2D_Motion",
       "pass": true,
-      "detail": "22 Step-5 V2D scenes (36.05%), primitives=True, worst_frozen=4.3% (<=20%), min_delta=0.74 (>=0.45), fails=[]"
+      "detail": "22 Step-5 V2D scenes (36.88%), primitives=True, worst_frozen=4.3% (<=20%), min_delta=0.75 (>=0.45), fails=[]"
     },
     {
       "name": "Core_4_Rhythm_Intercut",
       "pass": true,
-      "detail": "max_2d_shot=17.14s (<=18.5s), max_consec_2d=17.14s (<=22s), hook_hard_cuts=0 (<=2)"
+      "detail": "max_2d_shot=17.28s (<=18.5s), max_consec_2d=17.28s (<=22s), hook_hard_cuts=0 (<=2)"
     },
     {
       "name": "Core_5_Clean_16x9_Broll",
       "pass": true,
-      "detail": "24.49% NASA/ESA, 15 moving 16:9 .mp4 B-roll shots, banned_windows=0, low_res=[]"
+      "detail": "23.42% NASA/ESA, 14 moving 16:9 .mp4 B-roll shots, banned_windows=0, low_res=[]"
     },
     {
       "name": "Core_6_Editorial_Sync",
       "pass": true,
-      "detail": "0 mid-cuts, 77/77 xfade (10 fadeblack), 6 V2D07 slabs, 11/11 landmarks"
+      "detail": "0 mid-cuts, 70/70 xfade (11 fadeblack), 6 V2D07 slabs, 13/13 landmarks"
     },
     {
       "name": "Core_7_Broadcast_And_QA",
-      "pass": true,
-      "detail": "1080p24 tv drift=0.010s, bg=58.7%, edge=8.38%, hlines=0.0, 100%_QA_sheets=True"
+      "pass": false,
+      "detail": "1080p24 tv drift=0.001s, bg=52.49%, edge=9.06%, hlines=0.0, 100%_QA_sheets=True"
     },
     {
       "name": "Core_8_Full_ColdWatch",
       "pass": true,
-      "detail": "word_order_sync=True, cold_watch=(match=True, cov=100.0%, audio=True, refs=True, unresolved=0)"
+      "detail": "word_order_sync=True, cold_watch_chunks=9 (fresh=True), tsx_dashes=0"
     }
   ]
 }

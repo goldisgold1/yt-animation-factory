@@ -98,6 +98,10 @@ export const V2D06_PaperHighlighter: React.FC<{ theme?: BrandThemeId }> = ({ the
   );
 };
 
+// Accurate 152-vertex Texas state polygon from US States GeoJSON projected with cos(31 deg) aspect correction (centered at 0,0, 240x226.6)
+const REAL_TEXAS_SVG_PATH =
+  'M -31.6 -113.3 L 1.6 -113.3 L 1.6 -71.9 L 3.0 -72.1 L 7.1 -68.0 L 9.3 -68.7 L 15.1 -68.5 L 16.4 -64.4 L 20.1 -64.6 L 24.1 -62.8 L 27.7 -63.0 L 29.2 -61.3 L 31.5 -63.2 L 35.0 -62.3 L 36.5 -60.0 L 39.1 -59.6 L 40.5 -56.7 L 43.7 -59.5 L 48.1 -57.9 L 49.7 -56.1 L 51.8 -56.9 L 53.3 -54.2 L 57.9 -59.0 L 59.2 -56.6 L 63.2 -56.6 L 67.0 -55.1 L 68.4 -53.2 L 72.0 -56.5 L 75.9 -57.5 L 77.7 -56.3 L 82.0 -58.5 L 83.0 -57.3 L 87.7 -57.2 L 88.9 -59.0 L 93.6 -56.9 L 95.4 -54.5 L 102.5 -52.1 L 104.4 -50.2 L 108.0 -51.2 L 110.6 -50.3 L 110.6 -38.9 L 110.6 -17.1 L 114.6 -12.4 L 114.7 -7.7 L 119.7 0.9 L 120.0 5.5 L 118.1 11.0 L 116.3 13.2 L 116.9 16.1 L 115.6 18.4 L 117.0 22.4 L 112.7 30.0 L 114.3 32.1 L 111.3 32.3 L 101.8 35.2 L 98.4 33.6 L 97.8 30.0 L 95.3 32.5 L 93.6 31.9 L 92.7 35.0 L 94.6 36.2 L 94.9 40.2 L 91.5 44.4 L 86.0 49.7 L 75.0 55.3 L 73.9 54.4 L 70.6 55.8 L 70.5 54.5 L 66.0 55.4 L 63.9 52.7 L 62.6 53.3 L 67.4 58.8 L 63.9 60.6 L 60.6 59.5 L 60.1 63.4 L 56.0 67.3 L 51.8 74.7 L 49.1 82.4 L 47.0 81.8 L 46.5 84.6 L 48.7 83.9 L 47.6 89.6 L 46.2 89.8 L 46.1 92.9 L 47.8 94.7 L 48.4 101.1 L 50.4 103.3 L 50.9 107.4 L 52.5 111.1 L 46.8 113.3 L 44.5 110.5 L 40.2 109.4 L 34.5 109.7 L 29.6 106.2 L 25.9 105.8 L 23.1 103.0 L 19.3 102.1 L 16.7 99.4 L 15.0 92.9 L 11.7 89.1 L 12.1 85.8 L 10.6 82.3 L 11.1 79.3 L 8.8 75.9 L 6.9 75.5 L 3.8 72.5 L 2.8 68.6 L 0.1 65.1 L -3.9 62.2 L -5.8 55.8 L -7.6 54.0 L -10.0 48.9 L -10.8 44.7 L -13.1 41.6 L -17.0 38.9 L -17.9 37.1 L -21.5 35.4 L -24.3 30.7 L -32.3 29.7 L -37.1 29.9 L -41.2 28.3 L -42.1 30.5 L -46.5 31.2 L -49.9 35.7 L -51.9 42.8 L -53.0 42.9 L -55.5 47.1 L -58.5 47.2 L -63.0 44.0 L -74.3 38.7 L -76.5 35.9 L -80.9 33.2 L -84.0 27.1 L -84.2 21.6 L -87.3 17.2 L -88.0 13.3 L -90.0 10.9 L -97.2 7.2 L -101.0 2.3 L -104.1 0.6 L -107.4 -3.6 L -112.0 -5.8 L -115.2 -11.5 L -117.9 -12.6 L -120.0 -15.1 L -119.5 -17.2 L -54.6 -17.2 L -54.6 -38.6 L -54.2 -60.2 L -54.1 -113.3 L -53.4 -113.3 L -31.6 -113.3 Z';
+
 /**
  * 2D-07: Signature 3-Tier Neon-Yellow Lower-Third + NASA Photo Yellow Terrain Highlight & Texas Scale Overlay
  * Hard-clipped to Pluto's exact measured spherical globe (cx=774, cy=491, r=318) and fitted tightly to the real
@@ -158,21 +162,22 @@ export const V2D07_PhotoHighlightAndLowerThird: React.FC<{ theme?: BrandThemeId 
             />
           </g>
 
-          {/* Crisp Texas Scale Silhouette Centered Directly Inside Sputnik Planitia + High-Contrast White Metrics */}
+          {/* Crisp Real GeoJSON Texas Scale Silhouette Centered Directly Inside Sputnik Planitia */}
           <g
             opacity={texasPop}
-            transform={`translate(882, 478) scale(${(0.72 + 0.12 * texasPop).toFixed(3)}) translate(-1155, -485)`}
+            transform={`translate(882, 488) scale(${(0.84 + 0.12 * texasPop).toFixed(3)})`}
           >
             <path
-              d="M 1075 345 L 1165 345 L 1165 415 L 1285 430 L 1310 515 L 1240 570 L 1190 650 L 1140 640 L 1110 565 L 1045 555 L 995 490 L 1075 450 Z"
+              d={REAL_TEXAS_SVG_PATH}
               fill="rgba(16, 20, 34, 0.56)"
               stroke={th.signalPrimary}
-              strokeWidth={4.5}
+              strokeWidth={4.2}
+              strokeLinejoin="round"
             />
-            <text x={1175} y={482} textAnchor="middle" fill="#FFFFFF" fontFamily="'Oswald', sans-serif" fontWeight={700} fontSize={48} stroke="#000000" strokeWidth={6} paintOrder="stroke">
+            <text x={12} y={-2} textAnchor="middle" fill="#FFFFFF" fontFamily="'Oswald', sans-serif" fontWeight={700} fontSize={42} stroke="#000000" strokeWidth={6} paintOrder="stroke">
               TEXAS
             </text>
-            <text x={1175} y={534} textAnchor="middle" fill="#FFFFFF" fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={36} stroke="#000000" strokeWidth={6} paintOrder="stroke">
+            <text x={12} y={40} textAnchor="middle" fill="#FFFFFF" fontFamily="'Barlow Condensed', sans-serif" fontWeight={700} fontSize={32} stroke="#000000" strokeWidth={6} paintOrder="stroke">
               695,000 KM²
             </text>
           </g>

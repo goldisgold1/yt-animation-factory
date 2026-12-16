@@ -3,34 +3,34 @@ name: skill-script-humanizer
 description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channels (learned forensically from Miko 1.68M/48h, Fasted Fred ~$4.10 RPM, and Organ Drama). Forces the Script Bot to study live top competitor transcripts BEFORE writing, use human narrative tension & visual deadpan humor instead of ChatGPT office clichés, and pass automated anti-AI audit before Gate 1.
 ---
 
-# `skill-script-humanizer` — Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
+# `skill-script-humanizer` - Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
 
-> ### **LAW #0 — CONTINUOUS DUAL-STREAM LEARNING (`niches/<slug>/dna.json` DRIVES EVERY PARAMETER)**
+> ### **LAW #0 - CONTINUOUS DUAL-STREAM LEARNING (`niches/<slug>/dna.json` DRIVES EVERY PARAMETER)**
 > **Never hardcode generic YouTube formulas and never freeze knowledge.** Every script (Station 3) MUST first load **`niches/<slug>/dna.json`** + **`niches/<slug>/experiments.json`**, fusing:
-> 1. **Stream A (Live Market Outliers):** Exact hook structure (`0:00–0:30`), runtime band, WPM, sentence cadence, and tension resets measured directly from top `3x+` outliers in THAT specific niche.
+> 1. **Stream A (Live Market Outliers):** Exact hook structure (`0:00-0:30`), runtime band, WPM, sentence cadence, and tension resets measured directly from top `3x+` outliers in THAT specific niche.
 > 2. **Stream B (Own Studio Retention Telemetry):** Exact timestamp drop-off cliffs and winning hook/pacing genes recorded from our own published videos (`Watch Minutes / Impression`).
 
 > **Grounded in live forensic transcript audits (`08/12/2026`):**
 > - **`Miko` (`i6uMvou3VYI` · 1.68M views/48h · `~$3.18` RPM est.):** `2,526 words` (`14:52`, `170 WPM`), avg `8.9 w/sent`, `32.3% <= 5 words`, `56` concrete numbers, `144` second-person `"you/your"`, **`0` AI clichés**.
-> - **`Fasted Fred` (`Dr2B_DMznfQ` & `s_PNk_v9a9k` · `~$4.10` RPM est.):** `2,061–2,316 words` (`12–13.6m`, `171 WPM`), avg `11.4 w/sent`, `70` concrete numbers, **real journal citations spoken naturally**, recurring physical prop (`gap meter`, `dinner bell`, `cleaning crew`), silent visual organ gags instead of screaming office dialogue, **`0` AI clichés**.
-> - **Contrast — `Organ Drama` (`YLTig_JHxdk` · `~$1.40` RPM est.):** `1,144 words` (`7:16`), avg `6.6 w/sent`, `51% <= 5 words`, only `7` numbers, repetitive ESL/kiddie phrasing (`"sugar savings are getting low... sugar savings are very low now"`, `"big tummy ache"`). Works on concept, loses 65% RPM because of juvenile writing!
+> - **`Fasted Fred` (`Dr2B_DMznfQ` & `s_PNk_v9a9k` · `~$4.10` RPM est.):** `2,061-2,316 words` (`12-13.6m`, `171 WPM`), avg `11.4 w/sent`, `70` concrete numbers, **real journal citations spoken naturally**, recurring physical prop (`gap meter`, `dinner bell`, `cleaning crew`), silent visual organ gags instead of screaming office dialogue, **`0` AI clichés**.
+> - **Contrast - `Organ Drama` (`YLTig_JHxdk` · `~$1.40` RPM est.):** `1,144 words` (`7:16`), avg `6.6 w/sent`, `51% <= 5 words`, only `7` numbers, repetitive ESL/kiddie phrasing (`"sugar savings are getting low... sugar savings are very low now"`, `"big tummy ache"`). Works on concept, loses 65% RPM because of juvenile writing!
 
 ---
 
 ## MANDATORY 6-STEP BOT WORKFLOW (ZERO SKIPPING!)
 
-### Step 1 — Mandatory Competitor Transcript Study (Before Drafting 1 Word!)
-Before writing any script for any of the 5 channels, the Script Bot MUST pull the verbatim transcripts of **2–3 winning competitor videos** (published recently or top channel outliers via NexLev `get_video_transcript`) and output a **Competitor Rhythm Card**:
-1. **Opening 15 seconds (`0:00–0:15`):** How did they drop straight into a concrete moment (time, place, physical object, number)?
+### Step 1 - Mandatory Competitor Transcript Study (Before Drafting 1 Word!)
+Before writing any script for any of the 5 channels, the Script Bot MUST pull the verbatim transcripts of **2-3 winning competitor videos** (published recently or top channel outliers via NexLev `get_video_transcript`) and output a **Competitor Rhythm Card**:
+1. **Opening 15 seconds (`0:00-0:15`):** How did they drop straight into a concrete moment (time, place, physical object, number)?
 2. **Core Tension / Paradox:** What surprising contradiction keeps an adult watching past minute 3?
 3. **Humor Delivery:** How do they earn laughs? (Deadpan understatement? Silent visual gag? Absurd physical contrast? NEVER generic quips!)
 4. **Evidence Style:** How do they weave real studies/numbers without sounding like Wikipedia?
-5. **Pacing Rhythm:** Sentence-length wave (long vivid setup → 2–4 word punchline).
+5. **Pacing Rhythm:** Sentence-length wave (long vivid setup → 2-4 word punchline).
 6. **Plant & Payoff Object:** What single physical prop or visual image is planted in the first 30 seconds and paid off cleanly in the final 60 seconds?
 
 ---
 
-### Step 2 — Build the "Real Human Story Spine" (Before Dialogue!)
+### Step 2 - Build the "Real Human Story Spine" (Before Dialogue!)
 Every script MUST lock these 5 concrete ingredients from `skill-researcher` BEFORE writing prose:
 1. **1 Concrete Opening Scene (`Time + Place + Sensory Detail`):**
    - ✅ *"11:00 a.m. Fred is in a meeting so quiet you can hear the projector fan."* (`Fasted Fred`)
@@ -44,42 +44,42 @@ Every script MUST lock these 5 concrete ingredients from `skill-researcher` BEFO
    - Never say *"studies show"* or *"a lot of sugar"*. Name the real year/journal/institution cleanly in 1 breath (*"In a 2016 study in the journal Gut, researchers put pressure sensors inside fasting volunteers..."*).
 5. **Show-Don't-Scream Visual Humor (`Deadpan` Law):**
    - Let the animation/visual carry the joke while the narrator stays calm and sharp (*"Pull-ups? Zero. The bar bends before your arms do."* / *"Inside Fred, the stomach snaps to attention at the whistle and salutes."*).
-   - If organs appear, give them **silent expressive visual acting** or **ultra-rare 1-line deadpan reactions** — NEVER 10 minutes of screaming sitcom office banter!
+   - If organs appear, give them **silent expressive visual acting** or **ultra-rare 1-line deadpan reactions** - NEVER 10 minutes of screaming sitcom office banter!
 
 ---
 
-### Step 3 — Anti-AI-Slop Blacklist (ZERO TOLERANCE — AUTO-FAIL!)
+### Step 3 - Anti-AI-Slop Blacklist (ZERO TOLERANCE - AUTO-FAIL!)
 The Script Bot is **STRICTLY FORBIDDEN** from using ANY of these textbook ChatGPT/LLM clichés:
 - **Fake hype openers:** `"Have you ever wondered"`, `"Picture this"`, `"Imagine this"`, `"Buckle up"`, `"Let's dive in"`, `"Dive into"`, `"What if I told you"`, `"Strap in"`, `"Ever notice how"`
 - **Artificial reveal crutches:** `"Here's the twist"`, `"Here's the kicker"`, `"Here's the crazy part"`, `"Spoiler alert"`, `"Plot twist"`, `"The truth is"`, `"The secret is"`, `"Let's break it down"`, `"Mind-blowing"`, `"Game-changer"`
 - **ChatGPT quirky-office comedy clichés:** `"not a tech startup"`, `"Trust the process"`, `"January gym membership"`, `"file a complaint with HR"`, `"rent-free"`, `"billionaire mode"`, `"boss mode"`, `"essential employee"`, `"couch potatoes"`, `"main character energy"`, `"plot armor"`
-- **AI essay filler & contrast crutch:** `"Not just X — it's Y"` / `"It isn't just X; it's Y"` (max 1 per entire script!), `"delve"`, `"unlock"`, `"unleash"`, `"furthermore"`, `"moreover"`, `"in conclusion"`, `"at the end of the day"`, `"it's a testament to"`, `"tapestry"`, `"symphony of"`, `"quietly reshaping"`
+- **AI essay filler & contrast crutch:** `"Not just X - it's Y"` / `"It isn't just X; it's Y"` (max 1 per entire script!), `"delve"`, `"unlock"`, `"unleash"`, `"furthermore"`, `"moreover"`, `"in conclusion"`, `"at the end of the day"`, `"it's a testament to"`, `"tapestry"`, `"symphony of"`, `"quietly reshaping"`
 - **Weak YouTube outro begging:** `"Don't forget to like and subscribe"`, `"Hit that bell"`, `"Let me know in the comments below!"` → Instead, end like `Miko` (*sharp cold payoff*) or `Fasted Fred` (*clever 1-line bridge to the next video on screen*).
 
 ---
 
-### Step 4 — Human Sentence-Wave Rhythm Law
-AI writes uniform medium-length sentences (`10–13 words` over and over = robotic drone).
+### Step 4 - Human Sentence-Wave Rhythm Law
+AI writes uniform medium-length sentences (`10-13 words` over and over = robotic drone).
 Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
-- **Setup sentence (12–20 words):** Paints a concrete vivid visual or fact.
-- **Punch sentence (2–5 words):** Stops the viewer cold (*"It isn't."* / *"Both are true."* / *"Zero."* / *"Nobody here knows that."* / *"The shift did."*).
-- **Dynamic Runtime & WPM (Read Strictly From `niches/<slug>/dna.json` — Never Hardcode Globally!):**
-  - Match the exact `target_runtime_min` and `target_wpm` measured for that niche in `dna.json` (e.g., `18–30 min` @ `180–195 WPM` = `3,500–5,500 words` for high-RPM physics/documentary niches like `Dizzy Cosmos`; or `11–15 min` @ `160–170 WPM` if `dna.json` proves a shorter comedy-organ niche wins there).
-- **Modular Mini-Video Causal Stitching:** Build long-form scripts as `10–20` linked `1–2 minute` mini-mysteries joined by explicit causal tension transitions (*"which immediately breaks what we just saw..."*) — zero encyclopedic padding, zero channel self-intro.
+- **Setup sentence (12-20 words):** Paints a concrete vivid visual or fact.
+- **Punch sentence (2-5 words):** Stops the viewer cold (*"It isn't."* / *"Both are true."* / *"Zero."* / *"Nobody here knows that."* / *"The shift did."*).
+- **Dynamic Runtime & WPM (Read Strictly From `niches/<slug>/dna.json` - Never Hardcode Globally!):**
+  - Match the exact `target_runtime_min` and `target_wpm` measured for that niche in `dna.json` (e.g., `18-30 min` @ `180-195 WPM` = `3,500-5,500 words` for high-RPM physics/documentary niches like `Dizzy Cosmos`; or `11-15 min` @ `160-170 WPM` if `dna.json` proves a shorter comedy-organ niche wins there).
+- **Modular Mini-Video Causal Stitching:** Build long-form scripts as `10-20` linked `1-2 minute` mini-mysteries joined by explicit causal tension transitions (*"which immediately breaks what we just saw..."*) - zero encyclopedic padding, zero channel self-intro.
 - Target sentence-length standard deviation: **`>= 4.5 words`** (proves varied human rhythm, NOT flat AI monotony!).
 
 ---
 
-### Step 4.5 — Mandatory Antigravity Swarm Scriptwriter Routing (`Claude Opus` Worker)
+### Step 4.5 - Mandatory Antigravity Swarm Scriptwriter Routing (`Claude Opus` Worker)
 When running inside **Antigravity** to draft, polish, or A/B-benchmark any YouTube episode voiceover script (Subsystem 4), you are **explicitly instructed to call the `swarm` tool**:
 1. Call `swarm` with `action: "models", all: true` to inspect the exact available models on the user's Antigravity account.
-2. Select the highest available **Claude Opus** model from that list (e.g., `Claude Opus 4.6`, `Claude Opus 5.5`, or whichever latest Opus variant is listed) and spawn a dedicated `scriptwriter` worker via `swarm` (`action: "add"`, `name: "scriptwriter"`, `model: "<exact_opus_model>"`, `workspace: "inherit"`), giving it the full Research Pack, Competitor Rhythm Card, Steps 2–4 rules, and exact output file path.
+2. Select the highest available **Claude Opus** model from that list (e.g., `Claude Opus 4.6`, `Claude Opus 5.5`, or whichever latest Opus variant is listed) and spawn a dedicated `scriptwriter` worker via `swarm` (`action: "add"`, `name: "scriptwriter"`, `model: "<exact_opus_model>"`, `workspace: "inherit"`), giving it the full Research Pack, Competitor Rhythm Card, Steps 2-4 rules, and exact output file path.
 3. Wait for the `scriptwriter` worker to deliver the clean voiceover script, run Step 5 (`script_human_audit.py`), and if any check fails, message the `scriptwriter` worker once to tighten rhythm/facts until `PASS`. Once finalized, call `swarm` (`action: "kill"`, `name: "scriptwriter"`) so no idle workers are left behind.
 4. *(Fallback: if running in Claude Code CLI natively or if no Claude Opus model is listed in `swarm models`, draft directly with the best available model and note which exact model was used.)*
 
 ---
 
-### Step 5 — Mandatory Automated Cold Audit (`script_human_audit.py`)
+### Step 5 - Mandatory Automated Cold Audit (`script_human_audit.py`)
 Before ANY script can pass Gate 1 to Elle:
 1. Run `python tools/script_human_audit.py <script.txt>`.
 2. **PASS criteria (ALL required):**

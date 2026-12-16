@@ -1,17 +1,17 @@
 ﻿# Dizzy Cosmos (`@DizzyCosmos`) - Clean-Slate Master Style Sheet (Single Source of Truth)
 
-> **Status (2026-12-14 - Post-Housekeeping Reset):**
-> All legacy Dec 11 `Carter Studios` / wireframe specs, `V2` widget slices, and `V3.3` rapid-cut montage slices have been wiped. This file is the ONE active visual & audio spec for `niche/dizzy-cosmos`.
+> **Status (2026-12-15 - Clean-Slate Engine-1 v4.1 Active):**
+> All legacy pre-pivot Carter Studios / wireframe specs, V2 widget slices, and V3.3 rapid-cut montage slices have been purged. This file is the ONE active visual & audio spec for `niche/dizzy-cosmos`.
 > - **Layer 1 (3D Space Cinema - `40%`):** **DONE & VERIFIED (`V20b` Colab Cycles GPU OptiX, 10 `.mp4` shots `A1-D4` saved locally; Colab disconnected at `0` idle CU).**
-> - **Layer 2 (Continuous 2D Vector Explainers - `40%`):** **RESET TO STEP 4A** (must pass 1 Still 1:1 Side-by-Side -> 1 Unbroken 15-18s Motion Test 1:1 Side-by-Side -> Explicit CEO Approval before any mixed proof reel!).
-> - **Layer 3 (Archival + Calm Long-Take Edit Pacing - `20%`):** **LOCKED SPEC, PENDING LAYER 2 APPROVAL.**
+> - **Layer 2 (Continuous 2D Vector Explainers - `40%`):** **ACTIVE (Engine-1 v4.1 Zero-Widget Law, official `.glb` / 3D cutouts / real GeoJSON escalation enforced).**
+> - **Layer 3 (Archival + Calm Long-Take Edit Pacing - `20%`):** **LOCKED SPEC (Engine-1 v4.1 calibrated).**
 
 ---
 
 ## 1. Core Technical & Broadcast Format
 - **Resolution & FPS:** `1920x1080`, `24.000 fps` (`16:9`), H.264 `yuv420p`, strict `BT.709 tv` limited range (normalized via filtergraph concat; `-framerate 24` before `-loop 1`).
 - **Audio Master:** `48 kHz` stereo AAC `256 kbps`, `-14.0 +/- 0.5 LUFS`, `True Peak <= -1.0 dBTP` (single-pass `192 kHz` oversampled `alimiter`), `>250 Hz` voice clarity `>= +18 dB` per sentence and `>= +14 dB` per `0.05s` active speech slice.
-- **Narration:** Exclusive US documentary narrator (`ElevenLabs` voice `YdX4MuLZR6k2eaF9OH8l`), `172-185 WPM`, `0%` on-camera host.
+- **Narration:** Exclusive US conversational documentary narrator (`ElevenLabs` `Mark - Natural Conversations`, `voice_id: "UgBBYS2sOqTuMpoF3BR0"`, `model_id: "eleven_v4"`, `1.00x` native, `0` `atempo`), `160-185 WPM`, `0%` on-camera host over dark analog synth thriller score (`05_anomaly_tension_sub_drone` + `02_orbital_mystery_analog_pad` + `03_engineering_pulse_minimal` + `06_cosmic_revelation_outro_lift`).
 
 ---
 

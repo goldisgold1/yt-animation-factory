@@ -31,10 +31,10 @@ CHAPTER_FILES = [
 def radio_cut_silences(
     arr: np.ndarray,
     sr: int = SR,
-    thresh_db: float = -36.0,
-    min_sil_s: float = 0.24,
-    keep_s: float = 0.15,
-    xfade_ms: float = 12.0,
+    thresh_db: float = -48.0,
+    min_sil_s: float = 0.36,
+    keep_s: float = 0.24,
+    xfade_ms: float = 16.0,
 ) -> tuple[np.ndarray, float]:
     """
     Shorten dead silence spans (>= min_sil_s below thresh_db) to keep_s (first half + second half)
@@ -102,7 +102,6 @@ def mp3_to_radio_cut_wav(mp3_path: Path, wav_path: Path) -> tuple[np.ndarray, fl
     raw_wav = wav_path.with_name(wav_path.stem + "_raw1x.wav")
     subprocess.run([
         FFMPEG, "-y", "-v", "error", "-i", str(mp3_path),
-        "-af", "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse",
         "-ar", str(SR), "-ac", "2", str(raw_wav),
     ], check=True)
     d, sr = sf.read(str(raw_wav), dtype="float32")
@@ -110,6 +109,15 @@ def mp3_to_radio_cut_wav(mp3_path: Path, wav_path: Path) -> tuple[np.ndarray, fl
     assert sr == SR
     if d.ndim == 1:
         d = np.stack([d, d], axis=1)
+    # Safe outer silence trim preserving 40ms pre-roll and 50ms post-roll (never clips soft consonants!)
+    mono = np.mean(np.abs(d), axis=1)
+    win = max(1, int(0.010 * sr))
+    env = np.convolve(mono, np.ones(win, dtype=np.float32) / win, mode="same")
+    nz = np.where(env > 10.0 ** (-48.0 / 20.0))[0]
+    if len(nz):
+        s0 = max(0, int(nz[0]) - int(0.045 * sr))
+        e0 = min(len(d), int(nz[-1]) + int(0.055 * sr))
+        d = d[s0:e0]
     trimmed, saved_s = radio_cut_silences(d, sr=SR)
     sf.write(str(wav_path), trimmed, SR, subtype="PCM_16")
     return trimmed, saved_s

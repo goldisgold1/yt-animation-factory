@@ -71,16 +71,12 @@ export const V2D03_CutawayPiP: React.FC<{ theme?: BrandThemeId }> = ({ theme = '
             />
             <feComposite in="mineral" in2="SourceGraphic" operator="in" result="clippedNoise" />
             <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply" result="mottled" />
-            <feGaussianBlur in="mottled" stdDeviation="2.5" />
+            <feGaussianBlur in="mottled" stdDeviation="0.8" />
           </filter>
 
           <clipPath id="cutawayDiscClip">
             <circle cx={cx} cy={cy} r={496} />
           </clipPath>
-
-          <filter id="softBandEdge" x="-15%" y="-15%" width="130%" height="130%">
-            <feGaussianBlur stdDeviation="11" />
-          </filter>
 
           <filter id="crustRimBloom" x="-18%" y="-18%" width="136%" height="136%">
             <feGaussianBlur stdDeviation="8" result="blur" />
@@ -109,8 +105,8 @@ export const V2D03_CutawayPiP: React.FC<{ theme?: BrandThemeId }> = ({ theme = '
             <stop offset="100%" stopColor="#C83404" />
           </radialGradient>
           <radialGradient id="cHotRim" cx="50%" cy="50%" r="52%">
-            <stop offset="0%" stopColor="#FF92F6" />
-            <stop offset="100%" stopColor="#E640CF" />
+            <stop offset="0%" stopColor="#FF6B4A" />
+            <stop offset="100%" stopColor="#D93829" />
           </radialGradient>
           <radialGradient id="cCore" cx="46%" cy="44%" r="58%">
             <stop offset="0%" stopColor="#F22472" />
@@ -126,10 +122,10 @@ export const V2D03_CutawayPiP: React.FC<{ theme?: BrandThemeId }> = ({ theme = '
           <g clipPath="url(#cutawayDiscClip)">
             <g filter="url(#painterlyThermal)">
               <circle cx={cx} cy={cy} r={494} fill="url(#cIce)" />
-              <circle cx={cx} cy={cy} r={424} fill="url(#cOcean)" filter="url(#softBandEdge)" />
-              <circle cx={cx} cy={cy} r={348} fill="url(#cMantle)" filter="url(#softBandEdge)" />
-              <circle cx={cx} cy={cy} r={258} fill="url(#cHotRim)" filter="url(#softBandEdge)" />
-              <circle cx={cx} cy={cy} r={192} fill="url(#cCore)" filter="url(#softBandEdge)" />
+              <circle cx={cx} cy={cy} r={424} fill="url(#cOcean)" />
+              <circle cx={cx} cy={cy} r={348} fill="url(#cMantle)" />
+              <circle cx={cx} cy={cy} r={258} fill="url(#cHotRim)" />
+              <circle cx={cx} cy={cy} r={192} fill="url(#cCore)" />
             </g>
           </g>
         </g>

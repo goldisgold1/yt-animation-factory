@@ -4,6 +4,8 @@ import {
   V2D02_LiveScaleRulerScene,
   V2D02B_DualGaugeCompareScene,
   V2D03_CutawayPiPScene,
+  V2D03B_AuroraMagnetoStage,
+  V2D03C_DepthDescentScene,
   V2D04_TacticalMosaicScene,
   V2D05_StarryScoreboardScene,
   V2D06_FloatingPaperScene,
@@ -181,19 +183,13 @@ export const DC01_2D_07A_IronSnowCore: React.FC = () => (
 );
 
 export const DC01_2D_07B_PolarAuroraMechanism: React.FC = () => (
-  <V2D03_CutawayPiPScene
+  <V2D03B_AuroraMagnetoStage
     activeDurS={DC01_WORD_CUES['DC01-2D-07B-PolarAuroraMechanism'].dur_s}
-    mode="aurora_rock"
-    auroraDeg={4.0}
+    variant="polar_funnel"
     title="ULTRAVIOLET POLAR AURORAS"
     subtitle="JUPITER RADIATION BELTS COLLIDING WITH THIN OXYGEN GAS"
-    pipImage="spacerace_assets/hubble_jupiter_nasa.jpg"
-    pipCaption="NASA / ESA · HUBBLE SPACE TELESCOPE"
-    iconLeft="O2"
-    iconRight="UV"
-    iconLabel="POLAR BELTS"
     callouts={[
-      { title: 'NORTH & SOUTH POLES', sub: 'Intrinsic field funnels charged Jovian particles', color: '#18E0FF', enterP: 0.08 },
+      { title: 'NORTH & SOUTH POLES', sub: 'Intrinsic dipole field funnels charged Jovian particles', color: '#18E0FF', enterP: 0.08 },
       { title: 'TWO GLOWING BELTS', sub: 'Faint ultraviolet auroral ovals circle both poles', color: '#FFB800', enterP: 0.38 },
       { title: 'SEEING THROUGH ICE', sub: 'The key to probing 150 km beneath solid crust', color: '#FFFFFF', enterP: 0.66 },
     ]}
@@ -201,17 +197,11 @@ export const DC01_2D_07B_PolarAuroraMechanism: React.FC = () => (
 );
 
 export const DC01_2D_08A_Aurora6DegModel: React.FC = () => (
-  <V2D03_CutawayPiPScene
+  <V2D03B_AuroraMagnetoStage
     activeDurS={DC01_WORD_CUES['DC01-2D-08A-Aurora6DegModel'].dur_s}
-    mode="aurora_rock"
-    auroraDeg={6.0}
+    variant="lighthouse_sweep"
     title="SOLID ICE PREDICTION: 6.0 DEG"
     subtitle="JUPITER'S 10-HOUR TILTED MAGNETIC LIGHTHOUSE SWEEP"
-    pipImage="spacerace_assets/hubble_jupiter_nasa.jpg"
-    pipCaption="SAUR ET AL. (2015) · UNIVERSITY OF COLOGNE"
-    iconLeft="10 H"
-    iconRight="6.0°"
-    iconLabel="SOLID MODEL"
     callouts={[
       { title: '10-DEGREE FIELD TILT', sub: 'Jupiter sweeps magnetic field across Ganymede every 10h', color: '#FFB800', enterP: 0.08 },
       { title: '6.0 DEGREE ROCKING', sub: 'Expected north-south auroral swing if frozen solid', color: '#FF2A54', enterP: 0.38 },
@@ -221,22 +211,12 @@ export const DC01_2D_08A_Aurora6DegModel: React.FC = () => (
 );
 
 export const DC01_2D_08B_Aurora2DegBrake: React.FC = () => (
-  <V2D03_CutawayPiPScene
+  <V2D03B_AuroraMagnetoStage
     activeDurS={DC01_WORD_CUES['DC01-2D-08B-Aurora2DegBrake'].dur_s}
-    mode="aurora_rock"
-    auroraDeg={2.0}
+    variant="split_brake"
     title="HUBBLE MEASURED: ONLY 2.0 DEG"
-    subtitle="BURIED SALTWATER CURRENTS BRAKING JUPITER'S FIELD"
-    pipImage="spacerace_assets/dc01_ganymede/pia25015_junocam_close.jpg"
-    pipCaption="7-HOUR HUBBLE STIS UV TRACKING (SAUR 2015)"
-    iconLeft="6.0°"
-    iconRight="2.0°"
-    iconLabel="OCEAN BRAKE"
-    callouts={[
-      { title: 'AURORAS BARELY BUDGED', sub: 'Hubble tracked just 2 degrees of auroral rocking', color: '#18E0FF', enterP: 0.08 },
-      { title: 'INDUCED COUNTER-FIELD', sub: 'Salty liquid ocean generates opposing electric currents', color: '#FFB800', enterP: 0.38 },
-      { title: 'HIDDEN GLOBAL SEA', sub: 'Only mechanism matching Hubble ultraviolet data', color: '#FFFFFF', enterP: 0.66 },
-    ]}
+    subtitle="SAUR ET AL. (2015)  |  7-HOUR HUBBLE STIS ULTRAVIOLET TRACKING"
+    bottomBanner="BURIED SALTWATER CURRENTS BRAKE JUPITER'S MAGNETIC SWEEP"
   />
 );
 
@@ -284,16 +264,11 @@ export const DC01_2D_10A_Pressure15kAtm: React.FC = () => (
 );
 
 export const DC01_2D_10B_SinkingIceTank: React.FC = () => (
-  <V2D03_CutawayPiPScene
+  <V2D03C_DepthDescentScene
     activeDurS={DC01_WORD_CUES['DC01-2D-10B-SinkingIceTank'].dur_s}
     mode="sinking_ice"
     title="ICE THAT SINKS LIKE STONE"
     subtitle="EXOTIC CRYSTAL PHASES ABOVE 200 MEGAPASCALS"
-    pipImage="spacerace_assets/dc01_ganymede/pia25015_junocam_close.jpg"
-    pipCaption="HIGH-PRESSURE WATER PHASE PHYSICS"
-    iconLeft=">200"
-    iconRight="ICE VI"
-    iconLabel="SINKING ICE"
     callouts={[
       { title: 'ICE I FLOATS (0.92)', sub: 'Open hexagonal lattice stays lighter than water', color: '#FFFFFF', enterP: 0.06 },
       { title: 'ICE III, V & VI (1.31)', sub: 'Crushing pressure collapses molecules tightly', color: '#FF2A54', enterP: 0.36 },
@@ -319,16 +294,11 @@ export const DC01_2D_10C_Vance2014Paper: React.FC = () => (
 );
 
 export const DC01_2D_11A_SaltBrineFlip: React.FC = () => (
-  <V2D03_CutawayPiPScene
+  <V2D03C_DepthDescentScene
     activeDurS={DC01_WORD_CUES['DC01-2D-11A-SaltBrineFlip'].dur_s}
     mode="brine_convection"
     title="SALT FLIPS THE PHYSICS"
     subtitle="DENSE MAGNESIUM SULFATE BRINE SINKS BELOW ICE III"
-    pipImage="spacerace_assets/dc01_ganymede/ganymede_usgs_4k.jpg"
-    pipCaption="VANCE ET AL. (2014) · NASA JPL MODEL"
-    iconLeft="MgSO4"
-    iconRight="FLIP"
-    iconLabel="BUOYANCY"
     callouts={[
       { title: 'FRESHER ICE III RISES', sub: 'Newly frozen crystals reject salt and float upward', color: '#18E0FF', enterP: 0.08 },
       { title: 'HEAVY BRINE SINKS', sub: 'Salt-rich liquid plunges down toward the hot rock', color: '#FFB800', enterP: 0.38 },

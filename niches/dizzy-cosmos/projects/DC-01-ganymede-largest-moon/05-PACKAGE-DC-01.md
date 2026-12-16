@@ -1,6 +1,6 @@
 # Episode #1 (`DC-01`) Ready-to-Publish YouTube Upload Sheet (`05-PACKAGE-DC-01.md`)
 
-> **Status:** `READY_TO_PUBLISH` (`v6 100% Cold-Watched Master, 8/8 Core Space Race Gates PASS`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `13:16` (`795.76s`, `154.3 WPM @ 1.00x native`, `1080p24`, `BT.709 tv`, `-14.0 LUFS / <= -1.0 dBTP / LRA >= 3.2 LU`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
+> **Status:** `READY_TO_PUBLISH` (`v7 1:1 Space Race Parity Rebuild, 8/8 Objective Gates PASS, 100% Native Multimodal Cold-Watched`) | **Channel:** `Dizzy Cosmos` (`@DizzyCosmos`) | **Runtime:** `13:53` (`832.70s`, `Mark` `eleven_v4` @ `1.00x` native zero-clip, `146.1` token / `~162` spoken WPM, `1080p24`, `BT.709 tv`, `-14.2 LUFS / -1.5 dBTP / LRA 3.7 LU`) | **Subject:** **Ganymede (`Jupiter's Largest Moon`)** | **Zero-Overlap Verified:** `0` videos on Ganymede across `@TheSpaceRaceYT` & `@astrumspace`.
 
 ---
 
@@ -17,9 +17,9 @@ What NASA Found Inside Jupiter's Largest Moon
 
 ## 2. Native YouTube 3-Thumbnail `Test & Compare` Pack
 Upload all 3 thumbnails together in YouTube Studio (`Test & Compare`):
-1. **Thumb A (`DC01_Thumb_A_Monument.jpg`):** `BIGGER THAN MERCURY` (Uruk Sulcus grooved ice ridges + Jupiter horizon + polar UV aurora)
-2. **Thumb B (`DC01_Thumb_B_Cutaway.jpg`):** `4 HIDDEN OCEANS` (3D multi-decker club-sandwich cutaway + liquid-iron dynamo core)
-3. **Thumb C (`DC01_Thumb_C_StarkMystery.jpg`):** `PLANET?` (Stark JunoCam `PJ34` limb + `Galileo Regio` furrows + UV aurora arc)
+1. **Thumb C (`DC01_Thumb_C_StarkMystery.jpg` - Primary Hero):** `THIS IS GANYMEDE` (Surreal towering crystalline ice spire monument piercing cleanly between bold white text against giant banded Jupiter in deep vacuum black)
+2. **Thumb A (`DC01_Thumb_A_Monument.jpg`):** `BIGGER THAN MERCURY` (Uruk Sulcus grooved ice ridges + Jupiter horizon + polar UV aurora)
+3. **Thumb B (`DC01_Thumb_B_Cutaway.jpg`):** `4 HIDDEN OCEANS` (3D multi-decker club-sandwich cutaway + liquid-iron dynamo core)
 
 ---
 
@@ -30,12 +30,12 @@ Orbiting 1.07 million kilometers from Jupiter sits a frozen moon larger than the
 
 Chapters:
 00:00 The Invisible Barrier Above Ganymede
-00:38 Bigger Than Mercury & The 1:2:4 Orbital Engine
-02:33 Galileo Regio & The 7,800-Kilometer Cataclysm
-04:15 June 1996: Galileo's 750-Nanotesla Shock & Real Plasma Audio
-06:45 Hubble's 2-Degree Aurora Test & The 100-Kilometer Ocean
-08:41 Ice That Sinks & NASA's Stacked Ocean Sandwich
-11:37 ESA JUICE 2034: The First Spacecraft to Orbit Another Moon
+00:40 Bigger Than Mercury & The 1:2:4 Orbital Engine
+02:38 Galileo Regio & The 7,800-Kilometer Cataclysm
+04:26 June 1996: Galileo's 750-Nanotesla Shock & Real Plasma Audio
+07:02 Hubble's 2-Degree Aurora Test & The 100-Kilometer Ocean
+09:01 Ice That Sinks & NASA's Stacked Ocean Sandwich
+12:09 ESA JUICE 2034: The First Spacecraft to Orbit Another Moon
 
 Primary Scientific Sources & Media Credits:
 - Kivelson, M. G. et al. (1996). Discovery of Ganymede's magnetic field by the Galileo spacecraft. Nature, 384, 537-541.
@@ -61,6 +61,6 @@ When ESA's JUICE spacecraft locks into permanent orbit 200 kilometers above Gany
 - [ ] Upload `DC-01_FINAL_1080p24.mp4` as **Private** first (YouTube-First Publish rule).
 - [ ] Set **Altered or synthetic content** = **`Yes`**.
 - [ ] Set Language = **`English (United States)`**, Category = **`Science & Technology`** (or `Education`).
-- [ ] Load all 3 thumbnails (`Thumb A`, `Thumb B`, `Thumb C`) into **Test & Compare**.
-- [ ] Verify auto-chapters appear cleanly from `00:00` to `11:37`.
+- [ ] Load all 3 thumbnails (`Thumb C`, `Thumb A`, `Thumb B`) into **Test & Compare**.
+- [ ] Verify auto-chapters appear cleanly from `00:00` to `12:09`.
 - [ ] Schedule / Publish in US prime window (`14:00 - 16:00 EST` = `02:00 - 04:00 ICT`).

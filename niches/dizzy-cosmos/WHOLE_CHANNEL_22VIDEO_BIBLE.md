@@ -24,5 +24,6 @@
   - `2D-06`: 3D-Tilted Real Scientific Paper / Web Article Sweep + Animated Translucent Red Highlighter Bar
   - `2D-07`: Signature 3-Tier Neon-Yellow Wipe Lower-Thirds & NASA Photo Translucent Yellow-Highlight + State-Scale Silhouette Overlay
   - `2D-08`: Vintage Textured Off-White Paper Historical Era Collage (`#E6E2D8`, Minute 6-8 Mid-Video World Shift)
+  - `T9`: **DEPRECATED / BANNED BY ZERO-WIDGET LAW** (zero floating HUD boxes, stat cards, or telemetry widgets).
   - **Transitions (`3`):** Smooth `0.5s` Cross-Dissolve, RGB Horizontal Scanline Glitch Whip, and `0.5-1.0s` Dip-to-Black Act Reset.
 - **Packaging Formula:** `What [Agency] Found on [World]`, `[World] Is Not What You Think`, `Something Weird Is Happening on [World]`, `Why Is Everyone Going To This [Anomaly]`, `How [Tech/City] Actually Works` + 3-word bold white monument thumbnails (`THIS IS [WORLD]`) + tiny bottom-left brand mark. Zero news roundups, zero listicles, zero subscribe begging on mystery hits.

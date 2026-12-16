@@ -14,7 +14,7 @@ COMP_CACHE.mkdir(parents=True, exist_ok=True)
 
 BASE_A = Path(r"C:\Users\Administrator\.gemini\antigravity\brain\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\ganymede_jupiter_imax_thumbnail_1797339975112.jpg")
 BASE_B = Path(r"C:\Users\Administrator\.gemini\antigravity\brain\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\ganymede_cutaway_base_1797339977941.jpg")
-BASE_C = Path(r"C:\Users\Administrator\.gemini\antigravity\brain\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\ganymede_orbital_aurora_thumbnail_1797339986874.jpg")
+BASE_C = Path(r"C:\Users\Administrator\.gemini\antigravity\brain\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0\ganymede_surreal_monument_base_1797401240171.jpg")
 
 FONT_CANDIDATES_DISPLAY = [
     r"C:\Windows\Fonts\impact.ttf",
@@ -92,9 +92,44 @@ def build_thumb_b():
 
 
 def build_thumb_c():
-    img = Image.open(BASE_C).convert("RGBA").resize((1920, 1080), Image.Resampling.LANCZOS)
-    f_big = load_font(FONT_CANDIDATES_DISPLAY, 195)
-    img = draw_text_with_shadow(img, (88, 420), "PLANET?", f_big, fill=(255, 255, 255, 255), blur=14, offset=(0, 10))
+    import numpy as np
+    raw = Image.open(BASE_C).convert("RGBA").resize((1920, 1080), Image.Resampling.LANCZOS)
+    # Shift image slightly left (-95px) by cropping right 1825->1920 or extending pure-black + regolith cleanly via zoom 1.07
+    # Simpler & artifact-free: zoom 1.08 and crop shifted so spire peak sits at x=875 (right in the space between "THIS IS" and "GANYMEDE"!)
+    zw, zh = int(1920 * 1.08), int(1080 * 1.08)
+    zoomed = raw.resize((zw, zh), Image.Resampling.LANCZOS)
+    # Peak in raw is at x~968; in zoomed it's at x~1045. Crop left=170 -> peak moves to x=875!
+    base = zoomed.crop((170, int((zh - 1080) * 0.35), 170 + 1920, int((zh - 1080) * 0.35) + 1080))
+    # Place "THIS IS" cleanly left of spire peak (x~870) and "GANYMEDE" right of spire peak so ZERO letters are obscured,
+    # matching The Space Race's exact "THIS IS [spire] EUROPA" depth composition!
+    f_big = load_font([r"C:\Windows\Fonts\arialbd.ttf", r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\impact.ttf"], 150)
+    left_txt = "THIS IS"
+    right_txt = "GANYMEDE"
+    txt_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    td = ImageDraw.Draw(txt_layer)
+    lb = td.textbbox((0, 0), left_txt, font=f_big)
+    lw = lb[2] - lb[0]
+    ty = 114
+    txt_layer = draw_text_with_shadow(txt_layer, (815 - lw, ty), left_txt, f_big, fill=(255, 255, 255, 255), shadow_alpha=230, blur=10, offset=(0, 8))
+    txt_layer = draw_text_with_shadow(txt_layer, (908, ty), right_txt, f_big, fill=(255, 255, 255, 255), shadow_alpha=230, blur=10, offset=(0, 8))
+    # Composite headline onto base, then pull the illuminated jagged spire peak BACK in front of the text for true 3D depth!
+    merged = Image.alpha_composite(base, txt_layer)
+    arr_b = np.array(base, dtype=np.float32)
+    arr_m = np.array(merged, dtype=np.float32)
+    lum = 0.299 * arr_b[:, :, 0] + 0.587 * arr_b[:, :, 1] + 0.114 * arr_b[:, :, 2]
+    yy, xx = np.mgrid[0:1080, 0:1920]
+    in_spire_zone = (yy >= 70) & (yy <= 460) & (xx >= 660) & (xx <= 1120)
+    spire_alpha = np.clip((lum - 10.0) / 16.0, 0.0, 1.0) * in_spire_zone.astype(np.float32)
+    mask_2d = spire_alpha.copy()
+    for r in range(70, 460):
+        cols = np.where(mask_2d[r] > 0.35)[0]
+        if len(cols) >= 2:
+            c0, c1 = int(cols[0]), int(cols[-1])
+            mask_2d[r, c0:c1 + 1] = np.maximum(mask_2d[r, c0:c1 + 1], 1.0)
+    mask_img = Image.fromarray((mask_2d * 255).astype(np.uint8), mode="L").filter(ImageFilter.GaussianBlur(1.0))
+    m_arr = (np.array(mask_img, dtype=np.float32) / 255.0)[:, :, None]
+    final_arr = np.clip(arr_b * m_arr + arr_m * (1.0 - m_arr), 0, 255).astype(np.uint8)
+    img = Image.fromarray(final_arr, mode="RGBA")
     img = add_corner_mark(img)
     out = img.convert("RGB")
     for dst in [PROJ_THUMBS / "DC01_Thumb_C_StarkMystery.jpg", ARTIFACT_DIR / "DC01_Thumb_C_StarkMystery.jpg"]:
@@ -154,9 +189,9 @@ def wrap_title(draw, text, font, max_w):
 def build_9card_dark_feed(thumb_a, thumb_b, thumb_c):
     title = "What NASA Found Inside Jupiter's Largest Moon"
     cards = [
-        {"id": "OURS_A", "img": thumb_a.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "13:42", "meta": "Space Documentary  |  1.8M views"},
-        {"id": "OURS_B", "img": thumb_b.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "13:42", "meta": "Space Documentary  |  1.8M views"},
-        {"id": "OURS_C", "img": thumb_c.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "13:42", "meta": "Space Documentary  |  1.8M views"},
+        {"id": "OURS_A", "img": thumb_a.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "12:48", "meta": "Space Documentary  |  1.8M views"},
+        {"id": "OURS_B", "img": thumb_b.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "12:48", "meta": "Space Documentary  |  1.8M views"},
+        {"id": "OURS_C", "img": thumb_c.resize((320, 180), Image.Resampling.LANCZOS), "title": title, "dur": "12:48", "meta": "Space Documentary  |  1.8M views"},
         {"id": "COMP_1_FXF", "img": fetch_comp_thumb("FXF-nD4U5zk"), "title": "Jupiter Is Not What You Think", "dur": "16:08", "meta": "Space Documentary  |  7.1M views"},
         {"id": "COMP_2_ASE", "img": fetch_comp_thumb("ASEchqxT_5I"), "title": "Something Weird Is Happening On Europa", "dur": "15:19", "meta": "Space Documentary  |  6.2M views"},
         {"id": "COMP_3_s0m", "img": fetch_comp_thumb("s0mNlXGd2Bc"), "title": "What NASA Found on Io", "dur": "14:51", "meta": "Space Documentary  |  5.5M views"},

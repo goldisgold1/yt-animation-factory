@@ -1,12 +1,12 @@
 {
   "master_wav": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\yt-animation-factory\\niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\audio\\dc01_master_14lufs_48k.wav",
-  "duration_s": 795.76,
-  "integrated_lufs": -14.0,
+  "duration_s": 832.702,
+  "integrated_lufs": -14.2,
   "true_peak_dbtp": -1.5,
-  "lra_lu": 3.3,
-  "min_50ms_gt250hz_db": 14.14,
+  "lra_lu": 3.6,
+  "min_50ms_gt250hz_db": 15.98,
   "slices_under_14db": 0,
-  "sentence_gt250hz_db": 19.6,
-  "bed_mid_to_sub_db": -0.5,
+  "sentence_gt250hz_db": 18.9,
+  "bed_mid_to_sub_db": -1.98,
   "passed": true
 }

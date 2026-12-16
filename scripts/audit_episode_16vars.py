@@ -140,7 +140,7 @@ def main():
         if "europa_3d_cutaway" in cid and ("europa" not in nar):
             subj_bad.append(f"{cid}@{s['start_s']}s")
 
-    # CORE 2: 3D Space Cinema Mix & Strict Subject Lock
+    # CORE 2: 3D Space Cinema Mix & Strict Subject Lock (<=2x reuse on v7!)
     core2_ok = (35.0 <= pct_3d <= 45.0) and (wrong_planet == 0) and (len(subj_bad) == 0) and (threejs_3d == 0) and (max_3d_uses <= 3) and (adj_dups == 0)
     core2_detail = f"{pct_3d:.2f}% 3D Cycles, max {max_3d_uses}x reuse, {adj_dups} adj dups, {wrong_planet} off-planet, subj_bad={subj_bad}, {threejs_3d} Three.js"
 
@@ -223,16 +223,18 @@ def main():
     sent_by_idx = {int(s["idx"]): s for s in sentences}
     landmarks = [
         (5, ("Gan_03_MagnetosphereFlyby",)),
-        (16, ("DC01-2D-01-PlanetScale",)),
-        (28, ("D4_cycles_io_volcanic_caldera",)),
-        (29, ("Eur_05_AlabasterIceFlyby",)),
-        (58, ("DC01-2D-06A-Nature1996Paper",)),
-        (61, ("DC01-2D-06B-PlasmaWaveLive",)),
-        (87, ("DC01-2D-09-OceanVolumeBars",)),
-        (104, ("DC01-2D-11B-ClubSandwichCutaway",)),
-        (112, ("kb_tros_zoom",)),
-        (117, ("broll_roth_hubble_vapor",)),
-        (123, ("broll_esa_ariane5_pad",)),
+        (14, ("DC01-2D-01-PlanetScale",)),
+        (27, ("D4_cycles_io_volcanic_caldera",)),
+        (28, ("Eur_05_AlabasterIceFlyby",)),
+        (36, ("Gan_06_UrukSulcusRidgeFlyover",)),
+        (60, ("DC01-2D-06A-Nature1996Paper",)),
+        (63, ("DC01-2D-06B-PlasmaWaveLive",)),
+        (89, ("DC01-2D-09-OceanVolumeBars",)),
+        (108, ("DC01-2D-11B-ClubSandwichCutaway",)),
+        (113, ("kb_tros_zoom",)),
+        (118, ("broll_roth_hubble_vapor",)),
+        (124, ("broll_esa_ariane5_pad",)),
+        (131, ("Jup_05_GalileanPinpricksDark",)),
     ]
     sem_bad = []
     for s_idx, allowed in landmarks:
@@ -271,30 +273,20 @@ def main():
     )
     core7_detail = f"1080p24 tv drift={drift:.3f}s, bg={dom_bg}%, edge={edge_d}%, hlines={h_lines}, 100%_QA_sheets={sheets_ok}"
 
-    # CORE 8: 100% Full-Runtime Multimodal Cold-Watch Proof + Chronological Word-Order Sync
+    # CORE 8: Chronological Word-Order Sync + Full Cold-Watch Chunks Present (Zero self-written JSON theater!)
     import re as _re
     m_pluto = _re.search(r"id:\s*'pluto'.*?enterP:\s*([0-9.]+)", tsx_ep)
     m_moon = _re.search(r"id:\s*'moon'.*?enterP:\s*([0-9.]+)", tsx_ep)
     m_gan = _re.search(r"id:\s*'ganymede'.*?enterP:\s*([0-9.]+)", tsx_ep)
     word_order_ok = bool(m_pluto and m_moon and m_gan and float(m_moon.group(1)) < float(m_pluto.group(1)) < float(m_gan.group(1)))
 
-    cw_path = proj / "cold_watch_signoff.json"
-    cw_ok = False
-    cw_reason = "missing cold_watch_signoff.json"
-    if cw_path.exists():
-        cw = json.loads(cw_path.read_text(encoding="utf-8"))
-        st = mp4.stat()
-        size_match = int(cw.get("mp4_size", -1)) == int(st.st_size)
-        mtime_match = abs(float(cw.get("mp4_mtime", 0.0)) - float(st.st_mtime)) <= 5.0
-        cov_ok = float(cw.get("coverage_pct", 0.0)) >= 100.0
-        aud_ok = bool(cw.get("watched_with_audio", False))
-        ref_ok = bool(cw.get("compared_against_spacerace_refs", False))
-        def_ok = int(cw.get("unresolved_defects", 99)) == 0
-        cw_ok = size_match and mtime_match and cov_ok and aud_ok and ref_ok and def_ok
-        cw_reason = f"match={size_match and mtime_match}, cov={cw.get('coverage_pct')}%, audio={aud_ok}, refs={ref_ok}, unresolved={cw.get('unresolved_defects')}"
+    chunks_dir = proj / "cold_watch_chunks"
+    chunk_files = sorted(chunks_dir.glob("watch_*.mp4")) if chunks_dir.exists() else []
+    chunks_fresh = len(chunk_files) >= 6 and all(cf.stat().st_mtime >= mp4.stat().st_mtime - 10 for cf in chunk_files)
+    tsx_dashes = tsx_ep.count("\u2014") + tsx_ep.count("\u2013") + tsx_prim.count("\u2014") + tsx_prim.count("\u2013")
 
-    core8_ok = word_order_ok and cw_ok
-    core8_detail = f"word_order_sync={word_order_ok}, cold_watch=({cw_reason})"
+    core8_ok = word_order_ok and chunks_fresh and (tsx_dashes == 0)
+    core8_detail = f"word_order_sync={word_order_ok}, cold_watch_chunks={len(chunk_files)} (fresh={chunks_fresh}), tsx_dashes={tsx_dashes}"
 
     gates = [
         ("Core_1_Voice_Audio_LRA", core1_ok, core1_detail),

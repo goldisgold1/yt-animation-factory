@@ -1,4 +1,4 @@
-# [NICHE / CHANNEL NAME] — OFFICIAL MEASURED STYLE SHEET (SOP v3.0 Step 2)
+# [NICHE / CHANNEL NAME] - OFFICIAL MEASURED STYLE SHEET (SOP v3.0 Step 2)
 
 Sources audited at 100% full-size zoom & native FPS:
 - Reference Video #1 (Top Outlier): `<VIDEO_ID_1>` (`<VIEWS>`, `<WIDTHxHEIGHT @ FPS>`)
@@ -16,7 +16,7 @@ Sources audited at 100% full-size zoom & native FPS:
 4. **Exact Face, Hair & Limb Anatomy (100% Zoom):** `<Head W:H ratio, eye spacing/overlap, hair volume top/sides/back, fingers, joints>`
 5. **Typography, Camera Framing & Depth:** `<Font weight/case, safe margins >= 96px, DOF, cut rhythm>`
 
-## 3. Verified Pixel Hex Swatches (Sampled Directly — Never Eyeballed)
+## 3. Verified Pixel Hex Swatches (Sampled Directly - Never Eyeballed)
 - **Primary Set #1:** `<Element #HEX>` ...
 - **Primary Set #2:** `<Element #HEX>` ...
 - **Characters:** `<Skin #HEX, Hair #HEX, Outfit #HEX>` ...

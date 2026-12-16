@@ -37,7 +37,7 @@ export const V2D04_TacticalSurfaceMap: React.FC<{ activeReason?: string; reasonI
       { id: 'main_title', x: 86, y: 78, w: 620, h: 74 },
       { id: 'reason_card', x: 1362, y: 58, w: 500, h: 118 },
       { id: 'crater_lbl', x: 842, y: 266, w: 230, h: 68 },
-      { id: 'sunlight_lbl', x: 1554, y: 502, w: 300, h: 42 },
+      { id: 'sunlight_lbl', x: 1532, y: 566, w: 320, h: 42 },
       { id: 'ridge_lbl', x: 1412, y: 856, w: 180, h: 44 },
     ],
     [],
@@ -60,7 +60,7 @@ export const V2D04_TacticalSurfaceMap: React.FC<{ activeReason?: string; reasonI
           height: '100%',
           objectFit: 'cover',
           transform: `translateX(${mapPanX.toFixed(2)}px) scale(${mapZoom.toFixed(4)})`,
-          filter: 'contrast(1.10) brightness(0.95)',
+          filter: 'contrast(1.18) brightness(1.03)',
         }}
       />
 
@@ -140,13 +140,18 @@ export const V2D04_TacticalSurfaceMap: React.FC<{ activeReason?: string; reasonI
           SHADOWED FLOOR
         </text>
 
-        {/* Grazing Sun Disc & Delicate Horizontal Orange Light Rays Sweeping From Right */}
+        {/* Glowing Solar Rim Dot on 3-o'clock Sunlit Crater Rim + Clean Non-Colliding Label */}
         <g opacity={rayProg}>
+          <circle cx={1494} cy={588} r={28} fill="#FF9814" opacity={0.32} />
+          <circle cx={1494} cy={588} r={14} fill="#FFA218" filter="url(#ringBloom)" />
           <text
-            x={1710}
-            y={526}
-            textAnchor="middle"
+            x={1532}
+            y={598}
+            textAnchor="start"
             fill="#FFA01C"
+            stroke="#060A12"
+            strokeWidth={5}
+            paintOrder="stroke"
             fontFamily="'Barlow Condensed', sans-serif"
             fontWeight={700}
             fontSize={32}
@@ -155,12 +160,6 @@ export const V2D04_TacticalSurfaceMap: React.FC<{ activeReason?: string; reasonI
           >
             NEAR-CONSTANT SUNLIGHT
           </text>
-          <circle cx={1814} cy={574} r={34} fill="#FF9814" opacity={0.28} />
-          <circle cx={1814} cy={574} r={22} fill="#FFA218" />
-          {[540, 560, 582, 602, 622].map((ry, i) => {
-            const xEnd = 1768 - (245 + (i % 2) * 55) * rayProg;
-            return <line key={ry} x1={1768} y1={ry} x2={xEnd} y2={ry} stroke="#FFA218" strokeWidth={2.5} opacity={0.92} />;
-          })}
         </g>
 
         {/* Bare Highlighted Ridge Label + Subtle Surrounding Regional Crater Names */}

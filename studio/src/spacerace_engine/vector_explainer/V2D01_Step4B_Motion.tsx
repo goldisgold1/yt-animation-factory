@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { BrandThemeId, getEngineTheme } from '../tokens';
 import '@fontsource/oswald/700.css';
 import '@fontsource/barlow-condensed/500.css';
 import '@fontsource/barlow-condensed/600.css';
@@ -33,6 +34,7 @@ interface PlanetSpec {
   cy: number;
   r: number;
   value: string;
+  valDx?: number;
   valDy: number;
   layer: 'back' | 'front';
   driftAmp: number;
@@ -42,13 +44,69 @@ interface PlanetSpec {
 const PLANETS: PlanetSpec[] = [
   { id: 'uranus', cx: 248, cy: 632, r: 47, value: '6.8', valDy: 78, layer: 'back', driftAmp: 4, driftPhase: 0.2 },
   { id: 'jupiter', cx: 534, cy: 544, r: 85, value: '13.1', valDy: 120, layer: 'back', driftAmp: 6, driftPhase: 1.1 },
-  { id: 'saturn', cx: 1204, cy: 482, r: 68, value: '9.7', valDy: 124, layer: 'back', driftAmp: 5, driftPhase: 2.0 },
+  { id: 'saturn', cx: 1204, cy: 482, r: 68, value: '9.7', valDx: 0, valDy: -112, layer: 'back', driftAmp: 5, driftPhase: 2.0 },
   { id: 'neptune', cx: 1354, cy: 514, r: 35, value: '5.4', valDy: 66, layer: 'back', driftAmp: 4, driftPhase: 3.1 },
-  { id: 'mercury', cx: 804, cy: 738, r: 22, value: '47.4', valDy: 58, layer: 'front', driftAmp: 10, driftPhase: 0.7 },
+  { id: 'mercury', cx: 804, cy: 738, r: 22, value: '47.4', valDx: -56, valDy: 56, layer: 'front', driftAmp: 10, driftPhase: 0.7 },
   { id: 'venus', cx: 1106, cy: 808, r: 39, value: '35.0', valDy: 60, layer: 'front', driftAmp: 8, driftPhase: 1.9 },
   { id: 'earth', cx: 1236, cy: 826, r: 45, value: '29.8', valDy: 64, layer: 'front', driftAmp: 7, driftPhase: 2.6 },
   { id: 'mars', cx: 1498, cy: 756, r: 19, value: '24.1', valDy: 48, layer: 'front', driftAmp: 6, driftPhase: 3.8 },
 ];
+
+// Deterministic ~850 varied irregular rocky asteroid clusters for Shot 2 top-down Kuiper Belt
+interface AsteroidRock {
+  points: string;
+  fill: string;
+  stroke: string;
+  opacity: number;
+}
+
+const TOPDOWN_ASTEROIDS: AsteroidRock[] = (() => {
+  const rocks: AsteroidRock[] = [];
+  const palette = ['#C88A24', '#A66B18', '#7D4C10', '#E0A434', '#5A340B', '#D49428', '#8C5814'];
+  const fract = (n: number) => n - Math.floor(n);
+  const rand = (seed: number) => fract(Math.sin(seed * 127.1 + 311.7) * 43758.5453123);
+
+  for (let i = 0; i < 850; i++) {
+    const u1 = rand(i * 7 + 1);
+    const u2 = rand(i * 7 + 2);
+    const u3 = rand(i * 7 + 3);
+    const u4 = rand(i * 7 + 4);
+    const u5 = rand(i * 7 + 5);
+
+    // Organic clumping along elliptical belt ring around (960, 540)
+    const clumpAngle = Math.floor(i / 6) * 0.41 + u1 * 0.24;
+    const angle = (u1 * 0.65 + fract(clumpAngle / (Math.PI * 2)) * 0.35) * Math.PI * 2 + (u2 - 0.5) * 0.35;
+    // Belt radius band: rx 690..950, ry 385..595 (concentrated around 770..890 x 435..540)
+    const radialSpread = (u2 + u3) * 0.5; // bell-shaped in [0..1]
+    const rx = 685 + radialSpread * 270;
+    const ry = 382 + radialSpread * 215;
+    const cx = 960 + Math.cos(angle) * rx + (u4 - 0.5) * 28;
+    const cy = 540 + Math.sin(angle) * ry + (u5 - 0.5) * 22;
+
+    // Varied rocky polygon radius (mostly 3..9px with occasional 11..18px hero boulders)
+    const isHero = u4 > 0.88;
+    const baseR = isHero ? 9.5 + u5 * 8.5 : 2.6 + u5 * 6.4;
+    const sides = 5 + Math.floor(u3 * 3); // 5..7 vertices
+    const rot = u2 * Math.PI * 2;
+    const pts: string[] = [];
+    for (let s = 0; s < sides; s++) {
+      const a = rot + (s / sides) * Math.PI * 2;
+      const jitter = 0.62 + rand(i * 19 + s * 3) * 0.68;
+      const vx = cx + Math.cos(a) * baseR * jitter * (0.85 + u1 * 0.4);
+      const vy = cy + Math.sin(a) * baseR * jitter * (0.7 + u2 * 0.45);
+      pts.push(`${vx.toFixed(1)},${vy.toFixed(1)}`);
+    }
+
+    const colIdx = Math.floor(rand(i * 13 + 9) * palette.length);
+    rocks.push({
+      points: pts.join(' '),
+      fill: palette[colIdx],
+      stroke: '#241404',
+      opacity: 0.42 + u3 * 0.52,
+    });
+  }
+  return rocks;
+})();
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -138,7 +196,8 @@ const renderBody = (p: PlanetSpec, x: number, y: number) => {
 // =========================================================================
 // SHOT 1 (0.0s -> cutToTopDownS): Continuous Isometric Orbital Vector Scene
 // =========================================================================
-const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({ t, timing }) => {
+const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming; theme: BrandThemeId }> = ({ t, timing, theme }) => {
+  const th = getEngineTheme(theme);
   const { revealStartS, mercuryStartS, earthStartS, erisRimStartS, pullbackStartS, cutToTopDownS } = timing;
 
   // Smooth continuous virtual 2D camera choreography (ZERO static frames, ZERO hard cuts!)
@@ -177,10 +236,15 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
   const valuesIn = interpolate(t, [revealStartS + 0.2, revealStartS + 0.65], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const valuesAlpha = valuesIn * titleOut;
 
-  // Word-synced purple active wipe progress (0..1 left-to-right sweep!)
-  const mercWipe = interpolate(t, [mercuryStartS, mercuryStartS + 0.35], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const earthWipe = interpolate(t, [earthStartS, earthStartS + 0.35], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  const erisWipe = interpolate(t, [erisRimStartS, erisRimStartS + 0.35], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  // Exclusive active-planet purple pill (ONLY ONE highlighted at any frame!)
+  const exclusivePill = (startS: number, endS: number) => {
+    const wipeIn = interpolate(t, [startS, startS + 0.30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+    const fadeOut = interpolate(t, [endS - 0.18, endS], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    return { wipe: wipeIn, opacity: fadeOut };
+  };
+  const mercPill = exclusivePill(mercuryStartS, earthStartS - 0.15);
+  const earthPill = exclusivePill(earthStartS, erisRimStartS - 0.15);
+  const erisPill = exclusivePill(erisRimStartS, pullbackStartS);
 
   const sunPulse = 1.0 + 0.018 * Math.sin(t * 2.1);
   const sunX = 986;
@@ -196,10 +260,10 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
     y: p.cy + Math.cos(t * 0.38 + p.driftPhase) * (p.driftAmp * 0.32),
   });
 
-  const wipeFor = (id: string) => {
-    if (id === 'mercury') return mercWipe;
-    if (id === 'earth') return earthWipe;
-    return 0;
+  const pillFor = (id: string) => {
+    if (id === 'mercury') return mercPill;
+    if (id === 'earth') return earthPill;
+    return { wipe: 0, opacity: 0 };
   };
 
   return (
@@ -315,17 +379,25 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
         <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
           {PLANETS.map((p) => {
             const { x, y } = posOf(p);
+            const vx = x + (p.valDx ?? 0);
             const vy = y + p.valDy;
-            const hp = clamp01(wipeFor(p.id));
+            const pill = pillFor(p.id);
+            const hp = clamp01(pill.wipe);
+            const hOp = clamp01(pill.opacity);
             const pillW = Math.max(78, p.value.length * 22 + 18);
             return (
               <g key={`${p.id}-v`} opacity={valuesAlpha}>
-                {hp > 0.01 && <rect x={x - pillW / 2} y={vy - 38} width={pillW * hp} height={52} fill="#621EC0" />}
+                {hp > 0.01 && hOp > 0.01 && (
+                  <rect x={vx - pillW / 2} y={vy - 38} width={pillW * hp} height={52} fill="#621EC0" opacity={hOp} />
+                )}
                 <text
-                  x={x}
+                  x={vx}
                   y={vy}
                   textAnchor="middle"
-                  fill="#F4F236"
+                  fill={th.signalPrimary}
+                  stroke="#0C0800"
+                  strokeWidth={4}
+                  paintOrder="stroke"
                   fontFamily="'Barlow Condensed', sans-serif"
                   fontWeight={500}
                   fontSize={44}
@@ -343,7 +415,7 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
             x={erisX}
             y={erisY - 58}
             textAnchor="middle"
-            fill="#F4F236"
+            fill={th.signalPrimary}
             fontFamily="'Barlow Condensed', sans-serif"
             fontWeight={600}
             fontSize={36}
@@ -353,12 +425,14 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
             ERIS
           </text>
           <g opacity={valuesAlpha}>
-            {erisWipe > 0.01 && <rect x={erisX - 42} y={erisY + 12} width={84 * erisWipe} height={50} fill="#621EC0" />}
+            {erisPill.wipe > 0.01 && erisPill.opacity > 0.01 && (
+              <rect x={erisX - 42} y={erisY + 12} width={84 * erisPill.wipe} height={50} fill="#621EC0" opacity={erisPill.opacity} />
+            )}
             <text
               x={erisX}
               y={erisY + 49}
               textAnchor="middle"
-              fill="#F4F236"
+              fill={th.signalPrimary}
               fontFamily="'Barlow Condensed', sans-serif"
               fontWeight={500}
               fontSize={42}
@@ -373,7 +447,7 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
             x={1524}
             y={472}
             textAnchor="middle"
-            fill="#F4F236"
+            fill={th.signalPrimary}
             fontFamily="'Barlow Condensed', sans-serif"
             fontWeight={500}
             fontSize={38}
@@ -398,7 +472,7 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
           fontWeight: 700,
           fontSize: 64,
           lineHeight: 1.0,
-          color: '#ECEA22',
+          color: th.signalPrimary,
           letterSpacing: '0.01em',
           textShadow: '0 2px 14px rgba(236, 234, 34, 0.28)',
         }}
@@ -412,7 +486,8 @@ const Shot1_IsometricOrbital: React.FC<{ t: number; timing: Step4BTiming }> = ({
 // =========================================================================
 // SHOT 2 (cutToTopDownS -> 30.0s): Top-Down Live-Drawing Elliptical Orbit
 // =========================================================================
-const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> = ({ localT, orbitDrawOffset }) => {
+const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number; theme: BrandThemeId }> = ({ localT, orbitDrawOffset, theme }) => {
+  const th = getEngineTheme(theme);
   const camScale = 1.0 + interpolate(localT, [0, 12], [0, 0.035], { extrapolateRight: 'clamp' });
   const ringRot = interpolate(localT, [0, 12], [0, -7.2], { extrapolateRight: 'clamp' });
   const sunBreath = 1.0 + 0.025 * Math.sin(localT * 2.4);
@@ -497,10 +572,10 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
           <defs>
             <radialGradient id="tdSunGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-              <stop offset="16%" stopColor="#FFFBE0" stopOpacity="1" />
-              <stop offset="28%" stopColor="#FFE126" stopOpacity="0.95" />
-              <stop offset="48%" stopColor="#C98A08" stopOpacity="0.46" />
-              <stop offset="75%" stopColor="#5C3604" stopOpacity="0.14" />
+              <stop offset="14%" stopColor="#FFFDE0" stopOpacity="1" />
+              <stop offset="28%" stopColor="#FFE126" stopOpacity="0.96" />
+              <stop offset="48%" stopColor="#D6920A" stopOpacity="0.54" />
+              <stop offset="72%" stopColor="#724404" stopOpacity="0.20" />
               <stop offset="100%" stopColor="#000000" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="tdErisShade" cx={`${gxPct.toFixed(1)}%`} cy={`${gyPct.toFixed(1)}%`} r="68%">
@@ -517,9 +592,23 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
             </filter>
           </defs>
 
-          {/* Radiant Centered Sun */}
-          <circle cx={sunX} cy={sunY} r={136 * sunBreath} fill="url(#tdSunGlow)" />
-          <circle cx={sunX} cy={sunY} r={24} fill="#FFFFFF" />
+          {/* Enriched ~850 Varied Irregular Rocky Asteroid Clusters Matching SR_SliceB_24s_pluto_orbit_draw.png */}
+          <g transform={`rotate(${ringRot.toFixed(3)} 960 540)`}>
+            {TOPDOWN_ASTEROIDS.map((rock, idx) => (
+              <polygon
+                key={idx}
+                points={rock.points}
+                fill={rock.fill}
+                stroke={rock.stroke}
+                strokeWidth={0.8}
+                opacity={rock.opacity}
+              />
+            ))}
+          </g>
+
+          {/* Radiant Centered Sun with Warm Golden Radial Corona */}
+          <circle cx={sunX} cy={sunY} r={195 * sunBreath} fill="url(#tdSunGlow)" />
+          <circle cx={sunX} cy={sunY} r={27} fill="#FFFFFF" />
 
           {/* Crisp Live-Drawing White Elliptical Orbit Path (ZERO boxes!) */}
           {drawProg > 0.002 && (
@@ -544,7 +633,7 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
             x={erisX + 36}
             y={erisY + 16}
             textAnchor="start"
-            fill="#F4F236"
+            fill={th.signalPrimary}
             fontFamily="'Space Grotesk', sans-serif"
             fontWeight={600}
             fontSize={48}
@@ -559,15 +648,18 @@ const Shot2_TopDownOrbit: React.FC<{ localT: number; orbitDrawOffset: number }> 
   );
 };
 
-export const Step4B_2D01_Motion30s: React.FC<{ timing?: Step4BTiming }> = ({ timing = DEFAULT_2D01_TIMING }) => {
+export const Step4B_2D01_Motion30s: React.FC<{ timing?: Step4BTiming; theme?: BrandThemeId }> = ({
+  timing = DEFAULT_2D01_TIMING,
+  theme = 'spacerace_benchmark',
+}) => {
   const frame = useCurrentFrame();
   const t = frame / 24.0;
   const cutFrame = Math.round(timing.cutToTopDownS * 24);
 
   if (frame < cutFrame) {
-    return <Shot1_IsometricOrbital t={t} timing={timing} />;
+    return <Shot1_IsometricOrbital t={t} timing={timing} theme={theme} />;
   }
   const localT = (frame - cutFrame) / 24.0;
   const orbitDrawOffset = Math.max(0.5, timing.orbitDrawStartS - timing.cutToTopDownS);
-  return <Shot2_TopDownOrbit localT={localT} orbitDrawOffset={orbitDrawOffset} />;
+  return <Shot2_TopDownOrbit localT={localT} orbitDrawOffset={orbitDrawOffset} theme={theme} />;
 };

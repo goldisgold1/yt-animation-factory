@@ -1,4 +1,4 @@
-// Sentence-locked Step-5 V2D timing table for DC-01 (Ganymede) - ALL 22 scenes <= 17.50s, 0 back-to-back 2D!
+// Sentence-locked Step-5 V2D timing table for DC-01 v7 (Ganymede) - ALL 22 scenes <= 17.50s, 0 back-to-back 2D!
 // Progress p is ALWAYS computed against dur_s * 24 (NEVER against render_s tail buffer).
 
 export const NASA_PLASMA_ENV_120: readonly number[] = [
@@ -15,26 +15,26 @@ export const NASA_PLASMA_ENV_120: readonly number[] = [
 ];
 
 export const DC01_WORD_CUES = {
-  'DC01-2D-01-PlanetScale': { start_s: 72.51, dur_s: 10.65, render_s: 12.2 },
-  'DC01-2D-02-DensityGauge': { start_s: 89.36, dur_s: 7.88, render_s: 9.5 },
-  'DC01-2D-03-LaplaceOrbit': { start_s: 106.06, dur_s: 17.14, render_s: 18.8 },
-  'DC01-2D-04-TerrainMosaic': { start_s: 168.94, dur_s: 14.90, render_s: 16.5 },
-  'DC01-2D-05A-FurrowBullseye': { start_s: 207.05, dur_s: 12.07, render_s: 13.8 },
-  'DC01-2D-05B-ImpactorScale': { start_s: 225.02, dur_s: 14.58, render_s: 16.2 },
-  'DC01-2D-05C-Archive1979-1996': { start_s: 254.85, dur_s: 14.03, render_s: 15.6 },
-  'DC01-2D-06A-Nature1996Paper': { start_s: 310.41, dur_s: 14.46, render_s: 16.2 },
-  'DC01-2D-06B-PlasmaWaveLive': { start_s: 332.95, dur_s: 11.73, render_s: 13.4 },
-  'DC01-2D-07A-IronSnowCore': { start_s: 370.37, dur_s: 10.83, render_s: 12.5 },
-  'DC01-2D-07B-PolarAuroraMechanism': { start_s: 394.73, dur_s: 10.43, render_s: 12.0 },
-  'DC01-2D-08A-Aurora6DegModel': { start_s: 427.74, dur_s: 13.14, render_s: 14.8 },
-  'DC01-2D-08B-Aurora2DegBrake': { start_s: 451.23, dur_s: 12.55, render_s: 14.2 },
-  'DC01-2D-08C-OceanDepth100km': { start_s: 484.89, dur_s: 12.69, render_s: 14.3 },
-  'DC01-2D-09-OceanVolumeBars': { start_s: 506.46, dur_s: 14.39, render_s: 16.0 },
-  'DC01-2D-10A-Pressure15kAtm': { start_s: 533.38, dur_s: 15.31, render_s: 17.0 },
-  'DC01-2D-10B-SinkingIceTank': { start_s: 553.20, dur_s: 10.03, render_s: 11.7 },
-  'DC01-2D-10C-Vance2014Paper': { start_s: 572.91, dur_s: 11.36, render_s: 13.0 },
-  'DC01-2D-11A-SaltBrineFlip': { start_s: 590.35, dur_s: 12.38, render_s: 14.0 },
-  'DC01-2D-11B-ClubSandwichCutaway': { start_s: 609.66, dur_s: 15.42, render_s: 17.0 },
-  'DC01-2D-11C-JiramSaltsHighlight': { start_s: 663.38, dur_s: 15.64, render_s: 17.3 },
-  'DC01-2D-12-JuiceScoreboard': { start_s: 729.13, dur_s: 15.27, render_s: 17.0 },
+  'DC01-2D-01-PlanetScale': { start_s: 75.42, dur_s: 10.91, render_s: 13.1 },
+  'DC01-2D-02-DensityGauge': { start_s: 94.44, dur_s: 5.98, render_s: 8.2 },
+  'DC01-2D-03-LaplaceOrbit': { start_s: 109.59, dur_s: 17.28, render_s: 19.5 },
+  'DC01-2D-04-TerrainMosaic': { start_s: 174.89, dur_s: 15.58, render_s: 17.8 },
+  'DC01-2D-05A-FurrowBullseye': { start_s: 214.85, dur_s: 13.09, render_s: 15.3 },
+  'DC01-2D-05B-ImpactorScale': { start_s: 234.51, dur_s: 14.98, render_s: 17.2 },
+  'DC01-2D-05C-Archive1979-1996': { start_s: 265.63, dur_s: 14.74, render_s: 16.9 },
+  'DC01-2D-06A-Nature1996Paper': { start_s: 324.19, dur_s: 14.53, render_s: 16.7 },
+  'DC01-2D-06B-PlasmaWaveLive': { start_s: 346.81, dur_s: 12.09, render_s: 14.3 },
+  'DC01-2D-07A-IronSnowCore': { start_s: 385.55, dur_s: 14.24, render_s: 16.4 },
+  'DC01-2D-07B-PolarAuroraMechanism': { start_s: 410.81, dur_s: 11.01, render_s: 13.2 },
+  'DC01-2D-08A-Aurora6DegModel': { start_s: 445.15, dur_s: 14.07, render_s: 16.3 },
+  'DC01-2D-08B-Aurora2DegBrake': { start_s: 472.24, dur_s: 17.15, render_s: 19.3 },
+  'DC01-2D-08C-OceanDepth100km': { start_s: 503.94, dur_s: 13.00, render_s: 15.2 },
+  'DC01-2D-09-OceanVolumeBars': { start_s: 525.89, dur_s: 14.85, render_s: 17.1 },
+  'DC01-2D-10A-Pressure15kAtm': { start_s: 554.08, dur_s: 16.40, render_s: 18.6 },
+  'DC01-2D-10B-SinkingIceTank': { start_s: 575.51, dur_s: 10.93, render_s: 13.1 },
+  'DC01-2D-10C-Vance2014Paper': { start_s: 596.45, dur_s: 13.97, render_s: 16.2 },
+  'DC01-2D-11A-SaltBrineFlip': { start_s: 614.85, dur_s: 13.07, render_s: 15.3 },
+  'DC01-2D-11B-ClubSandwichCutaway': { start_s: 643.23, dur_s: 16.65, render_s: 18.8 },
+  'DC01-2D-11C-JiramSaltsHighlight': { start_s: 693.21, dur_s: 16.21, render_s: 18.4 },
+  'DC01-2D-12-JuiceScoreboard': { start_s: 763.23, dur_s: 16.37, render_s: 18.6 },
 } as const;
