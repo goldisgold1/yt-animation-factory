@@ -35,7 +35,7 @@ def analyze_image(img_path: str) -> dict:
     dominant_bg_pct = float((dist < 22.0).mean() * 100.0)
     active_fg_pct = round(100.0 - dominant_bg_pct, 2)
 
-    # 2. Edge density (fast Sobel gradient magnitude on luma — palette-agnostic visual clutter meter)
+    # 2. Edge density (fast Sobel gradient magnitude on luma: palette-agnostic visual clutter meter)
     gx = np.abs(luma[:, 2:] - luma[:, :-2])
     gy = np.abs(luma[2:, :] - luma[:-2, :])
     grad = np.hypot(gx[1:-1, :], gy[:, 1:-1])

@@ -69,6 +69,25 @@ Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
 
 ---
 
+### Step 4.2 - Humour: learn it from the niche, write it to land deadpan
+Humour is part 11 of the niche teardown (`../skill-niche-validator/references/NICHE-TEARDOWN.md`). On the first space channel studied, humour-themed comments carried 58% of all comment likes, so it is not decoration.
+
+**Study (once per channel, refresh every 10 to 15 episodes):**
+1. Transcripts of at least 10 of the benchmark's videos, and of 3 to 5 other winners in the niche when possible: YouTube captions via `yt-dlp --skip-download --write-auto-subs --sub-langs "en.*" --sub-format vtt`, or faster-whisper on local copies when YouTube rate-limits.
+2. A model tags every joke: mechanic (understatement, anticlimax, self-aware aside, pop culture, absurd comparison, personification, sarcasm, wordplay, callback…), target (the object, humanity, an agency, a company, the viewer, the channel), position (hook, right after a reveal, mid-explanation, transition, outro), setup length in words, whether it lands with a flat delivery, strength 1 to 3.
+3. Measure: jokes per minute per video and by topic type, the mechanic and target mix, setup length, the share within 20 s of a reveal, when the first joke comes, and running gags.
+4. Write the profile (numbers and rules, no quotes) into the channel's `STYLE_SHEET.md`. Their actual jokes, lines and running gags stay in the private study notes: never reuse them (Flodit PDF section 4).
+
+**Write (every script):**
+- Hit the channel's measured jokes-per-minute band for the topic type; never more.
+- Setup-to-punch asymmetry: a sincere 15 to 30 word setup, then a flat 3 to 12 word deflation. Never signal the joke in the setup.
+- The deadpan test: read every joke in a calm, even monotone. If it only works with a knowing tone, rewrite it until the words carry it. AI and TTS voices can't fake a laugh: never use `[amused]`, `[mischievously]` or similar tags (they gave a synthetic chuckle in blind tests).
+- Keep an awe or mystery hook straight; joke in the hook only when the premise itself is absurd.
+- Target objects, institutions and human nature, not named individuals.
+- Our own comparisons and running gags only, built from this channel's topics.
+
+---
+
 ### Step 4.5 - Mandatory Antigravity Swarm Scriptwriter Routing (`Claude Opus` Worker)
 When running inside **Antigravity** to draft, polish, or A/B-benchmark any YouTube episode voiceover script (Subsystem 4), you are **explicitly instructed to call the `swarm` tool**:
 1. Call `swarm` with `action: "models", all: true` to inspect the exact available models on the user's Antigravity account.

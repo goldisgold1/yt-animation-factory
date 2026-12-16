@@ -2,13 +2,15 @@
 
 Benchmark: `@TheSpaceRaceYT`. Built on `skills/recreate-animation-style/templates/STYLE_SHEET_TEMPLATE.md`.
 
-## Status (2026-12-16)
+## Status (2026-12-17)
 
-- v6 reset. DC-01 v1 to v7 scored 4.5/10 against the benchmark in a sound-on side-by-side, and the user agreed it doesn't feel like Space Race. Nothing in this file is approved yet.
-- **Voice: unlocked.** "Mark" (`UgBBYS2sOqTuMpoF3BR0`) and "Dizzy Cosmos Narrator (Exclusive)" (`YdX4MuLZR6k2eaF9OH8l`) are both out until a hook sound match test is approved by the user.
-- **Music: unlocked.** The stock piano and cello stems are out. New bed chosen in the hook sound match test.
-- **2D: unlocked.** The `EpisodePrimitives.tsx` hairline look is out. See `2D_REBUILD_PLAN.md`.
+- v6 reset. DC-01 v1 to v7 scored 4.5/10 against the benchmark in a sound-on side-by-side, and the user agreed it doesn't feel like Space Race.
+- **Study: done.** 26 videos measured by script, Gemini listened with sound, 3 studied in depth (section 0b, `reference_study/`).
+- **Sound (voice, music, mix): chosen, user said "Ok u did a good jov" (2026-12-17).** Ash `[warmly]` take over "Song of Mirrors", drop-aligned, fader ride; median 4 of 5 from 3 blind judges (section 5). This was our own hook against theirs (the pilot's sound), not the strict A2 rebuild of their own lines.
+- **2D: not approved.** Match test MT2D-PlutoKuiper at round 7 (3D belt in); old `EpisodePrimitives.tsx` hairline look is out. See `2D_REBUILD_PLAN.md`.
 - **3D: not match-tested.** The Cycles rig exists; it has never been compared with a reference 3D shot.
+- **Archival: not match-tested.**
+- **Pilot: not made.** Needs the three picture match tests approved first.
 - Labels: MEASURED (tool output with command), OBSERVED (watched, with source and time), GUESS. Lines marked "audit" come from the 2026-12-16 sound-on Creative Director audit (Gemini, three 30 second pairs, see `CLAUDE_OPUS_HANDOFF_BUNDLE/04_transcript_and_audits/POSTMORTEM_AND_3_INDEPENDENT_AUDITS.md`). That audit is one model's watch: OBSERVED, not yet confirmed by the user or a second watch.
 
 ## 0. References
@@ -30,6 +32,22 @@ No earlier document shows anyone listening to Space Race with sound. The earlier
 **Where the hairline look came from:** the 1 to 1.5 px white strokes and "63 to 96% open canvas" were measured on a different channel, Mr. Science (`NX1_E9zndps`), and then credited to Space Race in the master plan. Never carry them back in.
 
 Reference frames go in `niches/dizzy-cosmos/reference_frames/` named `<videoid>_<mm>m<ss>s.jpg`.
+
+## 0b. Channel-wide pattern, 22 videos (2026-12-16)
+
+OBSERVED by fresh Gemini 4 Neon chats watching each whole video with sound (each report starts with a word-for-word quote of the first line as proof of hearing). Set: 26 picked (14 most viewed, 12 most recent, 3 deep), 22 reported so far. Reports: `C:\Users\Administrator\Videos\spacerace_study\listen\*.json` (outside git). Script measurements (time to first word, pace, pauses, cuts) are in `reference_study/MEASUREMENTS.md`; where they disagree with the model estimates, the measurements win.
+
+Constant across the channel (this is the style):
+1. **Narrator:** calm, warm, conversational, low-hype, dry deadpan humour, explains through everyday scale comparisons (Texas, Chicago, Cuba, Disney World, a human hair). First person and "we" are common ("So, let's dive in").
+2. **Music:** quiet under the voice in 22 of 22: ambient piano arpeggios and warm synth pads, sometimes soft strings or a gentle electronic pulse. Drops to silence 1 to 3 times per video. Sound effects are subtle (risers, whooshes, soft impacts): median about 20 per video, range 0 to 65.
+3. **Hook:** a surprising claim in the first line (20 of 26; myth-break 4, question 1, scene 1). Voice starts at a median **1.5 s** (11 of 26 start at 0.0 s; range 0 to 7.6 s). MEASURED. The Jupiter episode's 6.6 s music-first opening is the long end, not the rule.
+8. **Pace and breath (MEASURED, 26 videos, `reference_study/MEASUREMENTS.md`):** body speech rate median **185 wpm** (166 to 207); a steady **0.58 s** median pause between sentences (0.50 to 0.68), about 11 per minute; hook pauses a little longer (median 0.68 s). **5.0 hard cuts per minute** (1.2 to 13.3), median 5.7 s between hard cuts; dissolves come on top. Loudness range a compressed **3.2 LU**. Episode length median **15.5 min** (10 to 31).
+4. **Picture:** constant switching between high-contrast photoreal 3D space and flat 2D on dark navy (often a blueprint grid) or black starfield, sometimes vivid purple; real footage and photos throughout. Median share 36% 3D, 34% 2D, 24% real footage, 2% text cards; news episodes run up to 85% footage.
+5. **Text:** bright yellow (sometimes lime) bold condensed capitals for labels, dates and chapter questions; small white uppercase tags; thin white leader and dashed lines; in some episodes yellow or hot-pink highlight bars and pills with black or white text; yellow highlight masks laid over real NASA photos.
+6. **Cuts:** about 75% hard cuts (median; 40 to 92%), dissolves for the rest.
+7. **Their brand mark:** "ANIMATIONS MADE BY ACTUAL HUMANS" stamped on their 3D in several episodes. Their branding: never copy the words; a proud human-made signal of our own is fair (PDF section 4).
+
+Varies by episode (topic, not style): share of 3D vs footage, purple vs navy backgrounds, an ending plug for the channel or not, a 60-second trailer-style intro on one big-mystery episode.
 
 ## 1. The ten rows
 
@@ -64,13 +82,34 @@ Reference frames go in `niches/dizzy-cosmos/reference_frames/` named `<videoid>_
 
 Measure the real shares from the shot tables of three reference videos before using any number.
 
-## 3. The five things that matter most (draft, confirm after the re-study)
+## 3. The five things that matter most (from the 22-video pattern, section 0b)
 
-1. The opening sounds like a story starting: music first, then a curious human voice asking a simple question.
-2. 2D graphics look illustrated and warm (texture, glow, colour), never like a dark code dashboard.
-3. One cohesive dark-space grade across 3D and footage, so cuts feel like one film.
-4. Hard cuts give the edit its rhythm; dissolves are the exception.
-5. Facts are told in plain spoken words; digits appear on screen when they help.
+1. A calm, warm, conversational narrator with dry humour who makes every number a vivid everyday comparison, over quiet ambient piano and pads.
+2. A surprising claim in the very first line, with the voice in within a few seconds.
+3. Constant switching between high-contrast photoreal 3D, real footage and photos, and flat 2D on dark navy or black, all tied together by bright yellow bold condensed capitals.
+4. 2D is simple and bold: big filled shapes, thin white leader lines, cutouts and yellow highlight masks over real images. Never thin hairline diagrams on empty black.
+5. Mostly hard cuts (about 75%), dissolves for the rest.
+
+## 3b. Humour profile (MEASURED on all 26 study videos, 2026-12-17; method: `skill-script-humanizer` step 4.2)
+
+From about 430 minutes of Space Race narration, two fresh Gemini passes (12 and 14 videos) tagged 306 jokes; the two passes agree closely on every number below except where a range is given. The quotes stay in the private study notes (`Videos/spacerace_study/humour/gemini_a/` and `gemini_b/`); never reuse them.
+
+- **Frequency:** 0.71 jokes a minute overall (one every 85 s or so); per video 0.1 to 1.5. Engineering failures, Cold War stories and humans living somewhere miserable: about 0.8 to 1.5 a minute. Planetary science, explainers and mission news: about 0.4 to 0.7. Pure awe (first images from a telescope): close to zero, on purpose.
+- **Delivery:** 93.5% land with a flat delivery and no laugh in the voice, so the humour suits our AI voice if the words carry it.
+- **Mechanics:** understatement 29%, anticlimax 12%, self-aware aside 12%, then absurd comparison, sarcasm and pop culture (mostly 1980s and 1990s film and TV) about 9 to 10% each, callback, wordplay and personification the rest.
+- **Targets:** mostly the object itself, humanity, and agencies or companies; named individuals almost never.
+- **Placement:** about half mid-explanation; 24 to 42% within 20 s after a reveal (the two passes coded this differently); the rest at transitions and outros. The first joke comes at a median of about 0:45 to 1:15; about half the videos joke inside the first minute, and only when the premise itself is absurd or sceptical. An awe or mystery hook stays straight.
+- **Shape:** a sincere setup of about 22 to 23 words (middle half 14 to 28), then a short flat deflation.
+- **Recurring devices (the kinds, not their lines):** a running nickname for an object, a phrase that comes back three times with growing dryness, an honest one-line skip of dense physics, a wry "that's another video" exit, the everyday indignities of living in space, deadpan confirmation of the viewer's disbelief.
+
+## 3c. Packaging profile (MEASURED and OBSERVED across 5 winners, 2026-12-17)
+
+Niche teardown part 8. Data: `Videos/spacerace_study/niche_packaging/`; tools: `skills/skill-niche-validator/tools/analyse_niche_data.py`.
+
+- **Titles** (408 newest long videos of The Space Race, Astrum, Primal Space, Kurzgesagt and Epic Spaceman, each scored against its own channel's median): a number 1.17x; "Found" or "Discovered" 1.10x; "Real Reason" or "Why" 1.10x; "NASA" 0.79x; SpaceX, Starship or Elon 0.51x (23% of the bottom quarter). Correlations; topic and title are tangled. Winners' biggest videos are evergreen mysteries about a familiar object, framed as a puzzle.
+- **Thumbnails** (each winner's best vs worst recent thumbnails, at phone size, given blind to a fresh Gemini, which picked the better group for all 5 channels): one hero shape (a cutaway, a scale shock, a split); clean black space with 1 or 2 glowing accents; 0 to 3 concrete words, ideally naming the object; big text in a clean zone; no faces. What hurts: vague copy ("WE HAVE A PROBLEM"), grey or muddy images, cluttered or tiny text, behind-the-scenes topics.
+- **Pairing:** the thumbnail and the title must add to each other. In a blind scroll test the pair "fact on the thumbnail, mystery in the title" was picked; "the thumbnail answers the title's question" was scrolled past; "both say the same thing" was flagged.
+- **Never copy:** Space Race's bottom-left stacked logo and its "THIS IS [WORLD]" template; Astrum's thin wide-tracked type; Kurzgesagt's flat neon vector look; Epic Spaceman's suited host; Primal Space's boxed cutaway labels.
 
 ## 4. Shot table
 
@@ -81,8 +120,8 @@ Empty until the re-study. Fill per PDF section 3: Ref, Start, End, What we see, 
 - **Palette:** an earlier agent recorded these as sampled from the reference: Space Void `#04060A`, Deep Blueprint Navy `#04162E`, Physics Purple `#722AF6` / `#4E2ABA`, Signal Yellow `#EFEA1C`, Crimson `#F51946`, Archival Paper `#E6E2D8`, White `#FFFFFF`. GUESS until re-sampled from saved reference frames.
 - **3D recipe (ours, not match-tested):** Blender Cycles on Colab GPU, `OPENIMAGEDENOISE` on L4, real NASA maps and DEMs, pure black space, one sun angle across planets and moons. The audit found a flatly lit grey Ganymede and big lighting jumps between shots, so this recipe needs its own match test.
 - **Typography:** bold condensed display or clean humanist sans. Key labels at least 36 px, at least 96 px from every edge (PDF section 11).
-- **Voice:** not chosen. Must be one voice in one take per episode, native speed, never `atempo` (user rule, 2026-12-15), never an imitation of a real person (PDF sections 4, 12).
-- **Music:** not chosen. One steady bed that fits the mood (PDF section 13); fades and swells where the story needs them.
+- **Voice (provisional, 2026-12-17):** "Ash, Calm & Magnetic Narrative" (ElevenLabs shared library `VU16byTywsWv5JpI8rbc`, `eleven_v4`, default settings, tags `[curious] [warmly] [short pause] [pause] [surprised]`, never `[mischievously]`, which produced a forced chuckle). Blind rounds vs Space Race: most human of 7 voices tried (Chris, Will, Marcus K, Adam, Ash x3) but still "smooth, solemn, uniform" next to their brighter, wry narrator; accepted as the known gap by the user ("aside from the voice obviously"). One voice, one take per episode, native speed, never `atempo` (user rule, 2026-12-15), never an imitation of a real person (PDF sections 4, 12). Owner decision 2026-12-17: the AI voice stays until the channel proves it can earn about $2,000 to 3,000, then a human narrator ("Human vocie will be iut of equation until the channle prove it can make 2-3k then sure"), even though Space Race's most-liked production comments praise a human voice (`reference_study/MARKET_EVIDENCE_2026-12-17.md`). Until then the script carries the warmth, with humour written to land deadpan. Hook rounds 5 to 7 (2026-12-17): every judge flagged "theatrical pauses" ("The strangest thing... is inside") and a "heavy sigh"; the first came from our own `[short pause]` and `[pause]` tags in the text sent to ElevenLabs, so never put pause tags inside a sentence, and `[amused]` or lower stability (0.3) gave a synthetic chuckle again. ElevenLabs adds a loud exhale 0.1 to 0.3 s after most sentences: turn it down about 15 dB in the gap (never cut it), and never trim the silence in the last 0.15 s before a word (a "t" or "k" needs it; cutting it blunted "two").
+- **Music:** not chosen yet; the user picks by ear in the hook sound test. Candidates from a blind audition by a fresh Gemini against Space Race's Jupiter hook (2026-12-16, files renamed, score out of 5 for "could replace the reference under a calm narrator"): `01_deep_cosmos_cello_piano_hook` 4 (trim the reverb tail, slightly less sad), `02_orbital_mystery_analog_pad` 4 (soften and low-pass the arpeggio, mix low), `04_historical_archive_tape_warm` 3, `06_cosmic_revelation_outro_lift` 3 (too melodramatic under voice), `05_anomaly_tension_sub_drone` 2 (ominous), `03_engineering_pulse_minimal` 1 (playful marimba, clashes with speech). DC-01's bed used 05, 02, 03 and 06, which likely explains the "tech-startup" feel. One steady quiet bed, with 1 to 3 drops to silence per episode (section 0b). Hook rounds 1 to 4 (2026-12-16/17): ElevenLabs Music beds m1 and m2 (pulse, percussion) judged "corporate tech explainer" (1 and 2 of 5); m3 (dark pads, slow pulse) passes voice clarity (19 dB worst sentence) but judged "one sleepy drone, no lift"; library track 01 fails clarity under the voice (8.2 dB). Music is still open: try licensed library music next. Mixing rule learned: music up front for about 2.5 s, then sidechain-ducked under the voice; put `asetpts=N/SR/TB` after `adelay` or a later `atrim` silently removes the lead-in. Rounds 5 to 7 (2026-12-17): two more ElevenLabs beds (m4, m5) still 2 to 3 of 5 ("one flat mood"). Licensed library music: Scott Buckley's library (scottbuckley.com.au/library, CC-BY 4.0, free for monetized YouTube ONLY with a credit in the description, e.g. "[Track] by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au"; his Content ID system claims videos without it). A fresh Gemini ranked 10 excerpts blind against the Pluto hook: Horizons from 0:40 5 of 5, Aphelion from 1:36 and Artemis from 1:15 4 of 5. Under the voice all three still scored 3 of 5 (the reference 4 of 5) with the same two notes: our bed "stays dark and brooding" while theirs becomes "a warm, curious, upbeat pulsing synth groove" by about 0:18 to 0:20, and the voice delivery. Mixing rules learned: a single heavy duck (ratio 20) hides the music's lift; a lighter full-band duck fails voice clarity (6 to 10 dB). What passes: a two-band bed, below 120 Hz only lightly ducked (+3 dB) and above it ducked hard with a 900 ms release (a short release lets the music jump up inside sentences once the exhales are turned down). The method and its tools now live in the skill (recreate-animation-style addendum A2b and `tools/`: voice_debreath, voice_clarity, gap_music_level, music_lineup, music_drop, music_align, mix_hook_ride, judge_panel; tested in `tests/test_hook_sound_tools.py`). This sheet keeps only this channel's choices and results. Rounds 8 to 10 (2026-12-17): single judges are noisy (the same mix scored 4, then 3 and 3), so every candidate now gets 3 fresh blind judges and we go by the median. The step that moved the score: **the bed's drop (where its bass and pulse come in) must land on a sentence start about 17 to 20 s into the hook**, as in the reference (its bass hit lands about 0:19, its swell about 0:30); starting an excerpt at or after its drop left the whole hook "flat". First median 4 of 5 (judges 4, 3, 4; one rated ours above the reference): voice a6 (Ash, stability 0.45, only `[warmly]` at the start, no pause tags), bed "Song of Mirrors" by Unicorn Heads (YouTube Audio Library, no attribution required, cleared for monetized videos; LICENSES.txt in the study folder), played from 2.6 s into the track so its drop at 0:20 lands on "When we finally measured", 3.0 s lead-in, two-band duck, upper band -2 dB, voice clarity 18.3 dB worst sentence. Machinery of the Stars "aligned the same way" stayed 3, 3, 3, but that test is void: an aligner bug (found by the skill's tests on 2026-12-17) lengthened the lead-in instead of shortening it, so its drop landed about 2.7 s early. Three more judges then gave that mix 3, 3, 3 (6 judges: median 3), so it was not yet a solid 4. Split scores (music, script, pacing, voice separately) showed our script on par (4 to 5) and the music "flat". MEASURED (gaps between words, above 250 Hz): Space Race's music sits about 11 dB under the voice in the pauses, ours sat 17 dB under, because a sidechain with a 900 ms release never lets the bed back up between lines. Fix: a measured fader ride (`mix_auto.py`), with the music's upper band held 20.5 dB under the voice across each whole sentence (from 0.2 s before its first word, so the clarity rule still passes at 18.5 dB) and riding up toward 11 dB under in the gaps and the lead-in, the low band only lightly ducked. Result (2026-12-17, 3 judges): 4, 4, 3, median 4 of 5; split scores ours vs reference: script 4/5/4 vs 5/4/5, pacing 4/4/3 vs 4/3/4, music 3/4/3 vs 4/4/5, voice 4/4/2 vs 4/4/5. File: `DC02_hook_best_AshWarm_SongOfMirrors_ride.wav` in the study folder. The user's words after it: "Ok u did a good jov" (2026-12-17); the hook is not yet formally approved as the locked hook. The remaining notes are the voice (one judge: "synthetic") and the music build. GUESS until the user hears it.
 
 ## 6. What made DC-01 look and sound cheap (2026-12-16 audit)
 

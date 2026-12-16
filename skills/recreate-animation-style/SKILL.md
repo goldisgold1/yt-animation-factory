@@ -33,7 +33,7 @@ If a problem comes back, change the method, not the setting (PDF sections 2 and 
 
 ## Steps
 
-1. **Study the reference with sound (PDF section 3, addendum A1).** Watch whole reference videos, not only the first 36 seconds. Do the four passes: viewer, picture, movement, sound. Write the shot table (start, end, what we see, camera, action, text, sound, story job). Why: a study that never listened produces a video that looks close and sounds wrong.
+1. **Study the reference with sound (PDF section 3, addendum A1).** Study the whole channel: at least 20 full videos (addendum A1), not only the first 36 seconds of one. Do the four passes: viewer, picture, movement, sound. Write the shot table (start, end, what we see, camera, action, text, sound, story job). Why: a study that never listened produces a video that looks close and sounds wrong.
 2. **Fill the style sheet (PDF section 3 table, `templates/STYLE_SHEET_TEMPLATE.md`).** Ten rows: Basics, Look, Light, Characters, Camera, Cuts, Movement, Text, Sound, Story. Save the reference frames you used next to it. Write the five things that matter most. Why: a style sheet you can compare a still against beats a list of pixel statistics.
 3. **Work out how each part was made (PDF section 3 "Work out how it was made", section 6).** Pick the simplest tool that really produces that part. Never swap the style for something easier (end of PDF section 3).
 4. **Match tests, one per part (PDF section 3 steps 1 to 5, addendum A2).** For each part (for documentaries at least: hook sound, 3D, 2D, archival): three test frames, one finished still, side by side at the same size, fix the three biggest differences, a 3 to 5 second movement test, then a 5 to 10 second private 1:1 rebuild of one real reference moment. Send each side by side to the user and ask: "Does this match the original? Tell me anything that looks different." Never post a match test or use it in a video.
@@ -55,12 +55,21 @@ If a problem comes back, change the method, not the setting (PDF sections 2 and 
 - Never judge a style on muted clips. A muted check is a picture check and says so.
 - Never copy rules from this skill into a channel file or AGENTS.md. Point to the step instead. Copies drift, and drifted copies were the main cause of the v5 contradictions.
 - Never use em dashes or en dashes in anything you write for this repo.
+- Never play sound out loud on the owner's computer. Give files to a listener model, or to the owner.
 
 ## Tools in `tools/`
 
 - `make_sound_on_pair.py`: builds a back-to-back sound-on pair (ours and the reference, same moment, same size, optionally in blind order) for a checker or the user. Use it for steps 4, 6 and 13.
 - `run_unbiased_blind_prep.py`: muted picture-only side-by-side and contact sheets. Picture check only.
 - Repo `scripts/gemini_bridge.py`: lets a model that can't hear (Claude) use Gemini as its ears. `ask-fresh` asks a new Gemini chat through the Antigravity CLI (use it for every listening or judging check); `ask-chat` asks an existing Antigravity desktop chat that holds project memory (needs the desktop app open). Before trusting any listener, give it one clip with known words and a muted copy: it must quote the words and say the muted one has no audio (passed on 2026-12-16 with Gemini 4 Neon XHigh).
+- Hook sound tools (method in addendum A2b; shared helpers in `audio_common.py`, which finds the full FFmpeg build or `FFMPEG`):
+  - `voice_debreath.py`: turns down the TTS exhale after each sentence and trims dead silence, never a word.
+  - `voice_clarity.py`: PDF section 13 check, voice at least 18 dB above everything else above 250 Hz, per sentence.
+  - `gap_music_level.py`: how present the bed is in the pauses, measured on any finished mix (works on the reference).
+  - `music_lineup.py`: a blind lineup of candidate beds after the reference hook, for a listener to rank; key kept outside the listener's folder.
+  - `music_drop.py` and `music_align.py`: find a bed's drop and cut the excerpt so the drop lands on a chosen sentence.
+  - `mix_hook_ride.py`: the hook mix, a planned fader ride (bed under each sentence, up in the pauses), plus stems and a black-picture MP4 for a listener.
+  - `judge_panel.py`: N blind listeners through `scripts/gemini_bridge.py`, unblinded scores and the median.
 - `extract_negative_style_budget.py`, `universal_anti_slop_audit.py`: advisory measurements. Their numbers may go in a style sheet as MEASURED descriptions. They never pass or fail a video.
 
 ## After editing any skill in this repo

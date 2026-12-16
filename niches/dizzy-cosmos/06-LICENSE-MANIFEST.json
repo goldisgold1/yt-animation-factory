@@ -227,6 +227,51 @@
       "url": "https://www.youtube.com/watch?v=Fw17N3rdN7s",
       "license": "CC BY-SA 3.0 IGO (ESA Standard Open Media License)",
       "credit_required": "Animation: ESA / ATG Medialab (CC BY-SA 3.0 IGO)"
+    },
+    {
+      "id": "mtarch_nasa_artemis2_launch_bananacreek",
+      "file": "mtarch/nasa_artemis2_launch_bananacreek.mp4",
+      "source": "NASA Kennedy Space Center (Artemis II Live Launch Coverage - Isolated Launch Views, Banana Creek camera, 1436.8 s to 1446.0 s)",
+      "url": "https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Isolated_Launch_Views-M19183",
+      "license": "Public Domain (NASA Media Usage Guidelines)",
+      "credit_required": "Credit: NASA",
+      "added": "2026-12-17, archival match test (private); NASA public domain"
+    },
+    {
+      "id": "mtarch_nasa_artemis2_postlaunch_isaacman",
+      "file": "mtarch/nasa_artemis2_postlaunch_isaacman.mp4",
+      "source": "NASA Kennedy Space Center (Artemis II Post Launch News Conference, 1835 s to 1847 s, Administrator Jared Isaacman)",
+      "url": "https://images.nasa.gov/details/KSC-20260401-ZNF01-001-Artemis_II_Post-Launch-%20News-Conference-1080-M19832",
+      "license": "Public Domain (NASA Media Usage Guidelines; no implied endorsement by NASA officials)",
+      "credit_required": "Credit: NASA",
+      "added": "2026-12-17, archival match test (private); NASA public domain"
+    },
+    {
+      "id": "nasa_admin_nelson_briefing",
+      "file": "nasa_admin_nelson_1080p.mp4",
+      "source": "NASA studio briefing, Administrator Bill Nelson (10 s clip)",
+      "url": "not recorded",
+      "license": "NASA public domain, confirmed by the owner on 2026-12-17; source URL not recorded",
+      "credit_required": "Credit: NASA",
+      "added": "2026-12-17, archival match test (private); NASA public domain"
+    },
+    {
+      "id": "nasa_moonbase_conf_briefing",
+      "file": "nasa_moonbase_conf_1080p.mp4",
+      "source": "NASA studio briefing, Deputy Administrator Pam Melroy (10 s clip)",
+      "url": "not recorded",
+      "license": "NASA public domain, confirmed by the owner on 2026-12-17; source URL not recorded",
+      "credit_required": "Credit: NASA",
+      "added": "2026-12-17, archival match test (private); NASA public domain"
+    },
+    {
+      "id": "mtarch_nasa_artemis_acceleration_isaacman_podium",
+      "file": "mtarch/nasa_artemis_acceleration_isaacman_podium_4k.mp4",
+      "source": "NASA Kennedy Space Center (Artemis Acceleration News Conference, 4K program, 486.7 s to 496.7 s, Administrator Jared Isaacman at the podium)",
+      "url": "https://images.nasa.gov/details/KSC-20261023-VP-RTD01-001-ARTEMIS-ACCELERATION-CONFERENCE-PROGRAM-4k-M27955",
+      "license": "Public Domain (NASA Media Usage Guidelines; no implied endorsement by NASA officials)",
+      "credit_required": "Credit: NASA",
+      "added": "2026-12-17, archival match test round 6 (private); NASA public domain"
     }
   ]
 }

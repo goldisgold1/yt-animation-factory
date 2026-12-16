@@ -10,6 +10,10 @@ description: Shared YouTube Niche Discovery & Hard 10f10 Market Validation Skill
 
 ---
 
+## 0. Full niche teardown (14 parts, SOP 2026-12-17)
+
+This skill's steps below cover part 1 (market size and newcomers). The whole teardown of a niche, in 14 parts over 4 layers (market, leading channels as businesses, inside the videos of 3 to 5 winners, our edge), with sources, decisions, owners and order, is in `references/NICHE-TEARDOWN.md`. Read it before entering a niche. Each channel tracks its status in `niches/<slug>/NICHE_TEARDOWN_STATUS.md`.
+
 ## 1. Quy Trình 3 Bước Validate Ngách Từ Con Số 0
 
 ### Bước 1 - Quét Rộng Tìm Lính Mới `< 90 Ngày` Đang Nổ (`Phụ E`)

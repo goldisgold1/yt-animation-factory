@@ -26,20 +26,37 @@ No episode is scripted past Gate A or rendered until all four parts and the pilo
 
 ## 2. Parts
 
+### Quality budget per episode (evidence: `niches/dizzy-cosmos/reference_study/MARKET_EVIDENCE_2026-12-17.md`)
+
+Effort goes where it pays back. Peer channels in the 1M to 6.6M median-views tier all use distinctive custom visuals, while the stock-footage channels sit 4 to 35 times lower; but in Space Race's replay data custom 3D appeared as often at dead spots as at peaks, and long stretches of pure real footage appeared only at dead spots. So:
+
+| Tier | What | Tool | About |
+|---|---|---|---|
+| A | The hook, the 2 to 4 payoff moments, the thumbnail render | Blender on Colab (hero) | 2 min of screen time |
+| B | Planet and orbit beauty shots | three.js planet rigs in Remotion | 3 to 4 min |
+| C | Explanations and size comparisons | the Remotion 2D kit | 5 min |
+| D | Proof: launches, briefings, missions | NASA footage and NASA animations, credited | 3 to 4 min, in short stretches |
+
+Use a NASA or agency animation before building a shot that only illustrates (landers, rovers, hardware), unless it is a tier A moment. Build reusable rigs (planet library with NASA maps, a cutaway rig, NASA 3D models) so each episode starts further ahead.
+
 ### 3D (Blender Cycles on Colab)
 - Reuse first: the existing library (`A1` Moon terminator, `A2` Shackleton DEM, `B1` LRO flyby, `B2` Jupiter and Europa transit, `C1` planetary cutaway, `C2` lunar base, `D1` Earth with orbits, `D2` interstellar anomaly, `D3` spacecraft lineup, `D4` volcanic caldera, plus the DC-01 `Jup_*`, `Gan_*`, `Eur_*` shots). Only shots that pass the 3D match test's look can be reused.
 - New hero shots only when the hook or thumbnail needs one. Render a 1080p still first and compare it with the reference 3D frame before rendering frames (PDF section 7, "make the first still count").
 - Colab: the user's Colab Pro+ account, the best GPU available (A100, else L4; never settle for T4 without saying so), `OPENIMAGEDENOISE` on L4, confirm the file saved to Drive, then `from google.colab import runtime; runtime.unassign()` so no compute units burn idle.
 - Light: one sun angle across planets and moons in a scene, one grade across all 3D and footage (style sheet section 5).
+- Before building a new 3D look, read the "Mistakes already made" table in the installed `finn-x-blender-mcp` skill. For planets, its "thin bright edge plus layered haze, not a flat outer glow" applies. Its "lit backdrop, not black" row conflicts with the reference's pure black space; the 3D match test decides.
 
 ### 2D motion graphics
 - Follow `2D_REBUILD_PLAN.md`. The look target is the style sheet's Look and Text rows: illustrated, textured, warm, colourful, with badges and callouts that pop on cue.
 - `studio/src/spacerace_engine/vector_explainer/EpisodePrimitives.tsx` made the dark hairline dashboard look that failed. Do not build new scenes on it. Reuse a piece of it only if that piece passes the 2D match test.
 - Animate from the video's frame clock only: no `Date`, timers or unseeded random (PDF section 14).
 - Text: at least 36 px for key labels, at least 96 px from every edge, held at least 1.5 s, never the same words in two places (PDF section 11).
+- Size comparisons with real outlines (a country or state laid over a moon or planet): draw the outline at the body's true kilometres per pixel from an equal-area shape, never a web map's stretched shape. When moving a small region to another latitude on a map, scale its width by cos(source latitude) / cos(target latitude); that is close enough for small regions only (GUESS for large ones).
+- Big zoom-outs that reveal size: addendum A7.
 
 ### Archival
 - Real NASA, ESA and USGS footage and images, each in `06-LICENSE-MANIFEST.json`. Graded to match the 3D. Credits small and plain, bottom left.
+- Look at every downloaded picture and clip before it goes in, and drop anything mislabelled, off topic or too small: it must be the right body, spacecraft, mission and year. Labels and frames may go over a real photo; never change what the photo shows.
 
 ## 3. Per-episode production
 

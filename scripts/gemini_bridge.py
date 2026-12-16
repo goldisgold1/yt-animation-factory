@@ -150,13 +150,37 @@ def ask_fresh(text: str, model: str, workdir: str | None, timeout: int) -> int:
     return 0
 
 
+def read_last(chat: str) -> int:
+    """Print the replies after the most recent bridge message, without sending anything."""
+    db = chat_db(chat)
+    steps = steps_after(db, -1)
+    last = max((i for i, (idx, typ, b) in enumerate(steps) if SENDER_TAG.encode() in b), default=None)
+    if last is None:
+        sys.exit("no bridge message found in this chat")
+    replies: list[str] = []
+    for idx, typ, payload in steps[last + 1:]:
+        if typ == STEP_USER_INPUT:
+            break
+        if typ == STEP_MODEL_REPLY:
+            t = reply_text(payload)
+            if t and t not in replies:
+                replies.append(t)
+    print("\n\n".join(replies) if replies else "(no reply yet)")
+    return 0 if replies else 1
+
+
 def main() -> int:
+    # Windows consoles and redirects default to cp1252; replies contain any Unicode.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("ask-chat")
     c.add_argument("--chat", required=True)
     c.add_argument("--text", required=True)
     c.add_argument("--timeout", type=int, default=900)
+    r = sub.add_parser("read-last", help="print the replies to the most recent bridge message, without sending")
+    r.add_argument("--chat", required=True)
     f = sub.add_parser("ask-fresh")
     f.add_argument("--text", required=True)
     f.add_argument("--model", default="gemini-4-neon-xhigh")
@@ -165,6 +189,8 @@ def main() -> int:
     a = ap.parse_args()
     if a.cmd == "ask-chat":
         return ask_chat(a.chat, a.text, a.timeout)
+    if a.cmd == "read-last":
+        return read_last(a.chat)
     return ask_fresh(a.text, a.model, a.workdir, a.timeout)
 
 

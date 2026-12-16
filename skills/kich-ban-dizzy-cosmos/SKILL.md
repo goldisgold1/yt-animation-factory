@@ -18,6 +18,7 @@ Before episode 1 of a style: the channel's match tests (including the hook sound
 1. Take the next topic from `niches/dizzy-cosmos/TOPIC_QUEUE.md`. Run the full `skill-topic-hunter` scan every 5 to 8 videos, and a quick check for new outliers each episode.
 2. Write the title and three thumbnails before any script, following `skill-topic-hunter` (title and thumbnail rules live there).
 3. Gate A: put the three thumbnails unlabelled in a 9-card home feed with 6 real space winners, check at 320x180, and get the user's pick of topic and thumbnail. Why: a weak angle is killed for free here.
+4. Spend effort in this order (MEASURED and sourced in `niches/dizzy-cosmos/reference_study/MARKET_EVIDENCE_2026-12-17.md`): thumbnail and title, the first 30 seconds, the script with its humour, then visuals. Packaging rules for this niche (titles, thumbnails, pairing, never-copy list): style sheet section 3c. The thumbnail and title must add to each other: a fact on one and a mystery on the other, never one answering or repeating the other.
 
 ## Stage 2: Research (`00-RESEARCH-PACK-<ID>.md`)
 
@@ -29,7 +30,7 @@ Before episode 1 of a style: the channel's match tests (including the hook sound
 
 | Unit | Time | Job |
 |---|---|---|
-| 1. Hook | 0:00 to 0:30 | Match the reference's opening as measured in the style sheet (music before the first word, then a simple question or mystery a curious friend would ask). The first spoken lines make the reward clear: PDF section 5 asks for it within 10 seconds, and the music-first opening eats into that. No dimensions or decimals in the hook. The first picture is interesting (PDF section 5). |
+| 1. Hook | 0:00 to about 0:40 | Open the way the style sheet's channel-wide pattern says (section 0b: today, a surprising claim in the first line, voice within a few seconds). Make the reward clear within 10 seconds (PDF section 5). No decimals; sizes as vivid comparisons. The first picture is interesting (PDF section 5). |
 | 2. First domino | 0:30 to 2:00 | Carry straight on from the hook with no second intro. One quick visual proof, then open the bigger mystery before any history. |
 | 3. Chapters | 2:00 to the last minute | 4 to 6 chapters of 2 to 3 minutes: question, visual proof, reveal, twist. A believable surprise after the middle (PDF section 5). |
 | 4. Payoff | last 45 to 60 s | Answer the opening and end on the strongest feeling. No "in conclusion", no "like and subscribe" (PDF section 5). |
@@ -54,13 +55,14 @@ Why here: the hook's sound was the first thing that failed DC-01, and it was nev
 3. Two edit passes: cut 10 to 15% (throat-clearing, repeats, filler, any reset at 0:30); then pull the wildest checked finding from the middle into a tease in the first 20 seconds.
 4. Run `python ../skill-script-humanizer/tools/script_human_audit.py 01-SCRIPT-<ID>.txt`. It fails AI cliches, dashes and false precision, and notes flat rhythm and digits. It does not judge the story.
 5. Read it aloud (or have it read) and cut anything that only fills time (PDF section 5).
+6. Humour pass (`skill-script-humanizer` step 4.2, numbers in style sheet section 3b): jokes per minute within the band for this topic type, every joke passes the deadpan test, about one grounding reaction after every fourth big reveal, our own lines only.
 
 Length: let the story decide. The market band in `dna.json` is a description of what peers run, not a target to fill.
 
 ## Stage 6: Radio cut
 
 1. Generate the whole narration in one pass with the approved voice and settings. Never join two takes inside one sentence (PDF section 12). Never speed it up; regenerate instead.
-2. Pauses carry the delivery. Keep about 0.25 s between normal lines and 0.5 to 0.6 s before a big change (PDF section 12); keep planned pauses longer. Only shorten accidental dead air over about 0.8 s, with a -48 dB floor so quiet word endings are never clipped. Do not reuse the DC-01 settings in `scripts/prep_dc01_radio_cut.py` (every pause over 0.36 s cut to 0.24 s): they removed 49 s of pauses from DC-01 and made the voice sound like a metronome.
+2. Pauses carry the delivery. Match the measured pause between sentences in the style sheet (section 0b point 8; Space Race holds a steady half second), a little longer in the hook and before a big change (PDF section 12); keep planned pauses longer. Only shorten accidental dead air over about 0.8 s, with a -48 dB floor so quiet word endings are never clipped. Do not reuse the DC-01 settings in `scripts/prep_dc01_radio_cut.py` (every pause over 0.36 s cut to 0.24 s): they removed 49 s of pauses from DC-01 and made the voice sound like a metronome.
 3. Listen to all of it (or have a checker that can hear do it) for names, numbers, missing words, odd emphasis and cut-off endings (PDF section 12). Then make `words.json`.
 
 ## Deliverables in `../../niches/dizzy-cosmos/projects/<ID>-<slug>/`

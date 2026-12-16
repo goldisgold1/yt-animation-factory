@@ -1,0 +1,53 @@
+{
+  "mp4": "niches\\dizzy-cosmos\\projects\\DC-01-ganymede-largest-moon\\DC-01_FINAL_1080p24.mp4",
+  "passed": 6,
+  "total": 8,
+  "style_verdict": null,
+  "checks": [
+    {
+      "name": "format",
+      "pass": true,
+      "detail": "1920x1080 24/1 yuv420p tv, aac 48000 Hz"
+    },
+    {
+      "name": "length",
+      "pass": true,
+      "detail": "file 832.701s vs shot list 832.702s (drift 0.001s)"
+    },
+    {
+      "name": "loudness",
+      "pass": true,
+      "detail": "integrated -14.2 LUFS (want -14.0 +/- 0.5)"
+    },
+    {
+      "name": "true peak",
+      "pass": false,
+      "detail": "0.4 dBTP (want <= -1.0)"
+    },
+    {
+      "name": "first frame",
+      "pass": false,
+      "detail": "max luma 0, spread 0.0 (blank if both tiny)"
+    },
+    {
+      "name": "ending",
+      "pass": true,
+      "detail": "1.64s after the last word at 831.06s (voice offset 0.0s; want >= 1.2s, PDF section 13)"
+    },
+    {
+      "name": "voice speed",
+      "pass": true,
+      "detail": "REPORTED by words.json: atempo_factor 1.0 (native speed only)"
+    },
+    {
+      "name": "dashes",
+      "pass": true,
+      "detail": "0 em/en dashes in 1 file(s)"
+    }
+  ],
+  "not_checked": [
+    "voice clarity (PDF section 13: 18 dB per line, 14 dB per 0.05 s above 250 Hz; needs the separate voice and other-sound stems)",
+    "phone and headphones listen (PDF section 15 check 3; a person has to do it)",
+    "style, sound, story and pacing against the reference (sound-on side-by-side and the user, addendum A4)"
+  ]
+}

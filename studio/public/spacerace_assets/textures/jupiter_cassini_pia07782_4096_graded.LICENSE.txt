@@ -1,0 +1,13 @@
+jupiter_cassini_pia07782_4096_graded.jpg
+
+Source: NASA/JPL/Space Science Institute, PIA07782 "Cassini's Best Maps of Jupiter (cylindrical map)",
+Cassini narrow-angle camera, 11 and 12 December 2000.
+Page: https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/
+File: https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07782/PIA07782.tif (3601x1801 TIFF)
+Downloaded 2026-12-17 for the private MT3D Jupiter match test.
+
+Licence: NASA and JPL imagery is not copyrighted (public domain under NASA's media use guidelines). Credit line:
+"NASA/JPL/Space Science Institute". Do not imply NASA endorsement.
+
+Changes: resized to 4096x2048 (Lanczos), light unsharp mask (0.2 at 1.6 px, 0.12 at 14 px), per-latitude RGB gain
+fitted to a reference shot (brighter equatorial zone, darker 40 to 50 degrees north and south).

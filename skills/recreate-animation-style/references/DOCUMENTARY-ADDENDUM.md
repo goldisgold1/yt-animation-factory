@@ -14,7 +14,10 @@ The pattern this file prevents: a study that never listens, the PDF's match test
 
 ## A1. Study: whole videos, with sound (adds to PDF section 3)
 
-1. Study at least three full reference videos from the benchmark channel, plus one or two peers. The PDF's 36-second contact sheet covers only the start; make sheets for the whole runtime.
+1. Study the whole channel: **at least 20 full videos** of the benchmark (the owner's rule, 2026-12-12: "minimum should be 20 videos+ ... this work is upstream and decides our style's virality, don't minimum to 3"; only benchmark channels with 10+ long videos). Mix the most viewed with the most recent, since the style may have moved. Do it in two tiers so it stays fast:
+   - **All 20+ videos, measured by script** (`tools/measure_reference.py`): length, time to first word, words per minute, pauses, cuts per minute, loudness range. Plus one sound-and-picture pass per video by a listener that can hear. This shows what is constant across the channel (the style) and what varies (the topic).
+   - **3 to 5 videos in depth:** full shot tables and the moments used for match tests.
+   The PDF's 36-second contact sheet covers only the start; make sheets for the whole runtime.
 2. Do the PDF's sound pass for real: list voice, music, effects and quiet parts with their times. For documentaries also write down:
    - Time from first frame to first spoken word, and what plays before it.
    - How the hook is written: a question, a mystery, a surprise, or facts. Quote the hook's first two lines in the study notes (study only; never reuse them).
@@ -41,6 +44,20 @@ Rules:
 2. Still first, then a 3 to 5 second movement test, then the match test (PDF section 3 steps 2 to 5). Fix the three biggest differences each round. If the same problem comes back twice, change the method (PDF section 3 step 3).
 3. Send each match test to the user with the PDF's question: "Does this match the original? Tell me anything that looks different." Wait for a yes. A model may list differences before you send it; a model never approves it.
 4. Never post a match test or use it in a video (PDF section 3).
+
+### A2b. The hook sound: voice, bed and mix (learned on the first channel to pass it, 2026-12-17)
+
+Eleven blind rounds took one hook from 3 to a median 4 of 5 against the reference. Those rounds compared our own hook (our topic) with the reference's hook, which is the sound half of the A3 pilot; the stricter A2 rebuild of the reference's own lines was not run. What moved the score, in order:
+
+1. **Voice text.** Send the TTS the plain text. No pause tags inside a sentence (a `[short pause]` tag made the "theatrical pause" every judge flagged) and at most one delivery tag at the very start (laugh-type tags gave a fake chuckle). Check every word with Whisper. Then `tools/voice_debreath.py`: it turns the TTS exhale after each sentence down 15 dB and trims only measured silence, never the 0.15 s before a word. Re-check with Whisper: same words, no word's confidence lower than before. Never speed the voice up afterwards.
+2. **Bed source.** Licensed library music, the licence text saved next to the file: first choice a library whose licence needs no credit (for example the YouTube Audio Library's "Attribution not required" tracks); CC-BY only if the credit will be in the description at upload. Keep downloads in a study folder outside git. AI-generated beds scored 1 to 3 of 5 in every round.
+3. **Rank beds blind, by ear.** `tools/music_lineup.py` builds the reference hook followed by loudness-matched excerpts in shuffled order; a fresh listener scores each for FIT. It must first quote the reference's opening line. Only the top two or three go on to a mix.
+4. **Time the bed to the story.** Find the bed's drop (where its bass and pulse come in) with `tools/music_drop.py`, find where the reference's own bed lifts (listen, or ask the listener), and cut the excerpt with `tools/music_align.py` so our drop lands just before a sentence start at the same point. An excerpt that starts at or after its drop leaves the whole hook "flat"; this single change moved the median from 3 to 4.
+5. **Mix with a fader ride, not a long-release sidechain.** `tools/mix_hook_ride.py` holds the bed under each whole sentence (so `tools/voice_clarity.py` passes PDF section 13) and lets it rise in the pauses toward the reference's level, measured with `tools/gap_music_level.py` on the reference mix itself. A sidechain with a long release buried the bed in every pause; a short release broke the clarity rule.
+6. **Judge with a panel.** `tools/judge_panel.py`: at least 3 fresh blind listeners, read the median, and confirm a new best with 3 more (one judge's score moves by a point between runs). `--split` scores music, script, pacing and voice separately, to find which part is behind.
+7. **The owner listens and decides** (A4 step 6). A panel's median is a model's opinion, not an approval.
+
+Never play sound out loud on the owner's computer to check it (an agent once left a media player playing across the room). Listening is done by giving files to a listener model, or by the owner.
 
 ## A3. Pilot before any full episode (documentaries only)
 
@@ -77,6 +94,16 @@ Scripts never decide:
 - Shot-mix percentages, shot-length bands, cut counts, pixel statistics or words per minute as pass or fail. These may be written in the style sheet as MEASURED descriptions to guide the build.
 
 A script's output always says "technical check only, not a style verdict".
+
+## A7. Scale zooms (adds to PDF section 10)
+
+Documentaries reveal size with big zoom-outs (Earth to the Moon's orbit, a lander next to a rocket). Starting points, until the reference's own move has been stepped through frame by frame (PDF section 10), which always wins:
+
+1. A zoom over a big range changes by the same ratio every second: `scale = a * (b / a) ^ u`, with u running from 0 to 1 through the easing. A straight-line blend from 1x to 6x crawls at the start and snaps at the end.
+2. Keep one direction through a scene change. Don't zoom in and then reverse out across a handoff; go to the close-up once and pull out in one move.
+3. When two scenes share an object across a handoff, draw that object once, on top, at the same place and size in both.
+
+Source: a third-party Shorts kit reviewed on 2026-12-17. GUESS for this channel until a 2D match test uses it.
 
 ## A6. Working with long videos
 
