@@ -1,4 +1,5 @@
 {
+  "v6_note": "v6 (2026-12-16): genes are leads, not rules. A channel's STYLE_SHEET.md (measured from its own reference, approved by the owner) wins over any gene here. Scores are never pass gates. HOOK-001 and RET-001 came from fast explainer channels and do not fit a music-first cinematic documentary opening.",
   "schema_version": "2.0.0",
   "purpose": "Shared Cross-Niche Conjugation Genome (main branch). Only genes validated by live multi-channel market datasets (N>=20 outliers) OR own-channel Ceteris Paribus experiments (n>=4 videos or >=5000 impressions with latency respected) may enter this file.",
   "last_updated": "2026-12-11",

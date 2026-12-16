@@ -1,5 +1,7 @@
 # $200,000/Month Pure-AdSense YouTube Media System Architecture
 
+> **Superseded in part by v6 (2026-12-16).** For style recreation, checking and approval, `skills/recreate-animation-style/` and each channel's `STYLE_SHEET.md` win over this file. No model score or script is a pass gate; the owner approves match tests, the pilot and every episode by watching ours and the reference back to back with sound. Business, niche and topic methods here still apply where they don't conflict.
+
 > **LAW #0 — CONTINUOUS DUAL-STREAM LEARNING (ZERO INVENTED FORMULAS)**
 > Every Conversion Sub-System (`#1` through `#5`) is an **empty, data-driven engine**, never a hardcoded guru or B2B recipe. From Video #1 to Video #500, every niche branch (`niche/<slug>`) learns from **two parallel live streams every single week** inside `niches/<slug>/dna.json`:
 > - **Stream A — Live External Market Stream (`Exploration` via NexLev):** Fresh `3x+` competitor outliers, winning `get_video_ab_tests` thumbnail swaps, verbatim outlier transcripts & `fps=2` visual frame audits, `<90d` newcomer velocity, and peer monetization/RPM shifts.

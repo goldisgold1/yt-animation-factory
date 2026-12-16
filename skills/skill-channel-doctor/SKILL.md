@@ -31,7 +31,7 @@ description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSe
 - **Pure-AdSense Yield Telemetry (Mandatory post-YPP):**
   - `get_my_revenue_report` → real RPM by topic pillar & video runtime
   - `get_my_geography_report` → real US/UK/CA/AU Tier-1 share
-  - `get_my_device_report` & `get_my_playback_locations` → real Living-Room Smart-TV vs. Mobile vs. Desktop watch share (updates visual/font scale rules in `dna.json`)
+  - `get_my_device_report` & `get_my_playback_locations` → real Living-Room Smart-TV vs. Mobile vs. Desktop watch share (feeds visual/font scale rules in the channel's `STYLE_SHEET.md`)
 
 ---
 
@@ -55,7 +55,7 @@ description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSe
 3. **Check Active Hypothesis `V(x)`:**
    - **Beat KPI?** Promote genotype into `proven_own_genotypes` (`70%` Reproduction) and open a PR to `genome/winning_genes.json` on `main` so every sibling/friend niche branch splices the winning gene (**Bacterial Conjugation**).
    - **Regressed vs. `V(x-1)`?** **AUTO-BACKTRACK immediately** to `V(x-1)` and mutate in a new direction.
-   - **Below KPI?** Pick **ONE needle-mover variable** inside the tightest bottleneck, lock all other variables as **Constants (`Ceteris Paribus`)**, pick modification level (`Slight` near KPI / `Moderate` half KPI / `Complete` dead), and patch `dna.json` + the target station skill for the next `4`-video batch.
+   - **Below KPI?** Pick **ONE needle-mover variable** inside the tightest bottleneck, lock all other variables as **Constants (`Ceteris Paribus`)**, pick modification level (`Slight` near KPI / `Moderate` half KPI / `Complete` dead), and patch the channel's `STYLE_SHEET.md` (style) or `dna.json` (market data) + the target station skill for the next `4`-video batch.
 
 ---
 
@@ -63,12 +63,12 @@ description: Dual-Stream 3-Clock Darwinian Analytics Doctor & $200K/Mo Pure-AdSe
 
 - **2-Phase Velocity Ramp (Videos `1` -> `15+`, Gate-Protected):**
   - **Phase 1 (Videos `#1` -> `#6`):** Upload **every `2` days (`48h` cadence)** over the first `12` days to warm up the channel cleanly, read 48h CTR/hook signals, and lock the US seed audience.
-  - **Phase 2 (Video `#7` onward):** Ramp to **`1` video per day (`24h` daily cadence)** using our Reusable LEGO Scene Compiler + a `2-4` episode buffer ahead of schedule so volume stays high and we reach the `15`-video verdict in **`21` days** (`12d + 9d`). **Hard Rule:** NEVER skip Gate A (Packaging-First), Gate B (`script_human_audit.py`), or Gate D v2.0 (`verify_episode_gates.py --competitor`) to hit 24h!
+  - **Phase 2 (Video `#7` onward):** Ramp to **`1` video per day (`24h` daily cadence)** using our Reusable LEGO Scene Compiler + a `2-4` episode buffer ahead of schedule so volume stays high and we reach the `15`-video verdict in **`21` days** (`12d + 9d`). **Hard Rule:** NEVER skip Gate A (Packaging-First), `script_human_audit.py`, `audit_episode_hygiene.py`, or the owner's sound-on side-by-side approval (`recreate-animation-style` step 13) to hit 24h!
 - **At `10-15` Videos:**
   - **At least 1 breakout (`>= 1K-10K+` views / `CTR >= 5.5%`):** Scale `70%` Double-Down + `30%` Petri Dish toward YPP & `$30K/mo` channel ceiling.
   - **Dead (`0` Browse traction / `< 100` views across 15 videos despite Shell swaps):** Recommend **CLOSE NICHE** to Vincent and redeploy factory capacity to a newly validated `$25K+/mo`-ceiling niche.
 - **Voice Cost & Retention Tiering (`20-30m` Long-Form Reality):**
-  - **Tier 0 (`$0` `edge-tts`):** Use for 35s Gate 1 Stress Tests and zero-cost early validation.
+  - **Tier 0 (`$0` `edge-tts`):** Use for internal timing drafts and zero-cost early validation only. Never for a hook sound match test, a pilot or an episode: those use the channel's approved voice.
   - **Tier 1 (`~$1.50-$3/ep` Expressive Studio TTS / `ElevenLabs` locked niche voice):** Default for full `20-30 min` episodes once cadence locks so flat prosody doesn't bleed `5-10%` AVD past minute 10 (while `stream_a_market` confirms AI-voice peers remain monetized GREEN).
   - **Tier 2 (`$80-$120/ep` Contracted Human Voice):** Test ONLY inside a **30% Petri Dish** on channels already netting `$10K+/mo` (promote only if net AdSense lift > `3x` cost), OR immediately if monthly peer radar detects `>= 2` AI-voice leaders losing monetization.
 - **Dynamic Back-Catalog AdSense Multiplier (Mandatory for `$30K/mo` Per Channel):** Every new upload's End-Screen & Pinned Comment MUST dynamically point to the channel's **highest-`Watch-Minutes/Imp × Real RPM` evergreen video** in the same topic cluster so 1 breakout lifts `2-3` library videos (`50%+` of monthly AdSense at maturity comes from evergreen catalog).

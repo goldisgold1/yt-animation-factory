@@ -1,5 +1,7 @@
 # SOP 18 SUBSYSTEMS — QUY TRÌNH TỪ CHỌN NICHE ĐẾN HỆ THỐNG YOUTUBE $200K
 
+> **Đã được thay một phần bởi v6 (2026-12-16).** Về tái tạo phong cách, kiểm tra và duyệt: `skills/recreate-animation-style/` và `STYLE_SHEET.md` của từng kênh thắng file này. Không điểm số của model hay script nào là cổng đậu/rớt; chủ kênh tự duyệt Match Test, pilot và từng tập bằng cách xem bản mình và bản đối thủ nối tiếp nhau, có bật tiếng.
+
 > ### **LAW #0 — THỊ TRƯỜNG QUYẾT ĐỊNH TẤT CẢ (ZERO GUESSING)**
 > **Chúng ta KHÔNG tự đoán thế nào là hay hay cuốn.** Cách duy nhất biết khán giả thật sự muốn xem gì, thích nhịp nào và bấm vào cái gì là **đọc thẳng các video outlier/viral đang thắng trong ngách mình + ngách hàng xóm**, rồi kiểm chứng bằng **số thật trên kênh mình (`CTR`, `30s Hold`, `AVD`, `Views`)**. Mọi đề tài, kịch bản, hình ảnh 3D và âm thanh đều làm ra để giữ chân người xem lâu nhất bằng cách giải trí + giải thích rõ sự thật — dựa 100% trên bằng chứng thị trường, 0% tự suy diễn.
 

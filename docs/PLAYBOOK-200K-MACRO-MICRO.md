@@ -1,5 +1,7 @@
 # The `$200,000/Month` Pure-AdSense YouTube Factory: Macro & Micro Playbook
 
+> **Superseded in part by v6 (2026-12-16).** For style recreation, checking and approval, `skills/recreate-animation-style/` and each channel's `STYLE_SHEET.md` win over this file. No model score or script is a pass gate; the owner approves match tests, the pilot and every episode by watching ours and the reference back to back with sound. Business, niche and topic methods here still apply where they don't conflict.
+
 > **Honest Status Check (2026-12-11):**
 > - **7 of 10 subsystems** are built, verified against real `1M+` market videos, and locked into our skills today.
 > - **3 remaining build pieces** (reusable 20-minute scene builder, full-episode auto-checker, and live YouTube Studio OAuth hookup) are scheduled as active milestones to forge live while shipping `DC-01`.

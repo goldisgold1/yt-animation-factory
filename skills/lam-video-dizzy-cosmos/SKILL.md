@@ -1,70 +1,62 @@
-﻿---
+---
 name: lam-video-dizzy-cosmos
-description: Clean-Slate Engine 1 Documentary Video Production Skill v4.1 for Dizzy Cosmos (@DizzyCosmos, branch niche/dizzy-cosmos). Strictly separates New-Layer/Benchmark R&D Mode (full Per-Layer Step 4A Still -> Step 4B Motion -> Unbiased 50/50 Blind Studio 1 vs Studio 2 Judge -> Step 5 User Approval) from Post-Step-5 Certified Episode Mode (Lean 2-Hour SOP: Reuse-First 3D vault, Colab A100 via cua-driver only for max 0-1 new hero 3D shot + runtime.unassign(), internal 0:00-0:30 Mini-Pilot sanity check, deterministic -14 LUFS / 50ms >250Hz Python master gate + Cold Watch/12-Spot QA, 2 human checkpoints only).
+description: Video production skill for Dizzy Cosmos (@DizzyCosmos, benchmark @TheSpaceRaceYT, branch niche/dizzy-cosmos), v6. Covers the channel's match tests and pilot, then per-episode shot plan, 3D on Colab, 2D motion graphics, archival, compile with real hard cuts and dissolves, sound mastering, technical checks, and the sound-on side-by-side with the user before any upload. Style values live only in niches/dizzy-cosmos/STYLE_SHEET.md.
 ---
 
-# Clean-Slate Engine 1 Documentary Video Production Skill (`Dizzy Cosmos` v4.0)
+# Dizzy Cosmos Video Skill (v6)
 
-> **Hard Output Spec:** `1920x1080 @ 24fps`, `H.264 yuv420p` (`BT.709 tv` range), **Clean-Slate Engine 1** (`40%` True Blender 4.3.2 Cycles GPU 3D + `40%` Continuous Minimalist 2D Vector Explainers + `20%` Real Public-Domain NASA/ESA/USGS Archival), `0%` legacy wireframe recycling, `0%` SaaS HUD boxes, `0%` karaoke captions, `0%` channel watermarks inside video body, `0%` em-dashes or en-dashes, `>250 Hz` voice clarity `>= +18 dB`, and `-14.0 LUFS / <= -1.0 dBTP` broadcast mastering.
+Read first, every time:
+1. `../../niches/dizzy-cosmos/STYLE_SHEET.md` (the only home of colours, voice, music, cut types, shares of runtime).
+2. `../recreate-animation-style/SKILL.md` and `references/DOCUMENTARY-ADDENDUM.md`, and the PDF sections they point to.
+3. `../../niches/dizzy-cosmos/2D_REBUILD_PLAN.md` for any 2D work.
+4. `../../niches/dizzy-cosmos/06-LICENSE-MANIFEST.json`, `../kich-ban-dizzy-cosmos/SKILL.md`, `../skill-brand-armor/SKILL.md`.
 
-Always read before producing any asset, match test, or episode:
-1. `../recreate-animation-style/references/flodit-animation-guide-ultra.pdf` *(Untouched Original 26-Page Flodit Ultra Guide - Core Base Manual)*
-2. `../recreate-animation-style/references/DOCUMENTARY-ADDENDUM-v5.md` *(5 Additive Documentary Upgrades: Layer 0 Audio Soul, Sound-On 60s Soul Pilot, Hard `EP-01+` Upload Block)*
-3. `../../niches/dizzy-cosmos/STYLE_SHEET.md` *(Single Source of Truth - Live Measured Step 2 Spec)*
-4. `../../niches/dizzy-cosmos/dna.json` *(Dual-Stream Market & Channel Parameters)*
-5. `../../niches/dizzy-cosmos/06-LICENSE-MANIFEST.json` *(Verified Public Domain & CC-BY Attribution Manifest)*
-6. `../kich-ban-dizzy-cosmos/SKILL.md` *(Stages 1-5: Packaging, Fact Mining, Curiosity Hook, Script & Layer 0 Audio Soul Lock)*
-7. `../skill-brand-armor/SKILL.md` *(Originality == 5/5 & Policy/Copyright Armor)*
+Output format: style sheet section 7.
 
----
+## 1. Channel setup (once per style, before any episode)
 
-## 1. Per-Layer R&D & Sound-On 60s Soul Pilot Gate (`40 / 40 / 20` Split - v5.0)
+The style sheet's status says what is approved. Anything "not approved" is done here first, in this order (addendum A1 to A3):
 
-Before rendering ANY full 12-16m episode, lock **Layer 0 (30s Hook Audio Soul Proof, `>= 8.0/10` eyes-closed vs `@TheSpaceRaceYT`)**, pass Flodit's **Step 4A (1 Hardest Still)** -> **Step 4B (1 Isolated Motion Test)** with **2-Strike Method Switch**, and pass **ONE 60-Second Sound-On Soul Pilot** (30s Hook + 30s Illustrated 2D + Real Cuts + Unified Color Grade) judged WITH SOUND by an isolated **Adversarial Creative Director (`Model: "inherit"`, NEVER muted `flash`, `>= 8.0/10`)** + **Explicit User Approval**.
+1. Re-study three reference videos in full with sound and fill the style sheet.
+2. One match test per part: hook sound, 3D, 2D, archival. Each is a private 1:1 rebuild of one real reference moment, sent to the user side by side (or back to back with sound) with "Does this match the original? Tell me anything that looks different." Wait for a yes on each.
+3. A 60 to 90 second pilot on our own topic (its short script is exempt from the rule below), sent back to back with the closest reference moment. It also tests the edit rhythm. Wait for a yes.
+4. Write the approved settings into the style sheet, with the date of each approval.
 
-### Layer 1: True Blender 4.3.2 Cycles GPU 3D Space Cinema (`40%` Runtime)
-- **Pipeline:** Colab Pro+ GPU (`OptiX`, `AgX` High Contrast, motion blur) + real NASA 8K-14K planetary maps, 16-bit/20m LOLA scientific DEMs, and official NASA `.glb` models (`LRO`, `Voyager`, `JWST`, `Z-2 Spacesuit`).
-- **Locked Cinematic Lighting Standard:** Pure `RGB(0,0,0)` vacuum black; single consistent physical solar phase angle across planets and transiting moons; JunoCam cool teal-slate shadows (`Hue ~0.488`) against unclipped terracotta storm cores (`Sat <= 1.18`); Minnaert limb darkening + front-facing (`1 - Backfacing`) whisper cyan Rayleigh atmospheric scattering along sunlit outer horizons; band-limited micro-relief (`Strength <= 0.30` on gas terminators; Gaussian-smoothed 16-bit DEMs); zero smooth un-beveled CG cylinders at 100% zoom.
-- **Reuse-First 10-Family Library:** `A1` Moon Terminator, `A2` Shackleton 20m DEM, `B1` LRO Flyby, `B2` 14K Jupiter + Europa Transit, `C1` 3D Planetary Cutaway, `C2` Geodesic Lunar Base + EVA, `D1` 8K Earth + Dipoles/Orbits, `D2` Interstellar Anomaly, `D3` True-Scale Spacecraft Lineup, `D4` Volcanic Caldera. **Reuse-First Rule:** Map episodes to our certified 3D library + `'dizzy_cosmos'` 2D vectors + real NASA archival first (`0 min` Colab). Only boot Colab Pro+ **`A100`** (auto-switched via `cua-driver` from default `T4`) when the thumbnail/hook truly requires **max `0-1` brand-new hero 3D object**.
-- **Colab CU Protection:** Always pass Picture-First `1080p` still check before rendering video frames, verify Drive save, and **immediately execute `from google.colab import runtime; runtime.unassign()`**.
+No episode is scripted past Gate A or rendered until all four parts and the pilot are approved.
 
-### Layer 2: Warm Illustrated Editorial 2D Motion Graphics (`40%` Runtime)
-- **Kill the Code-Dashboard Look:** Match `@TheSpaceRaceYT`'s warm, colorful, textured, illustrated editorial 2D motion design (glowing suns/planets, rich starry/violet/dark canvases, dramatic camera zooms, snappy yellow/purple callout badges). **PERMANENTLY BANNED:** sterile dark-mode hairline telemetry UIs, rigid right-side engineering data legends, generic vertical battery-bar CSS widgets, and SaaS HUD boxes.
-- **Advisory Restraint Only:** `extract_negative_style_budget.py` (`dom_bg`, `long_h_lines`) is **advisory only** so it never starves 2D art direction into empty black telemetry voids. Keep `>= 36px` key labels, `>= 96px` margins, and `assertSceneClearance(...)`.
-- **Living `10-20s` Unbroken Vector Choreography (NEVER Static 4-Second Slides!):** Build true continuous animated 2D vector scenes driven by a smooth virtual 2D camera (`Camera2D`) and `words.json`:
-  - Continuous orbital systems with camera pull-back/pan, live-drawing SVG elliptical orbits (`strokeDashoffset`), orbiting bodies, and word-synced bare decimal highlights.
-  - Dynamic live-rescaling ruler & scale stages (e.g., smoothly zooming camera + interpolating Y-axis ticks `0M-22M -> 0M-50M -> 0M-8M` with animated height/width calipers and dashed comparison sweeps).
-  - Clean flat editorial cross-sections, smooth horizontal zooming timelines, matte dark-slate vector maps with `1px` crisp region outlines and animated curved leader lines, and bare `1px` vertical-line primary-source paper/news overlays.
+## 2. Parts
 
-### Layer 3: Real Public-Domain NASA / ESA / USGS Archival & Calm Documentary Pacing (`20%` Runtime)
-- **100% Unobstructed Archival:** Real mission footage, high-res planetary mosaics, and raw space audio logged in `06-LICENSE-MANIFEST.json`. If a credit is needed, use subtle bare translucent text (`16-20px`, `opacity: 0.65`, zero box, zero border) bottom-left. Never show slanted black scan corners.
-- **Measured Cut-Count Parity (Hard Cuts vs Internal Motion):**
-  - **`0:00-0:30` Opening Hook:** `0 to 2` hard cuts max (`2-3` slow smooth cross-dissolved shots, `9-12s` each) inside ONE coherent 3D space world. Zero 2D explainer charts or random archival photo collages in the opening hook.
-  - **2D Vector Science Explainer Acts:** `0 to 1` hard cut per 30s (`10-20s` continuous animated 2D vector scenes where internal visual beats fire in sync with narration, NOT frantic hard cuts).
-  - **Hybrid Scale / Aerospace Acts:** `2 to 3` hard cuts per 30s (`15-18s` continuous 2D vector choreography + `6-8s` unbroken 3D shot + `4s` clean vector physics).
-  - **Single-Topic Proof Rule:** Any 15-30s Match Test MUST focus on **ONE single coherent topic** matching the competitor's exact cut count. Never cram 5-6 topics or random filler photos into 30 seconds.
+### 3D (Blender Cycles on Colab)
+- Reuse first: the existing library (`A1` Moon terminator, `A2` Shackleton DEM, `B1` LRO flyby, `B2` Jupiter and Europa transit, `C1` planetary cutaway, `C2` lunar base, `D1` Earth with orbits, `D2` interstellar anomaly, `D3` spacecraft lineup, `D4` volcanic caldera, plus the DC-01 `Jup_*`, `Gan_*`, `Eur_*` shots). Only shots that pass the 3D match test's look can be reused.
+- New hero shots only when the hook or thumbnail needs one. Render a 1080p still first and compare it with the reference 3D frame before rendering frames (PDF section 7, "make the first still count").
+- Colab: the user's Colab Pro+ account, the best GPU available (A100, else L4; never settle for T4 without saying so), `OPENIMAGEDENOISE` on L4, confirm the file saved to Drive, then `from google.colab import runtime; runtime.unassign()` so no compute units burn idle.
+- Light: one sun angle across planets and moons in a scene, one grade across all 3D and footage (style sheet section 5).
 
----
+### 2D motion graphics
+- Follow `2D_REBUILD_PLAN.md`. The look target is the style sheet's Look and Text rows: illustrated, textured, warm, colourful, with badges and callouts that pop on cue.
+- `studio/src/spacerace_engine/vector_explainer/EpisodePrimitives.tsx` made the dark hairline dashboard look that failed. Do not build new scenes on it. Reuse a piece of it only if that piece passes the 2D match test.
+- Animate from the video's frame clock only: no `Date`, timers or unseeded random (PDF section 14).
+- Text: at least 36 px for key labels, at least 96 px from every edge, held at least 1.5 s, never the same words in two places (PDF section 11).
 
-## 2. Certified Episode Production & Broadcast Mastering Workflow (Lean 2-Hour SOP: `DC-01+`)
+### Archival
+- Real NASA, ESA and USGS footage and images, each in `06-LICENSE-MANIFEST.json`. Graded to match the 3D. Credits small and plain, bottom left.
 
-Only **2 human checkpoints** per episode: **(1)** Gate A 30-second Topic + Thumbnail pick at `$0`, and **(2)** Final `FINAL_1080p24.mp4` + 3 A/B thumbnails delivered to Google Drive.
+## 3. Per-episode production
 
-### Stage 5 Prerequisite: Locked Radio Cut First
-- Verify `02-VOICE-TRON-<ID>` is generated in one pass with locked voice `Mark` (`UgBBYS2sOqTuMpoF3BR0`, `eleven_v4`), tightened of dead silence strictly at `-48 dB` (`min_sil_s >= 0.36s`, `keep_s >= 0.24s` so soft trailing consonants/words are NEVER clipped; deliberate `0.8-1.5s` silence drops preserved), acronym-verified, audited **eyes-closed**, and word-aligned (`words.json`).
+1. **Radio cut first** (`kich-ban-dizzy-cosmos` stage 6): approved voice, one take, native speed, `words.json`.
+2. **Shot plan** `02-SHOT-LIST-<ID>.json` from the line plan in `03-HINH-<ID>.md`: each line's key word gets its picture on cue, a named list shows each item as it is said, the cause comes before the reaction (PDF section 5). Each shot sets `transition_out`:
+   - `{"type": "cut"}` for a hard cut (also the default when `transition_out` is missing),
+   - `{"type": "fade", "dur_s": 0.5}` for a dissolve,
+   - `{"type": "fadeblack", "dur_s": 0.8}` for a dip to black.
+   Use the cut types measured in the style sheet's Cuts row. Hard cuts between parts unless the style sheet says otherwise.
+3. **Mix** (PDF section 13): one music bed that fits, effects lined up with their actions at the loudest point, voice clarity at least 18 dB per line and 14 dB per 0.05 s above 250 Hz measured on the stems. The mix ends 1.2 to 1.5 s after the last word and is exactly as long as the shot list.
+4. **Compile the draft:** `python scripts/compile_dizzy_cosmos_episode.py --shot-list <episode_dir>/02-SHOT-LIST-<ID>.json --audio <mix>.wav --out <episode_dir>/draft.mp4`. It refuses an audio file that doesn't match the shot list and a shot whose source is too short. It also writes a manifest, contact sheets and `cold_watch_chunks/` (100 s pieces with sound).
+5. **Master on the file** (PDF section 13): measure `draft.mp4` with `ebur128=peak=true`, apply the gain and the 192 kHz limiter once from `draft.mp4` into `<ID>_FINAL_1080p24.mp4`, measure again, and re-check voice clarity. Never re-process the same file. (Mastering the WAV before the encode is how DC-01 shipped at +0.4 dBTP.)
+6. **Technical check:** `python scripts/audit_episode_hygiene.py --mp4 <final> --shot-list <shot list> --text <01-SCRIPT> <05-PACKAGE> --words <words.json> --voice-offset <s>`. Measured on the file; it also lists what it did not check. It is never a style verdict.
+7. **Checkers** (PDF section 15 check 6, addendum A4 and A6): one checker per cold-watch chunk covering every row it can see and hear, plus story and facts on the script. They return problems with times. Fix, re-run, three rounds at most.
+8. **Side-by-side before upload** (addendum A4 points 5 and 6): three matching moments (hook, a 2D stretch, a stretch where parts meet) back to back with the reference using `make_sound_on_pair.py --blind` for the checker. A checker that can hear writes the five worst differences and the 1 to 5 table. Then the user watches the same pairs without `--blind`, ideally once on a phone and once on headphones (PDF section 15 check 3). **No Drive upload and no "ready" claim before the user's yes.**
+9. **Deliver** (PDF section 17): the file and where it is, three thumbnails, title, description, sources and credits, what was checked and what wasn't.
 
-### Stage 6: Sentence-Locked Shot Plan (`02-SHOT-LIST-<ID>.json`) & Step-5 `V2D` Episode Engine
-1. Extract exact spoken sentence boundaries (`cut_after_s`) from `words.json` first and build `02-SHOT-LIST-<ID>.json` obeying the **7-Core Space Race Law**:
-   - **3D Cycles (`35-45%`):** Reuse-first Blender Cycles (`<= 3x` max per clip, `0` adjacent repeats, darker `cinema_dark` grade on bright hooks).
-   - **Step-5 `V2D` Engine ONLY (`35-45%`):** NEVER hand-code standalone SVG slides. Every episode 2D scene MUST import reusable components from `studio/src/spacerace_engine/vector_explainer/EpisodePrimitives.tsx`, call `assertSceneClearance(...)`, normalize animation progress `p` strictly against `activeDurS * 24` (NEVER dividing by `durationInFrames`), stay `<= 18.5s` per shot, NEVER stack `> 22.0s` of back-to-back 2D without a 3D or NASA breather, and keep `frozen_frames <= 20%` (`mean_delta >= 0.45`).
-   - **Clean `16:9` NASA/ESA Archival (`16-25%`):** `>= 5` real moving `.mp4` agency B-roll shots, zero pixelated diagrams, zero neon false-color globes with baked agency corner text, zero split-screen triptychs, zero misty GoPro angles, and zero Earth cutaways.
-2. **Confident Editorial Transitions & Unified Color Grade:** Use soft dissolves ONLY inside slow 3D space-to-space hook sequences (NEVER `100% xfade` across an entire episode). Use **confident hard cuts** between 3D, 2D editorial, and archival B-roll, grade all 3D and NASA clips to one cohesive dark-space contrast look, and attach `>= 5` authentic `V2D07` lower-thirds.
-3. Compile exclusively through **`python scripts/compile_dizzy_cosmos_episode.py --shot-list "<episode_dir>/02-SHOT-LIST-<ID>.json"`**, outputting a single unified `1920x1080 @ 24/1 CFR` `High@L4.1` `BT.709 tv` `+faststart` H.264 + `256k` AAC master PLUS mandatory `DC01_ALL_2D_PEAK_SHEET.jpg` (100% of 2D shots at 80%) and `DC01_ALL_BROLL_SHEET.jpg` (100% of archival/B-roll shots at 50%).
+## 4. Context
 
-### Stage 7: Broadcast Cinema Sound & Hard 7-Core Space Race Gate (Zero Count-Only Goodharting)
-1. **Breathing Cinema Soundscape & Shot-Locked Foley:** Keep ONE continuous dark ambient music bed (`LRA >= 3.2 LU` with Hook/Outro swells, relaxed `18.2 dB` lookahead duck so music breathes between sentences while keeping `0` 50ms speech slices `< 14 dB`); place vault SFX strictly on exact `02-SHOT-LIST-<ID>.json` transitions, `V2D07` lower-thirds, and paper highlights.
-2. **Speech Clarity & Mastering:** Single-pass `192 kHz` oversampled limiting to **`-14.0 +/- 0.5 LUFS` / `<= -1.0 dBTP`**, `>250 Hz` clarity `>= +18 dB` sentence / `0` 50ms slices `< 14 dB`, `1.2-1.5s` clean tail fade, and **ZERO `atempo`** (`1.00x` native voice only).
-3. **Technical Hygiene Gate + Full Cold Watch + Mandatory Hard Upload Block (`>= 8.0/10` Sound-On Side-by-Side):**
-   - **Main-Thread Context Isolation:** Delegate heavy `cua-driver` Colab loops, PDF page audits, and multimodal video Cold Watch / Creative Director reviews to isolated subagents (`Model: "inherit"`) so heavy media tokens disappear when they return concise defect reports.
-   - **Python = Technical Hygiene Only:** Run `python scripts/audit_episode_16vars.py --project "<episode_dir>"` -> verifies technical broadcast hygiene ONLY (`1080p24`, `BT.709 tv`, `-14 LUFS`, `0` clipping, `0` drift, `0` dashes, fresh QA sheets). Python can NEVER certify Space Race creative parity.
-   - **Hard Upload Block on ALL Episodes (`EP-01+`):** NO Google Drive upload or "ready to publish" claim is allowed until an isolated **Adversarial Creative Director subagent (`Model: "inherit"`)** watches & listens to **3 paired 30s slices** of the final rendered MP4 (Hook, 2D Explainer, Hybrid Edit) **back-to-back** against 3 real `@TheSpaceRaceYT` reference clips (explicitly banned from citing LUFS/WPM/JSON/bg%) and signs off **`>= 8.0 / 10`**. Any score `< 7.5 / 10` is an automatic hard stop.
+Heavy media work (Colab browser loops, video watching, many-page PDF reads) goes to sub-agents that return short problem lists (addendum A6).

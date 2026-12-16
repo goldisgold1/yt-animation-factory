@@ -8,12 +8,9 @@
   },
   "active_hypothesis": {
     "version": "V4.2-ENGINE1-LEAN",
-    "status": "STAGE_1_GATE_A_PACKAGING",
+    "status": "V6_RESET_MATCH_TESTS_PENDING",
     "constants": [
-      "Palette: Dizzy Cosmos 4-World Engine-1 Skin (#03050A/#06132B/#1E38E8/#FFB800/#18E0FF/#EAE4D7)",
-      "Visual Engine: Clean-Slate Engine 1 (40% Blender 4.3.2 Cycles GPU OptiX + 40% Continuous 2D Vector Explainers + 20% NASA Archival @ 1920x1080 24fps)",
-      "Audio Spec: >250Hz voice-over-SFX >= +18dB, -14.0 LUFS / <= -1.0 dBTP",
-      "Voice: Exclusive US Documentary Narrator (ElevenLabs YdX4MuLZR6k2eaF9OH8l, 172-185 WPM)"
+      "See niches/dizzy-cosmos/STYLE_SHEET.md (v6, 2026-12-16). Voice, music, palette and part mix are unlocked until the owner approves the match tests and pilot."
     ],
     "variable_under_test": "Native 3-Thumbnail Concept Split on DC-01 Ganymede (Thumb A Monument Horizon 'BIGGER THAN MERCURY' vs Thumb B Multi-Ocean Cutaway '4 HIDDEN OCEANS' vs Thumb C Stark Orbital Mystery 'PLANET?')"
   },

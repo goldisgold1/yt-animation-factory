@@ -67,6 +67,10 @@ def audit_text(text: str, target_wpm: float = 160.0):
     num_cnt = count_concrete_numbers(clean)
     nums_per_min = num_cnt / max(0.25, est_min)
 
+    # Figures with 2+ decimal places read aloud ("7.155") sound like a spec sheet, not a person.
+    # Round them in the voice and show exact figures on screen (Flodit PDF sections 5 and 7).
+    false_precision = re.findall(r"\b\d+\.\d{2,}\b", clean)
+
     found_cliches = [c for c in BANNED_AI_CLICHES if c in low]
     found_kids = [k for k in KID_WORDS if k in low]
     not_just_cnt = len(re.findall(r"\b(isn't|is not|not) just\b", low))
@@ -82,23 +86,37 @@ def audit_text(text: str, target_wpm: float = 160.0):
         failures.append(f"KIDDIE WORDS ({len(found_kids)}): {found_kids}")
     if not_just_cnt > 1:
         failures.append(f"TOO MANY 'not just X, it's Y' AI crutches ({not_just_cnt} > 1)")
-    if nums_per_min < 2.5:
-        failures.append(f"LOW CONCRETE NUMBER DENSITY ({nums_per_min:.1f}/min < 2.5/min; add real data/times/studies)")
+    if false_precision:
+        failures.append(
+            f"FALSE PRECISION READ ALOUD ({len(false_precision)}): {false_precision[:8]} "
+            "(round it in the voice, e.g. 'about seven days'; put exact figures on screen)"
+        )
+    # Number density is printed below for information only. It is never a pass or fail:
+    # a hook stuffed with figures to meet a density floor is what failed Dizzy Cosmos DC-01.
+    # Rhythm is craft, not a hard limit (DOCUMENTARY-ADDENDUM A5): reported as notes, never a fail.
+    # Flodit PDF section 5: "full sentences, usually 6 to 25 words long ... vary the length".
+    notes = []
     if std < 4.2 and len(sents) >= 8:
-        failures.append(f"FLAT ROBOTIC SENTENCE RHYTHM (std={std:.2f} < 4.2; mix long vivid setups with 2-4w punchlines)")
-    if len(sents) >= 8 and not (12.0 <= short_pct <= 45.0):
-        failures.append(f"OFF-BALANCE SHORT PUNCHLINES ({short_pct:.1f}% <=5w; target 15-38%)")
+        notes.append(f"FLAT RHYTHM? sentence length spread {std:.2f} (vary the length; read it aloud)")
+    digit_numbers = [d for d in re.findall(r"\b\d[\d,]*(?:\.\d)?\b", clean) if d not in false_precision]
+    if digit_numbers:
+        notes.append(
+            f"WRITE NUMBERS AS SPOKEN ({len(digit_numbers)}): {digit_numbers[:8]} "
+            "(PDF section 5: write them the way the narrator says them, round them, show exact digits on screen)"
+        )
 
     print(
         f"Words: {wc} (~{est_min:.2f} min @ {int(target_wpm)} WPM) | Sents: {len(sents)} | Avg: {avg:.1f}w | "
         f"StdDev: {std:.2f} | <=5w: {short_pct:.1f}% | Numbers: {num_cnt} ({nums_per_min:.1f}/min) | Dashes: {em_dash_cnt + en_dash_cnt}"
     )
+    for n in notes:
+        print("  note:", n)
     if failures:
         print("VERDICT: FAIL (REWRITE REQUIRED)")
         for f in failures:
             print("  *", f)
         return 1
-    print("VERDICT: PASS (HUMAN-GRADE SCRIPT)")
+    print("VERDICT: PASS (technical text check only, not a story verdict: read it aloud and run the hook sound test)")
     return 0
 
 if __name__ == "__main__":

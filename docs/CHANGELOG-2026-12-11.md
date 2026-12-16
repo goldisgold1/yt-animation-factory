@@ -1,5 +1,7 @@
 # Changelog — 2026-12-11 (Root Anti-Slop, 4-Track R&D Router & 10-Subsystem `$200K/Mo` Pure-AdSense Upgrade)
 
+> **History only (v6, 2026-12-16).** This records what was done at the time. Do not follow it as current instructions: see `skills/recreate-animation-style/SKILL.md` and the channel `STYLE_SHEET.md`.
+
 > **For Teammate / Friend's AI Agent (`LLM Briefing`):**
 > After running `git pull` and `.\scripts\install-skills.ps1`, read this changelog together with `docs/PLAYBOOK-200K-MACRO-MICRO.md` and `docs/SYSTEM-ARCHITECTURE-200K.md`, then explain the upgraded 10-subsystem factory clearly in plain language (zero heavy developer jargon) to the user!
 

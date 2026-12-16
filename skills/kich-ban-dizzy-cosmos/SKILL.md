@@ -1,71 +1,72 @@
-﻿---
+---
 name: kich-ban-dizzy-cosmos
-description: Clean-Slate Engine 1 Documentary Script & Lean Certified Episode Pipeline Skill v4.1 for Dizzy Cosmos (@DizzyCosmos). Enforces Stage 1 Batch Topic Queue (every 5-8 videos) + Gate A Packaging-First Kill Gate (1 Title + 3 Thumbnails at 320x180), Stage 2 Primary NASA/ESA Fact & Archival/Audio Mining with Zero-Fabrication Integrity, Stage 3 4-Unit Story Spine + Direct 3-Hook Benchmark + Reuse-First Asset Mapping + 12-16 Min No-Filler Rule, Stage 4 Single-Flow Drafting + Ruthless Edit + deterministic script_human_audit.py, and Stage 5 Single-Pass Radio Cut Gate before GPU rendering.
+description: Script and story skill for Dizzy Cosmos (@DizzyCosmos, benchmark @TheSpaceRaceYT), v6. Packaging first (Gate A), primary-source research, a 4-unit story spine, the hook written and heard before the full script, a full script written for the ear, and the radio cut. Channel style values live only in niches/dizzy-cosmos/STYLE_SHEET.md.
 ---
 
-# Clean-Slate Engine 1 Documentary Script & Story Skill (`Dizzy Cosmos` v4.0)
+# Dizzy Cosmos Script Skill (v6)
 
-> **Core Guardrails:**
-> - **Clean-Slate Engine 1 Only:** Every script, shot plan (`03-HINH`), and package (`05-PACKAGE`) is built strictly for our `40%` Blender Cycles 3D + `40%` Continuous Minimalist 2D Vector Explainers + `20%` Real Public-Domain NASA/ESA/USGS Archival pipeline.
-> - **Zero Em-Dashes or En-Dashes** anywhere in scripts, titles, thumbnails, descriptions, or shot plans.
-> - **Single-Topic Focus:** Keep each `30-90s` beat anchored on ONE clear visual mechanism so 3D and 2D vector scenes breathe naturally without rapid topic-hopping.
-> - **3-Pass Self-Recheck:** Always check against `niches/dizzy-cosmos/STYLE_SHEET.md`, `niches/dizzy-cosmos/dna.json`, and `skill-script-humanizer/SKILL.md` before closing any gate.
+Read first, every time:
+1. `../../niches/dizzy-cosmos/STYLE_SHEET.md` (the Sound and Story rows, and section 6, "what made DC-01 cheap").
+2. `../recreate-animation-style/SKILL.md` and the PDF sections it points to: 4 (copy the style, not the video), 5 (story and script), 12 (voice).
+3. `../skill-script-humanizer/SKILL.md`.
+4. `../skill-researcher/SKILL.md`, `../skill-topic-hunter/SKILL.md`, `../skill-brand-armor/SKILL.md`.
 
-Always read before writing a single word:
-1. `../../niches/dizzy-cosmos/STYLE_SHEET.md` & `../../niches/dizzy-cosmos/dna.json`
-2. `../skill-topic-hunter/SKILL.md` *(Stage 1 Packaging-First Kill Gate)*
-3. `../skill-researcher/SKILL.md` *(Stage 2 Primary NASA/ESA Fact & Archival Mining)*
-4. `../skill-script-humanizer/SKILL.md` *(Anti-AI-Slop rules + Claude Opus Swarm routing + `script_human_audit.py`)*
-5. `../skill-brand-armor/SKILL.md` *(Originality == 5/5 & copyright/policy armor)*
+Before episode 1 of a style: the channel's match tests (including the hook sound match test) must be approved by the user (`recreate-animation-style` steps 4 to 6). If they aren't, stop and say so.
 
----
+## Stage 1: Topic and packaging (user checkpoint 1)
 
-## THE MANDATORY BACKWARDS SCRIPT PIPELINE (STAGES 1 TO 5)
+1. Take the next topic from `niches/dizzy-cosmos/TOPIC_QUEUE.md`. Run the full `skill-topic-hunter` scan every 5 to 8 videos, and a quick check for new outliers each episode.
+2. Write the title and three thumbnails before any script, following `skill-topic-hunter` (title and thumbnail rules live there).
+3. Gate A: put the three thumbnails unlabelled in a 9-card home feed with 6 real space winners, check at 320x180, and get the user's pick of topic and thumbnail. Why: a weak angle is killed for free here.
 
-Never build forward (`Idea -> 3,500-word essay -> Thumbnail last`). Build backwards and kill weak angles at `$0` before spending render time.
+## Stage 2: Research (`00-RESEARCH-PACK-<ID>.md`)
 
-### Stage 1: Batch Topic Queue & Packaging Lock (`$0` Spent Yet - Human Checkpoint 1)
-1. Pull the next ranked topic from `niches/dizzy-cosmos/TOPIC_QUEUE.md` (run the full 4-source `skill-topic-hunter` NexLev batch scan once every **5-8 videos**, plus a fast 2-minute `<7d` outlier delta check per episode).
-2. **Design Packaging BEFORE Scripting:** Lock **1 Winning Title (`32-54 chars`, front-loaded curiosity in first 44 chars)** + **3 Monument/Horizon Thumbnails (`320x180` mobile check, `0-3` bold white all-caps words like `THIS IS EUROPA` / `3I/ATLAS`, zero title-word repetition)**.
-3. **Kill Gate (Gate A):** Place the 3 thumbnails unlabeled inside a 9-card dark-mode Home Feed next to 6 real `2M-7M` space winners. Confirm at least 1 card stops the scroll in `0.5s` at `320x180`, and get the user's 30-second Topic + Thumbnail pick BEFORE writing a single word of script.
+1. Run `skill-researcher` (its pack format and how many findings). For Dizzy Cosmos use primary space sources (NASA, JPL, ESA, USGS, peer-reviewed papers, mission logs), in the order that builds suspense.
+2. Public-domain footage, images and mission audio, each logged in `06-LICENSE-MANIFEST.json` with source and licence (PDF section 4).
+3. Integrity: no invented quotes or papers. Every number is checked against its source, and the same number matches everywhere it appears. Instruments and places are credited correctly.
 
-### Stage 2: Deep Primary Fact & Archival Media Mining (`00-RESEARCH-PACK-<ID>.md`)
-Run `skill-researcher` to collect **6 to 10 genuine real scientific anomalies** from primary sources (`NASA`, `JPL`, `ESA`, `USGS`, `Nature`, `Science`, mission logs):
-- Arrange facts in **escalating suspense order**, never textbook encyclopedia order.
-- Gather verified **Public-Domain NASA/ESA/USGS video clips, high-res mosaics, real scientific papers, and raw mission audio recordings** so the `20%` archival layer is 100% authentic.
-- **Zero-Fabrication Scientific Integrity Law:**
-  1. **Zero Synthetic Journal Quotes:** Never write invented prose styled as a photographed `Nature`/`Science`/`PNAS` paper. Every primary-source graphic must show either a verified verbatim excerpt or a clean factual finding summary with exact author/year/citation.
-  2. **100% Unit, Instrument & Geography Cross-Check:** Cross-check every number across voiceover and graphics (`5.2 AU = 484 million miles`; `21 km = 13 miles`), verify instrument attribution (never credit Hubble for 5-micron IR or radar for IR spectroscopy), and verify map coordinates against true lat/lon.
-  3. **Zero AI-Slop Clickbait Cadence:** Ban `"Everything school taught you is backwards"`, `"the numbers get even stranger"`, `"isn't X, it's Y"` negation crutches, and invented technobabble. Ground every beat in a real measurement.
+## Stage 3: Story spine and hook (`00B-STORY-SPINE-<ID>.md`)
 
-### Stage 3: 4-Unit Story Spine + `0:00-0:30` Hook Lock (BEFORE Full Drafting!)
-Map the entire documentary as a tight bullet spine (`00B-STORY-SPINE-<ID>.md`) across **4 distinct retention units**:
+| Unit | Time | Job |
+|---|---|---|
+| 1. Hook | 0:00 to 0:30 | Match the reference's opening as measured in the style sheet (music before the first word, then a simple question or mystery a curious friend would ask). The first spoken lines make the reward clear: PDF section 5 asks for it within 10 seconds, and the music-first opening eats into that. No dimensions or decimals in the hook. The first picture is interesting (PDF section 5). |
+| 2. First domino | 0:30 to 2:00 | Carry straight on from the hook with no second intro. One quick visual proof, then open the bigger mystery before any history. |
+| 3. Chapters | 2:00 to the last minute | 4 to 6 chapters of 2 to 3 minutes: question, visual proof, reveal, twist. A believable surprise after the middle (PDF section 5). |
+| 4. Payoff | last 45 to 60 s | Answer the opening and end on the strongest feeling. No "in conclusion", no "like and subscribe" (PDF section 5). |
 
-| Unit | Timestamp | Exact Retention Job & Rules |
-| :--- | :---: | :--- |
-| **Unit 1: Packaging + Hook** | `0:00-0:30` (`~70-85 words`) | Confirm the thumbnail/title on frame 1 (`0s` greeting). Start with a **4-6s atmospheric cold-open score swell** before the first spoken line, then drop a **simple curiosity-gap mystery hook** written like a curious friend (HARD BAN on opening with Wikipedia dimensions or 3-decimal trivia like `5,268 km` or `7.155`). Keep ONE cohesive dark 3D space world (`0-2` cuts). |
-| **Unit 2: The "First Domino"** | `0:30-2:00` | Survive the 2nd retention cliff (`0:45-2:00`). **Zero Double-Intro Trap:** Line 1 of `0:31` continues mid-momentum from `0:30` with zero reset. Deliver 1 fast visual proof + open the deeper macro mystery BEFORE any historical backstory. |
-| **Unit 3: Modular Mini-Mysteries + Mid-Video World Shift** | `2:00` to `-0:45` (`4-6` chapters of `2-3 min`) | **No-Filler Runtime Law:** Default to **`12-16 minutes` (`2,150-2,950 words` @ `172-185 WPM`)** matching proven planetary outliers; extend to `17-22 min` only when hard twists justify it with zero padding. Every chapter follows `Question -> Visual Proof -> Reveal -> Causal Twist`, mapped upfront under the **Reuse-First 3D Rule** (certified 3D library `A1-D4` + `'dizzy_cosmos'` 2D vector scenes + real NASA archival; max `0-1` custom Colab `A100` hero 3D shot only when truly needed). Include 1 deliberate **Mid-Video World Shift** around min `6-8` (e.g., historical archive + raw mission audio + `1.0s` silence drop). |
-| **Unit 4: Payoff + Outro Strategy** | `Last 45-60s` | Close the exact loop opened in Title, Thumbnail, and `0:00-0:30`. **Zero `"In conclusion"` and zero `"Don't forget to like and subscribe"`.** On Video #1, end on a chilling open cosmic twist right to the final 3 seconds. On Video #2+, resolve the main mystery and bridge directly into the End-Screen video. |
+Write three versions of the hook. Each is written for the ear: about 2.5 words per second of speaking time (PDF section 5), so if the voice starts near 6 seconds that is about 60 words for the rest of the first 30 seconds. Measure the reference hook's word count during the study and use that instead once it exists.
 
-### Stage 4: Direct Full Script Drafting + Ruthless Edit + Deterministic Audit (Lean Mode)
-1. Draft `01-SCRIPT-<ID>.txt` directly in one tight flow using `dna.json`, `00-RESEARCH-PACK`, `00B-STORY-SPINE`, the locked `0:00-0:30` hook, and Anti-AI-Slop rules (do NOT spawn `/swarm` for 1 sequential writer; reserve `/swarm` strictly for parallel 3-4 worker tasks).
-2. Run **2 Ruthless Editorial Passes** on `01-SCRIPT-<ID>.txt` (no redundant LLM blind prose judge):
-   - **Pass A (Cut 10-15% Fat):** Cut throat-clearing transitions, repeated definitions, filler adjectives, and any reset at `0:31`.
-   - **Pass B (Reverse Hook Rewrite):** Check minutes `4-12`; pull or tease any wilder verified measurement into `0:08-0:18` while preserving the deep explanation in its chapter.
-3. Run `python ../skill-script-humanizer/tools/script_human_audit.py <01-SCRIPT.txt>` -> must return **`VERDICT: PASS`** (`2s` deterministic check: `0` AI cliches, `0` em/en-dashes, `>= 2.5` numbers/min, `15-38%` short punch sentences `<= 5w`).
+Formats you may use: a curiosity gap, "what you were taught is wrong", a countdown, a question. These are common formats (PDF section 4). Never reuse the reference's exact lines, titles or catchphrases.
 
-### Stage 5: Layer 0 Audio Soul Lock & Radio Cut Gate (BEFORE Any Visual Rendering!)
-1. **30-Second Hook Audio Proof FIRST:** Generate the `0:00-0:30` hook voiceover (`1.00x` native, zero `atempo`, `-48 dB` zero-clip silence trim preserving the 4-6s cold-open swell and natural pauses) mixed over **sparse, eerie, cinematic dark-space synth ambience** (HARD BAN on bright/upbeat piano or tech-explainer loops).
-2. **Eyes-Closed Sound-On Adversarial Audit (`Model: "inherit"`, NEVER `flash`):** Spawn an isolated subagent to listen to our 30s Hook Audio Proof **back-to-back** against `@TheSpaceRaceYT`'s real hook audio. Must score **`>= 8.0 / 10`** on hook curiosity tension, conversational human voice energy, and haunting score mood BEFORE generating the full episode voiceover or rendering any visuals.
-3. **Full Radio Cut Lock:** Only after the 30s Hook Audio Proof passes `>= 8.0/10`, generate the full episode voiceover in one pass, trim dead air at `-48 dB` (`min_sil_s >= 0.36s`, `keep_s >= 0.24s`), verify pronunciations, and extract `words.json`.
+## Stage 4: Hear the hook before writing the rest
 
----
+1. Make the hook sound: the chosen hook read by the channel's approved voice, at native speed, over the approved music, with the measured silence or swell before the first word.
+2. Build a back-to-back pair with the reference hook: `python ../recreate-animation-style/tools/make_sound_on_pair.py --ours hook.wav --ref ref_hook.mp4 --ref-start <s> --dur 30 --audio-only --blind --out <dir>`. Give the checker only `<dir>`.
+3. A checker that can hear (see addendum A4 point 3) lists the worst differences in hook tension, voice and music. Fix the biggest and listen again. Three rounds at most.
+4. Send the same pair to the user (without `--blind`) and wait for a yes before writing the rest. It takes him 30 seconds, and it is the cheapest place to catch a wrong opening.
 
-## Required Deliverables in `../../niches/dizzy-cosmos/projects/<ID>-<slug>/`
-1. **`05-PACKAGE-<ID>.md`** *(Locked at Stage 1)*: 10 Title candidates (#1 locked), 3 Gate-A verified `320x180` Thumbnails, clean SEO description with chapter timestamps, primary source links, pinned comment question, and upload checklist (`Private -> Altered/Synthetic = Yes -> 3-Thumb Test & Compare`).
-2. **`00-RESEARCH-PACK-<ID>.md`**: Core Paradox, 6-10 verified anomalies, verified Public-Domain NASA/ESA media URLs, authoritative citations, and Policy Audit #1.
-3. **`00B-STORY-SPINE-<ID>.md`**: 4-Unit Story Spine + 3 Hook Variants + Blind Score + Asset-First Chapter Map.
-4. **`01-SCRIPT-<ID>.txt`**: Seamless spoken US-English script (`0` `#` headers, `0` `[stage notes]`, `0` `% / =` symbols, `0` em/en-dashes).
-5. **`02-VOICE-<ID>.txt`** & **`02-VOICE-TRON-<ID>.txt`**: Verified 100% word-identical voice texts + locked Stage 5 Radio Cut audio + `words.json`.
-6. **`03-HINH-<ID>.md`**: Shot-by-shot `40/40/20` visual & sound plan (`Shot | Timestamp | Unit/Chapter | Medium [3D/2D/NASA] | Asset ID | Camera & Internal Motion | SFX / Music / Silence Cue`) obeying measured cut-count parity.
+Why here: the hook's sound was the first thing that failed DC-01, and it was never heard until seven full episodes were built.
+
+## Stage 5: Full script (`01-SCRIPT-<ID>.txt`)
+
+1. Write the whole script in one flow from the spine and the approved hook.
+2. Write for the ear (PDF section 5): full sentences of mostly 6 to 25 words with varied length, one idea per line, numbers written the way they're spoken and rounded ("about five thousand kilometres"), say why each number matters, "about" for estimates. Exact figures go on screen, not in the voice.
+3. Two edit passes: cut 10 to 15% (throat-clearing, repeats, filler, any reset at 0:30); then pull the wildest checked finding from the middle into a tease in the first 20 seconds.
+4. Run `python ../skill-script-humanizer/tools/script_human_audit.py 01-SCRIPT-<ID>.txt`. It fails AI cliches, dashes and false precision, and notes flat rhythm and digits. It does not judge the story.
+5. Read it aloud (or have it read) and cut anything that only fills time (PDF section 5).
+
+Length: let the story decide. The market band in `dna.json` is a description of what peers run, not a target to fill.
+
+## Stage 6: Radio cut
+
+1. Generate the whole narration in one pass with the approved voice and settings. Never join two takes inside one sentence (PDF section 12). Never speed it up; regenerate instead.
+2. Pauses carry the delivery. Keep about 0.25 s between normal lines and 0.5 to 0.6 s before a big change (PDF section 12); keep planned pauses longer. Only shorten accidental dead air over about 0.8 s, with a -48 dB floor so quiet word endings are never clipped. Do not reuse the DC-01 settings in `scripts/prep_dc01_radio_cut.py` (every pause over 0.36 s cut to 0.24 s): they removed 49 s of pauses from DC-01 and made the voice sound like a metronome.
+3. Listen to all of it (or have a checker that can hear do it) for names, numbers, missing words, odd emphasis and cut-off endings (PDF section 12). Then make `words.json`.
+
+## Deliverables in `../../niches/dizzy-cosmos/projects/<ID>-<slug>/`
+
+1. `05-PACKAGE-<ID>.md` (stage 1): 10 title candidates with the chosen one first, 3 thumbnails, description with chapter times and sources, pinned comment, upload checklist (private first, altered or synthetic content disclosed).
+2. `00-RESEARCH-PACK-<ID>.md`, `00B-STORY-SPINE-<ID>.md` (with the 3 hooks and the chosen one).
+3. `01-SCRIPT-<ID>.txt`: spoken text only. No headers, no stage notes, no em dashes or en dashes.
+4. `02-VOICE-<ID>.txt` (identical to the script) and the radio cut audio plus `words.json`.
+5. `03-HINH-<ID>.md`: the PDF section 5 line plan (Line, Key word, What we see, Action, Camera, Sound) per line.

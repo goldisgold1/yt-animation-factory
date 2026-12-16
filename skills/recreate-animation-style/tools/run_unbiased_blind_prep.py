@@ -1,7 +1,10 @@
 """
-Deterministic Unbiased Blind-Judge Preparation & Objective Gate Harness (~2s runtime).
+PICTURE-ONLY blind preparation (muted). This is NOT a style or sound verdict (v6, 2026-12-16).
+A muted model judge scored DC-01 8.5/10 while the real sound-on comparison scored 4.5/10.
+For anything about feel, sound, voice or pacing use make_sound_on_pair.py (sound on, back to back).
+
 - True 50/50 coin-flip randomization (Studio 1 vs Studio 2) stored privately in blind_key_DO_NOT_READ.json.
-- Muted visual-only (-an) 1920x1080 24fps BT.709 tv side-by-side MP4 so audio never leaks identity.
+- Muted visual-only (-an) 1920x1080 24fps BT.709 tv side-by-side MP4: picture comparison only.
 - Completely symmetric 15-spot SBS sheet AND paired 360px phone sheet for BOTH Studio 1 and Studio 2.
 - Deterministic ffprobe stream, hard cut-count, negative style budget, pre-cut flash, frozen tail, and audio LUFS/dBTP checks.
 """
@@ -305,14 +308,16 @@ def main():
     ours_budget = ensb.sample_video(args.ours, 16)
     comp_budget = ensb.sample_video(args.comp, 16)
 
+    # Cut counts are reported, never gated (DOCUMENTARY-ADDENDUM A5).
     overall_pass = bool(
         ours_probe["stream_pass"]
-        and cut_delta <= 2
         and ours_tail["pre_cut_flash_pass"]
         and (ours_audio.get("skipped") or (ours_audio["lufs_pass"] and ours_audio["peak_pass"]))
     )
 
+    scope = "PICTURE ONLY (muted) technical prep. Not a style, sound or quality verdict."
     report = {
+        "scope": scope,
         "overall_deterministic_pass": overall_pass,
         "blind_outputs": {
             "muted_sbs_mp4": sbs_mp4,
@@ -324,7 +329,6 @@ def main():
         "ours_cuts": ours_cuts,
         "comp_cuts": comp_cuts,
         "cut_delta": cut_delta,
-        "cut_parity_pass": cut_delta <= 2,
         "ours_tail_and_flashes": ours_tail,
         "ours_audio": ours_audio,
         "ours_negative_budget": ours_budget,
@@ -335,6 +339,7 @@ def main():
         json.dump(report, f, indent=2)
 
     summary = {
+        "scope": scope,
         "overall_deterministic_pass": overall_pass,
         "stream_pass": ours_probe["stream_pass"],
         "cut_delta": cut_delta,

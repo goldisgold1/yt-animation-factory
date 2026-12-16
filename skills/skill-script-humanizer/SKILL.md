@@ -5,7 +5,7 @@ description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channel
 
 # `skill-script-humanizer` - Bot Kịch Bản Viết Như Người Thật (Chống AI Flop v1.0)
 
-> ### **LAW #0 - CONTINUOUS DUAL-STREAM LEARNING (`niches/<slug>/dna.json` DRIVES EVERY PARAMETER)**
+> ### **LAW #0 - CONTINUOUS DUAL-STREAM LEARNING (`niches/<slug>/dna.json` holds the market data; style values such as runtime, pace, voice and opening live only in the channel's `STYLE_SHEET.md`)**
 > **Never hardcode generic YouTube formulas and never freeze knowledge.** Every script (Station 3) MUST first load **`niches/<slug>/dna.json`** + **`niches/<slug>/experiments.json`**, fusing:
 > 1. **Stream A (Live Market Outliers):** Exact hook structure (`0:00-0:30`), runtime band, WPM, sentence cadence, and tension resets measured directly from top `3x+` outliers in THAT specific niche.
 > 2. **Stream B (Own Studio Retention Telemetry):** Exact timestamp drop-off cliffs and winning hook/pacing genes recorded from our own published videos (`Watch Minutes / Impression`).
@@ -21,7 +21,7 @@ description: Anti-AI-Slop YouTube Scriptwriting Skill for all 5 faceless channel
 
 ### Step 1 - Mandatory Competitor Transcript Study (Before Drafting 1 Word!)
 Before writing any script for any of the 5 channels, the Script Bot MUST pull the verbatim transcripts of **2-3 winning competitor videos** (published recently or top channel outliers via NexLev `get_video_transcript`) and output a **Competitor Rhythm Card**:
-1. **Opening 15 seconds (`0:00-0:15`):** How did they drop straight into a concrete moment (time, place, physical object, number)?
+1. **Opening 15 seconds (`0:00-0:15`):** How do they open: straight into a concrete moment (time, place, object), or music first and then a question? Write down what this channel's reference actually does.
 2. **Core Tension / Paradox:** What surprising contradiction keeps an adult watching past minute 3?
 3. **Humor Delivery:** How do they earn laughs? (Deadpan understatement? Silent visual gag? Absurd physical contrast? NEVER generic quips!)
 4. **Evidence Style:** How do they weave real studies/numbers without sounding like Wikipedia?
@@ -32,7 +32,7 @@ Before writing any script for any of the 5 channels, the Script Bot MUST pull th
 
 ### Step 2 - Build the "Real Human Story Spine" (Before Dialogue!)
 Every script MUST lock these 5 concrete ingredients from `skill-researcher` BEFORE writing prose:
-1. **1 Concrete Opening Scene (`Time + Place + Sensory Detail`):**
+1. **1 Opening of the kind the channel's reference uses** (see its `STYLE_SHEET.md` Sound and Story rows). Fast explainers usually open on a concrete scene (`Time + Place + Sensory Detail`); cinematic documentaries may open on music and then a simple curiosity question:
    - ✅ *"11:00 a.m. Fred is in a meeting so quiet you can hear the projector fan."* (`Fasted Fred`)
    - ✅ *"400 pounds of steel... The band on your wrist weighs 1,000 pounds."* (`Miko`)
    - ❌ *"Have you ever wondered what happens inside your body when..."* (INSTANT AI SLOP!)
@@ -40,7 +40,7 @@ Every script MUST lock these 5 concrete ingredients from `skill-researcher` BEFO
    - Give viewers a contradiction their brain MUST resolve (e.g., *"You're getting less fuel, yet your hunger drops off a cliff. Sounds backwards. Both are true."*).
 3. **1 Physical Running Prop (`Fasted Fred` Secret):**
    - Anchor abstract biology in ONE memorable physical object carried through the whole video (e.g., a wristwatch stamped with a factory logo, a pocket gap meter, a glowing `$100` bill, a tiny janitor crew on a timer).
-4. **15+ Concrete Numbers & 2+ Spoken Real Studies:**
+4. **Real Numbers and Named Studies Where They Make a Point (no count, no quota):**
    - Never say *"studies show"* or *"a lot of sugar"*. Name the real year/journal/institution cleanly in 1 breath (*"In a 2016 study in the journal Gut, researchers put pressure sensors inside fasting volunteers..."*).
 5. **Show-Don't-Scream Visual Humor (`Deadpan` Law):**
    - Let the animation/visual carry the joke while the narrator stays calm and sharp (*"Pull-ups? Zero. The bar bends before your arms do."* / *"Inside Fred, the stomach snaps to attention at the whistle and salutes."*).
@@ -63,10 +63,9 @@ AI writes uniform medium-length sentences (`10-13 words` over and over = robotic
 Human viral scripts (`Miko` & `Fasted Fred`) use **Wave Pacing**:
 - **Setup sentence (12-20 words):** Paints a concrete vivid visual or fact.
 - **Punch sentence (2-5 words):** Stops the viewer cold (*"It isn't."* / *"Both are true."* / *"Zero."* / *"Nobody here knows that."* / *"The shift did."*).
-- **Dynamic Runtime & WPM (Read Strictly From `niches/<slug>/dna.json` - Never Hardcode Globally!):**
-  - Match the exact `target_runtime_min` and `target_wpm` measured for that niche in `dna.json` (e.g., `18-30 min` @ `180-195 WPM` = `3,500-5,500 words` for high-RPM physics/documentary niches like `Dizzy Cosmos`; or `11-15 min` @ `160-170 WPM` if `dna.json` proves a shorter comedy-organ niche wins there).
-- **Modular Mini-Video Causal Stitching:** Build long-form scripts as `10-20` linked `1-2 minute` mini-mysteries joined by explicit causal tension transitions (*"which immediately breaks what we just saw..."*) - zero encyclopedic padding, zero channel self-intro.
-- Target sentence-length standard deviation: **`>= 4.5 words`** (proves varied human rhythm, NOT flat AI monotony!).
+- **Runtime & WPM (never hardcoded here):**
+  - Length and pace: see the channel's `STYLE_SHEET.md` (`dna.json` only describes what peers run). The story decides the length; never pad to a word count or a WPM.
+- **Modular Mini-Video Causal Stitching:** The channel's own script skill sets the chapter structure (for example 4 to 6 chapters of 2 to 3 minutes in `kich-ban-dizzy-cosmos`). Channels without one: build long-form scripts as `10-20` linked `1-2 minute` mini-mysteries joined by explicit causal tension transitions (*"which immediately breaks what we just saw..."*) - zero encyclopedic padding, zero channel self-intro.
 
 ---
 
@@ -85,9 +84,9 @@ Before ANY script can pass Gate 1 to Elle:
 2. **PASS criteria (ALL required):**
    - `0` banned AI clichés found
    - `"not just ... it's"` contrast-crutch occurrences `<= 1`
-   - Concrete numbers density `>= 2.5` per minute of script
-   - Short punch sentences (`<= 5 words`) between `15%` and `38%` of total sentences
-   - Sentence-length standard deviation `>= 4.2`
+   - `0` falsely precise numbers read aloud (a figure with two or more decimal places, like `7.155`; round it in the voice and put exact figures on screen, PDF section 5 and the "data story" row of section 7)
+   - Number count per minute is printed for information only. It is never a pass or fail: a hook full of figures is what failed Dizzy Cosmos DC-01. Use numbers where they make a point, written the way they are spoken.
+   - Short punch share and sentence-length spread are printed as notes, never a fail. Vary the length (Flodit PDF section 5: full sentences, usually 6 to 25 words)
    - `0` kiddie words (`"tummy ache"`, `"kids"`, `"hooray"`, `"yay!"`, `"boo-boo"`)
-   - Live YouTube Policy Audit #1 (`support.google.com/youtube`) passed on the exact audit date.
 3. If ANY check fails → **REJECT & REWRITE automatically before Elle ever sees it!**
+4. Separately, by hand (the tool can't check it): Live YouTube Policy Audit #1 (`support.google.com/youtube`) on the exact audit date.

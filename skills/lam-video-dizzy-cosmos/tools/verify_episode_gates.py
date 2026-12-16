@@ -1,4 +1,8 @@
 """
+SUPERSEDED (v6, 2026-12-16): not a gate. Use scripts/audit_episode_hygiene.py for technical checks and the
+sound-on side-by-side plus the owner for style (recreate-animation-style step 13, DOCUMENTARY-ADDENDUM A5).
+Its motion, hue and music-ratio thresholds were never measured on the reference. Kept only for history.
+
 Automated Full-Episode Gate D Verifier v2.0 (`verify_episode_gates.py`) for yt-animation-factory.
 HARD-ENFORCED MARKET + TECHNICAL GATE (returns exit 1 if ANY check fails):
   1. Stream format: 1920x1080, H.264 strict yuv420p, AAC 48kHz stereo

@@ -77,7 +77,7 @@
       {
         "id": "HOOK-SPACERACE-MYTHBREAK",
         "allocation": 0.45,
-        "pattern": "0:00-0:07 Cold dark 3D hero shot + immediate school-myth shatter -> 0:08-0:18 Concrete NASA measurement/anomaly -> 0:19-0:30 High-stakes core question flowing straight into Unit 2 First Domino (zero channel intro)"
+        "pattern": "0:00-0:07 Cold dark 3D hero shot + immediate school-myth shatter -> 0:08-0:18 the anomaly in plain words (no dimensions or decimals in the hook, kich-ban-dizzy-cosmos stage 3) -> 0:19-0:30 High-stakes core question flowing straight into Unit 2 First Domino (zero channel intro)"
       },
       {
         "id": "HOOK-SPACERACE-ANOMALY",
@@ -124,15 +124,17 @@
     "proven_own_genotypes": []
   },
   "active_fused_rules_for_agents": {
-    "locked_palette": "Dizzy Cosmos Custom 4-World Brand Skin (tokens.ts): Space Void (#03050A), Cosmic Indigo Blueprint (#06132B), Deep Electric Ultramarine Scale Stage (#1E38E8 / #12229E), Solar Amber Gold (#FFB800), Cerenkov Cyan (#18E0FF), Supernova Crimson (#FF2A54), Warm Museum Parchment (#EAE4D7)",
-    "visual_tier": "Clean-Slate Engine 1: 40% Blender 4.3.2 Cycles GPU OptiX (Colab L4 + Real NASA 16-bit/14K/GLB) + 40% Clean Remotion 2D Editorial (T01-T10, 9.34/10 certified) + 20% Real NASA Public Domain Archival (0% recycled Carter 2D wireframes)",
-    "voice_policy": "100% Exclusive Voice-Designed ElevenLabs narrator: Dizzy Cosmos Narrator (Exclusive) (voice_id: YdX4MuLZR6k2eaF9OH8l) locked via Stage 5 Radio Cut BEFORE episode GPU rendering",
-    "locked_voice_id": "YdX4MuLZR6k2eaF9OH8l",
-    "locked_voice_name": "Dizzy Cosmos Narrator (Exclusive)",
-    "locked_voice_model": "eleven_v4",
+    "style_source": "niches/dizzy-cosmos/STYLE_SHEET.md is the only home of palette, look, shares of runtime, voice and music. This file keeps market data only (v6 reset, 2026-12-16).",
+    "locked_palette": null,
+    "visual_tier": null,
+    "voice_policy": "UNLOCKED (v6 reset 2026-12-16): voice is chosen in the hook sound match test and written into STYLE_SHEET.md after the user approves it",
+    "locked_voice_id": null,
+    "locked_voice_name": null,
+    "locked_voice_model": null,
     "target_runtime_min": [12, 16],
     "extended_runtime_min_if_justified": [17, 21],
-    "target_wpm": [172, 185],
+    "target_wpm": null,
+    "peer_observed_wpm": [172, 185],
     "cadence_target": "Phase 1 (Videos #1-#6): every 2 days (48h launch warm-up) -> Phase 2 (Video #7+): 1 video/day via reusable Engine 1 library + 2-4 video buffer (zero gate skipping)",
     "reproduction_vs_petri_dish_split": "70% proven DNA / 30% single-variable Petri Dish"
   }

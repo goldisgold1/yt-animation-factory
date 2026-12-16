@@ -1,5 +1,7 @@
 # Changelog — `yt-animation-factory`
 
+> **History only (v6, 2026-12-16).** This records what was done at the time. Do not follow it as current instructions: see `skills/recreate-animation-style/SKILL.md` and the channel `STYLE_SHEET.md`.
+
 ## `v2.3` (`2026-12-11`) — Market-Driven Channel OS, Real 1080p Asset Forge & Demonetization Radar
 
 ### Core System & Skills Upgrades (Available on `main` for ALL Niches)

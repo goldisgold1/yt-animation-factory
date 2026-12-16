@@ -36,7 +36,7 @@ Chỉ chốt sản xuất ngay các chủ đề đạt **`★★★` (đậu đ�
 4. **Đậu Phép Thử `11-PM Couch-Click Broad-TAM` & Khớp Thời Lượng Không Độn Trong `niches/<slug>/dna.json`:**
    - **CẤM TUYỆT ĐỐI tiêu đề sách giáo khoa / đề thi hẹp** (vd: *"Schrodinger Equation"*, *"Planck Length"* - đã kiểm chứng trên Carter làm `6/10` tập tụt thẳng xuống `5K-14K` views!). Đề tài bắt buộc là **dị thường / bí ẩn / ngộ nhận đại chúng** mà người bình thường nằm sofa lúc 11 giờ đêm bấm ngay (*"Scientists Finally Solved the Baltic Sea Anomaly"*, *"Something Weird Is Happening On Europa"*, *"Searching For A Town That Doesn't Exist"*, *"Space Misconceptions Most People Still Believe"*).
    - **0% khung B2B / Self-help (`"How To / Tips / Steps"` - đã kiểm chứng `0/59` trên 59 siêu outlier `100K-106M` views!).** Chủ đề bắt buộc thuộc 1 trong 5 khung YouTube Browse thật: *Đập Vỡ Ngộ Nhận (Myth-Break)* · *Cực Hạn / Độc Nhất (Superlative Stakes)* · *Khoảng Trống Tò Mò Cụ Thể (Concrete Curiosity Gap)* · *Cơ Chế Ẩn / Hậu Trường (Hidden Mechanism)* · *Bản Đồ Toàn Cảnh (Complete-Map)*.
-   - Có đủ dữ kiện thật kiểm chứng bởi `skill-researcher` cho đúng dải thời lượng **zero-filler** đo được trong `niches/<slug>/dna.json` của từng kênh (vd: **`12-16 phút`** chuẩn / **`17-22 phút`** khi có nhiều cú twist thật cho `dizzy-cosmos`; tuyệt đối không kéo dài độn chữ).
+   - Có đủ dữ kiện thật kiểm chứng bởi `skill-researcher` cho đúng dải thời lượng **zero-filler** đo được trong `niches/<slug>/dna.json` của từng kênh (thời lượng do `STYLE_SHEET.md` của kênh và câu chuyện quyết định; tuyệt đối không kéo dài độn chữ).
 5. **Chuẩn Vỏ Ngoài YouTube Thuần (`Title 32-55 ký tự` + `Visual-Anomaly Thumbnail 0-3 từ`):**
    - **Tiêu đề:** Dồn cú đấm tò mò vào `45 ký tự` đầu tiên (trung bình thị trường `43,3` ký tự; không ép nhồi số nếu không phải dạng danh sách).
    - **Thumbnail (`320×180`):** **1 vật thể / dị thường thị giác duy nhất**, tối đa **`0-3` từ** và **TUYỆT ĐỐI KHÔNG lặp lại chữ đã có trên Tiêu đề**. Luôn thiết kế **3 concept khác hẳn nhau** để chạy A/B *Test & Compare* gốc của YouTube.
@@ -56,7 +56,7 @@ Chỉ chốt sản xuất ngay các chủ đề đạt **`★★★` (đậu đ�
 ## Mandatory Packaging-First & Community-Poll Gate (Top 1% Rule)
 
 1. **Packaging-First BEFORE Writing Any Script (`Veritasium / MrBeast / Carter` Law):**
-   - **NEVER** hand a topic to `skill-researcher` or Claude Opus to write a 3,500-word script until we first produce **[1 Winning Title + 3 Edge-to-Edge Thumbnails (`Nano Banana 3`)]** and pass **Gate A (Unlabeled 9-Card Dark-Mode Home Feed Test: at least 1 card in Top 3 blind clicks vs. 6 real niche winners)**.
+   - **NEVER** hand a topic to `skill-researcher` or Claude Opus to write the script until we first produce **[1 Winning Title + 3 Edge-to-Edge Thumbnails]** and pass **Gate A (Unlabeled 9-Card Dark-Mode Home Feed Test vs. 6 real niche winners at 320x180, then the owner's pick of topic and thumbnail)**.
    - If a topic sounds smart in text but cannot produce an instant 0.5-second scroll-stopping thumbnail, **pivot the angle or kill the topic immediately at `$0` cost**.
 2. **Weekly Community-Tab Poll Pre-Validation (Post-Launch):**
    - Once the channel is live, post **1 weekly Community Poll** pitching 3 candidate outlier concepts so real returning viewers vote on the highest-curiosity topic before we produce it.

@@ -1,28 +1,38 @@
 """
-Permanent Sentence-Locked Episode Compiler for Dizzy Cosmos (@DizzyCosmos).
-Reads 02-SHOT-LIST-<ID>.json and compiles:
-1. Frame-accurate (24/1 CFR) segments with +overlap tail frames so xfade causes ZERO timeline drift.
-2. Authentic Step-5 V2D07 3-tier solid-slab wipe lower-thirds (solid white kicker bar + vivid #FFB800 bold black-text slab <=780px + shadowed white subtitle).
-3. Optional cinema_dark color grading on 3D shots for moody high-contrast space chiaroscuro.
-4. Two-tier associative FFmpeg xfade transitions (fade dissolves + fadeblack act resets).
-5. Unified single-stream 1080p24 High@L4.1 BT.709 tv +faststart H.264 + 256k AAC broadcast master.
-6. Mandatory 100% Visual QA Sheets: DC01_QA_16Spot_ContactSheet.jpg, DC01_QA_Phone360_Sheet.jpg,
-   DC01_ALL_2D_PEAK_SHEET.jpg (100% of 2D shots @ 80%), and DC01_ALL_BROLL_SHEET.jpg (100% of archival/B-roll @ 50%).
+Episode compiler for Dizzy Cosmos (@DizzyCosmos), any episode.
+
+    python scripts/compile_dizzy_cosmos_episode.py --shot-list <dir>/02-SHOT-LIST-<ID>.json --audio <master.wav>
+
+Reads the shot list and writes, next to it:
+1. <ID>_FINAL_1080p24.mp4: 1920x1080, 24/1 CFR, H.264 High@L4.1, BT.709 tv, +faststart, 256k AAC.
+2. <ID>_assembly_manifest.json with every segment and the real count of hard cuts and dissolves.
+3. QA sheets (<ID>_QA_16Spot_ContactSheet.jpg, <ID>_QA_Phone360_Sheet.jpg, <ID>_ALL_2D_PEAK_SHEET.jpg,
+   <ID>_ALL_BROLL_SHEET.jpg) and cold_watch_chunks/ (100 s pieces with sound for checkers).
+
+Transitions come from each shot's transition_out:
+  missing or {"type": "cut"}           hard cut, 0 overlap
+  {"type": "fade", "dur_s": 0.5}       dissolve
+  {"type": "fadeblack", "dur_s": 0.8}  dip to black
+Segments are rendered with a tail of overlap frames for dissolves only, so the timeline never drifts.
 """
 import argparse
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-sys.path.insert(0, r"C:\Users\Administrator\.gemini\config\skills\recreate-animation-style\tools")
-import extract_negative_style_budget as ensb
-
-FFMPEG = ensb.FFMPEG
-FFPROBE = FFMPEG.replace("ffmpeg.exe", "ffprobe.exe")
+_WINGET_FFMPEG = Path(
+    r"C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Packages"
+    r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe"
+)
+FFMPEG = os.environ.get("FFMPEG") or (str(_WINGET_FFMPEG) if _WINGET_FFMPEG.exists() else (shutil.which("ffmpeg") or "ffmpeg"))
+FFPROBE = os.environ.get("FFPROBE") or (
+    FFMPEG[: -len("ffmpeg.exe")] + "ffprobe.exe" if FFMPEG.lower().endswith("ffmpeg.exe") else (shutil.which("ffprobe") or "ffprobe")
+)
 FPS = 24
 NORM = "scale=1920:1080:in_range=auto:out_range=tv:out_color_matrix=bt709,setsar=1,fps=24,format=yuv420p"
 SEG_ENC = [
@@ -261,15 +271,22 @@ def chain_xfade_batch(inputs: list[Path], transitions: list[tuple[str, int, int]
         subprocess.run(cmd, check=True)
         return
 
-    fc_parts = []
-    prev_lbl = "[0:v]"
+    # Every stream runs on a 1/24 timebase: concat outputs 1/1000000 and xfade refuses to mix
+    # timebases ("First input link main timebase ... do not match"), so normalise in and out.
+    fc_parts = [f"[{k}:v]settb=1/24[in{k}]" for k in range(len(inputs))]
+    prev_lbl = "[in0]"
     for i, (tr_type, dur_f, off_f) in enumerate(transitions):
-        nxt_lbl = f"[{i + 1}:v]"
+        nxt_lbl = f"[in{i + 1}]"
         out_lbl = "[vout]" if i == len(transitions) - 1 else f"[vx{i}]"
-        xf_name = "fadeblack" if tr_type == "fadeblack" else "fade"
-        dur_s = dur_f / FPS
-        off_s = off_f / FPS
-        fc_parts.append(f"{prev_lbl}{nxt_lbl}xfade=transition={xf_name}:duration={dur_s:.6f}:offset={off_s:.6f}{out_lbl}")
+        if tr_type == "cut" or dur_f <= 0:
+            # Hard cut: the outgoing segment ends exactly on the cut frame (0 overlap), so a plain
+            # concat lands the next shot on the timeline frame with no blend.
+            fc_parts.append(f"{prev_lbl}{nxt_lbl}concat=n=2:v=1:a=0,settb=1/24{out_lbl}")
+        else:
+            xf_name = "fadeblack" if tr_type == "fadeblack" else "fade"
+            dur_s = dur_f / FPS
+            off_s = off_f / FPS
+            fc_parts.append(f"{prev_lbl}{nxt_lbl}xfade=transition={xf_name}:duration={dur_s:.6f}:offset={off_s:.6f}{out_lbl}")
         prev_lbl = out_lbl
 
     cmd.extend(["-filter_complex", ";".join(fc_parts), "-map", "[vout]"])
@@ -305,18 +322,18 @@ def render_grid_sheet(final_mp4: Path, items: list[tuple[float, str]], out_paths
     print(f"[QA] Saved {out_paths[0].name} ({len(items)} tiles)", flush=True)
 
 
-def build_qa_sheets(final_mp4: Path, shots: list[dict], total_s: float, proj_dir: Path, artifact_dir: Path):
-    tmp_dir = proj_dir / "qa_frames_v2"
+def build_qa_sheets(final_mp4: Path, shots: list[dict], total_s: float, proj_dir: Path, out_dirs: list[Path], prefix: str):
+    tmp_dir = proj_dir / "qa_frames"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. 16-Spot Representative Contact Sheet + 360px Phone Sheet
-    spots = [
-        4.0, 15.0, 25.0, 79.5, 118.0, 155.5, 179.0, 264.0,
-        271.5, 319.5, 338.5, 437.0, 517.0, 621.0, 713.5, 740.0,
-    ]
-    spots = [min(total_s - 2.0, s) for s in spots]
+    def outs(name: str) -> list[Path]:
+        return [d / f"{prefix}_{name}" for d in out_dirs]
+
+    # 1. 16 evenly spaced spots across the whole runtime + 360px phone sheet.
+    # (Picture overview only. PDF section 15 check 2: never rely on small contact sheets.)
+    spots = [round(2.0 + k * max(0.0, total_s - 4.0) / 15.0, 2) for k in range(16)]
     spot_items = [(t, f"{int(t)//60:02d}:{int(t)%60:02d}") for t in spots]
-    render_grid_sheet(final_mp4, spot_items, [artifact_dir / "DC01_QA_16Spot_ContactSheet.jpg", proj_dir / "DC01_QA_16Spot_ContactSheet.jpg"], tmp_dir, cols=4)
+    render_grid_sheet(final_mp4, spot_items, outs("QA_16Spot_ContactSheet.jpg"), tmp_dir, cols=4)
 
     # 360px Phone Sheet (8 key frames)
     font = load_font([r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\segoeui.ttf"], 16)
@@ -332,22 +349,25 @@ def build_qa_sheets(final_mp4: Path, shots: list[dict], total_s: float, proj_dir
         lbl = f"{int(t)//60:02d}:{int(t)%60:02d}"
         p_draw.rectangle([x0 + 292, y0 + 174, x0 + 356, y0 + 198], fill=(0, 0, 0))
         p_draw.text((x0 + 298, y0 + 176), lbl, fill=(0, 229, 255), font=font)
-    p_sheet.save(artifact_dir / "DC01_QA_Phone360_Sheet.jpg", quality=91)
-    print(f"[QA] Saved DC01_QA_Phone360_Sheet.jpg", flush=True)
+    for op in outs("QA_Phone360_Sheet.jpg"):
+        p_sheet.save(op, quality=91)
+    print(f"[QA] Saved {prefix}_QA_Phone360_Sheet.jpg", flush=True)
 
     # 2. MANDATORY 100% ALL-2D PEAK SHEET (every single 2D clip at 80% progress)
     twod_items = [
-        (s["start_s"] + 0.80 * s["dur_s"], f"{s['clip_id'].replace('DC01-2D-','')} ({s['dur_s']:.0f}s)")
+        (s["start_s"] + 0.80 * s["dur_s"], f"{s['clip_id']} ({s['dur_s']:.0f}s)")
         for s in shots if s["category"] == "2d_vector"
     ]
-    render_grid_sheet(final_mp4, twod_items, [artifact_dir / "DC01_ALL_2D_PEAK_SHEET.jpg", proj_dir / "DC01_ALL_2D_PEAK_SHEET.jpg"], tmp_dir, cols=4)
+    if twod_items:
+        render_grid_sheet(final_mp4, twod_items, outs("ALL_2D_PEAK_SHEET.jpg"), tmp_dir, cols=4)
 
     # 3. MANDATORY 100% ALL-BROLL SHEET (every single archival/B-roll clip at 50% midpoint)
     broll_items = [
         (s["start_s"] + 0.50 * s["dur_s"], f"{s['clip_id']} ({int(s['start_s'])//60:02d}:{int(s['start_s'])%60:02d})")
         for s in shots if s["category"] == "nasa_archival"
     ]
-    render_grid_sheet(final_mp4, broll_items, [artifact_dir / "DC01_ALL_BROLL_SHEET.jpg", proj_dir / "DC01_ALL_BROLL_SHEET.jpg"], tmp_dir, cols=4)
+    if broll_items:
+        render_grid_sheet(final_mp4, broll_items, outs("ALL_BROLL_SHEET.jpg"), tmp_dir, cols=4)
 
     # 4. MANDATORY 100% FULL-RUNTIME MULTIMODAL COLD-WATCH CHUNKS (0:00 -> final second with full audio)
     cw_dir = proj_dir / "cold_watch_chunks"
@@ -368,19 +388,77 @@ def build_qa_sheets(final_mp4: Path, shots: list[dict], total_s: float, proj_dir
     print(f"[QA] Generated {n_chunks} full-runtime Cold-Watch video+audio chunks in {cw_dir}", flush=True)
 
 
+TRANSITION_TYPES = ("cut", "fade", "fadeblack")
+
+
+def count_frames(mp4: Path) -> int:
+    out = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0", "-count_packets",
+                                   "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(mp4)], text=True)
+    return int(out.strip().split(",")[0])
+
+
+def plan_transitions(shots: list[dict], F: list[int]) -> tuple[list[int], list[str]]:
+    """Per shot: (overlap frames into the next shot, transition type).
+
+    A missing transition_out, type "cut", or a dissolve that rounds to 0 frames is a hard cut
+    with 0 overlap. A dissolve ("fade" or "fadeblack") lasts dur_s, capped at a third of the
+    shorter neighbouring shot so neither shot is eaten by the blend.
+    """
+    N = len(shots)
+    O: list[int] = []
+    T_type: list[str] = []
+    for i, sh in enumerate(shots):
+        if i == N - 1:
+            O.append(0)
+            T_type.append("none")
+            continue
+        tr = sh.get("transition_out") or {}
+        tr_t = tr.get("type", "cut")
+        if tr_t not in TRANSITION_TYPES:
+            raise ValueError(f"shot {i}: transition_out.type must be one of {TRANSITION_TYPES}, got {tr_t!r}")
+        ov_f = 0
+        if tr_t != "cut":
+            ov_f = int(round(float(tr.get("dur_s", 0.0)) * FPS))
+            ov_f = min(ov_f, (F[i + 1] - F[i]) // 3, (F[i + 2] - F[i + 1]) // 3)
+        if ov_f <= 0:
+            tr_t, ov_f = "cut", 0
+        O.append(ov_f)
+        T_type.append(tr_t)
+    return O, T_type
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shot-list", required=True, help="Path to 02-SHOT-LIST-<ID>.json")
-    ap.add_argument("--artifact-dir", default=r"C:\Users\Administrator\.gemini\antigravity\brain\b72e0a9d-13da-4d2e-bed7-fc2f70f5dad0")
+    ap.add_argument("--audio", required=True, help="Mastered narration + music + effects WAV for the whole episode")
+    ap.add_argument("--out", default=None, help="Output MP4 (default: <shot list dir>/<episode>_FINAL_1080p24.mp4)")
+    ap.add_argument("--artifact-dir", default=None, help="Optional extra folder that also receives the QA sheets")
     args = ap.parse_args()
 
     sl_path = Path(args.shot_list)
     proj_dir = sl_path.parent
-    artifact_dir = Path(args.artifact_dir)
     sl = json.loads(sl_path.read_text(encoding="utf-8"))
+    episode = str(sl["episode"])
+    prefix = episode.replace("-", "")
+    qa_dirs = [proj_dir] + ([Path(args.artifact_dir)] if args.artifact_dir else [])
+    audio_master = Path(args.audio)
+    if not audio_master.exists():
+        sys.exit(f"Audio master not found: {audio_master}")
     shots = sl["shots"]
     total_s = float(sl["total_duration_s"])
     N = len(shots)
+
+    # The final mux uses -shortest, which would silently chop a longer audio master (and its end fade)
+    # or a longer picture. Refuse a mismatch instead.
+    audio_dur = probe_dur(audio_master)
+    if abs(audio_dur - total_s) > 0.25:
+        word = "longer" if audio_dur > total_s else "shorter"
+        sys.exit(f"Audio master is {audio_dur:.3f}s, {word} than the shot list's {total_s:.3f}s. "
+                 "Make the last shot end where the audio ends (or trim the audio) so nothing is chopped.")
+    if any(sh.get("lower_third") for sh in shots):
+        print("WARNING: lower_third uses the old v5 design (21 to 24 px text, 88 px from the bottom), below the "
+              "Flodit PDF section 11 minimums (36 px, 96 px from every edge). Don't publish it until the 2D match "
+              "test approves a new design.", flush=True)
 
     work_dir = proj_dir / "clips_cache" / "compiler_v5"
     if work_dir.exists():
@@ -388,19 +466,7 @@ def main():
     work_dir.mkdir(parents=True, exist_ok=True)
 
     F = [int(round(float(sh["start_s"]) * FPS)) for sh in shots] + [int(round(total_s * FPS))]
-    O = []
-    T_type = []
-    for i, sh in enumerate(shots):
-        if i == N - 1:
-            O.append(0)
-            T_type.append("none")
-        else:
-            tr = sh.get("transition_out", {})
-            tr_t = tr.get("type", "fade")
-            ov_f = max(4, int(round(float(tr.get("dur_s", 0.5)) * FPS)))
-            ov_f = min(ov_f, (F[i + 1] - F[i]) // 3, (F[i + 2] - F[i + 1]) // 3)
-            O.append(ov_f)
-            T_type.append(tr_t)
+    O, T_type = plan_transitions(shots, F)
 
     print(f">>> Stage 1/3: Rendering {N} frame-locked segments (+xfade tail buffers + V2D07 solid-slab lower-thirds)...", flush=True)
     seg_files = []
@@ -409,9 +475,13 @@ def main():
         L_i = (F[i + 1] - F[i]) + O[i]
         dst = work_dir / f"seg_{i:03d}_{sh['clip_id']}.mp4"
         render_shot_segment(sh, L_i, dst, work_dir)
+        got = count_frames(dst)
+        if got != L_i:
+            sys.exit(f"{sh['clip_id']}: rendered {got} frames but the timeline needs {L_i} frames "
+                     f"({L_i / FPS:.2f}s). The source is probably too short; every later shot would slide early.")
         seg_files.append(dst)
         lt_tag = f" +V2D07[{sh['lower_third']['title']}]" if sh.get("lower_third") else ""
-        print(f"  [{i+1:02d}/{N:02d}] {sh['start_s']:6.2f}->{sh['end_s']:6.2f}s ({L_i:3d}f, xfade={T_type[i]}:{O[i]}f) {sh['clip_id']}{lt_tag}", flush=True)
+        print(f"  [{i+1:02d}/{N:02d}] {sh['start_s']:6.2f}->{sh['end_s']:6.2f}s ({L_i:3d}f, out={T_type[i]}:{O[i]}f) {sh['clip_id']}{lt_tag}", flush=True)
         manifest_segs.append({
             "index": i,
             "start_s": sh["start_s"],
@@ -449,8 +519,7 @@ def main():
         seam_start_f = F[batch_start_idx[m + 1]]
         seam_trans.append((T_type[seam_shot_before], O[seam_shot_before], seam_start_f))
 
-    audio_master = proj_dir / "audio" / "dc01_master_14lufs_48k.wav"
-    final_mp4 = proj_dir / "DC-01_FINAL_1080p24.mp4"
+    final_mp4 = Path(args.out) if args.out else proj_dir / f"{episode}_FINAL_1080p24.mp4"
     chain_xfade_batch(batch_files, seam_trans, final_mp4, final_audio=audio_master)
 
     final_dur = probe_dur(final_mp4)
@@ -458,27 +527,22 @@ def main():
     assert abs(final_dur - total_s) <= 0.25, f"Timeline drift detected! final={final_dur:.3f}s vs target={total_s:.3f}s"
 
     manifest = {
-        "episode": sl["episode"],
-        "version": sl["version"],
+        "episode": episode,
+        "version": sl.get("version"),
         "compiler": "compile_dizzy_cosmos_episode.py",
+        "audio_master": str(audio_master),
         "total_duration_s": round(total_s, 3),
         "measured_mp4_duration_s": round(final_dur, 3),
-        "mid_sentence_cuts": sl["mid_sentence_cuts"],
-        "xfade_transition_count": N - 1,
-        "lower_third_count": sl["lower_third_count"],
-        "lower_third_style": "V2D07_solid_slab",
-        "moving_agency_broll_shots": sl["moving_agency_broll_shots"],
-        "max_3d_clip_uses": sl["max_3d_clip_uses"],
-        "max_2d_clip_uses": sl["max_2d_clip_uses"],
-        "max_2d_shot_s": sl["max_2d_shot_s"],
-        "max_consecutive_2d_s": sl["max_consecutive_2d_s"],
-        "category_seconds": sl["category_seconds"],
-        "category_pct": sl["category_pct"],
+        "hard_cut_count": sum(1 for t in T_type if t == "cut"),
+        "dissolve_count": sum(1 for t in T_type if t in ("fade", "fadeblack")),
+        "lower_third_count": sum(1 for sh in shots if sh.get("lower_third")),
+        "category_seconds": sl.get("category_seconds"),
+        "category_pct": sl.get("category_pct"),
         "segments": manifest_segs,
     }
-    (proj_dir / "dc01_v2_assembly_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (proj_dir / f"{prefix.lower()}_assembly_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    build_qa_sheets(final_mp4, shots, total_s, proj_dir, artifact_dir)
+    build_qa_sheets(final_mp4, shots, total_s, proj_dir, qa_dirs, prefix)
     shutil.rmtree(work_dir, ignore_errors=True)
     print("EPISODE_COMPILE_PASS", flush=True)
 

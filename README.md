@@ -1,5 +1,7 @@
 # YouTube Animation Style Factory (`yt-animation-factory`)
 
+> **Đã được thay một phần bởi v6 (2026-12-16).** Về tái tạo phong cách, kiểm tra và duyệt: `skills/recreate-animation-style/` và `STYLE_SHEET.md` của từng kênh thắng file này. Không điểm số của model hay script nào là cổng đậu/rớt; chủ kênh tự duyệt Match Test, pilot và từng tập bằng cách xem bản mình và bản đối thủ nối tiếp nhau, có bật tiếng.
+
 Kho bộ máy **Reverse-Engineer 95–99% bất kỳ kênh hoạt hình 2.5D / 3D YouTube nào** và sản xuất tập gốc 100% chống quét AI (`Inauthentic Content`) & chống bị clone.  
 Tương thích sẵn với cả **Antigravity** (`~/.gemini/config/skills/`) và **Claude Code** (`~/.claude/skills/`) trên **Windows, macOS và Linux**.
 
@@ -89,7 +91,7 @@ Lệnh trên tự động:
 1. Tách nhánh `niche/crime-diorama`.
 2. Tạo sẵn `niches/crime-diorama/STYLE_SHEET.md`, `skills/kich-ban-crime-diorama/`, `skills/lam-video-crime-diorama/` và thư mục code riêng `studio/src/crime_diorama_3d/` (không chạm vào `rover3d/` hay ngách của người kia!).
 3. Sau đó bạn chỉ cần mở Antigravity / Claude Code tại thư mục repo và nhắn đúng 1 câu:
-   > *"Dùng skill `recreate-animation-style` học kênh đối thủ ở `niches/crime-diorama/STYLE_SHEET.md`, chạy đủ từ bước soi 100% Zoom, Cổng Phòng Trống, Bảng Nhân Vật 2 đèn, Ảnh tĩnh Màu + Đen Trắng đến bài thi 10s Match Test + 3 Giám khảo chấm mù rồi dừng lại chờ mình duyệt!"*
+   > *"Dùng skill `recreate-animation-style` (v6) học kênh đối thủ: xem trọn 3 video có bật tiếng, điền `niches/crime-diorama/STYLE_SHEET.md`, làm Match Test cho từng phần (dựng lại 1:1 một khoảnh khắc thật của đối thủ), gửi mình xem cạnh nhau có tiếng rồi dừng lại chờ mình duyệt!"*
 
 ### Đẩy nhánh ngách lên GitHub & Nhận nâng cấp từ `main`:
 ```bash

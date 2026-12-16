@@ -1,5 +1,7 @@
 # Dizzy Cosmos: Whole-Channel 22-Video Forensic Style Bible (`@TheSpaceRaceYT` Clean-Slate Engine 1)
 
+> **Superseded by `STYLE_SHEET.md` (v6, 2026-12-16).** Unverified: no method is stated and nobody listened to the videos with sound. Its 40/40/20 split was never measured, its 3D was never match-tested, and its transition list (dissolves, whips, dips, no hard cuts) is what led to dissolves on every cut. Use only as leads to check.
+
 > Locked: Dec 14, 2026 | Rule #0.8 Hardcore Saturation PASSED (`22/22` full-runtime videos watched `0:00` to final second across 477-video catalog; `0` new visual mediums across videos `#20-#22`). Cleanly audited with zero banned HUD boxes and zero em/en-dashes.
 
 - **Target Lane:** Planetary Mysteries, Lunar/Orbital Anomalies & Space Tech Explainers (`4.8M` average across 10 audited hits vs `168K` channel median).
