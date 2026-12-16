@@ -919,7 +919,7 @@ def shot_07_deep_ice_abyss():
     100% physically lit NASA/USGS texture photorealism - ZERO synthetic underwater cartoons!
     """
     scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.10, glare_thresh=0.85, glare_mix=-0.52)
-    add_sun(scene, (0.82, 0.54, 0.18), energy=6.4)
+    add_sun(scene, (0.86, -0.34, 0.22), energy=6.4)
 
     # Foreground Ganymede curved icy limb filling lower-left third with dramatic grazing terminator relief
     bpy.ops.mesh.primitive_uv_sphere_add(segments=220, ring_count=160, radius=6.0, location=(-2.4, -1.8, -5.45))
@@ -934,7 +934,7 @@ def shot_07_deep_ice_abyss():
     gan.keyframe_insert("rotation_euler", frame=264)
 
     # Colossal 14K Jupiter looming dramatically across the upper-right sky behind Ganymede's icy horizon
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=128, radius=13.5, location=(8.8, 30.5, 5.2))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=128, radius=13.5, location=(5.6, 31.0, 5.2))
     jup = bpy.context.active_object
     jup.name = "JupiterSkyTitan"
     bpy.ops.object.shade_smooth()
@@ -945,8 +945,8 @@ def shot_07_deep_ice_abyss():
     jup.rotation_euler = (0.08, 0.04, -0.34)
     jup.keyframe_insert("rotation_euler", frame=264)
 
-    # Subtle cyan-white exosphere limb glow kissing Ganymede's horizon edge
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=6.09, location=(-2.4, -1.8, -5.45))
+    # Ultra-delicate gossamer oxygen exosphere rim kissing Ganymede's horizon edge
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=120, ring_count=80, radius=6.028, location=(-2.4, -1.8, -5.45))
     atm = bpy.context.active_object
     atm.visible_shadow = False
     bpy.ops.object.shade_smooth()
@@ -958,11 +958,11 @@ def shot_07_deep_ice_abyss():
     aadd = ant.nodes.new("ShaderNodeAddShader")
     atrn = ant.nodes.new("ShaderNodeBsdfTransparent")
     aemi = ant.nodes.new("ShaderNodeEmission")
-    aemi.inputs["Color"].default_value = (0.28, 0.72, 1.0, 1.0)
-    alw = ant.nodes.new("ShaderNodeLayerWeight"); alw.inputs["Blend"].default_value = 0.22
-    apw = ant.nodes.new("ShaderNodeMath"); apw.operation = 'POWER'; apw.inputs[1].default_value = 5.0
+    aemi.inputs["Color"].default_value = (0.36, 0.78, 1.0, 1.0)
+    alw = ant.nodes.new("ShaderNodeLayerWeight"); alw.inputs["Blend"].default_value = 0.20
+    apw = ant.nodes.new("ShaderNodeMath"); apw.operation = 'POWER'; apw.inputs[1].default_value = 5.5
     ant.links.new(alw.outputs["Facing"], apw.inputs[0])
-    asc = ant.nodes.new("ShaderNodeMath"); asc.operation = 'MULTIPLY'; asc.inputs[1].default_value = 0.55
+    asc = ant.nodes.new("ShaderNodeMath"); asc.operation = 'MULTIPLY'; asc.inputs[1].default_value = 0.24
     ant.links.new(apw.outputs["Value"], asc.inputs[0])
     ant.links.new(asc.outputs["Value"], aemi.inputs["Strength"])
     ant.links.new(atrn.outputs["BSDF"], aadd.inputs[0])
