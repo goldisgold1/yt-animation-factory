@@ -302,21 +302,21 @@ def add_cinematic_aurora_oval(scene, parent_obj, radius=2.0, pole_sign=1.0, phas
         sep = nt.nodes.new("ShaderNodeSeparateXYZ")
         nt.links.new(tc.outputs["UV"], sep.inputs["Vector"])
 
-        # Smooth feather at bottom (0.0 -> 0.24) and long wispy tail at top (0.30 -> 0.98) -> ZERO sharp edge!
+        # Smooth feather at bottom (0.0 -> 0.28) and long wispy tail at top (0.34 -> 0.98) -> ZERO sharp edge!
         v_ramp = nt.nodes.new("ShaderNodeValToRGB")
         v_ramp.color_ramp.interpolation = 'B_SPLINE'
         v_ramp.color_ramp.elements[0].position = 0.00
         v_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
         v_ramp.color_ramp.elements[1].position = 0.98
         v_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
-        e0 = v_ramp.color_ramp.elements.new(0.06)
-        e0.color = (0.02, 0.02, 0.02, 1.0)
-        e1 = v_ramp.color_ramp.elements.new(0.24)
-        e1.color = (1.0, 1.0, 1.0, 1.0)
-        e2 = v_ramp.color_ramp.elements.new(0.55)
-        e2.color = (0.34, 0.34, 0.34, 1.0)
+        e0 = v_ramp.color_ramp.elements.new(0.10)
+        e0.color = (0.015, 0.015, 0.015, 1.0)
+        e1 = v_ramp.color_ramp.elements.new(0.28)
+        e1.color = (0.95, 0.95, 0.95, 1.0)
+        e2 = v_ramp.color_ramp.elements.new(0.56)
+        e2.color = (0.30, 0.30, 0.30, 1.0)
         e3 = v_ramp.color_ramp.elements.new(0.80)
-        e3.color = (0.08, 0.08, 0.08, 1.0)
+        e3.color = (0.06, 0.06, 0.06, 1.0)
         nt.links.new(sep.outputs["Y"], v_ramp.inputs["Fac"])
 
         # Authentic UV oxygen aurora color gradient: deep sapphire -> electric cyan -> upper violet
@@ -437,31 +437,32 @@ def add_cinematic_magnetosphere(scene, parent_obj, radius=2.0):
     emi.inputs["Color"].default_value = (0.12, 0.72, 1.0, 1.0)
 
     lw = nt.nodes.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.28
-    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 3.2
+    lw.inputs["Blend"].default_value = 0.34
+    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.4
     nt.links.new(lw.outputs["Facing"], pw.inputs[0])
 
-    # Fade smoothly out toward trailing +X tail so no hard open edge is ever visible
+    # Fade smoothly out toward trailing +X tail (keep From Min < From Max for Blender 4.3!)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
     tail_fade = nt.nodes.new("ShaderNodeMapRange")
-    tail_fade.interpolation_type = 'SMOOTHSTEP'
-    tail_fade.inputs["From Min"].default_value = 3.6
-    tail_fade.inputs["From Max"].default_value = -2.2
-    tail_fade.inputs["To Min"].default_value = 0.0
-    tail_fade.inputs["To Max"].default_value = 1.0
+    tail_fade.interpolation_type = 'LINEAR'
+    tail_fade.clamp = True
+    tail_fade.inputs["From Min"].default_value = -2.8
+    tail_fade.inputs["From Max"].default_value = 3.2
+    tail_fade.inputs["To Min"].default_value = 1.0
+    tail_fade.inputs["To Max"].default_value = 0.0
     nt.links.new(sep.outputs["X"], tail_fade.inputs["Value"])
 
     # Subtle plasma stream noise
     ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 1.8
+    ns.inputs["Scale"].default_value = 1.9
     ns.inputs["Detail"].default_value = 5.0
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     n_map = nt.nodes.new("ShaderNodeMapRange")
-    n_map.inputs["From Min"].default_value = 0.30
+    n_map.inputs["From Min"].default_value = 0.25
     n_map.inputs["From Max"].default_value = 0.78
-    n_map.inputs["To Min"].default_value = 0.25
+    n_map.inputs["To Min"].default_value = 0.35
     n_map.inputs["To Max"].default_value = 1.0
     nt.links.new(ns.outputs["Fac"], n_map.inputs["Value"])
 
@@ -471,7 +472,7 @@ def add_cinematic_magnetosphere(scene, parent_obj, radius=2.0):
     m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = 'MULTIPLY'
     nt.links.new(m1.outputs["Value"], m2.inputs[0])
     nt.links.new(n_map.outputs["Result"], m2.inputs[1])
-    m3 = nt.nodes.new("ShaderNodeMath"); m3.operation = 'MULTIPLY'; m3.inputs[1].default_value = 0.95
+    m3 = nt.nodes.new("ShaderNodeMath"); m3.operation = 'MULTIPLY'; m3.inputs[1].default_value = 2.6
     nt.links.new(m2.outputs["Value"], m3.inputs[0])
 
     nt.links.new(m3.outputs["Value"], emi.inputs["Strength"])
@@ -480,7 +481,7 @@ def add_cinematic_magnetosphere(scene, parent_obj, radius=2.0):
     nt.links.new(add_sh.outputs["Shader"], out.inputs["Surface"])
     bs_obj.data.materials.append(m_bs)
 
-    # 2. Gossamer distance-fading additive plasma dipole field filaments (24 fine curved arcs)
+    # 2. Gossamer distance-fading additive plasma dipole field filaments (ultra-fine, soft surface & outer fade)
     m_dip = bpy.data.materials.new("M_DipoleGossamer")
     m_dip.use_nodes = True
     nt2 = m_dip.node_tree
@@ -489,26 +490,41 @@ def add_cinematic_magnetosphere(scene, parent_obj, radius=2.0):
     add2 = nt2.nodes.new("ShaderNodeAddShader")
     trn2 = nt2.nodes.new("ShaderNodeBsdfTransparent")
     emi2 = nt2.nodes.new("ShaderNodeEmission")
-    emi2.inputs["Color"].default_value = (0.16, 0.85, 1.0, 1.0)
+    emi2.inputs["Color"].default_value = (0.14, 0.80, 1.0, 1.0)
 
-    # Fade brightness smoothly away from poles using Object distance from origin
     tc2 = nt2.nodes.new("ShaderNodeTexCoord")
     vm = nt2.nodes.new("ShaderNodeVectorMath"); vm.operation = 'LENGTH'
     nt2.links.new(tc2.outputs["Object"], vm.inputs[0])
+    # Soft fade-in leaving Ganymede surface (r=2.0 -> 2.35) so wires never visibly punch the ice
+    surf_fade = nt2.nodes.new("ShaderNodeMapRange")
+    surf_fade.interpolation_type = 'SMOOTHSTEP'
+    surf_fade.clamp = True
+    surf_fade.inputs["From Min"].default_value = 1.98
+    surf_fade.inputs["From Max"].default_value = 2.35
+    surf_fade.inputs["To Min"].default_value = 0.0
+    surf_fade.inputs["To Max"].default_value = 1.0
+    nt2.links.new(vm.outputs["Value"], surf_fade.inputs["Value"])
+
+    # Soft fade-out into deep space (r=2.2 -> 4.6, From Min < From Max!)
     dist_fade = nt2.nodes.new("ShaderNodeMapRange")
-    dist_fade.interpolation_type = 'SMOOTHSTEP'
-    dist_fade.inputs["From Min"].default_value = 5.0
-    dist_fade.inputs["From Max"].default_value = 2.05
-    dist_fade.inputs["To Min"].default_value = 0.05
-    dist_fade.inputs["To Max"].default_value = 0.72
+    dist_fade.interpolation_type = 'LINEAR'
+    dist_fade.clamp = True
+    dist_fade.inputs["From Min"].default_value = 2.25
+    dist_fade.inputs["From Max"].default_value = 4.65
+    dist_fade.inputs["To Min"].default_value = 0.45
+    dist_fade.inputs["To Max"].default_value = 0.04
     nt2.links.new(vm.outputs["Value"], dist_fade.inputs["Value"])
 
-    nt2.links.new(dist_fade.outputs["Result"], emi2.inputs["Strength"])
+    dmul = nt2.nodes.new("ShaderNodeMath"); dmul.operation = 'MULTIPLY'
+    nt2.links.new(surf_fade.outputs["Result"], dmul.inputs[0])
+    nt2.links.new(dist_fade.outputs["Result"], dmul.inputs[1])
+
+    nt2.links.new(dmul.outputs["Value"], emi2.inputs["Strength"])
     nt2.links.new(trn2.outputs["BSDF"], add2.inputs[0])
     nt2.links.new(emi2.outputs["Emission"], add2.inputs[1])
     nt2.links.new(add2.outputs["Shader"], out2.inputs["Surface"])
 
-    for L, count, thick in [(3.3, 12, 0.0045), (4.6, 12, 0.0032)]:
+    for L, count, thick in [(3.2, 10, 0.0026), (4.4, 10, 0.0018)]:
         for a in range(count):
             phi = (a / count) * 2.0 * math.pi + (0.13 if L > 4.0 else 0.0)
             cd = bpy.data.curves.new(f"DipG_{L}_{a}", 'CURVE')
@@ -596,9 +612,9 @@ def shot_02_polar_aurora_v7():
     gan.rotation_euler = (0.04, 0.0, 0.30)
     gan.keyframe_insert("rotation_euler", frame=264)
 
-    cam, _ = make_cam(scene, (-1.9, -5.6, 2.25), (0.28, 0.0, 0.78), lens=58.0)
+    cam, _ = make_cam(scene, (-2.35, -6.75, 2.75), (0.15, 0.0, 0.92), lens=50.0)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (-0.35, -4.85, 1.85)
+    cam.location = (-0.55, -5.85, 2.25)
     cam.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_02_PolarAuroraGlow", 264, 132)
 
@@ -624,11 +640,11 @@ def shot_03_magnetosphere_flyby_v7():
     for o in imported:
         if o.parent is None:
             o.parent = probe_root
-    probe_root.scale = (0.95, 0.95, 0.95)
-    probe_root.rotation_euler = (0.28, 0.52, -0.62)
-    probe_root.location = (-2.35, -5.05, -0.35)
+    probe_root.scale = (1.05, 1.05, 1.05)
+    probe_root.rotation_euler = (0.26, 0.48, -0.58)
+    probe_root.location = (-2.15, -4.85, -0.15)
     probe_root.keyframe_insert("location", frame=1)
-    probe_root.location = (0.45, -4.55, 0.35)
+    probe_root.location = (0.35, -4.35, 0.45)
     probe_root.keyframe_insert("location", frame=264)
 
     gan.rotation_euler = (0.06, 0.0, -0.18)
@@ -636,9 +652,9 @@ def shot_03_magnetosphere_flyby_v7():
     gan.rotation_euler = (0.06, 0.0, 0.36)
     gan.keyframe_insert("rotation_euler", frame=264)
 
-    cam, _ = make_cam(scene, (-1.2, -8.8, 1.35), (-0.15, 0.0, 0.0), lens=50.0)
+    cam, _ = make_cam(scene, (-1.45, -9.2, 1.35), (-0.35, 0.0, 0.0), lens=48.0)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (0.35, -7.45, 0.75)
+    cam.location = (0.15, -7.85, 0.85)
     cam.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_03_MagnetosphereFlyby", 264, 132)
 
@@ -765,26 +781,25 @@ def shot_04_cutaway_3d_v7():
     root.rotation_euler = (0.14, 0.0, 0.18)
     root.keyframe_insert("rotation_euler", frame=264)
 
-    cam, _ = make_cam(scene, (2.35, -6.75, 2.25), (0.0, 0.0, 0.0), lens=55.0)
+    cam, _ = make_cam(scene, (2.75, -7.85, 2.60), (0.0, 0.0, 0.0), lens=55.0)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (1.70, -5.55, 1.65)
+    cam.location = (2.10, -6.55, 1.95)
     cam.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_04_Cutaway3D", 264, 132)
 
 
 def shot_06_uruk_sulcus_ridge_flyover():
     """
-    NEW UNIQUE SHOT: Low grazing-sun orbital flyover skimming across Ganymede's 700m displaced
-    Uruk Sulcus grooved tectonic ice canyons cutting through dark ancient Galileo Regio craters!
+    NEW UNIQUE SHOT: Low grazing-sun orbital flyover skimming across Ganymede's smooth 700m displaced
+    Uruk Sulcus grooved tectonic ice valleys & ridges (grid-aligned to eliminate diagonal sawtooth aliasing!)
+    with giant Jupiter crescent looming on the dark horizon.
     """
     scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.14, glare_thresh=1.1, glare_mix=-0.65)
-    # Razor-low grazing sun casting dramatic 700m tectonic ridge shadows across the ice plain
-    add_sun(scene, (0.96, 0.20, 0.14), energy=7.2)
+    add_sun(scene, (0.90, 0.22, 0.26), energy=6.8)
 
-    # High-res curved terrain patch (240x240 grid) displaced into parallel Uruk Sulcus ridges + ancient craters
     bm = bmesh.new()
-    nx, ny = 240, 240
-    size_x, size_y = 26.0, 32.0
+    nx, ny = 280, 220
+    size_x, size_y = 28.0, 34.0
     uv_layer = bm.loops.layers.uv.new("UVMap")
     verts = []
     for iy in range(ny + 1):
@@ -794,21 +809,19 @@ def shot_06_uruk_sulcus_ridge_flyover():
         for ix in range(nx + 1):
             u = ix / nx
             x = (u - 0.5) * size_x
-            # Subtle planetary horizon curvature
-            curve_z = -0.0085 * (x * x + (y - 4.0) ** 2)
-            # Parallel tectonic fault ridges of Uruk Sulcus sweeping diagonally across right-center belt
-            diag = x * 0.88 + y * 0.36
-            belt_mask = max(0.0, min(1.0, 1.0 - abs(diag - 0.6) / 6.2))
+            curve_z = -0.0075 * (x * x + (y - 4.0) ** 2)
+            # Align primary tectonic ridges strictly with X-axis (object rotated in Z below -> ZERO diagonal sawtooth!)
+            belt_mask = max(0.0, min(1.0, 1.0 - abs(x - 0.4) / 7.5))
             belt_mask = belt_mask * belt_mask * (3.0 - 2.0 * belt_mask)
+            undul = 0.45 * math.sin(y * 0.28)
             ridges = (
-                0.38 * math.sin(diag * 3.1)
-                + 0.22 * math.sin(diag * 6.8 + 0.7 * math.sin(y * 0.4))
-                + 0.12 * math.cos(diag * 13.5 + y * 0.3)
+                0.28 * math.sin((x + undul) * 2.15)
+                + 0.14 * math.sin((x + undul) * 4.60 + 0.5)
+                + 0.055 * math.cos((x + undul) * 8.40)
             ) * belt_mask
-            # Dark Galileo Regio rolling ancient cratered plateau outside the bright grooved belt
-            crater1 = -0.32 * math.exp(-(((x + 5.8) ** 2 + (y + 2.5) ** 2) / 3.8)) + 0.14 * math.exp(-((math.hypot(x + 5.8, y + 2.5) - 2.2) ** 2) / 0.28)
-            crater2 = -0.26 * math.exp(-(((x - 6.2) ** 2 + (y - 3.0) ** 2) / 2.8)) + 0.11 * math.exp(-((math.hypot(x - 6.2, y - 3.0) - 1.9) ** 2) / 0.22)
-            crater3 = -0.18 * math.exp(-(((x + 3.2) ** 2 + (y - 6.5) ** 2) / 1.5)) + 0.08 * math.exp(-((math.hypot(x + 3.2, y - 6.5) - 1.35) ** 2) / 0.14)
+            crater1 = -0.28 * math.exp(-(((x + 6.4) ** 2 + (y + 2.0) ** 2) / 4.2)) + 0.12 * math.exp(-((math.hypot(x + 6.4, y + 2.0) - 2.4) ** 2) / 0.35)
+            crater2 = -0.24 * math.exp(-(((x - 6.8) ** 2 + (y - 3.2) ** 2) / 3.4)) + 0.10 * math.exp(-((math.hypot(x - 6.8, y - 3.2) - 2.1) ** 2) / 0.30)
+            crater3 = -0.18 * math.exp(-(((x + 4.2) ** 2 + (y - 7.0) ** 2) / 2.0)) + 0.08 * math.exp(-((math.hypot(x + 4.2, y - 7.0) - 1.55) ** 2) / 0.20)
             z = curve_z + ridges + crater1 + crater2 + crater3
             row.append(bm.verts.new((x, y, z)))
         verts.append(row)
@@ -829,8 +842,11 @@ def shot_06_uruk_sulcus_ridge_flyover():
     bm.free()
     terr = bpy.data.objects.new("UrukSulcusTerrain", me)
     scene.collection.objects.link(terr)
+    terr.rotation_euler = (0.0, 0.0, 0.30)
+    sub = terr.modifiers.new("SmoothSub", 'SUBSURF')
+    sub.levels = 1
+    sub.render_levels = 1
 
-    # Blend dark ancient Galileo Regio regolith with bright icy Uruk Sulcus ridge crests using height + USGS map
     mat = bpy.data.materials.new("M_UrukSulcus")
     mat.use_nodes = True
     nt = mat.node_tree
@@ -838,61 +854,58 @@ def shot_06_uruk_sulcus_ridge_flyover():
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bs.inputs["Roughness"].default_value = 0.78
-    bs.inputs["Specular IOR Level"].default_value = 0.18
+    bs.inputs["Specular IOR Level"].default_value = 0.20
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (2.2, 2.2, 1.0)
+    mp.inputs["Scale"].default_value = (2.4, 2.4, 1.0)
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
     ti = nt.nodes.new("ShaderNodeTexImage")
     ti.image = bpy.data.images.load(f"{ASSETS}/ganymede_usgs_4k.jpg")
     nt.links.new(mp.outputs["Vector"], ti.inputs["Vector"])
 
-    # Highlight icy crests brighter blue-white while keeping troughs dark dusty clay
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
     z_map = nt.nodes.new("ShaderNodeMapRange")
     z_map.interpolation_type = 'SMOOTHSTEP'
-    z_map.inputs["From Min"].default_value = -0.35
-    z_map.inputs["From Max"].default_value = 0.50
+    z_map.inputs["From Min"].default_value = -0.30
+    z_map.inputs["From Max"].default_value = 0.42
     nt.links.new(sep.outputs["Z"], z_map.inputs["Value"])
 
     col_mix = nt.nodes.new("ShaderNodeMix")
     col_mix.data_type = 'RGBA'
-    col_mix.inputs["B"].default_value = (0.72, 0.80, 0.88, 1.0)
+    col_mix.inputs["B"].default_value = (0.76, 0.82, 0.88, 1.0)
     nt.links.new(z_map.outputs["Result"], col_mix.inputs["Factor"])
     bc = nt.nodes.new("ShaderNodeBrightContrast")
-    bc.inputs["Bright"].default_value = -0.10
-    bc.inputs["Contrast"].default_value = 0.25
+    bc.inputs["Bright"].default_value = -0.06
+    bc.inputs["Contrast"].default_value = 0.22
     nt.links.new(ti.outputs["Color"], bc.inputs["Color"])
     nt.links.new(bc.outputs["Color"], col_mix.inputs["A"])
     nt.links.new(col_mix.outputs["Result"], bs.inputs["Base Color"])
 
-    # High-detail micro rock/ice bump
     ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 18.0
+    ns.inputs["Scale"].default_value = 22.0
     ns.inputs["Detail"].default_value = 10.0
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.55
-    bp.inputs["Distance"].default_value = 0.04
+    bp.inputs["Strength"].default_value = 0.45
+    bp.inputs["Distance"].default_value = 0.03
     nt.links.new(ns.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"])
     terr.data.materials.append(mat)
 
-    # Distant giant Jupiter looming low on the pitch-black horizon
     bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=96, radius=14.0, location=(11.5, 42.0, 6.2))
     jup = bpy.context.active_object
     bpy.ops.object.shade_smooth()
     fix_terminator(jup)
     jup.data.materials.append(build_jupiter_mat("M_JupUruk"))
 
-    cam, tgt = make_cam(scene, (-2.6, -12.2, 2.35), (0.8, 4.5, 0.1), lens=42.0)
+    cam, tgt = make_cam(scene, (-2.8, -12.6, 2.55), (0.8, 4.5, 0.15), lens=42.0)
     cam.keyframe_insert("location", frame=1)
     tgt.keyframe_insert("location", frame=1)
-    cam.location = (-0.8, -5.2, 1.75)
-    tgt.location = (1.4, 11.0, 0.25)
+    cam.location = (-0.8, -5.6, 1.95)
+    tgt.location = (1.4, 11.0, 0.30)
     cam.keyframe_insert("location", frame=264)
     tgt.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_06_UrukSulcusRidgeFlyover", 264, 132)
@@ -900,37 +913,44 @@ def shot_06_uruk_sulcus_ridge_flyover():
 
 def shot_07_deep_ice_abyss():
     """
-    NEW UNIQUE SHOT: Pitch-black subsurface ocean floor (1.5 GPa abyss) gliding over dark volcanic
-    silicate rock seafloor with glowing geothermal mineral vents beneath towering dark translucent
-    high-pressure Ice-VI ceiling formations.
+    NEW UNIQUE SHOT (REDESIGNED ZERO-CONE CINEMA): Subsurface high-pressure ocean floor cavern at 1.5 GPa.
+    - Dark basalt hydrothermal chimney mounds with subtle inner amber vent ember light (ZERO Tron Voronoi grid!)
+    - TRUE 3D volumetric mineral plumes billowing into sapphire water (ZERO hard solid cones!)
+    - Backlit translucent crystalline Ice-VI ceiling stalactite cathedral overhead + drifting marine snow particles
     """
-    scene = setup_scene(samples=32 if MODE == "videos" else 96, exposure=0.22, glare_thresh=0.55, glare_mix=-0.38, bounces=6)
+    scene = setup_scene(samples=36 if MODE == "videos" else 96, exposure=0.28, glare_thresh=0.60, glare_mix=-0.42, bounces=6)
 
-    # Deep abyssal sapphire overhead light filtering faintly down through the dark sea
-    ld_top = bpy.data.lights.new("AbyssTop", type='AREA')
-    ld_top.energy = 140.0
-    ld_top.size = 12.0
-    ld_top.color = (0.04, 0.34, 0.78)
-    lo_top = bpy.data.objects.new("AbyssTop", ld_top)
-    scene.collection.objects.link(lo_top)
-    lo_top.location = (0.0, 4.0, 8.5)
+    # Cool backlit oceanic rays filtering through translucent Ice-VI ceiling fissures
+    for lx, ly, lz, en in [(-2.2, 6.0, 7.2, 420.0), (2.4, 9.5, 7.5, 360.0), (0.0, 2.5, 6.8, 220.0)]:
+        ld_top = bpy.data.lights.new(f"AbyssRay_{lx}", type='SPOT')
+        ld_top.energy = en
+        ld_top.spot_size = math.radians(52)
+        ld_top.spot_blend = 0.75
+        ld_top.color = (0.06, 0.48, 0.96)
+        lo_top = bpy.data.objects.new(f"AbyssRay_{lx}", ld_top)
+        scene.collection.objects.link(lo_top)
+        lo_top.location = (lx, ly, lz)
+        lo_top.rotation_euler = (math.radians(8), 0.0, 0.0)
 
-    # Dark volcanic silicate seafloor with glowing hydrothermal fissures
+    # Dark volcanic silicate seafloor with natural rocky hydrothermal chimney spires
     bm = bmesh.new()
-    nx, ny = 140, 140
+    nx, ny = 160, 160
     verts = []
     for iy in range(ny + 1):
-        y = (iy / ny - 0.5) * 28.0
+        y = (iy / ny - 0.5) * 30.0
         row = []
         for ix in range(nx + 1):
-            x = (ix / nx - 0.5) * 24.0
-            # Central hydrothermal rift canyon + rocky chimneys
-            canyon = -0.85 * math.exp(-(x * x) / 3.8)
-            chim1 = 1.65 * math.exp(-((x + 0.6) ** 2 + (y - 2.0) ** 2) / 0.65)
-            chim2 = 1.35 * math.exp(-((x - 1.4) ** 2 + (y - 5.5) ** 2) / 0.55)
-            chim3 = 1.15 * math.exp(-((x + 1.8) ** 2 + (y - 8.2) ** 2) / 0.70)
-            rough = 0.25 * math.sin(x * 1.4) * math.cos(y * 1.1) + 0.12 * math.sin(x * 3.7 + y * 2.9)
-            z = -2.2 + canyon + chim1 + chim2 + chim3 + rough
+            x = (ix / nx - 0.5) * 26.0
+            valley = -0.65 * math.exp(-(x * x) / 6.5)
+            mound1 = 1.95 * math.exp(-((x + 1.1) ** 2 + (y - 3.2) ** 2) / 0.85)
+            mound2 = 1.65 * math.exp(-((x - 1.7) ** 2 + (y - 6.8) ** 2) / 0.75)
+            mound3 = 1.40 * math.exp(-((x + 0.5) ** 2 + (y - 10.5) ** 2) / 1.10)
+            rock = (
+                0.30 * math.sin(x * 0.9 + 0.3) * math.cos(y * 0.8)
+                + 0.14 * math.sin(x * 2.7 + y * 2.1)
+                + 0.06 * math.cos(x * 5.8 - y * 4.9)
+            )
+            z = -2.35 + valley + mound1 + mound2 + mound3 + rock
             row.append(bm.verts.new((x, y, z)))
         verts.append(row)
     for iy in range(ny):
@@ -949,127 +969,131 @@ def shot_07_deep_ice_abyss():
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bs.inputs["Base Color"].default_value = (0.025, 0.032, 0.042, 1.0)
-    bs.inputs["Roughness"].default_value = 0.76
-    bs.inputs["Specular IOR Level"].default_value = 0.25
-
+    bs.inputs["Base Color"].default_value = (0.030, 0.042, 0.056, 1.0)
+    bs.inputs["Roughness"].default_value = 0.78
+    bs.inputs["Specular IOR Level"].default_value = 0.35
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.feature = 'DISTANCE_TO_EDGE'
-    vor.inputs["Scale"].default_value = 1.8
-    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
-
-    # Faint geothermal orange glow strictly inside deep central rift cracks!
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
-    abs_x = nt.nodes.new("ShaderNodeMath"); abs_x.operation = 'ABSOLUTE'
-    nt.links.new(sep.outputs["X"], abs_x.inputs[0])
-    rift_m = nt.nodes.new("ShaderNodeMapRange")
-    rift_m.inputs["From Min"].default_value = 2.6
-    rift_m.inputs["From Max"].default_value = 0.2
-    nt.links.new(abs_x.outputs["Value"], rift_m.inputs["Value"])
-
-    crack_m = nt.nodes.new("ShaderNodeMapRange")
-    crack_m.interpolation_type = 'SMOOTHSTEP'
-    crack_m.inputs["From Min"].default_value = 0.08
-    crack_m.inputs["From Max"].default_value = 0.0
-    nt.links.new(vor.outputs["Distance"], crack_m.inputs["Value"])
-
-    em_mul = nt.nodes.new("ShaderNodeMath"); em_mul.operation = 'MULTIPLY'
-    nt.links.new(rift_m.outputs["Result"], em_mul.inputs[0])
-    nt.links.new(crack_m.outputs["Result"], em_mul.inputs[1])
-    em_sc = nt.nodes.new("ShaderNodeMath"); em_sc.operation = 'MULTIPLY'; em_sc.inputs[1].default_value = 4.2
-    nt.links.new(em_mul.outputs["Value"], em_sc.inputs[0])
-
-    bs.inputs["Emission Color"].default_value = (1.0, 0.36, 0.05, 1.0)
-    nt.links.new(em_sc.outputs["Value"], bs.inputs["Emission Strength"])
-
     ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 6.5
-    ns.inputs["Detail"].default_value = 10.0
+    ns.inputs["Scale"].default_value = 5.5
+    ns.inputs["Detail"].default_value = 12.0
+    ns.inputs["Roughness"].default_value = 0.72
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.72
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.85; bp.inputs["Distance"].default_value = 0.06
     nt.links.new(ns.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     nt.links.new(bs.outputs["BSDF"], out.inputs["Surface"])
     floor.data.materials.append(m_floor)
 
-    # Warm amber geothermal vent lights rising from the 3 chimneys + wispy rising mineral plumes
-    vent_locs = [(-0.6, 2.0, -0.6), (1.4, 5.5, -0.8), (-1.8, 8.2, -1.0)]
+    # Subtle warm hydrothermal vent mouth glows + TRUE 3D VOLUMETRIC smoke domain (ZERO hard cones!)
+    vent_locs = [(-1.1, 3.2, -0.55), (1.7, 6.8, -0.80), (-0.5, 10.5, -1.05)]
     for vi, (vx, vy, vz) in enumerate(vent_locs):
         vl = bpy.data.lights.new(f"VentGlow_{vi}", type='POINT')
-        vl.energy = 65.0
+        vl.energy = 85.0
         vl.color = (1.0, 0.42, 0.08)
-        vl.shadow_soft_size = 0.35
+        vl.shadow_soft_size = 0.32
         vo = bpy.data.objects.new(f"VentGlow_{vi}", vl)
         scene.collection.objects.link(vo)
-        vo.location = (vx, vy, vz + 0.35)
+        vo.location = (vx, vy, vz + 0.25)
 
-        # Translucent rising mineral plume cone
-        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.22, radius2=1.45, depth=4.6, location=(vx, vy, vz + 2.3))
-        pl = bpy.context.active_object
-        bpy.ops.object.shade_smooth()
-        pl.visible_shadow = False
-        mp_mat = bpy.data.materials.new(f"M_Plume_{vi}")
-        mp_mat.use_nodes = True
-        pnt = mp_mat.node_tree
+        # True 3D Volumetric Plume Domain (box filled with spherical-falloff 3D Noise volume -> zero geometric silhouette!)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(vx, vy, vz + 2.4))
+        pb = bpy.context.active_object
+        pb.name = f"VolPlume_{vi}"
+        pb.scale = (2.8, 2.8, 4.8)
+        mp_vol = bpy.data.materials.new(f"M_VolPlume_{vi}")
+        mp_vol.use_nodes = True
+        pnt = mp_vol.node_tree
         pnt.nodes.clear()
         pout = pnt.nodes.new("ShaderNodeOutputMaterial")
-        padd = pnt.nodes.new("ShaderNodeAddShader")
-        ptrn = pnt.nodes.new("ShaderNodeBsdfTransparent")
-        pemi = pnt.nodes.new("ShaderNodeEmission")
+        pvs = pnt.nodes.new("ShaderNodeVolumePrincipled")
+        pvs.inputs["Color"].default_value = (0.18, 0.56, 0.82, 1.0)
+        pvs.inputs["Anisotropy"].default_value = 0.45
+        pvs.inputs["Emission Color"].default_value = (1.0, 0.46, 0.12, 1.0)
+
         ptc = pnt.nodes.new("ShaderNodeTexCoord")
+        # Generated coords in [0..1]: center at (0.5, 0.5) radially, fade softly to 0 at edges!
         psep = pnt.nodes.new("ShaderNodeSeparateXYZ")
         pnt.links.new(ptc.outputs["Generated"], psep.inputs["Vector"])
-        pcol = pnt.nodes.new("ShaderNodeValToRGB")
-        pcol.color_ramp.elements[0].position = 0.0
-        pcol.color_ramp.elements[0].color = (1.0, 0.45, 0.10, 1.0)
-        pcol.color_ramp.elements[1].position = 0.65
-        pcol.color_ramp.elements[1].color = (0.08, 0.55, 0.95, 1.0)
-        pnt.links.new(psep.outputs["Z"], pcol.inputs["Fac"])
-        pnt.links.new(pcol.outputs["Color"], pemi.inputs["Color"])
+        dx = pnt.nodes.new("ShaderNodeMath"); dx.operation = 'SUBTRACT'; dx.inputs[1].default_value = 0.5
+        dy = pnt.nodes.new("ShaderNodeMath"); dy.operation = 'SUBTRACT'; dy.inputs[1].default_value = 0.5
+        pnt.links.new(psep.outputs["X"], dx.inputs[0])
+        pnt.links.new(psep.outputs["Y"], dy.inputs[0])
+        dx2 = pnt.nodes.new("ShaderNodeMath"); dx2.operation = 'MULTIPLY'
+        dy2 = pnt.nodes.new("ShaderNodeMath"); dy2.operation = 'MULTIPLY'
+        pnt.links.new(dx.outputs["Value"], dx2.inputs[0]); pnt.links.new(dx.outputs["Value"], dx2.inputs[1])
+        pnt.links.new(dy.outputs["Value"], dy2.inputs[0]); pnt.links.new(dy.outputs["Value"], dy2.inputs[1])
+        r2 = pnt.nodes.new("ShaderNodeMath"); r2.operation = 'ADD'
+        pnt.links.new(dx2.outputs["Value"], r2.inputs[0]); pnt.links.new(dy2.outputs["Value"], r2.inputs[1])
+        rad = pnt.nodes.new("ShaderNodeMath"); rad.operation = 'SQRT'
+        pnt.links.new(r2.outputs["Value"], rad.inputs[0])
+
+        # Soft radial falloff (r=0 -> 1.0, r=0.45 -> 0.0 -> NEVER touches box edges!)
+        r_fall = pnt.nodes.new("ShaderNodeMapRange")
+        r_fall.interpolation_type = 'LINEAR'; r_fall.clamp = True
+        r_fall.inputs["From Min"].default_value = 0.04
+        r_fall.inputs["From Max"].default_value = 0.42
+        r_fall.inputs["To Min"].default_value = 1.0
+        r_fall.inputs["To Max"].default_value = 0.0
+        pnt.links.new(rad.outputs["Value"], r_fall.inputs["Value"])
+
+        z_fall = pnt.nodes.new("ShaderNodeMapRange")
+        z_fall.interpolation_type = 'LINEAR'; z_fall.clamp = True
+        z_fall.inputs["From Min"].default_value = 0.05
+        z_fall.inputs["From Max"].default_value = 0.92
+        z_fall.inputs["To Min"].default_value = 1.0
+        z_fall.inputs["To Max"].default_value = 0.0
+        pnt.links.new(psep.outputs["Z"], z_fall.inputs["Value"])
 
         pns = pnt.nodes.new("ShaderNodeTexNoise")
-        pns.inputs["Scale"].default_value = 3.2
+        pns.inputs["Scale"].default_value = 4.5
         pns.inputs["Detail"].default_value = 6.0
-        pnt.links.new(ptc.outputs["Object"], pns.inputs["Vector"])
-        pfall = pnt.nodes.new("ShaderNodeMapRange")
-        pfall.interpolation_type = 'SMOOTHSTEP'
-        pfall.inputs["From Min"].default_value = 0.95
-        pfall.inputs["From Max"].default_value = 0.05
-        pnt.links.new(psep.outputs["Z"], pfall.inputs["Value"])
-        plw = pnt.nodes.new("ShaderNodeLayerWeight"); plw.inputs["Blend"].default_value = 0.45
-        pinv = pnt.nodes.new("ShaderNodeMath"); pinv.operation = 'SUBTRACT'; pinv.inputs[0].default_value = 1.0
-        pnt.links.new(plw.outputs["Facing"], pinv.inputs[1])
+        pnt.links.new(ptc.outputs["Generated"], pns.inputs["Vector"])
+        n_thr = pnt.nodes.new("ShaderNodeMapRange")
+        n_thr.clamp = True
+        n_thr.inputs["From Min"].default_value = 0.38
+        n_thr.inputs["From Max"].default_value = 0.78
+        pnt.links.new(pns.outputs["Fac"], n_thr.inputs["Value"])
 
         pm1 = pnt.nodes.new("ShaderNodeMath"); pm1.operation = 'MULTIPLY'
-        pnt.links.new(pfall.outputs["Result"], pm1.inputs[0])
-        pnt.links.new(pns.outputs["Fac"], pm1.inputs[1])
+        pnt.links.new(r_fall.outputs["Result"], pm1.inputs[0]); pnt.links.new(z_fall.outputs["Result"], pm1.inputs[1])
         pm2 = pnt.nodes.new("ShaderNodeMath"); pm2.operation = 'MULTIPLY'
-        pnt.links.new(pm1.outputs["Value"], pm2.inputs[0])
-        pnt.links.new(pinv.outputs["Value"], pm2.inputs[1])
-        pm3 = pnt.nodes.new("ShaderNodeMath"); pm3.operation = 'MULTIPLY'; pm3.inputs[1].default_value = 0.85
-        pnt.links.new(pm2.outputs["Value"], pm3.inputs[0])
+        pnt.links.new(pm1.outputs["Value"], pm2.inputs[0]); pnt.links.new(n_thr.outputs["Result"], pm2.inputs[1])
+        pdens = pnt.nodes.new("ShaderNodeMath"); pdens.operation = 'MULTIPLY'; pdens.inputs[1].default_value = 0.65
+        pnt.links.new(pm2.outputs["Value"], pdens.inputs[0])
+        pnt.links.new(pdens.outputs["Value"], pvs.inputs["Density"])
 
-        pnt.links.new(pm3.outputs["Value"], pemi.inputs["Strength"])
-        pnt.links.new(ptrn.outputs["BSDF"], padd.inputs[0])
-        pnt.links.new(pemi.outputs["Emission"], padd.inputs[1])
-        pnt.links.new(padd.outputs["Shader"], pout.inputs["Surface"])
-        pl.data.materials.append(mp_mat)
+        # Subtle warm ember glow only at very base of vent plume (z < 0.22)
+        em_z = pnt.nodes.new("ShaderNodeMapRange")
+        em_z.clamp = True
+        em_z.inputs["From Min"].default_value = 0.0
+        em_z.inputs["From Max"].default_value = 0.24
+        em_z.inputs["To Min"].default_value = 0.55
+        em_z.inputs["To Max"].default_value = 0.0
+        pnt.links.new(psep.outputs["Z"], em_z.inputs["Value"])
+        pem = pnt.nodes.new("ShaderNodeMath"); pem.operation = 'MULTIPLY'
+        pnt.links.new(pm2.outputs["Value"], pem.inputs[0]); pnt.links.new(em_z.outputs["Result"], pem.inputs[1])
+        pnt.links.new(pem.outputs["Value"], pvs.inputs["Emission Strength"])
 
-    # Dark overhanging crystalline Ice-VI ceiling canopy across top frame
+        pnt.links.new(pvs.outputs["Volume"], pout.inputs["Volume"])
+        pb.data.materials.append(mp_vol)
+
+    # Dramatic translucent crystalline Ice-VI ceiling cathedral hanging into top third of frame
     bm2 = bmesh.new()
     v2 = []
-    for iy in range(65):
-        y = (iy / 64.0 - 0.5) * 28.0
+    for iy in range(81):
+        y = (iy / 80.0 - 0.5) * 30.0
         row = []
-        for ix in range(65):
-            x = (ix / 64.0 - 0.5) * 24.0
-            stal = -1.1 * abs(math.sin(x * 0.75 + 0.4) * math.cos(y * 0.65)) - 0.45 * math.sin(x * 2.1 + y * 1.7)
-            row.append(bm2.verts.new((x, y, 4.2 + stal)))
+        for ix in range(81):
+            x = (ix / 80.0 - 0.5) * 26.0
+            stal = (
+                -1.35 * (abs(math.sin(x * 0.65 + 0.4) * math.cos(y * 0.55)) ** 1.4)
+                - 0.55 * math.sin(x * 1.9 + y * 1.5)
+                - 0.22 * math.cos(x * 4.2 - y * 3.1)
+            )
+            row.append(bm2.verts.new((x, y, 3.35 + stal)))
         v2.append(row)
-    for iy in range(64):
-        for ix in range(64):
+    for iy in range(80):
+        for ix in range(80):
             f = bm2.faces.new((v2[iy][ix], v2[iy][ix + 1], v2[iy + 1][ix + 1], v2[iy + 1][ix]))
             f.smooth = True
     me2 = bpy.data.meshes.new("IceCeiling")
@@ -1079,14 +1103,38 @@ def shot_07_deep_ice_abyss():
     scene.collection.objects.link(ceil)
     m_ceil = bpy.data.materials.new("M_IceCeiling")
     m_ceil.use_nodes = True
-    bs2 = m_ceil.node_tree.nodes.get("Principled BSDF")
-    bs2.inputs["Base Color"].default_value = (0.04, 0.16, 0.30, 1.0)
-    bs2.inputs["Roughness"].default_value = 0.22
-    bs2.inputs["Specular IOR Level"].default_value = 0.65
+    cnt = m_ceil.node_tree
+    bs2 = cnt.nodes.get("Principled BSDF")
+    bs2.inputs["Base Color"].default_value = (0.06, 0.34, 0.62, 1.0)
+    bs2.inputs["Roughness"].default_value = 0.18
+    bs2.inputs["Specular IOR Level"].default_value = 0.80
+    bs2.inputs["Transmission Weight"].default_value = 0.55
+    bs2.inputs["IOR"].default_value = 1.33
+    bs2.inputs["Emission Color"].default_value = (0.05, 0.36, 0.72, 1.0)
+    bs2.inputs["Emission Strength"].default_value = 0.25
     ceil.data.materials.append(m_ceil)
 
+    # Drifting marine-snow mineral specks catching vent & overhead sapphire light
+    m_snow = bpy.data.materials.new("M_MarineSnow")
+    m_snow.use_nodes = True
+    sb = m_snow.node_tree.nodes.get("Principled BSDF")
+    sb.inputs["Base Color"].default_value = (0.65, 0.88, 1.0, 1.0)
+    sb.inputs["Emission Color"].default_value = (0.45, 0.78, 1.0, 1.0)
+    sb.inputs["Emission Strength"].default_value = 0.6
+    for si in range(55):
+        sx = math.sin(si * 17.3) * 4.8
+        sy = 0.5 + (si / 55.0) * 11.5
+        sz = -1.6 + ((si * 37) % 42) / 10.0
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.014 + (si % 3) * 0.006, location=(sx, sy, sz))
+        sp = bpy.context.active_object
+        sp.data.materials.append(m_snow)
+        sp.location = (sx, sy, sz)
+        sp.keyframe_insert("location", frame=1)
+        sp.location = (sx + math.sin(si) * 0.2, sy, sz + 0.65)
+        sp.keyframe_insert("location", frame=264)
+
     # Subtle deep oceanic volumetric scatter cube filling the camera view
-    bpy.ops.mesh.primitive_cube_add(size=40.0, location=(0, 5.0, 1.0))
+    bpy.ops.mesh.primitive_cube_add(size=42.0, location=(0, 6.0, 1.0))
     vol = bpy.context.active_object
     m_vol = bpy.data.materials.new("M_AbyssFog")
     m_vol.use_nodes = True
@@ -1094,17 +1142,17 @@ def shot_07_deep_ice_abyss():
     vnt.nodes.clear()
     vout = vnt.nodes.new("ShaderNodeOutputMaterial")
     vs = vnt.nodes.new("ShaderNodeVolumeScatter")
-    vs.inputs["Color"].default_value = (0.04, 0.36, 0.72, 1.0)
-    vs.inputs["Density"].default_value = 0.032
-    vs.inputs["Anisotropy"].default_value = 0.55
+    vs.inputs["Color"].default_value = (0.04, 0.36, 0.76, 1.0)
+    vs.inputs["Density"].default_value = 0.024
+    vs.inputs["Anisotropy"].default_value = 0.62
     vnt.links.new(vs.outputs["Volume"], vout.inputs["Volume"])
     vol.data.materials.append(m_vol)
 
-    cam, tgt = make_cam(scene, (-0.2, -5.4, 0.65), (0.2, 5.2, -0.35), lens=38.0)
+    cam, tgt = make_cam(scene, (-0.3, -4.8, 0.55), (0.15, 6.2, 0.15), lens=36.0)
     cam.keyframe_insert("location", frame=1)
     tgt.keyframe_insert("location", frame=1)
-    cam.location = (0.45, -1.2, 0.35)
-    tgt.location = (-0.2, 8.5, -0.25)
+    cam.location = (0.45, -1.0, 0.45)
+    tgt.location = (-0.15, 9.5, 0.10)
     cam.keyframe_insert("location", frame=264)
     tgt.keyframe_insert("location", frame=264)
     render_output(scene, "Gan_07_DeepIceAbyss", 264, 132)
@@ -1113,51 +1161,52 @@ def shot_07_deep_ice_abyss():
 def shot_08_galilean_pinpricks_dark():
     """
     NEW UNIQUE SHOT: Wide chiaroscuro deep-space composition for Galileo 1610 & orbital beats:
-    giant shadowed crescent 14K Jupiter anchored on the left third, with the four Galilean moons
-    (Io, Europa, Ganymede, Callisto) lined up as razor-sharp sunlit pinpricks stretching across pure vacuum black!
+    giant dark-shadowed crescent 14K Jupiter anchored on the left third, with ALL FOUR Galilean moons
+    (Io, Europa, Ganymede, Callisto) lined up cleanly inside frame as sunlit 3D pinpricks in vacuum black!
     """
-    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=0.20, glare_thresh=0.65, glare_mix=-0.38)
-    add_sun(scene, (0.94, -0.34, 0.08), energy=7.2)
+    scene = setup_scene(samples=28 if MODE == "videos" else 96, exposure=-0.18, glare_thresh=0.72, glare_mix=-0.45)
+    # Grazing side-backlight creating dramatic dark Jupiter crescent + authentic sunlit moon crescents!
+    add_sun(scene, (0.62, 0.76, 0.16), energy=6.8)
 
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=128, radius=5.2, location=(-6.2, 0.0, 0.0))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=180, ring_count=128, radius=5.2, location=(-6.6, 0.0, 0.0))
     jup = bpy.context.active_object
     bpy.ops.object.shade_smooth()
     fix_terminator(jup)
     jup.data.materials.append(build_jupiter_mat("M_JupPinpricks"))
-    jup.rotation_euler = (0.05, 0.0, -0.40)
+    jup.rotation_euler = (0.05, 0.0, -0.45)
     jup.keyframe_insert("rotation_euler", frame=1)
-    jup.rotation_euler = (0.05, 0.0, -0.15)
+    jup.rotation_euler = (0.05, 0.0, -0.18)
     jup.keyframe_insert("rotation_euler", frame=264)
 
-    # 4 sunlit Galilean moons stretched cleanly across the orbital plane on the right
+    # All 4 sunlit Galilean moons cleanly inside right two-thirds of frame, shaded physically by the Sun!
     moon_specs = [
-        ("Io",       0.17, (1.4, -0.4,  0.12), (0.98, 0.84, 0.42), 1.4, (2.2, -0.1,  0.14)),
-        ("Europa",   0.15, (3.6,  0.3,  0.04), (0.86, 0.90, 0.96), 1.3, (4.0,  0.1,  0.02)),
-        ("Ganymede", 0.25, (6.4, -0.3, -0.05), (0.82, 0.84, 0.86), 1.5, (6.65,-0.2, -0.04)),
-        ("Callisto", 0.21, (9.6,  0.5, -0.14), (0.64, 0.60, 0.56), 1.1, (9.75, 0.45,-0.13)),
+        ("Io",       0.12, (0.55, -0.3,  0.10), (0.95, 0.78, 0.36), (1.15, -0.1,  0.12)),
+        ("Europa",   0.11, (2.35,  0.2,  0.03), (0.86, 0.89, 0.94), (2.70,  0.05, 0.01)),
+        ("Ganymede", 0.17, (4.45, -0.2, -0.04), (0.78, 0.80, 0.82), (4.65, -0.1, -0.03)),
+        ("Callisto", 0.14, (6.65,  0.3, -0.11), (0.58, 0.54, 0.50), (6.78,  0.25,-0.10)),
     ]
-    for nm, rad, p0, col, em, p1 in moon_specs:
+    for nm, rad, p0, col, p1 in moon_specs:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=48, radius=rad, location=p0)
         mo = bpy.context.active_object
         mo.name = f"Moon_{nm}"
         bpy.ops.object.shade_smooth()
+        fix_terminator(mo, 0.10)
         m_m = bpy.data.materials.new(f"M_{nm}")
         m_m.use_nodes = True
         bs = m_m.node_tree.nodes.get("Principled BSDF")
         bs.inputs["Base Color"].default_value = (*col, 1.0)
-        bs.inputs["Roughness"].default_value = 0.65
-        # Subtle warm sunlit starlight gleam so distant moons read crisply as Galileo's 4 pinpricks!
+        bs.inputs["Roughness"].default_value = 0.62
         bs.inputs["Emission Color"].default_value = (*col, 1.0)
-        bs.inputs["Emission Strength"].default_value = em
+        bs.inputs["Emission Strength"].default_value = 0.08
         mo.data.materials.append(m_m)
         mo.location = p0
         mo.keyframe_insert("location", frame=1)
         mo.location = p1
         mo.keyframe_insert("location", frame=264)
 
-    cam, tgt = make_cam(scene, (1.4, -22.5, 0.85), (1.1, 0.0, 0.0), lens=55.0)
+    cam, tgt = make_cam(scene, (0.8, -23.5, 0.80), (0.6, 0.0, 0.0), lens=50.0)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (0.6, -19.2, 0.45)
+    cam.location = (0.2, -20.5, 0.45)
     cam.keyframe_insert("location", frame=264)
     render_output(scene, "Jup_05_GalileanPinpricksDark", 264, 132)
 
