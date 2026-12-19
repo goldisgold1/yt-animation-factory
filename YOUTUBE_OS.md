@@ -17,7 +17,7 @@ Started 2026-12-19, merged from: the Flodit PDF, all 11 repo skills and their re
 
 | Channel | Branch | Where it is now | Next step | Blocked on |
 |---|---|---|---|---|
-| Dizzy Cosmos (space docs) | `niche/dizzy-cosmos` (work on `fix/v6-reverse-engineering-flow`) | Subsystem 2, new v7 look inspired by Primal Space: style lock stage 1 (study), 3 of 12 boxes. DC-02 final: owner uploads it himself as it stands (2026-12-19, Gate 4 not passed, his exception). DC-03 Pluto: paused by the owner, blocked by the v4 gate until the style lock reaches stage 4. | Style lock stage 1: movement frame sheets on 3 videos, then colour, light, proportions | Sound pass needs Gemini (quota back about 05:00 ICT 2026-12-20) |
+| Dizzy Cosmos (space docs) | `niche/dizzy-cosmos` (work on `fix/v6-reverse-engineering-flow`, commit `50ada93` plus uncommitted style work) | v7 look (inspired by Primal Space): style lock stage 1 study done, stage 2 style sheet done, stage 3 match tests 9 of 15 (3D, 2D, photo cards: steps 1 to 3 done; 3D movement test round 1 done with 3 differences). Sound moved to stage 4b (owner: picture first). DC-02 final: owner uploads it as it stands. DC-03 Pluto: blocked by the v4 gate until stage 4 and 4b. | 3D movement test round 2 (rim light, denser dust, colour), then 2D and photo-card movement tests, then the three private 1:1 rebuilds for the owner | Owner's yes on the match tests; Gemini for sound (about 05:00 ICT 2026-12-20) |
 | Rover Explains (superhero explainers, 2D characters in 3D rooms) | `niche/rover-explains` | Style sheet under the old SOP v3.0 (2026-12-11, 2 reference videos); last branch work 2026-12-11; no episode shipped in this repo copy. Predates v6 and this manual: its study (2 videos, not 20) and match tests do not meet the current checklist. | Owner decides: resume it (then rerun subsystem 2 from a new style lock) or park it | Owner's call |
 
 ## 2. The machine: 11 subsystems, built to beat the rings
@@ -115,6 +115,8 @@ The Flodit PDF page 3 order is the skeleton; our system runs each step in more d
 
 ## 6. Decisions log (newest first; a newer line replaces any older rule it names)
 
+- 2026-12-19: Dizzy Cosmos v7 adds two owner choices: (a) a second look from Primal Space's "How The CIA Hacked Russia" (Ivy Bells): teal-tinted 3D scenes with glowing figures, red-orange flat maps on a dark grid, old photos; it goes through the same style lock steps; (b) topics become space history stories told the Primal Space way (a real mission, the people, the problem, how it was solved). The topic queue is re-ranked on that angle with market numbers before DC-03 is locked.
+- 2026-12-19: Dizzy Cosmos v7: picture style first; the sound study and the hook sound match test move to style lock stage 4b, after the picture match tests. The episode's hook stays blocked until 4b is done.
 - 2026-12-19: One operating manual (this file) replaces the scattered subsystem maps. `docs/archive/PLAYBOOK-200K-MACRO-MICRO.md`, `docs/archive/SYSTEM-ARCHITECTURE-200K.md`, `docs/archive/SOP-18-SUBSYSTEMS.md` and `docs/archive/CLAUDE_OPUS_HANDOFF_BUNDLE/` are history.
 - 2026-12-19: SOP v4: the style lock blocks hook, voice, render and upload until the PDF match test is approved; score floor is 4 on every row (no "at least the reference's"); checkers are one per PDF row.
 - 2026-12-19: Dizzy Cosmos moves to a new look inspired by Primal Space; DC-03 paused until it is approved.

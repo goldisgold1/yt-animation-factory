@@ -29,46 +29,76 @@ Reread: 2026-12-19, PDF pages 3 to 7, addendum A1 to A9, MARKET-GATES, SOP v3 an
 - [x] Reference set listed: at least 20 full videos in two tiers (top and latest). Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 4
 - [x] Pass 1, viewer: what it is about, why people keep watching, how it feels. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md rounds 1 to 4
 - [x] Pass 2, picture: full-size frames; shapes, edges, surfaces, light, colour, depth. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md rounds 1 to 4
-- [ ] Pass 3, movement: the PDF's 30-frame sheets on the main moves of at least 3 videos; objects and camera separately; start, end, top speed, overshoot, settle, easing. Proof: (partial: Voyager 1:02 and 1:29 sheets, round 5 correction; 2 more videos to go)
-- [ ] Pass 4, sound: voice, music, effects and quiet parts with times, by a listener that can hear (or marked not heard). Proof: (waits on Gemini, about 05:00 ICT 2026-12-20; loudness only so far)
-- [ ] Shot table for one whole reference video: start, end, what we see, camera, action, text, sound, job. Proof: (partial: reference_study/SHOT_TABLE_PRIMAL_VOYAGER_0-150.md, 0:00 to 2:30 of 9:36)
-- [ ] Measured: probe, cuts, look (PDF "Measure it" commands or equivalents), picture mix per addendum A1 point 6. Proof:
-- [ ] Colour: main, background, shadow and accent colours with rough share. Proof:
-- [ ] Light: main light direction, shadow softness and colour, edge light, glow, haze, reflections. Proof:
-- [ ] Proportions: text height, subject size, line thickness against picture height. Proof:
-- [ ] How it was made (PDF section 3 table), one row per part. Proof:
-- [ ] Five things that matter most. Proof:
+- [x] Pass 3, movement: the PDF's 30-frame sheets on the main moves of at least 3 videos; objects and camera separately; start, end, top speed, overshoot, settle, easing. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md rounds 5 and 6 (12 shots, 3 videos, 30-frame sheets on 4 move ends)
+- [x] Shot table for one whole reference video: start, end, what we see, camera, action, text, sound, job. Proof: reference_study/SHOT_TABLE_PRIMAL_VOYAGER.md (101 shots, 0:00 to 9:36)
+- [x] Measured: probe, cuts, look (PDF "Measure it" commands or equivalents), picture mix per addendum A1 point 6. Proof: Videos/spacerace_study/primal_space_study/study/measure20.json (20 videos: length, cuts, light, colour, wpm), picture mix in reference_study/SHOT_TABLE_PRIMAL_VOYAGER.md
+- [x] Colour: main, background, shadow and accent colours with rough share. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 7
+- [x] Light: main light direction, shadow softness and colour, edge light, glow, haze, reflections. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 8
+- [x] Proportions: text height, subject size, line thickness against picture height. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 8 (measured in Videos/spacerace_study/primal_space_study/match4/prop/)
+- [x] How it was made (PDF section 3 table), one row per part. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md 'How it was made' table (Blender proven by their own screen)
+- [x] Five things that matter most. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md 'The five things that matter most'
+
+- [ ] Second look (owner, 2026-12-19): shot table for "How The CIA Hacked Russia" (CsyQa8_9tlw), whole video. Proof:
+- [ ] Second look: movement frame sheets on its 3D and map moves. Proof:
+- [ ] Second look: colour, light and proportions measured; how it was made; what it adds to the five things. Proof:
 
 ## Stage 2: Style sheet (PDF section 3; `templates/STYLE_SHEET_TEMPLATE.md`)
 Read: PDF page 4 (the ten rows); addendum A1 point 6, A5 (labels; no statistic becomes a gate).
 
-- [ ] Ten rows filled from Stage 1 proof, each value MEASURED, OBSERVED or GUESS. Proof:
-- [ ] Reference frames saved next to the sheet. Proof:
-- [ ] Five things that matter most copied in, the first still will be checked against them. Proof:
+- [x] Ten rows filled from Stage 1 proof, each value MEASURED, OBSERVED or GUESS. Proof: STYLE_SHEET_v7_DRAFT.md 'Ten rows' (each row labelled)
+- [x] Reference frames saved next to the sheet. Proof: Videos/spacerace_study/primal_space_study/reference_frames_v7/ (8 frames, private, outside git)
+- [x] Five things that matter most copied in, the first still will be checked against them. Proof: STYLE_SHEET_v7_DRAFT.md 'The five things that matter most'
+- [ ] Second look folded into the ten rows (maps, tinted 3D, figures). Proof:
 
 ## Stage 3: Match tests (PDF section 3 "Rebuild the style in this order" steps 1 to 5; addendum A2). Repeat the block for each part.
 Read: PDF pages 6 and 7; addendum A2, A2b (hook sound), A7 (scale zooms); runbook lessons for the tool used (Blender on Colab, Remotion).
 
 ### Part: 3D (hero objects and cutaways)
-- [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
-- [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
-- [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
-- [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
+- [x] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof: reference_study/MATCH_TESTS_v7.md step 1
+- [x] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof: colab/dc03_spacecraft_hero.py views; mt_v7/3d_r1 to 3d_r3
+- [x] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof: mt_v7/step3_3d.jpg (colour and black and white), 3 rounds logged in reference_study/MATCH_TESTS_v7.md
+- [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. (round 1 done 2026-12-19: 3 differences to fix, see reference_study/MATCH_TESTS_v7.md) Proof:
 - [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
 
 ### Part: 2D (flat diagrams and maps)
-- [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
-- [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
-- [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
+- [x] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof: reference_study/MATCH_TESTS_v7.md step 1
+- [x] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof: reference_study/MATCH_TESTS_v7.md steps 2 and 3; studio/scripts/v7_stills.py
+- [x] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof: mt_v7/step3_*.jpg (colour and black and white), 3 rounds logged in reference_study/MATCH_TESTS_v7.md
 - [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
 - [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
 
 ### Part: Photo cards and archival
+- [x] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof: reference_study/MATCH_TESTS_v7.md step 1
+- [x] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof: reference_study/MATCH_TESTS_v7.md steps 2 and 3; studio/scripts/v7_stills.py
+- [x] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof: mt_v7/step3_*.jpg (colour and black and white), 3 rounds logged in reference_study/MATCH_TESTS_v7.md
+- [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
+- [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
+
+### Part: Mission maps (second look: red-orange map on a dark grid)
 - [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
 - [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
 - [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
 - [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
-- [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
+- [ ] Step 5, match test: private 5 to 10 s 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
+
+### Part: Tinted 3D scene with figures (second look)
+- [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
+- [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
+- [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
+- [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
+- [ ] Step 5, match test: private 5 to 10 s 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
+
+## Stage 4: Owner approves the match (PDF section 2)
+Read: PDF page 3; addendum A2 rule 3.
+
+- [ ] The owner says each match test matches. His decision paraphrased with the date in the style sheet. Proof:
+- [ ] Settings saved in one place (PDF section 3 step 6). Proof:
+
+## Stage 4b: Sound (deferred by the owner, 2026-12-19: picture style first, sound after)
+Read: PDF page 5 (pass 4), section 12 (voice), section 13 (sound); addendum A1 sound points, A2b (hook sound).
+The picture stages above may finish and get the owner's yes first. The gate tool still blocks the episode's hook until this stage is ticked too.
+
+- [ ] Pass 4, sound: voice, music, effects and quiet parts with times, by a listener that can hear (or marked not heard). Proof: (waits on Gemini, about 05:00 ICT 2026-12-20; loudness only so far)
 
 ### Part: Hook sound
 - [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
@@ -76,12 +106,7 @@ Read: PDF pages 6 and 7; addendum A2, A2b (hook sound), A7 (scale zooms); runboo
 - [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
 - [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
 - [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
-
-## Stage 4: Owner approves the match (PDF section 2)
-Read: PDF page 3; addendum A2 rule 3.
-
-- [ ] The owner says each match test matches. His decision paraphrased with the date in the style sheet. Proof:
-- [ ] Settings saved in one place (PDF section 3 step 6). Proof:
+- [ ] Owner's yes on the hook sound match test. Proof:
 
 ## Stage 5: Pilot (addendum A3, documentaries)
 Read: addendum A3, A4; MARKET-GATES gate 4a; SOP v3 look pilot rules (hero render in the hook, no text in the hook).

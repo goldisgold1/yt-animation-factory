@@ -162,3 +162,73 @@ MEASURED from the channel's full upload list (`Videos/spacerace_study/primal_spa
 - Other topics (engineering, heists, spies, history): 38, median about 2.3M, best 12M, 23 at 2M or more.
 - Their last 20 uploads contain no space topics; the newest ones are lower (577K, 625K, 884K).
 Reading: the style carries both; the topic sets the ceiling. For Dizzy Cosmos: broad, everyone-curious space topics. Owner's call on any non-space experiment (YOUTUBE_OS section 7, H).
+
+## Round 6: movement pass (PDF section 3 pass 3), 12 shots across 3 videos (2026-12-19)
+
+OBSERVED from 8 frames spread across each shot (`Videos/spacerace_study/primal_space_study/match4/ref/move_sheets_12shots.jpg`): Apollo (vLefsklLkqQ) shots 4, 7, 8, 9, 16; Ivy Bells (CsyQa8_9tlw) shots 3, 6, 7; Voyager (yCkM6XEsrRo) shots 9, 10, 11, 24. Plus the 30-frame sheets from round 5. Picture only.
+
+- **Camera:** slow and steady in every 3D shot: a slow push, a slow pull-out, a slow dolly along the object, or a slow orbit that reveals the object's sides (Voyager 24, a true 3D orbit). No fast camera moves, no shake, no visible overshoot or settle. At this sampling the speed looks constant through the shot; cuts often land while the camera is still moving.
+- **Objects do the acting:** the object moves inside the slow frame: the craft travels past Earth (Apollo 4), drifts and turns above the limb (Apollo 16), thrusters puff (Apollo 9), a glowing pulse runs along a cable (Ivy Bells 7), crew silhouettes change colour from blue to red to show a state change (Ivy Bells 3). One small action per shot.
+- **Energy without a fast camera:** foreground dust streaks (Voyager), light shafts underwater (Ivy Bells), sun glare and lens bloom, shallow depth of field.
+- **Long holds on 3D:** 3D shots run 2 to 10 s (Voyager 24 holds 9.6 s on one slow orbit); photo cards and archival are shorter.
+- **Tool limit found:** the histogram cut detector misses cuts between dark frames (Apollo 4 and 8, Voyager 9 each hold 2 or 3 shots). Shot counts on dark videos are a floor, not exact.
+- Easing, from the PDF's 30 consecutive frames at the start and the end of two moves (`match4/ref/ease_4.jpg`: Apollo 1:54.75 and 1:57.0, Ivy Bells 0:25.85 and 0:28.4): shots open already in motion (no ease-in on screen) and the motion is linear and tiny per frame. At the end, one shot is still drifting when it hard-cuts (Apollo), the other slows to a near hold before the cut (Ivy Bells). No overshoot, no bounce. Rig setting: linear camera at constant slow speed; optional slow-down in the last second; hard cut.
+
+What this means for our rig (to confirm in the movement test, PDF step 4): one slow camera move per 3D shot at constant speed, one small object action inside it, a depth cue (dust, haze, light shafts, depth of field), cut while still moving.
+
+## Round 7: colour (PDF section 3 "Colour"), 6 space videos (2026-12-19)
+
+MEASURED: k-means (10 clusters, Lab) on every saved frame (one per 5 s) of the 6 space videos (SpaceX on Mars, NASA's off-limits room, rocket launch sound, Apollo 12, Voyager, Venus), 96x54 per frame. Whole videos, so archival, photo cards and sponsor segments are included.
+
+| Colour | Share | Role |
+|---|---|---|
+| `#0B0A0B` near-black | 28% | space, shadow side, backgrounds |
+| `#0D1D38` deep navy | 16% | the blue haze of space shots, explainer backdrops |
+| `#372D24` dark warm brown | 12% | archival film, Mars and Venus ground, sepia photo cards |
+| `#666467`, `#A5A19C` greys | 18% | spacecraft bodies in shade and light |
+| `#E9E8E6` near-white | 8% | lit spacecraft, dishes, label text |
+| `#624C2A`, `#B07850` browns | 11% | surfaces, warm archival |
+| `#6C9BCA` sky blue | 4% | Earth's limb, lit haze |
+| `#BA9F38` gold | 3% | gold foil, flames |
+
+- Light split: 49% of pixels dark (L under 20), 37% mid, 14% bright (L over 70).
+- Saturated colour is rare: about 10% of pixels. Of those, about 64% are orange to red (hue 0 to 60: flames, Mars, warning labels, the Ivy Bells red map) and about 32% cyan to blue (hue 180 to 240: glows, light pulses, Earth).
+- Reading: a dark base (black plus deep navy), matte white and grey objects, and one warm accent (orange) against one cool accent (cyan), used sparingly. The colour comes from lit objects, not from coloured backgrounds.
+
+## Round 8: light and proportions (2026-12-19)
+
+**Light** (OBSERVED on the frames in `match4/ref/` and `match4/prop/sheet.jpg`; shadows read for direction):
+- Space shots: one hard key light from one side, a near-black shadow side (little or no fill), a thin rim or edge light that separates the object from the dark. Often a visible light source in frame: the Sun as a bright point with glare, or a soft blue glow behind the object (the navy haze).
+- Depth cues: shallow depth of field, out-of-focus dust or streaks in front, light shafts underwater (Ivy Bells), lens bloom on bright edges.
+- Studio objects (the Venus lander cutaway): soft large light from above, a soft floor shadow, a dark backdrop that falls off to black at the edges.
+- Surfaces are matte: white paint, grey metal, gold foil read soft, not mirror-like. Reflections are rare.
+
+**Proportions** (MEASURED, white-pixel extents in `match4/prop/`; heights as share of frame height):
+- Label word ("VELOCITY", thin caps): about 6% (about 65 px at 1080p). Number under it (bold digits, thin unit): about 5%. Right edge about 14% in from the frame's right side; the pair is right-aligned.
+- Date tag ("14th February" thin, "1990" bold): about 7 to 9% with ascenders; left edge about 31% in.
+- Label inside a cutaway ("25 BAR", bold number plus thin unit): about 8%, centred on the filled section.
+- Part label with a leader line ("VIDICON CAMERAS", thin caps): about 3%.
+- Font pattern: one geometric sans in two weights, thin for words, bold for numbers (Montserrat-like: GUESS).
+- Subject size (OBSERVED): hero objects fill about 45 to 75% of the frame height; wide shots keep the object at 15 to 30%.
+
+## How it was made (PDF section 3 table), per part
+
+| Part | What we see | How it was made | Proof label | How we build it |
+|---|---|---|---|---|
+| 3D hero objects | Spacecraft, landers, planets that show new sides as the camera orbits | 3D in Blender | MEASURED: their Blender screen at 8:58 of the Voyager video (shot 93) | Blender on Colab (`colab/dc03_hero_shots.py`, `colab/dc03_spacecraft_hero.py`), NASA 3D models where they exist |
+| Cutaways | Object sliced open, one section filled and labelled | 3D boolean cut, studio light, label added on top | OBSERVED | Same Blender rig with a cut and thick cut faces |
+| Flat diagrams | Orbits, filter wheels, camera tube, maps | 2D vector motion graphics (tool unknown: GUESS After Effects) | OBSERVED | Remotion 2D on the same palette |
+| Photo cards | Real NASA photos in a thin frame on dark blue with diagonal light lines, slow push | 2D compositing of real photos | OBSERVED | Remotion card template plus licensed NASA images |
+| Archival film | Old engineering footage, graded warm | Real footage | OBSERVED | NASA archival, licence-logged |
+| Text | One label or readout at a time, thin plus bold | Motion graphics on top of the render | MEASURED sizes above | Remotion text layer |
+| Dust, glare, haze | Streaks, bloom, blue glow | In-render particles and lens effects, or added on top (unknown) | OBSERVED | Blender particles or a composited layer |
+
+## The five things that matter most (from the finished picture study, 2026-12-19; every still is checked against these)
+
+1. **Dark base, matte objects, rare colour.** About half of every frame is near-black or deep navy; objects are matte white, grey and gold; saturated colour is about 10% of pixels and is either a warm orange accent or a cool cyan one (round 7).
+2. **3D carries the story.** About 60% of the story time is 3D renders (Blender), one hero object per shot, filling 45 to 75% of the frame height, lit by one hard key with a near-black shadow side, a rim light and a visible light source or blue glow (rounds 6 and 8, picture mix).
+3. **Slow camera, the object acts.** One slow camera move per shot at constant speed (no ease-in, no bounce), one small object action inside it (a thruster, a light pulse, a colour change), depth from dust, haze, light shafts or depth of field, and the cut lands while it still moves (rounds 5 and 6).
+4. **Almost no text.** One label or one readout at a time, thin words with bold numbers, white, about 5 to 7% of frame height, right-aligned about 14% from the edge; about 4 text moments in the first 2.5 minutes (round 8, shot table).
+5. **Real proof shown as objects.** NASA photos as framed cards on dark blue with thin diagonal light lines (about 12%), short archival film (about 5%), and flat 2D diagrams for insides and orbits (about 18%) (picture mix).
+
+Our signature on top (owner, 2026-12-19, inspired, not a copy): the cut-open world, a cutaway of the topic's object in the hook and the thumbnail.

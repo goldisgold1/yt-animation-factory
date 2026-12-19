@@ -35,3 +35,24 @@ def test_subsystem_sheet_from_youtube_os(tmp_path):
     body = "\n".join(["## Subsystem 0: Infra", "- [x] a. Proof: x", "## Subsystem 1b: Market set", "- [ ] b. Proof:", ""])
     r = S.report(_w(tmp_path, body))
     assert r[0].startswith("STYLE LOCK: at Subsystem 1b") and "next: b." in r[0]
+
+
+def test_waiting_box_is_parked_not_next_and_not_a_skip(tmp_path):
+    body = "\n".join(["## Stage 1: Study", "- [ ] sound. Waiting: Gemini quota. Proof:", "- [x] colour. Proof: c.md",
+                      "- [ ] light. Proof:", "## Stage 2: Sheet", "- [ ] rows. Proof:", ""])
+    r = S.report(_w(tmp_path, body))
+    assert "next: light." in r[0] and any("parked" in x for x in r) and not any("skipped" in x for x in r)
+
+
+def test_later_stage_never_starts_while_a_parked_box_is_open(tmp_path):
+    body = "\n".join(["## Stage 1: Study", "- [ ] sound. Waiting: Gemini. Proof:", "## Stage 2: Sheet", "- [x] rows. Proof: r.md", ""])
+    r = S.report(_w(tmp_path, body))
+    assert any("skipped" in x for x in r)
+
+
+def test_match_test_parts_run_in_parallel_but_steps_inside_a_part_do_not_skip(tmp_path):
+    body = "\n".join(["## Stage 3: Match", "### Part: 3D", "- [x] step 1. Proof: a", "- [ ] step 2. Proof:",
+                      "### Part: 2D", "- [x] step 1. Proof: b", "- [ ] step 2. Proof:", "- [x] step 3. Proof: c", ""])
+    r = S.report(_w(tmp_path, body))
+    skips = [x for x in r if "skipped" in x]
+    assert len(skips) == 1 and "step 3" in skips[0]

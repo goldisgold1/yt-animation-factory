@@ -6,6 +6,7 @@ Rules:
 - One stage at a time, top to bottom. Never start a box in a later stage while an earlier box is open (a parallel background job is fine if it is written next to its box).
 - Tick `- [x]` only with proof on the same line: `Proof: <file path>`. No proof, no tick.
 - Never rename or relabel a step to make it look done (stills are not a match test).
+- A box blocked on someone outside (Gemini's quota, the owner) gets `Waiting: <who, when>` in its text: it is parked, later boxes in the same stage may go on, but the next stage never starts while it is open.
 - Status: `python skills/recreate-animation-style/tools/style_lock_status.py <this file>`. Paste its one-line summary at the top of every update to the owner.
 - `scripts/episode_gates.py` (sop_version 4, `"style_lock": "<this file>"` in GATES.json) blocks hook, voice, render and upload until stages 1 to 4 are ticked.
 

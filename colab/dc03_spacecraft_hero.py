@@ -45,8 +45,9 @@ for m in bpy.data.materials:
         if n.type == "BSDF_PRINCIPLED":
             n.inputs["Roughness"].default_value = max(0.45, n.inputs["Roughness"].default_value)
             if "foil" in m.name.lower():
-                n.inputs["Metallic"].default_value = 0.6
-                n.inputs["Roughness"].default_value = 0.55
+                n.inputs["Metallic"].default_value = 0.3
+                n.inputs["Roughness"].default_value = 0.62
+                n.inputs["Base Color"].default_value = (0.70, 0.52, 0.22, 1)   # round 3: duller, less yellow foil
 
 # world: near-black navy, very low, so the model's shadow side stays dark
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
@@ -59,9 +60,10 @@ def sun(name, energy, az, el, angle=2.0, color=(1, 1, 1)):
     v = Vector((math.cos(math.radians(el)) * math.cos(math.radians(az)), math.cos(math.radians(el)) * math.sin(math.radians(az)), math.sin(math.radians(el))))
     o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (-v).to_track_quat("-Z", "Y")
 
-sun("Key", 3.0, 30, 25)                                  # hard white key from one side
-sun("Fill", 0.35, 200, 10, 30, (0.55, 0.7, 1.0))         # cool soft fill, like the blue haze bounce
-sun("Rim", 1.6, 150, 45, 5, (0.8, 0.88, 1.0))            # rim to separate the edges from the background
+sun("Key", 3.6, 75, 32)                                  # round 3: side key, about 90 deg from the camera                                  # hard white key from one side
+sun("Fill", 0.06, 200, 10, 30, (0.55, 0.7, 1.0))         # round 2: almost no fill, near-black shadow side
+sun("Rim", 1.4, 335, 35, 5, (0.8, 0.88, 1.0))          # round 3: rim from behind (was beside the camera)
+sun("Rim2", 1.2, 295, 15, 5, (0.75, 0.85, 1.0))         # movement round 2: edge light behind-right, so dark parts keep an outline            # rim to separate the edges from the background
 
 cd = bpy.data.cameras.new("Cam"); cd.lens = 50; cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.2
 cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam); sc.camera = cam
@@ -80,41 +82,41 @@ except Exception as e:
     print("GPU setup failed, CPU", e)
 
 
-def ease(t): return t * t * (3 - 2 * t)
 def lerp(a, b, t): return a + (b - a) * t
-# fixes 1 and 2: low tilted angle, craft smaller in frame. Motion per the measured Primal Space pattern:
-# slow drift push-in (frames 1-72), then a 2 s swoop: push, orbit and roll together (frames 73-120).
-KEYS = [(1, -25, -26, 8.2, 9), (72, -15, -23, 7.4, 7), (120, 40, -8, 4.9, -5)]
-def cam_at(f):
-    for (f0, *a0), (f1, *a1) in zip(KEYS, KEYS[1:]):
-        if f0 <= f <= f1:
-            t = ease((f - f0) / (f1 - f0)) if f0 > 1 else (f - f0) / (f1 - f0)
-            return [lerp(x, y, t) for x, y in zip(a0, a1)]
-    return KEYS[-1][1:]
+from mathutils import Quaternion
+
+
+def place(az, el, dist, roll):
+    cam.location = (dist * math.cos(math.radians(el)) * math.cos(math.radians(az)),
+                    dist * math.cos(math.radians(el)) * math.sin(math.radians(az)),
+                    dist * math.sin(math.radians(el)))
+    q = (-cam.location).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), math.radians(roll))
+    cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = q
+
+
+# v7 study (2026-12-19, rounds 5 and 6): ONE slow camera move per shot at constant speed (no ease-in, no swoop),
+# one small object action inside it (the craft turns a few degrees), cut while it still moves.
+# Views: (azimuth, elevation; negative = low angle looking up, distance, roll in degrees). Dish face visible at az ~160.
+VIEWS = {"M1": (160, 12, 6.2, 6), "M2": (148, 16, 6.6, 8), "M3": (172, 8, 5.9, 5)}   # round 2: above, white dish face shows
+MOVE = ((156, 12, 6.6, 6), (164, 12, 6.1, 5))      # 5 s slow push and drift, linear
 if a.anim:
     sc.frame_start, sc.frame_end = 1, a.frames; r.fps = 24
-    for f in range(1, a.frames + 1):
-        az, el, dist, roll = cam_at(f)
-        cam.location = (dist * math.cos(math.radians(el)) * math.cos(math.radians(az)),
-                        dist * math.cos(math.radians(el)) * math.sin(math.radians(az)),
-                        dist * math.sin(math.radians(el)))
-        q = (-cam.location).to_track_quat("-Z", "Y")
-        from mathutils import Quaternion
-        q = q @ Quaternion((0, 0, 1), math.radians(roll))
-        cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = q
-        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f)
+    yaw0 = root.rotation_euler[2]
+    for fr in range(1, a.frames + 1):
+        t = (fr - 1) / max(1, a.frames - 1)
+        place(*[lerp(x, y, t) for x, y in zip(*MOVE)])
+        cam.keyframe_insert("location", frame=fr); cam.keyframe_insert("rotation_quaternion", frame=fr)
+        root.rotation_euler[2] = yaw0 + math.radians(4.0 * t)                # the object acts: a slow 4 degree turn
+        root.keyframe_insert("rotation_euler", frame=fr)
+    for fc in list(cam.animation_data.action.fcurves) + list(root.animation_data.action.fcurves):
+        for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
     r.filepath = os.path.join(a.out, "fly_####")
     bpy.ops.render.render(animation=True)
     print("wrote anim", a.frames)
     raise SystemExit(0)
 
-# three angles: azimuth, elevation (negative = low angle looking up), distance
-ANGLES = {"A": (-35, -18, 5.2), "B": (40, -10, 4.6), "C": (160, 12, 5.6)}
-for k, (az, el, dist) in ANGLES.items():
-    cam.location = (dist * math.cos(math.radians(el)) * math.cos(math.radians(az)),
-                    dist * math.cos(math.radians(el)) * math.sin(math.radians(az)),
-                    dist * math.sin(math.radians(el)))
-    cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = (-cam.location).to_track_quat("-Z", "Y")
-    r.filepath = os.path.join(a.out, f"angle_{k}.png")
+for k, v in VIEWS.items():
+    place(*v)
+    r.filepath = os.path.join(a.out, f"view_{k}.png")
     bpy.ops.render.render(write_still=True)
     print("wrote", r.filepath)
