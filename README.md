@@ -1,5 +1,8 @@
 # YouTube Animation Style Factory (`yt-animation-factory`)
 
+> **Start here: `YOUTUBE_OS.md`** (the one operating manual: channel board, subsystems, checklists, owner rules, decisions log). Older maps are in `docs/archive/`.
+
+
 > **Đã được thay một phần bởi v6 (2026-12-16).** Về tái tạo phong cách, kiểm tra và duyệt: `skills/recreate-animation-style/` và `STYLE_SHEET.md` của từng kênh thắng file này. Không điểm số của model hay script nào là cổng đậu/rớt; chủ kênh tự duyệt Match Test, pilot và từng tập bằng cách xem bản mình và bản đối thủ nối tiếp nhau, có bật tiếng.
 
 Kho bộ máy **Reverse-Engineer 95–99% bất kỳ kênh hoạt hình 2.5D / 3D YouTube nào** và sản xuất tập gốc 100% chống quét AI (`Inauthentic Content`) & chống bị clone.  
@@ -69,7 +72,7 @@ npm run typecheck
 ## 3. Quy Trình Chia Nhánh (`Git Branch`) Phát Triển Nhiều Niche Song Song
 
 Nguyên tắc vàng để 2–3 người làm **nhiều ngách khác nhau mà không bao giờ đè code nhau**:
-- Nhánh **`main`**: Chỉ chứa **7 Core Skills dùng chung** (`skill-niche-validator`, `skill-topic-hunter`, `recreate-animation-style`, `skill-researcher`, `skill-script-humanizer`, `skill-brand-armor`, `skill-channel-doctor`), công cụ kiểm lỗi tự động (`verify_rover_gates.py`, `script_human_audit.py`), tài liệu quy trình `docs/SOP-18-SUBSYSTEMS.md`, shader gốc `studio/src/engine/` và ngách mẫu chuẩn `rover-explains` (`V6.5`).
+- Nhánh **`main`**: Chỉ chứa **7 Core Skills dùng chung** (`skill-niche-validator`, `skill-topic-hunter`, `recreate-animation-style`, `skill-researcher`, `skill-script-humanizer`, `skill-brand-armor`, `skill-channel-doctor`), công cụ kiểm lỗi tự động (`verify_rover_gates.py`, `script_human_audit.py`), tài liệu quy trình `docs/archive/SOP-18-SUBSYSTEMS.md`, shader gốc `studio/src/engine/` và ngách mẫu chuẩn `rover-explains` (`V6.5`).
 - Mỗi ngách/kênh mới chạy trên **1 nhánh riêng** tên là `niche/<ten-ngach>` (ví dụ: `niche/dizzy-cosmos`, `niche/history-rover`, `niche/body-drama`, `niche/crime-diorama`).
 
 ### Tạo nhanh 1 Niche mới bằng 1 lệnh duy nhất:
@@ -107,7 +110,7 @@ git merge origin/main
 
 ---
 
-## 4. Quy Trình Đầu → Đuôi Ra 1 Video Hoàn Chỉnh (Xem Chi Tiết 18 Subsystems Tại `docs/SOP-18-SUBSYSTEMS.md`)
+## 4. Quy Trình Đầu → Đuôi Ra 1 Video Hoàn Chỉnh (Xem Chi Tiết 18 Subsystems Tại `docs/archive/SOP-18-SUBSYSTEMS.md`)
 
 ### Phần A — Mở Kênh Mới *(Chỉ làm đúng 1 lần cho mỗi ngách)*
 1. **`skill-niche-validator`** → Quét NexLev `10f10` (kênh `< 90 ngày`, `< 50K sub`, `>= 100K view/tháng`, `3–10` đối thủ trực tiếp ở `minScore 0.73`, né bẫy IP) → tạo nhánh `niche/<slug>`.

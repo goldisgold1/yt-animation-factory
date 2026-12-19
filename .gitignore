@@ -32,3 +32,40 @@ niches/**/projects/**/*.wav
 niches/**/projects/**/*.mp3
 niches/**/projects/**/clips_cache/
 
+
+# Housekeeping 2026-12-19 (YOUTUBE_OS.md section 9)
+# Other Claude sessions' worktrees and local locks
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+# Large NASA videos (up to 138 MB); the licence manifest records each source URL to fetch again
+studio/public/spacerace_assets/**/*.mp4
+
+# Large media assets (over 2 MB) kept on disk, not in git (2026-12-19). Sources in each channel's 06-LICENSE-MANIFEST.json
+/studio/public/spacerace_assets/3d_models/nasa_3d_messenger_spacecraft.glb
+/studio/public/spacerace_assets/3d_models/shackleton_crater_blender52_v3.glb
+/studio/public/spacerace_assets/audio_library/music_stems/01_deep_cosmos_cello_piano_hook.wav
+/studio/public/spacerace_assets/audio_library/music_stems/02_orbital_mystery_analog_pad.wav
+/studio/public/spacerace_assets/audio_library/music_stems/03_engineering_pulse_minimal.wav
+/studio/public/spacerace_assets/audio_library/music_stems/04_historical_archive_tape_warm.wav
+/studio/public/spacerace_assets/audio_library/music_stems/05_anomaly_tension_sub_drone.wav
+/studio/public/spacerace_assets/audio_library/music_stems/06_cosmic_revelation_outro_lift.wav
+/studio/public/spacerace_assets/audio_library/sfx/lunar_thruster_rumble.wav
+/studio/public/spacerace_assets/dc01_ganymede/galileo_ganymede_magnetosphere_1996.wav
+/studio/public/spacerace_assets/dc02_mercury/gsfc2019_mercury_interior_sliced.png
+/studio/public/spacerace_assets/dc02_mercury/nasa_201411200004hq_solomon_national_medal_of_science.jpg
+/studio/public/spacerace_assets/dc02_mercury/nhq201605090004_student_views_mercury_transit_2016.jpg
+/studio/public/spacerace_assets/dc02_mercury/pia11412_messenger_departing.mov
+/studio/public/spacerace_assets/dc02_mercury/pia19411_water_ice_mercury.jpg
+/studio/public/spacerace_assets/dc02_mercury/svs30820_mercury_global_topography_color.png
+/studio/public/spacerace_assets/dc02_mercury/svs4312_measuring_mercurys_magnetism.png
+/studio/public/spacerace_assets/dc02_mercury/usgs_mdis_global_665m_4k_grey.jpg
+/studio/public/spacerace_assets/dc02_mercury/usgs_mdis_global_color_665m_4k.jpg
+/studio/public/spacerace_assets/dc02_mercury/usgs_mdis_global_color_665m_8k.jpg
+/studio/public/spacerace_assets/dc02_mercury/usgs_mercury_dem_665m_v2_4k_16bit_lon0center.png
+/studio/public/spacerace_assets/dc02_mercury/usgs_mercury_dem_665m_v2_8k_16bit_lon0center.png
+/studio/public/spacerace_assets/dc03_pluto/PIA19952.jpg
+/studio/public/spacerace_assets/textures/nasa_lola_normal_2k.png
+/studio/public/spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg
+
+# Archived Claude Opus bundle: chat transcripts, kept on disk only (2026-12-19)
+/docs/archive/CLAUDE_OPUS_HANDOFF_BUNDLE/

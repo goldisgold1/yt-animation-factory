@@ -1,0 +1,1472 @@
+{
+ "_about": "DC-02 picture v3.5, first 60 s only (a hook preview to compare with final v4): dc02_episode_v35.shots.json cut at 60 s.",
+ "_colab_assets": [
+  "spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg"
+ ],
+ "_colab_assets_why": "The NASA starmap is named only in code (Cinematic.tsx); listed here so the Colab packer includes it.",
+ "_kinds": [
+  "hero 3D clip",
+  "NASA image or visualisation",
+  "close globe",
+  "hero 3D clip",
+  "cutaway",
+  "orbit diagram (whole globe)",
+  "surface view",
+  "real footage",
+  "real footage",
+  "photo of people or hardware"
+ ],
+ "shots": [
+  {
+   "id": "H1 crescent rises out of the dark (hero)",
+   "type": "clip",
+   "start": "b0-3.00",
+   "src": "spacerace_assets/dc02_hero/hero_crescent_rise.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "filter": "brightness(0.78) saturate(0.55) contrast(1.12)"
+  },
+  {
+   "id": "H2 water ice, full frame (PIA19411)",
+   "type": "still",
+   "start": "b8-0.26",
+   "dissolveIn": 1.5,
+   "src": "spacerace_assets/dc02_mercury/pia19411_water_ice_mercury.jpg",
+   "size": [
+    4000,
+    2179
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.08,
+    "to": 1.458,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.47,
+    0.53
+   ],
+   "filter": "contrast(1.18) brightness(1.04)",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.8,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   }
+  },
+  {
+   "id": "H3 long push in, tight",
+   "type": "globe",
+   "start": "b26-0.44",
+   "dissolveIn": 1.5,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -8
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 600,
+    "radiusPx": {
+     "from": 560,
+     "to": 960,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 40,
+     "rate": 4
+    },
+    "tilt": 6,
+    "roll": 4,
+    "sun": [
+     -0.78,
+     0.28,
+     0.56
+    ],
+    "halo": 0.3
+   }
+  },
+  {
+   "id": "H4 sunrise over the limb (hero), contact on the drop",
+   "type": "clip",
+   "start": "b43-0.38",
+   "dissolveIn": 0.9,
+   "src": "spacerace_assets/dc02_hero/hero_sunrise_limb.mp4",
+   "startFromS": 1.85,
+   "playbackRate": 1.0,
+   "filter": "brightness(0.78) saturate(0.55) contrast(1.12)"
+  },
+  {
+   "id": "H5 mostly metal (cut open)",
+   "type": "globe",
+   "start": "b61-0.27",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.62,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": 10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 990,
+     "to": 950,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 430,
+     "to": 470,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -56,
+     "to": -30,
+     "ease": "inOutQuad"
+    },
+    "tilt": {
+     "from": 4,
+     "to": 10
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "tag": false,
+   "dissolveIn": 1.2
+  },
+  {
+   "id": "H6 two spacecraft slip into orbit: BepiColombo's two orbiters draw their orbits (v3.3, was the SDO transit; no text)",
+   "type": "orbits",
+   "start": "b82-0.26",
+   "dissolveIn": 1.5,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -5
+    }
+   },
+   "planet": {
+    "cx": 950,
+    "cy": 560,
+    "radiusPx": {
+     "from": 470,
+     "to": 410,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": 200,
+     "rate": 6
+    },
+    "tilt": 8,
+    "sun": [
+     -0.5,
+     0.35,
+     0.8
+    ],
+    "expo": 1.05,
+    "halo": 0.3
+   },
+   "rot": -24,
+   "orbits": [
+    {
+     "a": 1.3,
+     "flat": 0.4,
+     "c": 0,
+     "phase": {
+      "base": 0.6,
+      "rate": 1.4
+     },
+     "glow": "#9fd0ff",
+     "drawAt": "two+0.35"
+    },
+    {
+     "a": 1.85,
+     "flat": 0.4,
+     "c": 0.7,
+     "phase": {
+      "base": 2.2,
+      "rate": 0.32
+     },
+     "glow": "#ffd59a",
+     "drawAt": "two+1.15"
+    }
+   ],
+   "tag": false
+  },
+  {
+   "id": "T1 tease: down toward the core, a glint where the rock meets the metal (no text)",
+   "type": "globe",
+   "start": "b107-1.10",
+   "dissolveIn": 1.0,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": 960,
+    "cy": {
+     "from": 1560,
+     "to": 2700,
+     "ease": "inQuad"
+    },
+    "radiusPx": {
+     "from": 1150,
+     "to": 2550,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 330,
+     "rate": 1.5
+    },
+    "tilt": 14,
+    "roll": {
+     "from": -3,
+     "to": 2
+    },
+    "sun": [
+     0.55,
+     0.45,
+     0.7
+    ],
+    "relief": 4,
+    "expo": 0.95,
+    "halo": 0.15
+   },
+   "sky": {
+    "u": 0.5,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -6,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -4
+    }
+   },
+   "vignette": 0.5,
+   "flare": {
+    "x": 1180,
+    "y": 610,
+    "size": 70,
+    "strength": {
+     "keys": [
+      [
+       "@start",
+       0
+      ],
+      [
+       "diamond1-0.35",
+       0
+      ],
+      [
+       "diamond1+0.15",
+       1.3
+      ],
+      [
+       "@end",
+       0.5
+      ]
+     ],
+     "ease": "outQuad"
+    }
+   }
+  },
+  {
+   "id": "I1 by day 430 C: Mercury crosses the Sun (SDO 2019 HMI), full frame",
+   "type": "clip",
+   "start": "b125-0.42",
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_hmi_visible.mp4",
+   "startFromS": 1.0,
+   "playbackRate": 1.0,
+   "width": 1600,
+   "height": 1600,
+   "credit": "Video courtesy of NASA/SDO",
+   "labels": [
+    {
+     "text": "~430 °C BY DAY",
+     "x": 80,
+     "y": 560,
+     "size": 48,
+     "at": "c430",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   }
+  },
+  {
+   "id": "I2 permanent shadow at the north pole (SVS 11184)",
+   "type": "clip",
+   "start": "b147-0.14",
+   "src": "spacerace_assets/dc02_mercury/svs11184_mercury_north_pole_shadowed_craters_540p.mp4",
+   "startFromS": 15.5,
+   "playbackRate": 0.95,
+   "credit": "Video courtesy of NASA's Goddard Space Flight Center Scientific Visualization Studio",
+   "labels": [
+    {
+     "text": "PERMANENT SHADOW",
+     "x": 90,
+     "y": 980,
+     "size": 40,
+     "at": "permanent",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "dissolveIn": 0.5
+  },
+  {
+   "id": "I3 Arecibo radar, 1991 (NSF dish photo)",
+   "type": "still",
+   "start": "b165-0.22",
+   "src": "spacerace_assets/dc02_mercury/nsf_arecibo_dish_2013.jpg",
+   "size": [
+    3264,
+    2448
+   ],
+   "fit": "width",
+   "push": {
+    "from": 1.08,
+    "to": 1.404,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.6,
+    0.7
+   ],
+   "title": {
+    "text": "ARECIBO RADAR, 1991",
+    "at": "y1991"
+   },
+   "labels": [
+    {
+     "text": "RADAR-BRIGHT PATCHES AT THE POLES",
+     "x": 80,
+     "y": 990,
+     "size": 36,
+     "at": "bright",
+     "box": true
+    }
+   ],
+   "credit": "Photo: Karen Pearce, NSF",
+   "filter": "contrast(1.18) brightness(1.04)",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5
+  }
+ ],
+ "cues": {
+  "ice1": [
+   4.58,
+   4.92
+  ],
+  "real": [
+   5.48,
+   5.72
+  ],
+  "water": [
+   5.72,
+   6.32
+  ],
+  "craters": [
+   7.46,
+   7.84
+  ],
+  "when": [
+   17.54,
+   17.72
+  ],
+  "mostly1": [
+   22.84,
+   23.1
+  ],
+  "metal1": [
+   23.1,
+   23.56
+  ],
+  "two": [
+   31.08,
+   31.16
+  ],
+  "spacecraft": [
+   31.16,
+   31.5
+  ],
+  "orbit": [
+   32.34,
+   32.62
+  ],
+  "starting": [
+   33.54,
+   33.78
+  ],
+  "spring": [
+   34.0,
+   34.34
+  ],
+  "weigh": [
+   35.22,
+   35.46
+  ],
+  "inside2": [
+   36.4,
+   36.62
+  ],
+  "somewhere": [
+   38.58,
+   38.86
+  ],
+  "rock1": [
+   40.4,
+   40.6
+  ],
+  "metal_t": [
+   41.02,
+   41.28
+  ],
+  "diamond1": [
+   42.84,
+   43.08
+  ],
+  "first": [
+   44.42,
+   44.86
+  ],
+  "c430": [
+   50.86,
+   51.26
+  ],
+  "celsius": [
+   52.24,
+   52.62
+  ],
+  "poles": [
+   53.9,
+   54.1
+  ],
+  "permanent": [
+   56.14,
+   56.46
+  ],
+  "y1991": [
+   59.3,
+   59.88
+  ],
+  "arecibo": [
+   60.62,
+   61.06
+  ],
+  "radar": [
+   62.64,
+   62.8
+  ],
+  "bright": [
+   64.36,
+   64.94
+  ],
+  "patches": [
+   64.94,
+   65.4
+  ],
+  "messenger1": [
+   68.42,
+   68.72
+  ],
+  "buried1": [
+   71.68,
+   71.94
+  ],
+  "pure": [
+   72.84,
+   73.26
+  ],
+  "spread": [
+   74.62,
+   74.82
+  ],
+  "city": [
+   75.22,
+   75.42
+  ],
+  "washington": [
+   76.04,
+   76.38
+  ],
+  "two_mi": [
+   78.46,
+   78.76
+  ],
+  "weigh2": [
+   83.72,
+   83.98
+  ],
+  "mercury_is": [
+   85.34,
+   85.34
+  ],
+  "small": [
+   85.58,
+   85.82
+  ],
+  "third": [
+   87.38,
+   87.7
+  ],
+  "yet": [
+   89.18,
+   89.36
+  ],
+  "second": [
+   89.8,
+   90.22
+  ],
+  "only_earth": [
+   92.72,
+   92.96
+  ],
+  "heavy": [
+   97.74,
+   98.06
+  ],
+  "drill": [
+   99.98,
+   100.18
+  ],
+  "orbit2": [
+   102.02,
+   102.34
+  ],
+  "messenger2": [
+   103.1,
+   103.4
+  ],
+  "pulled1": [
+   107.32,
+   107.72
+  ],
+  "tiny": [
+   111.84,
+   112.14
+  ],
+  "tugs": [
+   112.14,
+   112.54
+  ],
+  "map1": [
+   113.2,
+   113.4
+  ],
+  "world": [
+   114.52,
+   114.76
+  ],
+  "so1": [
+   115.9,
+   116.38
+  ],
+  "slice": [
+   119.44,
+   119.8
+  ],
+  "core2": [
+   123.18,
+   123.34
+  ],
+  "pct85": [
+   123.92,
+   124.28
+  ],
+  "that": [
+   127.24,
+   127.36
+  ],
+  "bigger": [
+   129.2,
+   129.46
+  ],
+  "km400": [
+   137.0,
+   137.44
+  ],
+  "vegas": [
+   140.7,
+   140.94
+  ],
+  "earths": [
+   141.58,
+   141.78
+  ],
+  "halfway": [
+   144.06,
+   144.54
+  ],
+  "cannonball": [
+   147.32,
+   147.9
+  ],
+  "jacket": [
+   148.92,
+   149.38
+  ],
+  "layers": [
+   152.48,
+   152.74
+  ],
+  "y2019": [
+   153.54,
+   154.0
+  ],
+  "tiny2": [
+   156.84,
+   157.14
+  ],
+  "wobbles": [
+   157.14,
+   157.72
+  ],
+  "solid1": [
+   160.22,
+   160.66
+  ],
+  "k2000": [
+   163.24,
+   163.64
+  ],
+  "nearly": [
+   165.98,
+   166.32
+  ],
+  "earths2": [
+   166.98,
+   167.36
+  ],
+  "solid2": [
+   173.86,
+   174.28
+  ],
+  "wrapped1": [
+   175.38,
+   175.6
+  ],
+  "wrapped2": [
+   176.78,
+   176.96
+  ],
+  "skin": [
+   177.58,
+   177.92
+  ],
+  "magnetic1": [
+   182.32,
+   182.56
+  ],
+  "rocky": [
+   184.04,
+   184.22
+  ],
+  "two2": [
+   186.12,
+   186.4
+  ],
+  "own": [
+   186.92,
+   187.18
+  ],
+  "earth_f": [
+   188.76,
+   188.94
+  ],
+  "mercury_f": [
+   189.6,
+   189.86
+  ],
+  "weak": [
+   195.96,
+   196.16
+  ],
+  "pct1": [
+   196.68,
+   197.02
+  ],
+  "equator": [
+   201.84,
+   202.4
+  ],
+  "k500": [
+   203.4,
+   203.94
+  ],
+  "about_fifth": [
+   206.2,
+   206.38
+  ],
+  "three": [
+   210.14,
+   210.48
+  ],
+  "magnetized": [
+   214.32,
+   214.64
+  ],
+  "already": [
+   216.36,
+   216.76
+  ],
+  "weak2": [
+   220.44,
+   220.74
+  ],
+  "hard": [
+   224.2,
+   224.98
+  ],
+  "leaking": [
+   234.7,
+   234.96
+  ],
+  "slowly1": [
+   239.62,
+   240.12
+  ],
+  "tightened": [
+   240.12,
+   240.66
+  ],
+  "shrinking": [
+   242.2,
+   242.48
+  ],
+  "mile1": [
+   245.12,
+   245.46
+  ],
+  "hundreds": [
+   246.12,
+   246.44
+  ],
+  "kilometer": [
+   251.54,
+   252.08
+  ],
+  "radius1": [
+   252.68,
+   252.94
+  ],
+  "twelve": [
+   253.66,
+   254.24
+  ],
+  "rough": [
+   260.52,
+   260.76
+  ],
+  "small2": [
+   267.76,
+   268.1
+  ],
+  "suggest": [
+   269.54,
+   269.84
+  ],
+  "like_earth": [
+   273.2,
+   273.42
+  ],
+  "hollows": [
+   277.72,
+   278.34
+  ],
+  "some1": [
+   284.24,
+   284.52
+  ],
+  "house": [
+   285.46,
+   285.72
+  ],
+  "some2": [
+   286.28,
+   286.54
+  ],
+  "seen": [
+   289.1,
+   289.28
+  ],
+  "youngest": [
+   293.12,
+   293.4
+  ],
+  "something_ev": [
+   296.08,
+   296.38
+  ],
+  "odd": [
+   301.62,
+   301.96
+  ],
+  "diamond2": [
+   311.32,
+   311.72
+  ],
+  "graphite": [
+   322.3,
+   322.54
+  ],
+  "the_same": [
+   322.92,
+   323.14
+  ],
+  "crust2": [
+   326.26,
+   326.72
+  ],
+  "ocean": [
+   327.68,
+   328.02
+  ],
+  "y2024": [
+   332.36,
+   332.8
+  ],
+  "right_where": [
+   336.94,
+   337.14
+  ],
+  "k50000": [
+   340.16,
+   340.48
+  ],
+  "recreated": [
+   343.96,
+   344.56
+  ],
+  "solid3": [
+   348.98,
+   349.22
+  ],
+  "grew": [
+   349.94,
+   350.28
+  ],
+  "diamond3": [
+   352.76,
+   353.02
+  ],
+  "k15": [
+   357.36,
+   357.9
+  ],
+  "numbers": [
+   361.3,
+   361.6
+  ],
+  "different": [
+   362.72,
+   363.1
+  ],
+  "layer2": [
+   367.1,
+   367.3
+  ],
+  "on_middle": [
+   370.66,
+   370.88
+  ],
+  "thicker": [
+   372.0,
+   372.24
+  ],
+  "buried2": [
+   377.76,
+   378.02
+  ],
+  "k400b": [
+   378.3,
+   378.74
+  ],
+  "under": [
+   379.8,
+   380.3
+  ],
+  "planet_closest": [
+   381.52,
+   381.86
+  ],
+  "sun2": [
+   382.68,
+   382.92
+  ],
+  "diamonds": [
+   383.5,
+   383.76
+  ],
+  "carries": [
+   386.96,
+   387.22
+  ],
+  "heat2": [
+   387.22,
+   387.66
+  ],
+  "affect": [
+   393.7,
+   393.9
+  ],
+  "magnetic3": [
+   394.08,
+   394.32
+  ],
+  "model": [
+   397.62,
+   397.9
+  ],
+  "why": [
+   407.64,
+   407.9
+  ],
+  "slammed": [
+   413.34,
+   413.88
+  ],
+  "blasted": [
+   415.12,
+   415.44
+  ],
+  "farther": [
+   419.1,
+   419.42
+  ],
+  "knocked": [
+   422.42,
+   422.72
+  ],
+  "hit": [
+   425.02,
+   425.24
+  ],
+  "collisions": [
+   425.58,
+   425.88
+  ],
+  "pulled2": [
+   434.28,
+   434.68
+  ],
+  "closest2": [
+   437.32,
+   437.7
+  ],
+  "hollows2": [
+   440.74,
+   441.34
+  ],
+  "potassium": [
+   446.7,
+   446.92
+  ],
+  "thorium": [
+   449.28,
+   449.78
+  ],
+  "mix": [
+   451.56,
+   451.72
+  ],
+  "whatever": [
+   454.46,
+   454.78
+  ],
+  "held": [
+   456.22,
+   456.42
+  ],
+  "rules": [
+   458.92,
+   459.12
+  ],
+  "first2": [
+   468.42,
+   468.66
+  ],
+  "bepi": [
+   473.22,
+   473.46
+  ],
+  "europe": [
+   475.02,
+   475.22
+  ],
+  "launched": [
+   476.1,
+   476.36
+  ],
+  "spent": [
+   478.1,
+   478.28
+  ],
+  "nov21": [
+   480.3,
+   480.88
+  ],
+  "slipped": [
+   481.76,
+   481.98
+  ],
+  "dec9": [
+   483.84,
+   484.18
+  ],
+  "split": [
+   484.96,
+   485.2
+  ],
+  "mpo": [
+   487.2,
+   487.64
+  ],
+  "japans": [
+   488.1,
+   488.72
+  ],
+  "second2": [
+   490.18,
+   490.56
+  ],
+  "first3": [
+   492.78,
+   493.06
+  ],
+  "april": [
+   495.66,
+   495.86
+  ],
+  "radio": [
+   499.06,
+   499.34
+  ],
+  "map2": [
+   501.34,
+   501.52
+  ],
+  "underneath": [
+   504.78,
+   505.02
+  ],
+  "measure": [
+   507.28,
+   507.52
+  ],
+  "big": [
+   511.2,
+   511.44
+  ],
+  "and_how": [
+   512.66,
+   513.08
+  ],
+  "sharper": [
+   514.94,
+   515.3
+  ],
+  "diamond5": [
+   517.16,
+   517.44
+  ],
+  "real2": [
+   519.06,
+   519.4
+  ],
+  "bet_end": [
+   529.36,
+   529.68
+  ],
+  "b0": [
+   3.0,
+   3.06
+  ],
+  "b8": [
+   5.48,
+   5.72
+  ],
+  "b26": [
+   12.08,
+   12.14
+  ],
+  "b43": [
+   17.54,
+   17.72
+  ],
+  "b61": [
+   22.72,
+   22.84
+  ],
+  "b82": [
+   29.68,
+   29.9
+  ],
+  "b107": [
+   38.3,
+   38.58
+  ],
+  "b125": [
+   44.42,
+   44.86
+  ],
+  "b147": [
+   53.44,
+   53.64
+  ],
+  "b165": [
+   59.3,
+   59.88
+  ],
+  "b182": [
+   66.66,
+   66.94
+  ],
+  "b192": [
+   70.74,
+   70.8
+  ],
+  "b203": [
+   74.62,
+   74.82
+  ],
+  "b229": [
+   82.2,
+   82.28
+  ],
+  "b252": [
+   89.12,
+   89.18
+  ],
+  "b281": [
+   99.54,
+   99.72
+  ],
+  "b292": [
+   103.1,
+   103.4
+  ],
+  "b314": [
+   111.0,
+   111.14
+  ],
+  "b330": [
+   115.9,
+   116.38
+  ],
+  "b364": [
+   127.24,
+   127.36
+  ],
+  "b377": [
+   131.32,
+   131.4
+  ],
+  "b403": [
+   138.86,
+   139.08
+  ],
+  "b412": [
+   141.58,
+   141.78
+  ],
+  "b425": [
+   145.38,
+   145.5
+  ],
+  "b437": [
+   150.8,
+   151.0
+  ],
+  "b457": [
+   158.96,
+   159.14
+  ],
+  "b476": [
+   165.52,
+   165.72
+  ],
+  "b501": [
+   172.3,
+   172.56
+  ],
+  "b521": [
+   178.84,
+   178.94
+  ],
+  "b537": [
+   183.58,
+   183.68
+  ],
+  "b557": [
+   190.5,
+   190.54
+  ],
+  "b568": [
+   194.18,
+   194.34
+  ],
+  "b582": [
+   198.7,
+   199.04
+  ],
+  "b611": [
+   208.3,
+   208.4
+  ],
+  "b628": [
+   212.54,
+   212.74
+  ],
+  "b647": [
+   219.4,
+   219.8
+  ],
+  "b668": [
+   225.3,
+   225.46
+  ],
+  "b686": [
+   233.32,
+   233.52
+  ],
+  "b703": [
+   238.9,
+   238.94
+  ],
+  "b711": [
+   243.24,
+   243.32
+  ],
+  "b734": [
+   250.68,
+   250.84
+  ],
+  "b754": [
+   256.42,
+   256.72
+  ],
+  "b777": [
+   263.56,
+   263.74
+  ],
+  "b799": [
+   272.42,
+   272.56
+  ],
+  "b814": [
+   276.84,
+   277.06
+  ],
+  "b846": [
+   288.76,
+   288.9
+  ],
+  "b859": [
+   292.66,
+   292.8
+  ],
+  "b888": [
+   301.3,
+   301.62
+  ],
+  "unusually_d0": [
+   313.66,
+   314.12
+  ],
+  "b910": [
+   309.92,
+   310.48
+  ],
+  "b919": [
+   315.38,
+   315.86
+  ],
+  "b934": [
+   321.02,
+   321.28
+  ],
+  "b969": [
+   332.28,
+   332.36
+  ],
+  "b984": [
+   336.94,
+   337.14
+  ],
+  "b1008": [
+   343.88,
+   343.96
+  ],
+  "b1020": [
+   347.42,
+   347.54
+  ],
+  "b1065": [
+   361.08,
+   361.18
+  ],
+  "b1096": [
+   370.66,
+   370.88
+  ],
+  "b1111": [
+   375.14,
+   375.42
+  ],
+  "b1139": [
+   385.32,
+   385.66
+  ],
+  "b1169": [
+   395.62,
+   395.7
+  ],
+  "planets_y1": [
+   410.04,
+   410.46
+  ],
+  "b1192": [
+   404.64,
+   405.12
+  ],
+  "b1214": [
+   412.32,
+   412.58
+  ],
+  "b1232": [
+   418.36,
+   418.64
+  ],
+  "b1252": [
+   423.62,
+   423.8
+  ],
+  "b1261": [
+   426.74,
+   426.94
+  ],
+  "b1280": [
+   433.48,
+   433.56
+  ],
+  "messenger_clue": [
+   444.24,
+   444.42
+  ],
+  "b1303": [
+   440.34,
+   440.52
+  ],
+  "b1320": [
+   446.36,
+   446.4
+  ],
+  "b1341": [
+   454.28,
+   454.46
+  ],
+  "b1366": [
+   462.84,
+   463.36
+  ],
+  "b1370": [
+   465.7,
+   466.08
+  ],
+  "b1392": [
+   473.22,
+   473.46
+  ],
+  "b1412": [
+   480.22,
+   480.3
+  ],
+  "b1436": [
+   489.78,
+   489.8
+  ],
+  "b1445": [
+   492.64,
+   492.68
+  ],
+  "b1456": [
+   495.52,
+   495.66
+  ],
+  "b1465": [
+   498.92,
+   499.06
+  ],
+  "b1497": [
+   509.6,
+   509.84
+  ],
+  "b1527": [
+   518.74,
+   518.82
+  ],
+  "b1552": [
+   526.1,
+   526.26
+  ]
+ },
+ "durationS": 60.0,
+ "textHandoff": true
+}

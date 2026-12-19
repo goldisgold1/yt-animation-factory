@@ -1,0 +1,42 @@
+{
+  "_about": "Cinematic look test (owner, 2026-12-17): four hero frames, 2 s each. Render stills at frames 24, 72, 120, 168.",
+  "durationS": 8,
+  "cues": {},
+  "shots": [
+    {
+      "id": "A terminator relief close-up",
+      "type": "globe",
+      "start": 0,
+      "sky": { "u": 0.38, "v": 0.47, "zoom": 2.6, "roll": -20, "opacity": 0.3 },
+      "vignette": 0.6,
+      "view": { "cx": 1080, "cy": 1000, "radiusPx": 1350, "yaw": { "base": 205, "rate": 1.2 }, "tilt": 18, "roll": -12, "sun": [-0.97, 0.16, 0.18], "relief": 9 }
+    },
+    {
+      "id": "B sunrise over the limb",
+      "type": "globe",
+      "start": 2,
+      "sky": { "u": 0.5, "v": 0.5, "zoom": 2.4, "roll": -14, "opacity": 0.5 },
+      "vignette": 0.5,
+      "flare": { "x": 1010, "y": 792, "strength": 1, "size": 46 },
+      "view": { "cx": 960, "cy": 4010, "radiusPx": 3200, "yaw": 40, "tilt": 6, "roll": 0, "sun": [0.06, 0.3, -0.95], "relief": 8 }
+    },
+    {
+      "id": "C cutaway in cinematic light",
+      "type": "globe",
+      "start": 4,
+      "sky": { "u": 0.62, "v": 0.52, "zoom": 2.4, "roll": 10, "opacity": 0.25 },
+      "vignette": 0.5,
+      "flare": { "x": -60, "y": -40, "strength": 0.55, "size": 60 },
+      "cutaway": { "mode": "open" },
+      "view": { "cx": 930, "cy": 570, "radiusPx": 420, "yaw": -30, "tilt": 12, "roll": 0, "sun": [-0.55, 0.42, 0.72], "relief": 7 }
+    },
+    {
+      "id": "D full planet and the Milky Way",
+      "type": "globe",
+      "start": 6,
+      "sky": { "u": 0.5, "v": 0.5, "zoom": 2.2, "roll": -18, "opacity": 0.5 },
+      "vignette": 0.6,
+      "view": { "cx": 1180, "cy": 560, "radiusPx": 340, "yaw": 70, "tilt": 8, "roll": -6, "sun": [-0.86, 0.24, 0.44], "relief": 7 }
+    }
+  ]
+}

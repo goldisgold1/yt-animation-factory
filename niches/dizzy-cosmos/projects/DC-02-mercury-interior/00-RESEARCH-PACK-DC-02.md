@@ -121,6 +121,7 @@ The order goes from the strange surface, to clues about the inside, to the core 
   - "the unusual darkness of Mercury's surface is due to the widespread presence of graphite" (Xu et al. 2024)
   - "minerals that solidified would all sink with the exception of graphite, which would have been buoyant" (APL, 2016)
   - "The deepest place in the ocean measures 10,935 meters (35,876 feet)." (NOAA)
+  - On-screen scale marker only (not spoken): Mount Everest 8,848.86 m, the official height China and Nepal announced on 8 December 2020 (NPR, https://www.npr.org/2020/12/08/944152693/everest-gets-a-growth-spurt-as-china-nepal-revise-official-elevation-upward ; Al Jazeera, https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres). Added 2026-12-18 for the picture v3 diamond chart, which labels it 8,849 m (rounded, correct).
 - **Say it like this:** "Mercury's surface is darkened by graphite, the same stuff that's in a pencil. Deep down, where the rock meets the metal, the pressure is enormous. A study from twenty twenty-four says that as the iron heart froze, carbon came out of the metal as diamond. Their estimate: a layer around fifteen to eighteen kilometres thick, give or take about ten. On their average numbers, that's thicker than the deepest part of Earth's ocean is deep."
 - **Caution:** Always "may", "a study estimates". The error bar is almost as big as the number. Nobody has seen this layer.
 
@@ -158,6 +159,7 @@ The order goes from the strange surface, to clues about the inside, to the core 
 ---
 
 - **Re-checked 17 December 2026** (ESA arrival article, same URL): still "Both missions will begin science operations in April 2027." New since the first read: "Mio orbiter separated from one another on the night of 9 December 2026"; the European orbiter was "on track to eject Mio's sunshield (MOSIF) on 16 December, before steering itself onto its own science orbit over the next three months." The hook's "starting next spring" still holds. Re-check again before recording.
+- **Re-checked 17 December 2026, evening** (live updates page and the arrival article): nothing newer than 10 December on either page, so the MOSIF sunshield outcome (16 December) is still unconfirmed; the full script does not mention it. Still "Both missions will begin science operations in April 2027." The only issue reported after separation: "we briefly lost contact with MPO as it reconfigured itself", then health checks passed. Nothing in the script changes.
 
 ### Finding 11. Two comparisons for the core reveal (added 17 December 2026)
 
@@ -169,6 +171,18 @@ The order goes from the strange surface, to clues about the inside, to the core 
   - "Surrounding the inner core is the outer core. This layer is about 1,400 miles (2,300 kilometers) thick" (NASA, Earth facts)
 - **Say it like this:** "That ball of metal, on its own, is bigger than our entire Moon." "Earth's core only makes it a little past halfway out."
 - **Caution:** compare radius with radius (or width with width), never the core's radius with the Moon's width.
+
+### Finding 12. Scale and derived numbers used in the full script (added 17 December 2026)
+
+- **Los Angeles to Las Vegas** (pilot and script comparison for the 400 km rocky shell): the drive is about 270 miles (about 435 km) on I-15, so "roughly" 400 km holds. Source: Enterprise road trip guide, https://www.enterprise.com/en/road-trips/los-angeles-to-las-vegas.html ; Hilton travel guide, https://www.hilton.com/en/travel/articles/west-coast-road-trip-los-angeles-to-las-vegas (travel pages, not an official transport source; fine for a "roughly" comparison only).
+- **"More than fifty thousand times the air pressure"** (derived): core-mantle boundary pressure 5.4 to 5.8 GPa (finding 8) divided by sea-level air pressure 101,325 Pa = about 53,000 to 57,000.
+- **"Between a few kilometers and nearly thirty"** (derived): 14.9 minus 10.6 = 4.3 km; 18.3 plus 10.6 = 28.9 km (finding 8).
+- **"About a fifth of the planet's radius"** (derived): 484 km over 2,440 km = 0.20 (finding 5).
+- **"Twenty-one years later"** (derived): Arecibo 1991 to MESSENGER 2012 (finding 2).
+- **"The two numbers come from two slightly different pictures of how Mercury's mass is spread out inside"**: Xu et al. 2024 give 14.9 km for a moment of inertia (MOI) of 0.333 and 18.3 km for 0.343 (finding 8); the moment of inertia describes how mass is distributed inside a planet. "Sharper numbers for the core should sharpen the diamond estimate too" is our inference from that dependence plus MORE's goal of the core's size and state (finding 10), worded as "should".
+- **Density chart (on screen only)**: NASA NSSDC Planetary Fact Sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (read 17 Dec 2026, page last updated 13 Nov 2026), kg per cubic metre: Mercury 5429, Venus 5243, Earth 5514, Mars 3934, Jupiter 1326, Saturn 687, Uranus 1270, Neptune 1638 (the table's Moon column, 3340, sits between Earth and Mars). The chart shows Earth as 5,513 to match NASA's Earth and Mercury facts pages (finding 6); either is fine.
+- **Potassium against thorium**: PIA14852 via finding 9 (potassium boils off easily, thorium does not; the ratio is similar to the other rocky planets).
+- **"Several ideas about how Mercury was made predicted it should have far less of that easily evaporating stuff"**: Blewett et al. 2011 via finding 3 ("more volatile elements than several formation models predict") and PIA14852 via finding 9.
 
 ## 3. School myths vs real science
 

@@ -1,0 +1,184 @@
+{
+ "_about": "Test props for the DC-02 v8 shot types (spinOrbit, dayYear, sunPath, radarWobble, exoplanetCutaway, instrumentCards). Not an episode.",
+ "durationS": 50,
+ "cues": {},
+ "textHandoff": true,
+ "shots": [
+  {
+   "id": "T1 spinOrbit",
+   "type": "spinOrbit",
+   "start": 0,
+   "period": 4.0,
+   "drawAt": "@start",
+   "counter": {
+    "at": "@start+0.5"
+   },
+   "labels": [
+    {
+     "text": "3 SPINS FOR EVERY 2 ORBITS",
+     "x": 960,
+     "y": 110,
+     "size": 40,
+     "anchor": "middle",
+     "box": true,
+     "at": "@start+0.3"
+    }
+   ]
+  },
+  {
+   "id": "T2 dayYear",
+   "type": "dayYear",
+   "start": 8,
+   "heading": {
+    "text": "A DAY LONGER THAN A YEAR",
+    "at": "@start+0.1"
+   },
+   "rows": [
+    {
+     "text": "ONE MERCURY YEAR",
+     "days": 88,
+     "at": "@start+0.5"
+    },
+    {
+     "text": "ONE MERCURY DAY (SUNRISE TO SUNRISE)",
+     "days": 176,
+     "at": "@start+2.0",
+     "highlight": true,
+     "value": "176 EARTH DAYS"
+    }
+   ],
+   "bracket": {
+    "at": "@start+4.0",
+    "row": 1,
+    "every": 88,
+    "text": "= 2 MERCURY YEARS"
+   }
+  },
+  {
+   "id": "T3 sunPath",
+   "type": "sunPath",
+   "start": 15,
+   "progress": {
+    "from": 0.0,
+    "to": 1.0,
+    "t0": "@start+0.3",
+    "t1": "@end-0.3",
+    "ease": "linear"
+   },
+   "marks": [
+    {
+     "u": 0.16,
+     "text": "IT STOPS",
+     "at": "@start+1.6"
+    },
+    {
+     "u": 0.33,
+     "text": "SETS AGAIN",
+     "at": "@start+2.6",
+     "dy": 80
+    },
+    {
+     "u": 0.45,
+     "text": "RISES AGAIN",
+     "at": "@start+3.4",
+     "dy": -80
+    }
+   ]
+  },
+  {
+   "id": "T4 radarWobble",
+   "type": "radarWobble",
+   "start": 22,
+   "beamAt": "@start+0.3",
+   "planet": {
+    "ampDeg": 16,
+    "period": 2.6,
+    "since": "@start+1.0"
+   },
+   "chart": {
+    "at": "@start+2.5"
+   },
+   "title": {
+    "text": "RADAR FROM EARTH",
+    "at": "@start+0.2"
+   }
+  },
+  {
+   "id": "T5 exoplanetCutaway",
+   "type": "exoplanetCutaway",
+   "start": 29,
+   "cutaway": {
+    "mode": "open-at",
+    "at": "@start+1.0"
+   },
+   "labels": [
+    {
+     "text": "AN IRON-RICH WORLD",
+     "x": 1180,
+     "y": 1000,
+     "size": 40,
+     "anchor": "middle",
+     "box": true,
+     "at": "@start+1.6"
+    },
+    {
+     "text": "RED DWARF STAR",
+     "x": 300,
+     "y": 560,
+     "size": 32,
+     "anchor": "middle",
+     "box": true,
+     "at": "@start+0.5"
+    }
+   ]
+  },
+  {
+   "id": "T6 exoplanet lineup",
+   "type": "exoplanetCutaway",
+   "start": 36,
+   "mode": "lineup",
+   "lineup": {
+    "planetKm": 7400,
+    "earthSrc": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+    "planetText": "SUPER-MERCURY (EXAMPLE)",
+    "at": "@start+0.6"
+   }
+  },
+  {
+   "id": "T7 instrumentCards",
+   "type": "instrumentCards",
+   "start": 43,
+   "heading": {
+    "text": "WHAT BEPICOLOMBO WILL MEASURE",
+    "at": "@start+0.1"
+   },
+   "cards": [
+    {
+     "icon": "radio",
+     "title": "RADIO SCIENCE",
+     "line": "tracks the orbiter to map gravity inside",
+     "at": "@start+0.6"
+    },
+    {
+     "icon": "accel",
+     "title": "ACCELEROMETER",
+     "line": "removes the Sun's push from the signal",
+     "at": "@start+1.2"
+    },
+    {
+     "icon": "laser",
+     "title": "LASER ALTIMETER",
+     "line": "measures the shape and the tides",
+     "at": "@start+1.8",
+     "highlight": true
+    },
+    {
+     "icon": "magnet",
+     "title": "MAGNETOMETER",
+     "line": "maps the lopsided magnetic field",
+     "at": "@start+2.4"
+    }
+   ]
+  }
+ ]
+}

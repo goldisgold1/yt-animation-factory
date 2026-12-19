@@ -4,6 +4,8 @@ import { MT2D_PlutoKuiper } from './match_tests/MT2D_PlutoKuiper';
 import { MT3D_JupiterReveal } from './match_tests/MT3D_JupiterReveal';
 import { MTArch_ArtemisPress } from './match_tests/MTArch_ArtemisPress';
 import { DC02_MercuryHero, DC02_HERO_DEFAULTS } from './episodes/dc02_mercury/DC02_MercuryHero';
+import { DC02_Pilot, DC02_PILOT_FPS, DC02_PILOT_FRAMES } from './episodes/dc02_mercury/DC02_Pilot';
+import { DC_Episode, DC_EPISODE_DEFAULTS, EPISODE_FPS, dcEpisodeMetadata } from './shots/Episode';
 import { Step4A_2D01_Still } from './vector_explainer/V2D01_OrbitalSystem';
 import { Step4B_2D01_Motion30s, DEFAULT_2D01_TIMING } from './vector_explainer/V2D01_Step4B_Motion';
 import {
@@ -56,6 +58,10 @@ export const SpaceRaceRoot: React.FC = () => (
     <Composition id="MT3D-JupiterReveal" component={MT3D_JupiterReveal} durationInFrames={192} fps={24} width={1920} height={1080} />
     <Composition id="MTArch-ArtemisPress" component={MTArch_ArtemisPress} durationInFrames={360} fps={24} width={1920} height={1080} />
     <Composition id="DC02-MercuryHero" component={DC02_MercuryHero} durationInFrames={1} fps={24} width={1280} height={720} defaultProps={DC02_HERO_DEFAULTS} />
+    <Composition id="DC02-Pilot" component={DC02_Pilot} durationInFrames={DC02_PILOT_FRAMES} fps={DC02_PILOT_FPS} width={1920} height={1080} />
+    {/* Any episode from a shot list: --props=props/<episode>.shots.json (see SHOT-LIST-FORMAT.md) */}
+    <Composition id="DC-Episode" component={DC_Episode} durationInFrames={72} fps={EPISODE_FPS} width={1920} height={1080}
+      defaultProps={DC_EPISODE_DEFAULTS} calculateMetadata={dcEpisodeMetadata} />
     <Composition id="Step4A-2D01-Still" component={Step4A_2D01_Still} durationInFrames={1} fps={24} width={1920} height={1080} />
     <Composition id="Step4B-2D01-Motion30s" component={Step4B_2D01_Motion30s} durationInFrames={720} fps={24} width={1920} height={1080} defaultProps={{ timing: DEFAULT_2D01_TIMING, theme: 'spacerace_benchmark' }} />
     <Composition id="Step4A-2D02-Still" component={Step4A_2D02_Still} durationInFrames={1} fps={24} width={1920} height={1080} />

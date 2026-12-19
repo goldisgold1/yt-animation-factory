@@ -1,0 +1,222 @@
+{
+  "_about": "DC-02 pilot as a shot list for the DC-Episode composition (same picture as DC02-Pilot). Format: skills/lam-video-dizzy-cosmos/references/SHOT-LIST-FORMAT.md. Cues: Whisper word times on pilot_audio.wav (copied from dc02PilotCues.ts).",
+  "durationS": 85.8,
+  "cues": {
+    "ice1": [4.64, 4.96],
+    "real": [5.84, 5.84],
+    "water": [5.84, 6.36],
+    "craters": [7.52, 7.88],
+    "strange": [10.3, 10.54],
+    "but1": [12.16, 12.22],
+    "strangest2": [13.12, 13.7],
+    "inside1": [16.24, 16.52],
+    "when": [17.68, 17.78],
+    "barely": [20.76, 21.08],
+    "mostly1": [22.92, 23.16],
+    "metal1": [23.16, 23.64],
+    "giant": [24.18, 24.5],
+    "core1": [24.96, 25.32],
+    "shell1": [26.5, 26.94],
+    "nobody1": [27.54, 27.78],
+    "but2": [29.86, 29.98],
+    "two": [31.14, 31.22],
+    "spacecraft": [31.22, 31.58],
+    "orbit": [32.4, 32.7],
+    "starting": [33.6, 33.84],
+    "spring": [34.08, 34.42],
+    "weigh": [35.3, 35.52],
+    "inside2": [36.48, 36.7],
+    "so1": [37.86, 38.34],
+    "slice": [41.32, 41.68],
+    "most": [42.86, 43.14],
+    "core2": [45.18, 45.34],
+    "pct85": [45.96, 46.36],
+    "surface": [48.46, 48.8],
+    "that": [49.4, 49.58],
+    "bigger": [51.42, 51.64],
+    "moon": [52.38, 52.94],
+    "and_rock": [53.46, 53.56],
+    "craters2": [55.46, 55.8],
+    "cliffs": [56.2, 56.44],
+    "ice2": [56.9, 57.08],
+    "km400": [59.32, 59.82],
+    "roughly": [61.28, 61.58],
+    "los": [62.18, 62.36],
+    "vegas": [63.22, 63.54],
+    "earths": [64.06, 64.4],
+    "halfway": [66.78, 67.08],
+    "so2": [67.96, 68.14],
+    "cannonball": [70.06, 70.62],
+    "jacket": [71.68, 72.12],
+    "planets": [72.7, 73.16],
+    "maybe1": [75.06, 75.3],
+    "slammed": [75.98, 76.46],
+    "blasted": [77.18, 77.46],
+    "maybe2": [79.06, 79.3],
+    "farther": [79.78, 80.1],
+    "knocked": [80.88, 81.1],
+    "honestly": [81.98, 82.3],
+    "yet": [83.44, 83.72]
+
+  },
+  "shots": [
+    { "id": "H1 planet in glare", "type": "globe", "start": 0,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "glare": { "from": 0, "to": 0.55, "t0": "@start+0.4", "t1": "@start+3.0" },
+      "stars": { "dx": { "rate": -6 } },
+      "view": { "cx": 1090, "cy": 560, "radiusPx": { "from": 330, "to": 368, "ease": "linear" },
+        "yaw": { "base": 120, "rate": 2.2 }, "tilt": 8, "roll": -8, "sun": [-0.92, 0.22, -0.3],
+        "expo": { "from": 0, "to": 1, "t0": "@start+0.3", "t1": "@start+2.6", "ease": "outQuad" } } },
+
+    { "id": "H2 water ice", "type": "still", "start": 5.6,
+      "src": "spacerace_assets/dc02_mercury/pia19411_water_ice_mercury.jpg", "size": [4000, 2179], "fit": "width",
+      "push": { "from": 1.0, "to": 1.38, "ease": "inOutQuad" }, "focus": [0.48, 0.52],
+      "labels": [
+        { "text": "WATER ICE", "x": 1245, "y": 290, "size": 46, "box": true, "at": "water+0.5", "pointer": { "from": [1230, 300], "to": [930, 555] } },
+        { "text": "RADAR-BRIGHT, SHOWN IN YELLOW", "x": 1245, "y": 345, "size": 26, "box": true, "at": "water+0.75" }
+      ],
+      "credit": "Image courtesy of NASA/JHU APL/Carnegie Institution of Washington" },
+
+    { "id": "H3 push in", "type": "globe", "start": 11.95,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": -10 }, "dy": { "rate": 2 } },
+      "view": { "cx": 960, "cy": 545, "radiusPx": { "from": 300, "to": 420, "ease": "inQuad" },
+        "yaw": { "base": 40, "rate": 3 }, "tilt": 6, "roll": 4, "sun": [-0.78, 0.28, 0.56] } },
+
+    { "id": "H4 drop", "type": "globe", "start": 17.55,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": 26 }, "dy": { "rate": -3 } },
+      "view": { "cx": { "from": 880, "to": 980, "ease": "linear" }, "cy": 560,
+        "radiusPx": { "from": 440, "to": 470, "ease": "linear" },
+        "yaw": { "from": -10, "to": 22, "ease": "outQuad" }, "tilt": { "from": 2, "to": 14 }, "roll": 0,
+        "sun": [-0.7, 0.32, 0.64] } },
+
+    { "id": "H5 mostly metal (cut open)", "type": "globe", "start": 22.75,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": -8 } },
+      "view": { "cx": { "from": 990, "to": 960, "ease": "linear" }, "cy": 560,
+        "radiusPx": { "from": 450, "to": 480, "ease": "linear" },
+        "yaw": { "from": -52, "to": -36, "ease": "outQuad" }, "tilt": { "from": 4, "to": 9 }, "roll": 0,
+        "sun": [-0.38, 0.42, 0.82] },
+      "cutaway": { "mode": "open" } },
+
+    { "id": "H6 BepiColombo", "type": "orbits", "start": 29.72,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": -4 } },
+      "planet": { "cx": 640, "cy": 650, "radiusPx": 160, "yaw": { "base": 70, "rate": 6 }, "tilt": 8, "sun": [-0.45, 0.35, 0.82] },
+      "rot": -35,
+      "orbits": [
+        { "a": 1.42, "flat": 0.42, "c": 0, "phase": { "base": 1.2, "rate": 1.6 }, "glow": "#9fd0ff", "drawAt": "two" },
+        { "a": 3.0, "flat": 0.42, "c": 1.95, "phase": { "base": 2.6, "rate": 0.32 }, "glow": "#ffd59a", "drawAt": "spacecraft+0.25" }
+      ],
+      "labels": [
+        { "text": "ESA · MPO", "x": 870, "y": 855, "size": 38, "at": "spacecraft" },
+        { "text": "JAXA · MIO", "x": 1318.7684190768814, "y": 205.7274624099715, "size": 38, "at": "spacecraft+0.35" },
+        { "text": "IN ORBIT SINCE 21 NOV 2026", "x": 1840, "y": 940, "size": 36, "anchor": "end", "at": "orbit" },
+        { "text": "SCIENCE FROM APRIL 2027", "x": 1840, "y": 995, "size": 36, "anchor": "end", "at": "starting" }
+      ],
+      "title": { "text": "BEPICOLOMBO", "at": "orbit-0.1" } },
+
+    { "id": "P1 slice and ruler", "type": "globe", "start": 37.72,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": -7 } },
+      "view": { "cx": { "from": 930, "to": 900, "ease": "linear" }, "cy": 560,
+        "radiusPx": { "from": 330, "to": 400, "ease": "inOutQuad" },
+        "yaw": { "from": -54, "to": -26, "ease": "inOutQuad" }, "tilt": 12, "roll": 0, "sun": [-0.38, 0.42, 0.82] },
+      "cutaway": { "mode": "open-at", "at": "slice+0.15" },
+      "ruler": {
+        "draw": { "from": 0, "to": 1, "t0": "core2", "t1": "pct85+0.2", "ease": "snap" },
+        "core": { "at": "pct85", "text": "IRON CORE" },
+        "coreSub": { "at": "pct85+0.25", "text": "85% OF THE RADIUS" } } },
+
+    { "id": "P3 core vs Moon", "type": "scale", "start": 49.28,
+      "stars": { "dx": { "rate": -5 }, "fade": 0.6 },
+      "cy": 520, "largestPx": 300, "spin": { "base": 0.6, "rate": 0.08 },
+      "bodies": [
+        { "kind": "molten", "radiusKm": 2074, "x": { "from": 960, "to": 640, "t1": "@start+1.0", "ease": "snap" }, "tiltX": 0.25, "spinMul": 1.6,
+          "labels": [
+            { "text": "MERCURY'S IRON CORE", "dy": 80, "size": 38, "at": "that+0.3" },
+            { "text": "RADIUS ≈ 2,070 KM", "dy": 128, "size": 30, "at": "bigger+0.5" } ] },
+        { "kind": "textured", "texture": "spacerace_assets/textures/nasa_lroc_color_2k.jpg", "radiusKm": 1740,
+          "x": { "from": 2350, "to": 1300, "t0": "bigger-0.2", "t1": "bigger+0.6", "ease": "snap" }, "tiltX": 0.1, "spinMul": 1,
+          "labels": [
+            { "text": "THE MOON", "dy": 80, "size": 38, "at": "bigger+0.4" },
+            { "text": "RADIUS ≈ 1,740 KM", "dy": 128, "size": 30, "at": "bigger+0.6" } ] }
+      ] },
+
+    { "id": "P4 rocky shell", "type": "globe", "start": 54.3,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": -9 } },
+      "view": { "cx": { "from": 820, "to": 640, "ease": "inOutQuad" }, "cy": { "from": 560, "to": 780, "ease": "inOutQuad" },
+        "radiusPx": { "from": 420, "to": 700, "ease": "inOutQuad" },
+        "yaw": { "from": -22, "to": -30 }, "tilt": 12, "roll": 0, "sun": [-0.38, 0.42, 0.82] },
+      "cutaway": { "mode": "open" },
+      "ruler": {
+        "draw": { "from": 0, "to": 1, "t0": "km400-1.5", "t1": "km400-0.8", "ease": "snap" },
+        "shell": { "at": "km400-0.8", "text": "ROCKY SHELL ≈ 400 KM" } } },
+
+    { "id": "P5 LA to Vegas", "type": "map", "start": 60.45,
+      "center": [-116.6, 35.05], "pxPerDeg": 300, "outlines": "us-southwest", "highlight": ["US-CA", "US-NV"],
+      "zoom": { "from": 1.0, "to": 1.06, "ease": "linear" },
+      "regions": [
+        { "text": "CALIFORNIA", "lonlat": [-119.4, 35.6] },
+        { "text": "NEVADA", "lonlat": [-115.6, 36.55] },
+        { "text": "ARIZONA", "lonlat": [-113.6, 34.4] },
+        { "text": "PACIFIC OCEAN", "lonlat": [-119.3, 33.45], "kind": "sea" }
+      ],
+      "route": {
+        "points": [[-118.24, 34.05], [-117.65, 34.06], [-117.45, 34.32], [-117.29, 34.54], [-117.02, 34.9], [-116.07, 35.27], [-115.39, 35.61], [-115.14, 36.17]],
+        "draw": { "from": 0, "to": 1, "t0": "@start+0.15", "t1": "vegas-0.1", "ease": "smooth" },
+        "label": { "text": "≈ 400 KM", "dx": 120, "dy": 96, "size": 50, "at": "los" } },
+      "cities": [
+        { "lonlat": [-118.24, 34.05], "text": "LOS ANGELES", "dx": -24, "dy": 62, "size": 40, "anchor": "middle", "at": "@start+0.1" },
+        { "lonlat": [-115.14, 36.17], "text": "LAS VEGAS", "dx": 34, "dy": -30, "size": 40, "at": "vegas-0.15", "dotAt": "vegas-0.05" }
+      ] },
+
+    { "id": "P6 Earth vs Mercury sections", "type": "sections", "start": 64.35,
+      "stars": { "dx": { "rate": -4 }, "fade": 0.5 },
+      "cy": 500, "r": 290, "zoom": { "from": 1.0, "to": 1.04, "ease": "linear" },
+      "discs": [
+        { "look": "earth", "cx": 560, "labels": [
+          { "text": "EARTH", "dy": 80, "size": 44 },
+          { "text": "CORE: 55% OF THE WAY OUT", "dy": 128, "size": 30, "at": "halfway-0.2" } ] },
+        { "look": "mercury", "cx": 1360, "labels": [
+          { "text": "MERCURY", "dy": 80, "size": 44 },
+          { "text": "CORE: 85% OF THE WAY OUT", "dy": 128, "size": 30, "at": "earths+0.3" } ] }
+      ],
+      "note": "Shown at the same size" },
+
+    { "id": "P7 cannonball (slice flies back)", "type": "globe", "start": 67.6, "dissolveIn": 0.45,
+      "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg", "section": "mercury",
+      "stars": { "dx": { "rate": 10 } },
+      "view": { "cx": 960, "cy": 575, "radiusPx": { "from": 360, "to": 430, "ease": "linear" },
+        "yaw": { "from": -12, "to": 30, "ease": "linear" }, "tilt": { "from": 26, "to": 14 }, "roll": 0, "sun": [-0.38, 0.42, 0.82] },
+      "cutaway": { "mode": "close-at", "at": "cannonball", "until": "jacket.end+0.1" } },
+
+    { "id": "P8 giant impact", "type": "scenarioImpact", "start": 74.98,
+      "stars": { "fade": 0.5 },
+      "cx": 820, "cy": 560, "r": 270, "coreR": 150, "hit": "slammed+0.1", "blast": "blasted",
+      "labels": [
+        { "text": "YOUNG MERCURY", "x": 820, "y": 920, "size": 36, "anchor": "middle", "at": "@start+0.15", "outAt": "blasted" },
+        { "text": "MOSTLY IRON LEFT", "x": 820, "y": 920, "size": 36, "anchor": "middle", "at": "blasted+0.5" }
+      ],
+      "title": { "text": "A GIANT IMPACT?", "at": "@start+0.08" } },
+
+    { "id": "P9 born farther out", "type": "scenarioMigrate", "start": 78.98,
+      "stars": { "fade": 0.5 },
+      "sun": [250, 640], "inner": [430, 150], "outer": [1200, 420], "knock": "knocked", "settle": "@end-0.1",
+      "phase": { "base": -0.32, "rate": 0.22 },
+      "labels": [
+        { "text": "MERCURY'S ORBIT TODAY", "x": 90, "y": 850, "size": 30, "at": "@start+0.2" },
+        { "text": "ABOUT AS FAR OUT AS MARS", "x": 560, "y": 178, "size": 30, "at": "farther" }
+      ],
+      "title": { "text": "BORN FARTHER OUT?", "at": "@start+0.08" } },
+
+    { "id": "P10 MESSENGER departing (PIA11412)", "type": "clip", "start": 81.86,
+      "src": "spacerace_assets/dc02_mercury/pia11412_messenger_departing_1080.mp4", "startFromS": 2.3, "playbackRate": 0.72,
+      "width": 1080, "height": 1080,
+      "credit": "Video courtesy of NASA/JHU APL/Carnegie Institution of Washington" },
+
+    { "id": "end black", "type": "black", "start": 84.25 }
+  ]
+}

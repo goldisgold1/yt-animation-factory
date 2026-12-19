@@ -37,6 +37,19 @@ Reference frames used for comparison are saved in `<channel>/reference_frames/` 
 | Archival | | | | | |
 | Edit rhythm (tested in the pilot) | | | | | |
 
+## 2b. Picture mix and sound design (addendum A1 point 6; the numbers A8 checks before a full render)
+
+| Measure | Reference (MEASURED or OBSERVED, with source) | Our rule |
+|---|---|---|
+| Share of runtime: hero renders / 3D / 2D / real footage and photos / people / text cards / black | | |
+| Distinct kinds of picture per episode; longest run of one kind | | e.g. at most 2 in a row |
+| Text on screen (labels only, or sentence slides) | | |
+| Movement: static holds over about 2 s; how depth is shown | | |
+| One look: how every source (3D, 2D, photos, archive) is graded into one world; card and chart style | | |
+| Music cues per episode, instruments; planned silences | | |
+| Sound effects per minute, where they sit | | |
+| Episode length band; earnings per 1,000 views (market tool) | | |
+
 ## 3. The five things that matter most
 
 1.

@@ -1,3 +1,5 @@
+> **ARCHIVED 2026-12-19. History only, do not follow.** The current operating manual is `YOUTUBE_OS.md` at the repo root (its decisions log lists what replaced the rules and numbers in this file).
+
 # SOP 18 SUBSYSTEMS — QUY TRÌNH TỪ CHỌN NICHE ĐẾN HỆ THỐNG YOUTUBE $200K
 
 > **Đã được thay một phần bởi v6 (2026-12-16).** Về tái tạo phong cách, kiểm tra và duyệt: `skills/recreate-animation-style/` và `STYLE_SHEET.md` của từng kênh thắng file này. Không điểm số của model hay script nào là cổng đậu/rớt; chủ kênh tự duyệt Match Test, pilot và từng tập bằng cách xem bản mình và bản đối thủ nối tiếp nhau, có bật tiếng.

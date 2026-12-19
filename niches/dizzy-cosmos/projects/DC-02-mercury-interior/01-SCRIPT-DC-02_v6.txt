@@ -1,0 +1,65 @@
+The planet closest to the Sun has ice. Real water ice, hiding in craters where sunlight never reaches. But the ice isn't the strangest thing about Mercury. The strangest thing is inside. When we finally measured what's in there, it turned out Mercury is barely a rocky planet at all. It's mostly metal, a giant iron core wrapped in a thin rocky shell. Nobody knows why it's built like this. But a few weeks ago, two spacecraft slipped into orbit around it, and starting next spring, they're going to weigh this planet from the inside.
+
+And somewhere down there, right where the rock meets the metal, there might be a layer of diamond.
+
+First, though, the ice. How does it survive here? By day, the ground on Mercury heats up to about four hundred and thirty degrees Celsius. But near the poles, the floors of some craters sit in permanent shadow, where sunlight never reaches. In nineteen ninety-one, the Arecibo radio telescope pointed its radar at Mercury and saw unusually bright patches right there. Twenty-one years later, NASA's MESSENGER spacecraft took a closer look, and its measurements matched buried layers of nearly pure water ice. Spread over a city the size of Washington, D.C., that ice would be more than two miles thick.
+
+But the ice is only on the surface. The real puzzle shows up when you weigh Mercury.
+
+Mercury is small, only a little more than a third as wide as Earth. And yet it's the second densest planet in the solar system. Only Earth is denser. Something that small shouldn't be packed that tightly, unless something heavy is hiding inside.
+
+You can't drill into a planet. But you can orbit it. MESSENGER circled Mercury for years, and on every pass, the planet's gravity pulled on it slightly differently, depending on what was underneath. Add up all of those tiny tugs, and you can map the weight inside a world.
+
+So here's what mostly metal actually looks like. Slice Mercury open, and most of what you see is metal. The core reaches about eighty-five percent of the way from the center to the surface. That ball of metal, on its own, is bigger than our entire Moon. And the rock we think of as Mercury, the craters, the cliffs, the ice, all of it sits in a shell only about four hundred kilometers thick. Roughly the drive from Los Angeles to Las Vegas. Earth's core, for comparison, only makes it a little past halfway out. So the smallest planet is basically a cannonball wearing a thin rocky jacket.
+
+And that cannonball seems to have layers. In twenty nineteen, scientists combined MESSENGER's tracking data with tiny wobbles in Mercury's spin, and found evidence of something solid in the very middle. A ball of iron about two thousand kilometers across. That's very nearly the size of Earth's own solid inner core, inside a planet only a little more than a third as wide as Earth.
+
+If they're right, Mercury has a solid iron heart, wrapped in molten metal, wrapped in a thin skin of rock. And we can tell that molten layer is still moving, because Mercury has a magnetic field.
+
+Of all the rocky planets in our solar system, only two make their own global magnetic field. Earth, and Mercury. And scientists think Mercury's is powered by that churning molten metal.
+
+But it's a strange field. It's weak, about one percent as strong as ours. And it's lopsided. When MESSENGER mapped it, the magnetic equator turned out to sit nearly five hundred kilometers north of the real one, about a fifth of the planet's radius. So the field at the north pole is more than three times stronger than at the south.
+
+It's also old. Magnetized rocks in the crust show the field was already there nearly four billion years ago. Explaining a field this weak with the same kind of engine that powers Earth's has turned out to be surprisingly hard. But it means that after billions of years, something deep inside Mercury is still molten, and still moving.
+
+The rest of that heat has been leaking away the whole time. And as Mercury's insides cooled, the whole planet slowly tightened. Mercury is shrinking. Its crust buckled into cliffs up to a mile high and hundreds of miles long.
+
+How much has it shrunk? Scientists still argue. Estimates run from a kilometer or two off its radius, to almost twelve in a new study published in September. Part of the problem may be the ground itself. That new study argues that rough terrain hides some of the shrinking from view.
+
+And it may not be finished. In twenty sixteen, NASA-funded researchers found small, young cliffs that suggest Mercury is still contracting today. That would make it, like Earth, a planet whose surface is still on the move.
+
+Then there are the hollows. MESSENGER found shallow, bright pits scattered across crater floors, walls and peaks. Some are about the size of a house. Some are more than a mile across. We haven't seen anything quite like them on any other world we've visited. They're among the youngest features on the planet, and the leading idea is that something in the rock is slowly evaporating away. Some of them may still be forming.
+
+That's odd, because several ideas about how Mercury was made predicted it should have far less of that easily evaporating stuff left.
+
+Now, about that diamond.
+
+Mercury's surface is unusually dark. MESSENGER's final low passes, just days before the spacecraft crashed into the planet in twenty fifteen, helped show why. Graphite. The same stuff that's in a pencil. Probably the remains of an ancient crust that floated on an ocean of magma when Mercury was young.
+
+So Mercury has plenty of carbon. In twenty twenty-four, a team asked what would happen to carbon mixed into the molten core, right where the rock meets the metal. The pressure down there is more than fifty thousand times the air pressure you're feeling right now. They recreated pressures like that in the lab, and modeled the rest.
+
+Their answer: as Mercury's solid iron heart grew, carbon would have come out of the molten metal as diamond, and collected at the top of the core.
+
+Their estimate for that layer today is about fifteen to eighteen kilometers thick, give or take about ten. The two numbers come from two slightly different pictures of how Mercury's mass is spread out inside. Either way, the layer could be anywhere from a few kilometers to nearly thirty. On their middle numbers, it's thicker than the deepest part of Earth's ocean is deep.
+
+Before anyone gets ideas, if it's there, it's buried about four hundred kilometers down, under solid rock, on the planet closest to the Sun. The diamonds are safe.
+
+And they might matter. Diamond carries heat extremely well. The researchers say a layer like that could change how heat escapes the core, and that could affect the magnetic field itself.
+
+But nobody has seen it. It's a model, built on lab experiments and careful assumptions, and right now nobody can check it directly.
+
+Which brings us back to the biggest question. Why is Mercury built like this? Planets aren't supposed to come out this way.
+
+Maybe something huge slammed into young Mercury and blasted most of its rock away, leaving the metal behind. Maybe it was born farther out, about as far from the Sun as Mars, and a collision knocked it inward. Another long-held idea is hit-and-run collisions.
+
+Or maybe it was never about violence at all. In twenty twenty-one, two researchers proposed that around the young Sun, its magnetic field pulled grains of iron inward, so the planets that formed closest to the Sun simply ended up with more metal.
+
+Remember the hollows, with something slowly evaporating out of the rock? MESSENGER found another clue like that. It compared potassium, which boils away easily, with thorium, which doesn't. Mercury's mix looks a lot like the other rocky planets'. So whatever happened to Mercury, it held on to its easy-to-boil ingredients, and that rules out some of the hottest, most violent stories.
+
+Honestly, nobody knows yet.
+
+But we may soon know a lot more. For the first time in more than eleven years, spacecraft are orbiting Mercury again. BepiColombo, a joint mission of Europe and Japan, launched in October twenty eighteen and spent eight years getting there. On the twenty-first of November, it slipped into orbit. Then, on the ninth of December, it split in two: Europe's orbiter, MPO, and Japan's, Mio. It's only the second mission ever to orbit Mercury, and the first to do it with two spacecraft at once.
+
+From April, MPO picks up where MESSENGER left off. Its radio experiment and its accelerometer will map Mercury's gravity in far more detail, to work out what's underneath. And the radio experiment will also measure the wobble in the planet's spin. Together, that should tell us how big the core really is, and how much of it is still liquid.
+
+Sharper numbers for the core should sharpen the diamond estimate too. And they're a real first step toward knowing which of those stories is true. Or toward finding out Mercury is even stranger than we thought. Given its track record so far, stranger seems like the safer bet.

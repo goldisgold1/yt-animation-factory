@@ -109,7 +109,7 @@ def main() -> int:
     checks.append(("format", not fmt_bad,
                    "; ".join(fmt_bad) or f"{v.get('width')}x{v.get('height')} {v.get('r_frame_rate')} {v.get('pix_fmt')} {v.get('color_range')}, {a.get('codec_name')} {a.get('sample_rate')} Hz"))
 
-    target = float(sl["total_duration_s"])
+    target = float(sl["total_duration_s"] if "total_duration_s" in sl else sl["durationS"])  # DC-Episode lists: durationS
     drift = abs(dur - target)
     checks.append(("length", drift <= SPEC["max_drift_s"], f"file {dur:.3f}s vs shot list {target:.3f}s (drift {drift:.3f}s)"))
 
@@ -122,7 +122,9 @@ def main() -> int:
     checks.append(("first frame", fmax >= 30 or fstd >= 2.0, f"max luma {fmax:.0f}, spread {fstd:.1f} (blank if both tiny)"))
 
     if args.words:
-        w = json.loads(Path(args.words).read_text(encoding="utf-8"))
+        w = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
+        if isinstance(w, list):  # make_shot_cues / check_take_text format: [[start, end, word], ...]
+            w = {"words": [{"start": x[0], "end": x[1], "word": x[2]} for x in w]}
         words = w.get("words") or []
         if words:
             last_end = float(words[-1]["end"]) + args.voice_offset

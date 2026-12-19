@@ -1,0 +1,209 @@
+# DC-02 full episode cue spec (2026-12-17). Words from the final mix's voice stem
+# (Videos/spacerace_study/dc02_mix/v2/full/voice_stem.wav, same timeline as DC02_full_mix_v2.wav).
+# Word numbers from: python scripts/make_shot_cues.py --words studio/props/dc02_episode_words.json --list
+# Shot starts and dissolves sit in silences measured on the voice stem (RMS 38 dB under the peak, 0.2 s or longer),
+# not on Whisper word ends (Whisper put "But" at 29.22 where the voice is silent until 29.86).
+
+# hook (pilot round 4 shots H1 to H6)
+ice1        = @7
+real        = @8
+water       = @9
+craters     = @13
+when        = @43
+mostly1     = @62
+metal1      = @63
+two         = @87
+spacecraft  = @88
+orbit       = @91
+starting    = @95
+spring      = @97
+weigh       = @101
+inside2     = @106
+
+# tease
+somewhere   = @108
+rock1       = @114
+metal_t     = @117
+diamond1    = @124
+
+# the ice
+first       = @125
+c430        = @144
+celsius     = @146
+poles       = @150
+permanent   = @158
+y1991       = @165
+arecibo     = @167
+radar       = @172
+bright      = @178
+patches     = @179
+messenger1  = @186
+buried1     = @196
+pure        = @200
+spread      = @203
+city        = @206
+washington  = @210
+two_mi      = @219
+
+# weighing Mercury
+weigh2      = @237
+mercury_is  = @239
+small       = @241
+third       = @248
+yet         = @254
+second      = @257
+only_earth  = @265
+heavy       = @278
+drill       = @284
+orbit2      = @291
+messenger2  = @293
+pulled1     = @305
+tiny        = @320
+tugs        = @321
+map1        = @325
+world       = @330
+
+# the reveal (pilot shots P1 to P7)
+so1         = @331
+slice       = @339
+core2       = @351
+pct85       = @354
+that        = @365
+bigger      = @373
+km400       = @401
+vegas       = @412
+earths      = @413
+halfway     = @423
+cannonball  = @433
+jacket      = @438
+
+# the solid heart
+layers      = @445
+y2019       = @447
+tiny2       = @454
+wobbles     = @455
+solid1      = @464
+k2000       = @474
+nearly      = @480
+earths2     = @484
+solid2      = @509
+wrapped1    = @512
+wrapped2    = @516
+skin        = @520
+magnetic1   = @537
+
+# the lopsided field
+rocky       = @542
+two2        = @549
+own         = @552
+earth_f     = @556
+mercury_f   = @558
+weak        = @576
+pct1        = @578
+equator     = @593
+k500        = @599
+about_fifth = @606
+three       = @623
+magnetized  = @633
+already     = @642
+weak2       = @653
+hard        = @669
+
+# a shrinking planet
+leaking     = @695
+slowly1     = @708
+tightened   = @709
+shrinking   = @712
+mile1       = @721
+hundreds    = @724
+kilometer   = @740
+radius1     = @745
+twelve      = @748
+rough       = @770
+small2      = @791
+suggest     = @795
+like_earth  = @805
+
+# the hollows
+hollows     = @820
+some1       = @833
+house       = @840
+some2       = @841
+seen        = @850
+youngest    = @864
+something_ev = @875
+odd         = @891
+
+# the diamond layer
+diamond2    = @915
+graphite    = @939
+the_same    = @940
+crust2      = @953
+ocean       = @958
+y2024       = @972
+right_where = @986
+k50000      = @1000
+recreated   = @1011
+solid3      = @1026
+grew        = @1029
+diamond3    = @1040
+k15         = @1057
+numbers     = @1069
+different   = @1074
+layer2      = @1087
+on_middle   = @1098
+thicker     = @1103
+buried2     = @1121
+k400b       = @1123
+under       = @1126
+planet_closest = @1131
+sun2        = @1135
+diamonds    = @1137
+carries     = @1145
+heat2       = @1146
+affect      = @1166
+magnetic3   = @1168
+model       = @1178
+
+# why so much metal?
+why         = @1202
+slammed     = @1219
+blasted     = @1224
+farther     = @1238
+knocked     = @1251
+hit         = @1259
+collisions  = @1262
+pulled2     = @1285
+closest2    = @1295
+hollows2    = @1307
+potassium   = @1324
+thorium     = @1330
+mix         = @1334
+whatever    = @1344
+held        = @1349
+rules       = @1359
+
+# two spacecraft, and the payoff
+first2      = @1382
+bepi        = @1394
+europe      = @1400
+launched    = @1403
+spent       = @1408
+nov21       = @1415
+slipped     = @1419
+dec9        = @1425
+split       = @1429
+mpo         = @1434
+japans      = @1436
+second2     = @1441
+first3      = @1449
+april       = @1459
+radio       = @1468
+map2        = @1474
+underneath  = @1485
+measure     = @1492
+big         = @1505
+and_how     = @1510
+sharper     = @1518
+diamond5    = @1526
+real2       = @1532

@@ -1,0 +1,365 @@
+{
+ "episode": "DC-02",
+ "_about": "Gate record for scripts/episode_gates.py (2026-12-18). Paths relative to this folder or absolute.",
+ "gate_a": {
+  "title": "Nobody Knows Why Mercury Is Built Like This",
+  "thumbnail": "IRON INSIDE (cut-open Mercury)",
+  "evidence": "00A-GATE-A-DC-02.md",
+  "note": "recommended from market data; the owner has not formally locked it"
+ },
+ "research": {
+  "pack": "00-RESEARCH-PACK-DC-02.md",
+  "addendum": "00-RESEARCH-PACK-DC-02-ADDENDUM.md"
+ },
+ "gate0": {
+  "evidence": "00B-STORY-SPINE-DC-02.md",
+  "channels": [
+   "The Space Race",
+   "Astrum",
+   "Primal Space",
+   "Kurzgesagt"
+  ]
+ },
+ "gate1": {
+  "verdicts": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/hook_gate2/pair1/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/hook_gate2/pair2/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/hook_gate2/pair3/verdict.txt"
+  ],
+  "channels": [
+   "The Space Race",
+   "Astrum",
+   "Primal Space"
+  ],
+  "pass": true,
+  "hook_audio": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/hook_tests/hookB_horizons_p/hook.wav",
+  "note": "2026-12-18 v8 hook (take hookB, Horizons by Scott Buckley started so its lift lands on 'And nobody knows why', 0.8 s pause after it, first word at 0.5 s), chosen first of six by two blind listeners; sound-only pairs, 20.5 s, one listener per channel. Keep watching: ours 3 of 3. Medians ours vs references: tension 4 vs 2, promise 4 vs 2, voice 4 vs 3, music 4 vs 3: PASS. The v7 hook had failed on voice and music."
+ },
+ "gate2": {
+  "script": "01-SCRIPT-DC-02.txt",
+  "part_a": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r3/partA_commas.json",
+  "rounds": [
+   {
+    "verdicts": [
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r1/verdict_1.txt",
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r1/verdict_2.txt"
+    ]
+   },
+   {
+    "verdicts": [
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r2/verdict_1.txt",
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r2/verdict_2.txt"
+    ]
+   },
+   {
+    "verdicts": [
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r3/verdict_1.txt",
+     "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/script_gate_r3/verdict_2.txt"
+    ]
+   }
+  ],
+  "pass": true,
+  "note": "Three Part B rounds (the maximum); after each, every problem both checkers named was fixed (round 3: the spin tangent cut to two sentences to keep the humour band, the bridge made honest, the lopsided-field loop closed, the potassium stretch compressed, the ending hedges and trivia cut). Scores rose each round (payoff 2 to 3, the one question 3 to 4, humour to at or above). The owner (2026-12-18) delegated craft calls to the market gates: passed on Part A in range on every row and no both-named problem left. Final script 1,503 words, about 8.9 min. 2026-12-18 later: Gate 3 (pacing) found 18.5 pauses a minute against 7.5 to 13.9 (Space Race, Astrum, Primal Space); per the gate's own fix, 27 linked sentence pairs were joined (no fact or word changes beyond joining words); Part A re-measured in range on every row (about 8.8 min)."
+ },
+ "gate3": {
+  "radio_cut": "C:/Users/Administrator/Videos/spacerace_study/dc02_voice/v8c/radio_cut_v8c.wav",
+  "evidence": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3/ours_v8c/SUMMARY.md",
+  "market": [
+   "C:/Users/Administrator/Videos/spacerace_study/measure/SUMMARY.md",
+   "C:/Users/Administrator/Videos/spacerace_study/measure_market3/SUMMARY.md"
+  ],
+  "ear_check": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/ear_check_v8c/blind/verdict.txt",
+  "ear_test_market": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear/pair1/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear/pair2/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear/pair3/verdict.txt"
+  ],
+  "pass": true,
+  "note": "2026-12-18: pauses a minute 16.8 (v8b) against 7.5 to 13.9 (Space Race, Astrum, Primal Space); WPM and median pause in range. Blind ear test: flow 2, 2, 4 against 4, 4, 2; after shape_pauses.py 2, 2, 4 against 4, 5, 2 with two clipped word endings (shaping dropped). Faults named: same falling ending on every line, narrow announcer range: the AI voice. NOT PASSED; waiting on the owner: a market-rated voice audition, or his exception to ship with this voice.",
+  "ear_test_market_shaped": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_shaped/pair1/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_shaped/pair2/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_shaped/pair3/verdict.txt"
+  ],
+  "ear_test_market_v8c": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_v8c/pair1/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_v8c/pair2/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate3_ear_v8c/pair3/verdict.txt"
+  ],
+  "owner_exception": "2026-12-18: the owner chose to ship the AI voice (Ash) as it is. Measured: words a minute and median pause in the market range; pauses a minute 16.1 (dry) and 17.4 (mixed) against 7.5 to 13.9 (Space Race, Astrum, Primal Space). Blind ear test flow 2, 2, 4 against 4/5, 4, 2. Fixes tried without effect: sentence joins, stability and style, eleven_multilingual_v2 and eleven_v3, pause trimming, halving the commas. The owner's view: it is an AI voice and cannot be fixed, so work with it (his standing rule: AI voice until the channel earns about $2,000 to 3,000)."
+ },
+ "shot_list": {
+  "path": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/props/dc02_episode_v8.shots.json",
+  "plan": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/props/dc02_v8_plan.json",
+  "market_check": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/niches/dizzy-cosmos/projects/DC-02-mercury-interior/05-MARKET-CHECK-PLAN-DC-02.md",
+  "stills_check": "C:/Users/Administrator/Videos/spacerace_study/stills_refs_v8/check2/verdict.txt",
+  "motion_check": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/motion_check.json",
+  "budget_ok": true,
+  "budget_note": "real imagery 23% (band 15 to 25%), in every chapter but the hero-render hook; 4 hero renders",
+  "motion_note": "start, middle and end frame of all 77 shots on the final list and bundle: no static hold, none lost in black",
+  "stills_rounds": [
+   "C:/Users/Administrator/Videos/spacerace_study/stills_refs_v8/check/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/stills_refs_v8/check2/verdict.txt"
+  ],
+  "stills_note": "Against Space Race, Astrum, Primal Space (frames every 20 s). Round 1: six bare text cards (refs 0), repeats, text over edges and titles. Fixed: five cards folded into pictures, credits off the top edge and away from titles, labels clamped to the 96 px safe area, overflow fixed, a repeated diagram replaced by NASA's SVS still, new framings, the transit darkened. Round 2: cards gone; then fixed the reused 2D impact (crash stories now on the real topography map), two charts folded into labels, a new rocking framing, the MESSENGER flyover on 'seen from orbit', and every label held at least 1.5 s (scripts/check_label_holds.py: 0 short). Open, noted: more 3D spacecraft angles and real BepiColombo or lab photos (ESA images are CC BY-SA 3.0 IGO: the owner's call).",
+  "lead": 3.0,
+  "frozen_note": "v2's list kept as dc02_episode_v8_v2final.shots.json (fallback record: v2_final_fallback)"
+ },
+ "render": {
+  "mp4": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/DC02_FINAL_1080p24.mp4",
+  "planned": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/DC02_FINAL_1080p24.mp4",
+  "jobs": [
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s1.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s2c.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s3.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s4c.zip"
+  ],
+  "gl": "swangle",
+  "segments_s": [
+   [
+    0,
+    125
+   ],
+   [
+    125,
+    250
+   ],
+   [
+    250,
+    375
+   ],
+   [
+    375,
+    501.62
+   ]
+  ],
+  "shot_list_sha256": "38b715b6938ae27240e5e3b10c2faf63b165151295aed07d19e912ff81cdc841",
+  "master_sha256": "f5d088430ed81a5458fa4b8aa326c1997d3dfc2e4548b7a26c5596493aaf71c0",
+  "seam_check": "v3 (2026-12-19 11:15): all three joins continuous by eye; segments 1 and 3 slices equal the v3 shot list shot for shot",
+  "started": "2026-12-19 00:40, owner chose the full render now",
+  "frames": 12039,
+  "flash_runs": 0,
+  "joined": "2026-12-19 11:12: s1 + s2c + s3 + s4c (swangle), concat video stream copy plus the final master, no -shortest; 12039 frames, 501.625 s | 2026-12-19 12:45: l4 master (v3 sound pass) laid under the same v3 picture (video stream copy). | 2026-12-19 13:25: l5 master laid under the same v3 picture.",
+  "mp4_sha256": "b5516c69a7e931de22deea20fcbe8516f6ab826f60d54f8591a29f05b9547cd5",
+  "replaced": {
+   "s2c": "SOLID INNER CORE labels, S1 open while shrinking, polar field lines (HT5, F4a), F4a shift on 'lopsided'",
+   "s4c": "polar BepiColombo orbits to scale on one clock, Y2c grazing crash, K2-229 b hot look, planet sizes, P8 hit off the title, gamma icon, MPO credit"
+  }
+ },
+ "audit": {
+  "hygiene": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/hygiene_audit.txt",
+  "flash_check": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/flash_check.txt",
+  "pass": true,
+  "note": "v3 picture with the l5 master (2026-12-19 13:25): hygiene 7/7 PASS (-14.0 LUFS, -1.3 dBTP); video stream identical to the checked v3 join (0 flash runs)"
+ },
+ "gate4": {
+  "pairs": [
+   {
+    "channel": "Space Race",
+    "moment": "hook",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_hook/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_hook_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+   },
+   {
+    "channel": "Astrum",
+    "moment": "hook",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_hook/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_hook_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+   },
+   {
+    "channel": "Space Race",
+    "moment": "2d",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/sr_field/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/sr_field_KEY_DO_NOT_GIVE_TO_CHECKER.json",
+    "file": "v3"
+   },
+   {
+    "channel": "Astrum",
+    "moment": "2d",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/as_field/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/as_field_KEY_DO_NOT_GIVE_TO_CHECKER.json",
+    "file": "v3"
+   },
+   {
+    "channel": "Space Race",
+    "moment": "mixed",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_diamond/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_diamond_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+   },
+   {
+    "channel": "Astrum",
+    "moment": "mixed",
+    "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_diamond/verdict.txt",
+    "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_diamond_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+   }
+  ],
+  "pass": false,
+  "result": "2026-12-19, final file (segments 1 to 3 plus the first segment 4): ours 2 to 3 on Main style, Picture and Movement against 4 to 5 for Space Race and Astrum; Story and sound 3 against 4 to 5 (within the AI-voice exception). Gaps named: cutaway craft and lighting against cinematic renders, yellow labels and mixed type, slideshow holds, the AI voice. Up from round 1 (hook against Astrum 2/2/2/3 to 3/3/2/3). The owner decides whether to upload at this level. v3 (2026-12-19 12:00), 2D moment re-judged on the v3 file (it lies in re-rendered segment 2): vs Space Race ours 3/4/3/3 against 3/2/4/4; vs Astrum ours 3/3/2/3 against 5/4/4/4 (one judge each). Hook and mixed moments unchanged (segments 1 and 3 identical). Gate 4 still not passed.",
+  "channels": [
+   "Astrum",
+   "Space Race"
+  ],
+  "verdicts": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_hook/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_hook/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/sr_field/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_v3/as_field/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/sr_diamond/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4b_final/as_diamond/verdict.txt"
+  ],
+  "l5_rejudge_2026_12_19": "Final file (v3 picture + l5 master), ours is clip B: hook vs Space Race 2/2/2/3 against 5/5/5/5; mixed vs Space Race 3/3/2/3 against 4/3/3/4 (gate4b_l5/sr_hook, sr_field); hook vs Astrum 2/2/2/3 against 5/5/5/4 (earlier run); as_field rerun returned no verdict. Gate 4 stays failed; uploaded on the owner's decision."
+ },
+ "captions": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/niches/dizzy-cosmos/projects/DC-02-mercury-interior/10-CAPTIONS-DC-02.srt",
+ "upload_pack": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/niches/dizzy-cosmos/projects/DC-02-mercury-interior/09-UPLOAD-PACK-DC-02.md",
+ "owner_yes": {
+  "date": "2026-12-19",
+  "decision": "Owner decided to upload DC-02 himself as it stands (v3 picture + l5 master), knowing Gate 4 did not pass (style scores about 3 of 5 against Space Race and Astrum). Recorded as his exception; Gate 4 stays failed.",
+  "file_sha256": "b5516c69a7e931de22deea20fcbe8516f6ab826f60d54f8591a29f05b9547cd5"
+ },
+ "stage5": {
+  "humanizer_audit": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/humanizer_audit.txt",
+  "humanizer_pass": true,
+  "humour_pass": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/humour_pass.md",
+  "fact_trace": [
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r1/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r2/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r3/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r4/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r5/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r6/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r7/verdict.txt",
+   "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/fact_trace/r8/verdict.txt"
+  ],
+  "fact_trace_clean": true,
+  "note": "fact trace: 14, 5, 2, 2, 1, 0 unsupported claims; round 7 on the sentence-joined script: 0 (2026-12-18); round 8 on the comma-reduced script (same words plus one 'and'): 0"
+ },
+ "line_plan": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/niches/dizzy-cosmos/projects/DC-02-mercury-interior/03-HINH-DC-02.md",
+ "license_manifest": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/niches/dizzy-cosmos/06-LICENSE-MANIFEST.json",
+ "mix": {
+  "master": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix/full/DC02_master_v8_final_l5.wav",
+  "voice": "v8c (Ash, eleven_v4)",
+  "clarity_with_effects": "18.5 dB worst line, PASS",
+  "loudness": "-14.01 LUFS, -1.50 dBTP",
+  "length_s": 499.12,
+  "music_plan": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix/music_plan_v8.json",
+  "listener_master_sha256": "f5d088430ed81a5458fa4b8aa326c1997d3dfc2e4548b7a26c5596493aaf71c0",
+  "listener_note": "Final verify on the l5 master (2026-12-19): no lost word, click, cut-off or doubled word; every line understood. Listener 8 (l4) and listeners 7 and 8 agreed on a hot finale and the 4:12 handoff: fixed in l5 (music trimmed after the ride, longer handoff), softer cliffs and orbiter effects. Mix rounds stop here (SOP cap; no real error left). Taste notes kept for video 2: music handoffs at 3:32 and 5:29, impacts too alike, swells near the voice at 4:55-5:28 and 7:48-8:16.",
+  "mix_listener": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix_listener9/verdict.txt",
+  "sfx_v3": "2026-12-19: mix listener 7 heard the effects as missing. Fixes: level-fixed thud and boom copies, effects set by A-weighted level (mix_sfx.py weighting A), Y2c crash, cliffs and orbiter effects added. Measured on a clean effects-only render (loudest 0.1 s, A-weighted, against the mix): median hit -18.4 dB(A) before, -11.8 now; three silent moments now carry effects. Two code-made effect sets scored 1 to 3 of 5 with fresh listeners and were not used (except the whoosh)."
+ },
+ "thumbnails": [
+  "C:/Users/Administrator/Videos/spacerace_study/DC02_FINAL_THUMBS/DC02_B_IRON_INSIDE.jpg",
+  "C:/Users/Administrator/Videos/spacerace_study/DC02_FINAL_THUMBS/DC02_A_MOSTLY_METAL.jpg",
+  "C:/Users/Administrator/Videos/spacerace_study/DC02_FINAL_THUMBS/DC02_C_MERCURY_IS_METAL.jpg"
+ ],
+ "mix_listener": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix_listener9/verdict.txt",
+ "mix_listener_rounds": [
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix_listener/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/mix_listener2/verdict.txt"
+ ],
+ "v2_from": "render",
+ "hook_end_s": 40.0,
+ "exceptions": [
+  {
+   "row": "Story and sound",
+   "max_gap": 2,
+   "reason": "AI voice (Ash); the owner ships it until a human read",
+   "date": "2026-12-18"
+  },
+  {
+   "gate": "4a",
+   "reason": "owner waived the round-2 look pilot to render now",
+   "date": "2026-12-19"
+  }
+ ],
+ "music_licenses": "C:/Users/Administrator/Videos/spacerace_study/library_music/LICENSES.txt",
+ "preview": {
+  "mp4": "C:/Users/Administrator/Videos/spacerace_study/dc02_pilot_hook/DC02_v8_pilot_hook_mix2.mp4",
+  "round1": {
+   "pairs": [
+    {
+     "channel": "Space Race",
+     "moment": "hook",
+     "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/sr_hook/verdict1.txt",
+     "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/sr_hook_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+    },
+    {
+     "channel": "Astrum",
+     "moment": "hook",
+     "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/as_hook/verdict1.txt",
+     "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/as_hook_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+    },
+    {
+     "channel": "Astrum",
+     "moment": "hook",
+     "verdict": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/as_hook/verdict2.txt",
+     "key": "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/gate4a_r1/as_hook_KEY_DO_NOT_GIVE_TO_CHECKER.json"
+    }
+   ],
+   "result": "FAIL: ours 2/2/2/3 against Space Race 5/4/4/5 and Astrum 5/5/5/5 (three judges); the fourth judge timed out"
+  },
+  "round2": "built and checked in stills only (cold open, side light, cut side turning into view, muted Earth, less text), not rendered as a pilot",
+  "owner_waiver": {
+   "date": "2026-12-19",
+   "decision": "The owner chose to render the full episode now instead of waiting for the round-2 hook pilot and the body pilot (speed; one Colab runtime, about 5 hours a full software render). The full render's Gate 4b side-by-side is the market check for this episode."
+  }
+ },
+ "thumbnails_note": "2026-12-19: final files from the Gate A set (B leads; data-backed pick), 1280x720 JPG under 2 MB; the owner confirms title and thumbnail at upload",
+ "chunk_checkers_note": "v3: segments 1 and 3 from the v1 run (same frames); segments 2 and 4 re-check running into chunks_final_v3 (started 11:16)",
+ "chunk_checkers": [
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_0_60/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_60_120/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_120_180/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_240_270/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_270_300/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_300_330/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_330_360/verdict.txt",
+  "C:/Users/Administrator/Videos/spacerace_study/dc02_v8/chunks_final/c_360_420/verdict.txt"
+ ],
+ "v2_final_fallback": {
+  "mp4": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/old_v2/DC02_FINAL_1080p24.mp4",
+  "planned": "C:/Users/Administrator/Videos/spacerace_study/dc02_full_v8l3/DC02_FINAL_1080p24.mp4",
+  "jobs": [
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s1.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s2b.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s3.zip",
+   "C:/Users/Administrator/Videos/spacerace_study/colab_jobs/dc02_v8_full_s4b.zip"
+  ],
+  "gl": "swangle",
+  "segments_s": [
+   [
+    0,
+    125
+   ],
+   [
+    125,
+    250
+   ],
+   [
+    250,
+    375
+   ],
+   [
+    375,
+    501.62
+   ]
+  ],
+  "shot_list_sha256": "8d0133cf64ba52e329d73e9f199f0acbc3baf572998337ff5b8374ab331cb116",
+  "master_sha256": "0481d5efae9bd66ceb1e81256b785228d5135d6ef24ccb91462da3be91975914",
+  "seam_check": "v2 (2026-12-19 08:20): last frame of each segment against the first of the next, by eye, all three joins continuous; segments 1 and 3 props equal the current shot list's slices shot for shot (only renumbered segment-4 cues differ, unused there)",
+  "started": "2026-12-19 00:40, owner chose the full render now",
+  "frames": 12039,
+  "flash_runs": 0,
+  "joined": "2026-12-19 08:15: s1 + s2b + s3 + s4b (swangle), concat video stream copy plus the final master, no -shortest; 12039 frames, 501.625 s. s4b's Colab flash counter flagged the designed Kepler-107c impact glow (a 2-frame ramp that stays bright); the local checker passes it",
+  "mp4_sha256": "82ef17867a9f8b3aa48524c797b750a40ac72724e607c3073304492d4e0d98e7",
+  "replaced": {
+   "s2": "pointer crossings, HT1 pop, S1 wedge slam, S5b relief",
+   "s4": "ending fade (BlackShot opaque), 12 s stall (new Y2c), dissolves, E9 label"
+  },
+  "shot_list": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/props/dc02_episode_v8_v2final.shots.json"
+ },
+ "license_decision": {
+  "messenger_images": "(a) use under NASA's image guidelines with the full credit line NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington; no implied endorsement",
+  "decided_by": "owner, 2026-12-19 (chose option a in chat)"
+ }
+}

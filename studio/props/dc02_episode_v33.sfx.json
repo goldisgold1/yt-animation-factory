@@ -1,0 +1,277 @@
+{
+ "_about": "DC-02 v3.3 effects: dc02_episode_v32.sfx.json with the liftoff rumble moved, and every effect placed by its level against the mix (rel_db) instead of a gain against its file (build_dc02_episode_v33_shots.py).",
+ "sfx_dir": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/public/spacerace_assets/audio_library/sfx",
+ "events": [
+  {
+   "at": "when-0.06",
+   "file": "sub_boom_soft.wav",
+   "max_len": 3.0,
+   "fade_out": 1.0,
+   "why": "weight under the cut to the sunrise on the music drop",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "mostly1+0.1",
+   "file": "caliper_snap_soft.wav",
+   "why": "the planet is cut open",
+   "rel_db": -11
+  },
+  {
+   "at": "mostly1+0.25",
+   "file": "rock_thud_low.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the slice lifts out",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": "two-1.45",
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into the two spacecraft",
+   "rel_db": -13
+  },
+  {
+   "at": "diamond1-0.15",
+   "file": "ui_analog_tick.wav",
+   "why": "the glint on the dive toward the core",
+   "rel_db": -13
+  },
+  {
+   "at": "b281-0.25",
+   "file": "lunar_thruster_rumble.wav",
+   "max_len": 3.4,
+   "fade_out": 1.2,
+   "why": "MESSENGER's liftoff (v3.3: starts in the pause before 'You can't drill', on the liftoff picture)",
+   "rel_db": -5,
+   "lowpass": 200
+  },
+  {
+   "at": "b292-0.12",
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.2,
+   "why": "from the launch to MESSENGER in orbit",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "map1",
+   "file": "ui_analog_tick.wav",
+   "why": "GRAVITY MAP label",
+   "rel_db": -13
+  },
+  {
+   "at": "slice+0.1",
+   "file": "caliper_snap_soft.wav",
+   "why": "the cut opens",
+   "rel_db": -14
+  },
+  {
+   "at": "slice+0.25",
+   "file": "rock_thud_low.wav",
+   "max_len": 1.6,
+   "fade_out": 0.5,
+   "why": "the slice lifts out",
+   "rel_db": -11,
+   "lowpass": 600
+  },
+  {
+   "at": "pct85",
+   "file": "ui_analog_tick.wav",
+   "why": "IRON CORE label",
+   "rel_db": -13
+  },
+  {
+   "at": "km400-0.8",
+   "file": "ui_analog_tick.wav",
+   "why": "ROCKY SHELL label",
+   "rel_db": -13
+  },
+  {
+   "at": "vegas-2.2",
+   "file": "highlighter_marker_sweep.wav",
+   "max_len": 2.6,
+   "fade_out": 0.6,
+   "why": "the route draws across the map",
+   "rel_db": -15
+  },
+  {
+   "at": "jacket.end+0.15",
+   "file": "rock_thud_low.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the slice locks back in",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": "solid1",
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.0,
+   "why": "the push into NASA's solid inner core",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "b521-1.75",
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into the magnetic field growing out of Mercury",
+   "rel_db": -13
+  },
+  {
+   "at": "b557-0.16",
+   "file": "lunar_thruster_rumble.wav",
+   "max_len": 3.0,
+   "fade_out": 1.5,
+   "why": "low churn under the full-frame molten metal",
+   "rel_db": -10,
+   "lowpass": 200
+  },
+  {
+   "at": "b611-0.11",
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the north-south card slides in",
+   "rel_db": -15
+  },
+  {
+   "at": "tightened",
+   "file": "rock_thud_low.wav",
+   "max_len": 2.0,
+   "fade_out": 0.8,
+   "why": "the whole planet tightens",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": "b734-0.12",
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the estimates chart slides in",
+   "rel_db": -15
+  },
+  {
+   "at": "b919-1.63",
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into MESSENGER's final low passes",
+   "rel_db": -13
+  },
+  {
+   "at": "b969-0.14",
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the 2024 study card slides in",
+   "rel_db": -15
+  },
+  {
+   "at": "diamond3-1.5",
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into diamond coming out of the metal",
+   "rel_db": -13
+  },
+  {
+   "at": "b1065-0.03",
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the two-model chart slides in",
+   "rel_db": -15
+  },
+  {
+   "at": "slammed+0.1",
+   "file": "rock_thud_low.wav",
+   "max_len": 2.4,
+   "fade_out": 0.8,
+   "why": "the giant impact",
+   "rel_db": -4,
+   "lowpass": 600
+  },
+  {
+   "at": "slammed+0.1",
+   "file": "sub_boom_soft.wav",
+   "max_len": 3.5,
+   "fade_out": 1.5,
+   "why": "impact weight",
+   "rel_db": -4,
+   "lowpass": 250
+  },
+  {
+   "at": "knocked",
+   "file": "caliper_snap_soft.wav",
+   "why": "the planet is knocked inward",
+   "rel_db": -11
+  },
+  {
+   "at": "hit+0.05",
+   "file": "rock_thud_low.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the glancing hit-and-run",
+   "rel_db": -6,
+   "lowpass": 600
+  },
+  {
+   "at": "hit+0.1",
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "the impactor flies on",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "whatever+0.3",
+   "file": "rock_thud_low.wav",
+   "max_len": 1.8,
+   "fade_out": 0.6,
+   "why": "v3.1: the violent story shown once more, then ruled out",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": "b1412-1.69",
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into BepiColombo arriving in orbit",
+   "rel_db": -13
+  },
+  {
+   "at": "slipped",
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.0,
+   "why": "BepiColombo slips into orbit",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "split",
+   "file": "caliper_snap_soft.wav",
+   "why": "the spacecraft splits in two",
+   "rel_db": -11
+  },
+  {
+   "at": "b1436-0.23",
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "cut to MESSENGER flying over",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": "b1552-0.20",
+   "file": "sub_boom_soft.wav",
+   "max_len": 4.0,
+   "fade_out": 2.5,
+   "why": "bookend: back to the crescent",
+   "rel_db": -6,
+   "lowpass": 250
+  }
+ ]
+}

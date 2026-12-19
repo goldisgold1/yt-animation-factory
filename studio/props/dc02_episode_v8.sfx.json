@@ -1,0 +1,275 @@
+{
+ "_about": "DC-02 v8 effects (2026-12-18), numeric mix-clock seconds from Videos/spacerace_study/dc02_v8/build_v8_audio.py",
+ "sfx_dir": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/public/spacerace_assets/audio_library/sfx",
+ "events": [
+  {
+   "at": 23.56,
+   "file": "ui_analog_tick.wav",
+   "why": "IRON CORE label (v8 #4 P1)",
+   "rel_db": -13
+  },
+  {
+   "at": 31.34,
+   "file": "ui_analog_tick.wav",
+   "why": "ROCKY SHELL label (v8 #5 P4)",
+   "rel_db": -13
+  },
+  {
+   "at": 44.97,
+   "file": "rock_thud_low_n.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the slice locks back in (v8 #8 P7)",
+   "rel_db": -10,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 49.16,
+   "file": "rock_thud_low_n.wav",
+   "max_len": 2.4,
+   "fade_out": 0.8,
+   "why": "the giant impact (v8 #10 P8)",
+   "rel_db": -7,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 49.16,
+   "file": "sub_boom_warm.wav",
+   "max_len": 3.5,
+   "fade_out": 1.5,
+   "why": "impact weight (v8 #10 P8)",
+   "rel_db": -1,
+   "lowpass": 250
+  },
+  {
+   "at": 59.73,
+   "file": "rock_thud_low_n.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the glancing hit-and-run (v8 #11 Y2)",
+   "rel_db": -9,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 59.78,
+   "file": "sub_boom_warm.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "the impactor flies on (v8 #11 Y2)",
+   "rel_db": -3,
+   "lowpass": 250
+  },
+  {
+   "at": 79.97,
+   "file": "lunar_thruster_rumble.wav",
+   "max_len": 3.4,
+   "fade_out": 1.2,
+   "why": "MESSENGER's liftoff (v3.3: starts in the pause before 'You can't drill', on the liftoff picture) (v8 #15 W4a)",
+   "rel_db": -8,
+   "lowpass": 200,
+   "weighting": "A"
+  },
+  {
+   "at": 83.66,
+   "file": "sub_boom_warm.wav",
+   "max_len": 2.5,
+   "fade_out": 1.2,
+   "why": "from the launch to MESSENGER in orbit (v8 #16 W4b)",
+   "rel_db": -3,
+   "lowpass": 250
+  },
+  {
+   "at": 83.78,
+   "file": "orbit_whoosh.wav",
+   "rel_db": -15,
+   "why": "MESSENGER circles Mercury (v3 sound pass)",
+   "weighting": "A"
+  },
+  {
+   "at": 89.7,
+   "file": "ui_analog_tick.wav",
+   "why": "GRAVITY MAP label (v8 #17 W6)",
+   "rel_db": -13
+  },
+  {
+   "at": 93.08,
+   "file": "ui_analog_tick.wav",
+   "rel_db": -13,
+   "why": "spin label pops (v8 new shot)"
+  },
+  {
+   "at": 97.5,
+   "file": "ui_analog_tick.wav",
+   "rel_db": -13,
+   "why": "= 2 MERCURY YEARS bracket (v8 new shot)"
+  },
+  {
+   "at": 99.16,
+   "file": "sub_boom_warm.wav",
+   "rel_db": -4,
+   "why": "cut to the sunrise (v8 new shot)",
+   "max_len": 3.0,
+   "fade_out": 1.2,
+   "lowpass": 250
+  },
+  {
+   "at": 105.5,
+   "file": "ui_analog_tick.wav",
+   "rel_db": -13,
+   "why": "LIQUID INSIDE? label (v8 new shot)"
+  },
+  {
+   "at": 137.08,
+   "file": "sub_boom_warm.wav",
+   "rel_db": -4,
+   "why": "the liquid outer core (v8 new shot)",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "lowpass": 250
+  },
+  {
+   "at": 178.92,
+   "file": "rock_thud_low_n.wav",
+   "rel_db": -15,
+   "why": "the crust cracks up into cliffs (v3 sound pass)",
+   "lowpass": 900,
+   "max_len": 1.0,
+   "fade_out": 0.5,
+   "weighting": "A"
+  },
+  {
+   "at": 179.02,
+   "file": "lunar_thruster_rumble.wav",
+   "rel_db": -17,
+   "why": "low grind under the cliffs (v3 sound pass)",
+   "max_len": 1.0,
+   "fade_out": 0.6,
+   "lowpass": 300,
+   "weighting": "A"
+  },
+  {
+   "at": 185.24,
+   "file": "rock_thud_low_n.wav",
+   "rel_db": -12,
+   "why": "OVER 3 KM TALL (v8 new shot)",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 203.24,
+   "file": "rock_thud_low_n.wav",
+   "rel_db": -12,
+   "why": "the planet shrinks (v8 new shot)",
+   "max_len": 1.6,
+   "fade_out": 0.6,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 227.74,
+   "file": "lunar_thruster_rumble.wav",
+   "rel_db": -13,
+   "why": "low churn under the churning liquid core (v8 new shot)",
+   "max_len": 3.0,
+   "fade_out": 1.5,
+   "lowpass": 200,
+   "weighting": "A"
+  },
+  {
+   "at": 252.51,
+   "file": "sub_boom_warm.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "cut to MESSENGER flying over (v8 #42 E4a)",
+   "rel_db": -3,
+   "lowpass": 250
+  },
+  {
+   "at": 261.4,
+   "file": "rock_thud_low_n.wav",
+   "rel_db": -12,
+   "why": "MESSENGER's crash, soft (v3 sound pass)",
+   "lowpass": 1800,
+   "weighting": "A"
+  },
+  {
+   "at": 384.45,
+   "file": "rock_thud_low_n.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the glancing hit-and-run (v8 #59 Y2)",
+   "rel_db": -9,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 384.5,
+   "file": "sub_boom_warm.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "the impactor flies on (v8 #59 Y2)",
+   "rel_db": -3,
+   "lowpass": 250
+  },
+  {
+   "at": 390.99,
+   "file": "rock_thud_low_n.wav",
+   "rel_db": -10,
+   "why": "the 2025 grazing crash (Y2c) (v3 sound pass)",
+   "weighting": "A"
+  },
+  {
+   "at": 391.04,
+   "file": "sub_boom_warm.wav",
+   "rel_db": -1,
+   "why": "grazing crash weight (Y2c) (v3 sound pass)"
+  },
+  {
+   "at": 446.46,
+   "file": "caliper_snap_soft.wav",
+   "rel_db": -9,
+   "why": "the exoplanet is cut open (v8 new shot)"
+  },
+  {
+   "at": 446.56,
+   "file": "rock_thud_low_n.wav",
+   "max_len": 2.4,
+   "fade_out": 0.8,
+   "why": "the giant impact (v8 #68 P8)",
+   "rel_db": -7,
+   "lowpass": 600,
+   "weighting": "A"
+  },
+  {
+   "at": 446.56,
+   "file": "sub_boom_warm.wav",
+   "max_len": 3.5,
+   "fade_out": 1.5,
+   "why": "impact weight (v8 #68 P8)",
+   "rel_db": -1,
+   "lowpass": 250
+  },
+  {
+   "at": 466.74,
+   "file": "orbit_whoosh.wav",
+   "rel_db": -21,
+   "why": "the two orbiters (v3 sound pass)",
+   "lowpass": 1200,
+   "weighting": "A"
+  },
+  {
+   "at": 491.18,
+   "file": "sub_boom_warm.wav",
+   "max_len": 4.0,
+   "fade_out": 2.5,
+   "why": "bookend: back to the crescent (v8 #74 E10)",
+   "rel_db": -3,
+   "lowpass": 250
+  }
+ ]
+}

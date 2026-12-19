@@ -1,0 +1,5167 @@
+{
+ "_about": "DC-02 picture v8 (2026-12-18), composition DC-Episode: the whole rebuilt episode on the v8 voice. Built by studio/scripts/build_dc02_v8_shots.py --plan (the line plan, props/dc02_v8_plan.json).",
+ "_colab_assets": [
+  "spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg"
+ ],
+ "_colab_assets_why": "The NASA starmap is named only in code (Cinematic.tsx); listed here so the Colab packer includes it.",
+ "_kinds": [
+  "hero 3D clip",
+  "NASA image or visualisation",
+  "close globe",
+  "hero 3D clip",
+  "cutaway",
+  "orbit diagram (whole globe)",
+  "surface view",
+  "real footage",
+  "real footage",
+  "photo of people or hardware",
+  "archival inset",
+  "photo of people or hardware",
+  "photo of people or hardware",
+  "planet lineup",
+  "dark chart",
+  "photo of people or hardware",
+  "hero 3D clip",
+  "NASA image or visualisation",
+  "cutaway",
+  "scale comparison",
+  "cutaway",
+  "map",
+  "cross-sections",
+  "cutaway",
+  "close globe",
+  "NASA image or visualisation",
+  "dark chart",
+  "cross-sections",
+  "field-line diagram",
+  "real footage",
+  "molten metal",
+  "dark chart",
+  "field-line diagram",
+  "dark chart",
+  "NASA image or visualisation",
+  "cross-sections",
+  "cutaway",
+  "MESSENGER or Mariner mosaic",
+  "MESSENGER or Mariner mosaic",
+  "NASA image or visualisation",
+  "dark chart",
+  "NASA image or visualisation",
+  "NASA image or visualisation",
+  "MESSENGER or Mariner mosaic",
+  "NASA image or visualisation",
+  "planet lineup",
+  "MESSENGER or Mariner mosaic",
+  "real footage",
+  "MESSENGER or Mariner mosaic",
+  "hero 3D clip",
+  "molten metal",
+  "dark card",
+  "cross-sections",
+  "dark card",
+  "cutaway",
+  "dark chart",
+  "dark chart",
+  "surface view",
+  "field-line diagram",
+  "dark card",
+  "MESSENGER or Mariner mosaic",
+  "impact simulation",
+  "orbit-shift simulation",
+  "impact simulation",
+  "real footage",
+  "orbit-shift simulation",
+  "photo of people or hardware",
+  "planet lineup",
+  "impact simulation",
+  "real footage",
+  "photo of people or hardware",
+  "dark chart",
+  "orbit diagram (whole globe)",
+  "hero 3D clip",
+  "orbit diagram (whole globe)",
+  "photo of people or hardware",
+  "orbit diagram (whole globe)",
+  "cross-sections",
+  "real footage",
+  "close globe",
+  "black"
+ ],
+ "textHandoff": true,
+ "durationS": 499.12,
+ "cues": {
+  "s00": [
+   0.0,
+   0.0
+  ],
+  "s01": [
+   2.66,
+   3.8
+  ],
+  "that__2": [
+   4.52,
+   5.2
+  ],
+  "bigger__2": [
+   5.46,
+   6.1
+  ],
+  "s02": [
+   4.52,
+   5.7
+  ],
+  "diamond1__3": [
+   12.84,
+   13.74
+  ],
+  "s03": [
+   9.58,
+   11.24
+  ],
+  "s04": [
+   14.76,
+   16.66
+  ],
+  "slice__5": [
+   19.74,
+   20.76
+  ],
+  "core2__5": [
+   20.22,
+   21.06
+  ],
+  "pct85__5": [
+   21.06,
+   22.12
+  ],
+  "s05": [
+   19.74,
+   22.12
+  ],
+  "km400__6": [
+   29.64,
+   30.6
+  ],
+  "s06": [
+   24.26,
+   25.62
+  ],
+  "vegas__7": [
+   33.16,
+   33.88
+  ],
+  "s07": [
+   31.8,
+   33.16
+  ],
+  "earths__8": [
+   34.42,
+   35.2
+  ],
+  "s08": [
+   34.42,
+   35.48
+  ],
+  "cannonball__9": [
+   40.36,
+   41.4
+  ],
+  "jacket__9": [
+   41.92,
+   42.32
+  ],
+  "s09": [
+   38.46,
+   40.12
+  ],
+  "planets_y1__10": [
+   42.86,
+   43.92
+  ],
+  "s10": [
+   42.86,
+   44.54
+  ],
+  "slammed__11": [
+   46.56,
+   47.7
+  ],
+  "blasted__11": [
+   48.32,
+   49.22
+  ],
+  "s11": [
+   45.6,
+   47.1
+  ],
+  "hit__12": [
+   57.18,
+   58.36
+  ],
+  "collisions__12": [
+   58.7,
+   59.64
+  ],
+  "clips__12": [
+   54.12,
+   55.12
+  ],
+  "once__12": [
+   61.86,
+   62.72
+  ],
+  "s12": [
+   51.64,
+   53.22
+  ],
+  "venus__13": [
+   67.84,
+   69.14
+  ],
+  "earth__13": [
+   68.54,
+   69.5
+  ],
+  "s13": [
+   65.32,
+   65.94
+  ],
+  "s14": [
+   70.2,
+   71.12
+  ],
+  "drill__15": [
+   78.06,
+   78.88
+  ],
+  "s15": [
+   77.72,
+   79.14
+  ],
+  "messenger2__16": [
+   81.28,
+   82.38
+  ],
+  "s16": [
+   81.28,
+   83.18
+  ],
+  "map1__17": [
+   87.2,
+   87.96
+  ],
+  "s17": [
+   86.5,
+   88.28
+  ],
+  "s18": [
+   88.96,
+   89.98
+  ],
+  "two__19": [
+   95.0,
+   96.3
+  ],
+  "s19": [
+   92.3,
+   94.54
+  ],
+  "s20": [
+   97.06,
+   97.72
+  ],
+  "liquid__21": [
+   103.0,
+   103.7
+  ],
+  "egg__21": [
+   106.22,
+   106.8
+  ],
+  "s21": [
+   100.56,
+   102.26
+  ],
+  "meters__22": [
+   118.9,
+   119.98
+  ],
+  "s22": [
+   109.34,
+   110.44
+  ],
+  "radar__23": [
+   123.66,
+   124.52
+  ],
+  "twice__23": [
+   128.66,
+   129.72
+  ],
+  "s23": [
+   121.26,
+   122.64
+  ],
+  "liquid__24": [
+   131.76,
+   132.8
+  ],
+  "s24": [
+   131.58,
+   133.2
+  ],
+  "y2019__25": [
+   138.22,
+   138.74
+  ],
+  "tiny2__25": [
+   141.66,
+   142.76
+  ],
+  "s25": [
+   135.6,
+   137.52
+  ],
+  "k2000__26": [
+   148.5,
+   149.62
+  ],
+  "s26": [
+   143.46,
+   145.54
+  ],
+  "s27": [
+   150.7,
+   152.06
+  ],
+  "solid2__28": [
+   159.44,
+   160.6
+  ],
+  "wrapped1__28": [
+   161.14,
+   161.8
+  ],
+  "wrapped2__28": [
+   162.72,
+   163.2
+  ],
+  "s28": [
+   157.62,
+   158.22
+  ],
+  "s29": [
+   165.48,
+   167.54
+  ],
+  "s30": [
+   168.78,
+   171.74
+  ],
+  "s31": [
+   172.26,
+   173.96
+  ],
+  "eight__32": [
+   180.66,
+   181.32
+  ],
+  "three__32": [
+   182.74,
+   183.74
+  ],
+  "s32": [
+   178.32,
+   179.86
+  ],
+  "s33": [
+   184.66,
+   186.42
+  ],
+  "small2__34": [
+   191.66,
+   192.82
+  ],
+  "suggest__34": [
+   193.22,
+   194.22
+  ],
+  "s34": [
+   187.38,
+   188.32
+  ],
+  "frozen__35": [
+   197.68,
+   198.46
+  ],
+  "seventeen__35": [
+   200.74,
+   201.62
+  ],
+  "s35": [
+   195.94,
+   197.32
+  ],
+  "s36": [
+   204.16,
+   206.04
+  ],
+  "s37": [
+   210.42,
+   212.68
+  ],
+  "s38": [
+   217.4,
+   218.48
+  ],
+  "s39": [
+   224.1,
+   225.84
+  ],
+  "pct1__40": [
+   230.54,
+   231.26
+  ],
+  "s40": [
+   227.72,
+   229.12
+  ],
+  "k500__41": [
+   237.22,
+   238.26
+  ],
+  "equator__41": [
+   235.68,
+   236.68
+  ],
+  "north3__41": [
+   241.56,
+   242.92
+  ],
+  "s41": [
+   232.48,
+   233.62
+  ],
+  "s42": [
+   244.3,
+   245.72
+  ],
+  "s43": [
+   250.24,
+   251.4
+  ],
+  "unusually_d0__44": [
+   253.58,
+   254.28
+  ],
+  "s44": [
+   253.58,
+   255.66
+  ],
+  "s45": [
+   256.16,
+   257.5
+  ],
+  "crust2__46": [
+   266.72,
+   267.76
+  ],
+  "graphite__46": [
+   262.82,
+   263.72
+  ],
+  "ocean__46": [
+   268.16,
+   269.1
+  ],
+  "s46": [
+   261.54,
+   262.36
+  ],
+  "right_where__47": [
+   277.6,
+   278.08
+  ],
+  "k50000__47": [
+   280.5,
+   281.84
+  ],
+  "lab__47": [
+   284.52,
+   285.66
+  ],
+  "s47": [
+   272.94,
+   274.6
+  ],
+  "diamond3__48": [
+   293.06,
+   294.1
+  ],
+  "k15__48": [
+   297.68,
+   299.14
+  ],
+  "solid3__48": [
+   289.36,
+   290.3
+  ],
+  "grew__48": [
+   290.3,
+   291.62
+  ],
+  "s48": [
+   287.74,
+   290.3
+  ],
+  "s49": [
+   301.94,
+   302.96
+  ],
+  "planet_closest__50": [
+   310.12,
+   311.68
+  ],
+  "sun2__50": [
+   311.3,
+   312.38
+  ],
+  "k400b__50": [
+   309.66,
+   311.3
+  ],
+  "rock__50": [
+   311.3,
+   312.38
+  ],
+  "s50": [
+   306.66,
+   307.62
+  ],
+  "safe__51": [
+   314.66,
+   315.66
+  ],
+  "s51": [
+   312.38,
+   315.0
+  ],
+  "carries__52": [
+   317.52,
+   318.8
+  ],
+  "affect__52": [
+   324.46,
+   325.06
+  ],
+  "s52": [
+   316.9,
+   318.34
+  ],
+  "surface__53": [
+   331.76,
+   332.56
+  ],
+  "s53": [
+   327.04,
+   328.82
+  ],
+  "hollows__54": [
+   335.64,
+   336.94
+  ],
+  "some1__54": [
+   340.54,
+   341.24
+  ],
+  "some2__54": [
+   342.56,
+   343.26
+  ],
+  "s54": [
+   334.98,
+   336.94
+  ],
+  "seen__55": [
+   345.28,
+   346.24
+  ],
+  "s55": [
+   344.96,
+   346.76
+  ],
+  "youngest__56": [
+   349.52,
+   350.46
+  ],
+  "something_ev__56": [
+   352.4,
+   353.02
+  ],
+  "s56": [
+   349.0,
+   350.16
+  ],
+  "odd__57": [
+   357.8,
+   358.92
+  ],
+  "s57": [
+   357.6,
+   359.38
+  ],
+  "potassium__58": [
+   367.64,
+   368.14
+  ],
+  "mix__58": [
+   370.78,
+   371.72
+  ],
+  "s58": [
+   364.94,
+   366.26
+  ],
+  "held__59": [
+   374.86,
+   375.72
+  ],
+  "rules__59": [
+   377.72,
+   378.44
+  ],
+  "s59": [
+   373.46,
+   375.52
+  ],
+  "hit__60": [
+   381.02,
+   381.9
+  ],
+  "collisions__60": [
+   384.34,
+   385.78
+  ],
+  "shock__60": [
+   384.82,
+   385.78
+  ],
+  "match__60": [
+   392.56,
+   393.96
+  ],
+  "s60": [
+   381.02,
+   382.52
+  ],
+  "s61": [
+   396.7,
+   398.56
+  ],
+  "pulled2__62": [
+   404.1,
+   405.1
+  ],
+  "closest2__62": [
+   407.32,
+   408.04
+  ],
+  "s62": [
+   403.3,
+   404.84
+  ],
+  "extreme__63": [
+   420.4,
+   421.22
+  ],
+  "earthcore__63": [
+   421.38,
+   422.24
+  ],
+  "s63": [
+   415.56,
+   416.96
+  ],
+  "stars__64": [
+   426.38,
+   427.24
+  ],
+  "s64": [
+   423.74,
+   425.8
+  ],
+  "scaled__65": [
+   429.04,
+   429.76
+  ],
+  "s65": [
+   428.44,
+   430.72
+  ],
+  "metal__66": [
+   433.48,
+   434.12
+  ],
+  "s66": [
+   431.26,
+   433.0
+  ],
+  "onemore__67": [
+   439.72,
+   440.48
+  ],
+  "dense__67": [
+   440.62,
+   441.44
+  ],
+  "s67": [
+   436.46,
+   438.0
+  ],
+  "collision__68": [
+   443.96,
+   444.76
+  ],
+  "s68": [
+   442.08,
+   443.44
+  ],
+  "two__69": [
+   454.98,
+   456.18
+  ],
+  "eleven__69": [
+   453.08,
+   454.52
+  ],
+  "bepi__69": [
+   457.76,
+   459.42
+  ],
+  "arrived__69": [
+   460.58,
+   462.0
+  ],
+  "s69": [
+   450.68,
+   454.52
+  ],
+  "slipped__70": [
+   464.24,
+   465.1
+  ],
+  "split__70": [
+   465.1,
+   465.84
+  ],
+  "s70": [
+   462.56,
+   463.9
+  ],
+  "radio__71": [
+   468.1,
+   468.38
+  ],
+  "map2__71": [
+   470.38,
+   470.56
+  ],
+  "underneath__71": [
+   473.82,
+   474.06
+  ],
+  "weigh__71": [
+   467.96,
+   468.64
+  ],
+  "rock__71": [
+   469.06,
+   470.02
+  ],
+  "field__71": [
+   470.88,
+   471.7
+  ],
+  "s71": [
+   467.96,
+   468.64
+  ],
+  "kth__72": [
+   478.38,
+   479.7
+  ],
+  "s72": [
+   475.38,
+   476.4
+  ],
+  "stripped__73": [
+   485.86,
+   486.8
+  ],
+  "born__73": [
+   486.8,
+   487.82
+  ],
+  "s73": [
+   483.5,
+   484.94
+  ],
+  "s74": [
+   488.88,
+   489.7
+  ],
+  "s75": [
+   493.04,
+   494.12
+  ],
+  "s76": [
+   495.32,
+   495.32
+  ]
+ },
+ "shots": [
+  {
+   "id": "H1 crescent rises out of the dark [v8 #0]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_hero/hero_crescent_rise.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "filter": "brightness(0.78) saturate(0.55) contrast(1.12)",
+   "start": 0
+  },
+  {
+   "id": "H5 mostly metal [v8 #1]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.62,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": 10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 990,
+     "to": 950,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 430,
+     "to": 470,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -56,
+     "to": -30,
+     "ease": "inOutQuad"
+    },
+    "tilt": {
+     "from": 4,
+     "to": 10
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "tag": false,
+   "dissolveIn": 0.3,
+   "start": "s01-0.27"
+  },
+  {
+   "id": "P3 core vs Moon [v8 #2]",
+   "type": "scale",
+   "stars": {
+    "dx": {
+     "rate": -5
+    },
+    "fade": 0.6
+   },
+   "cy": 520,
+   "largestPx": 300,
+   "spin": {
+    "base": 0.6,
+    "rate": 0.08
+   },
+   "bodies": [
+    {
+     "kind": "molten",
+     "radiusKm": 2074,
+     "x": {
+      "from": 960,
+      "to": 640,
+      "t1": "@start+1.0",
+      "ease": "snap"
+     },
+     "tiltX": 0.0,
+     "spinMul": 1.6,
+     "labels": [
+      {
+       "text": "MERCURY'S IRON CORE",
+       "dy": 80,
+       "size": 38,
+       "at": "that__2+0.3"
+      },
+      {
+       "text": "RADIUS ~2,070 KM",
+       "dy": 128,
+       "size": 30,
+       "at": "bigger__2-0.2"
+      }
+     ]
+    },
+    {
+     "kind": "textured",
+     "texture": "spacerace_assets/textures/nasa_lroc_color_2k.jpg",
+     "radiusKm": 1740,
+     "x": {
+      "from": 2350,
+      "to": 1300,
+      "t0": "bigger__2-0.7",
+      "t1": "bigger__2+0.1",
+      "ease": "snap"
+     },
+     "tiltX": 0.1,
+     "spinMul": 1,
+     "labels": [
+      {
+       "text": "THE MOON",
+       "dy": 80,
+       "size": 38,
+       "at": "bigger__2-0.1"
+      },
+      {
+       "text": "RADIUS ~1,740 KM",
+       "dy": 128,
+       "size": 30,
+       "at": "bigger__2+0.1"
+      }
+     ]
+    }
+   ],
+   "dissolveIn": 0.36,
+   "moltenDetail": true,
+   "start": "s02-0.32"
+  },
+  {
+   "id": "T1 tease: down toward the core, a glint where the rock meets the metal [v8 #3]",
+   "type": "globe",
+   "dissolveIn": 1.0,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": 960,
+    "cy": {
+     "from": 1560,
+     "to": 2700,
+     "ease": "inQuad"
+    },
+    "radiusPx": {
+     "from": 1150,
+     "to": 2550,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 330,
+     "rate": 1.5
+    },
+    "tilt": 14,
+    "roll": {
+     "from": -3,
+     "to": 2
+    },
+    "sun": [
+     0.55,
+     0.45,
+     0.7
+    ],
+    "relief": 4,
+    "expo": 0.95,
+    "halo": 0.15
+   },
+   "sky": {
+    "u": 0.5,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -6,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -4
+    }
+   },
+   "vignette": 0.5,
+   "flare": {
+    "x": 1180,
+    "y": 610,
+    "size": 70,
+    "strength": {
+     "keys": [
+      [
+       "@start",
+       0
+      ],
+      [
+       "diamond1__3-0.35",
+       0
+      ],
+      [
+       "diamond1__3+0.15",
+       1.3
+      ],
+      [
+       "@end",
+       0.5
+      ]
+     ],
+     "ease": "outQuad"
+    }
+   },
+   "start": "s03-1.10"
+  },
+  {
+   "id": "W1 weigh Mercury: small beside Earth [v8 #4]",
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.18,
+    "ease": "inOutQuad"
+   },
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": {
+      "from": 1540,
+      "to": 1450,
+      "ease": "inOutQuad"
+     },
+     "cy": 600,
+     "r": 153.2,
+     "view": {
+      "yaw": {
+       "base": 40,
+       "rate": 10
+      },
+      "tilt": 0,
+      "sun": [
+       -0.3,
+       0.25,
+       0.92
+      ],
+      "halo": 0.3
+     }
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+     "cx": {
+      "from": 600,
+      "to": 710,
+      "ease": "inOutQuad"
+     },
+     "cy": 540,
+     "r": 400
+    }
+   ],
+   "grid": true,
+   "start": "s04-0.20"
+  },
+  {
+   "id": "P1 slice and ruler [v8 #5]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -7
+    }
+   },
+   "view": {
+    "cx": {
+     "from": 930,
+     "to": 900,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 330,
+     "to": 400,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "from": -54,
+     "to": -26,
+     "ease": "inOutQuad"
+    },
+    "tilt": 12,
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open-at",
+    "at": "slice__5+0.15"
+   },
+   "ruler": {
+    "draw": {
+     "from": 0,
+     "to": 1,
+     "t0": "core2__5",
+     "t1": "pct85__5+0.2",
+     "ease": "snap"
+    },
+    "core": {
+     "at": "pct85__5",
+     "text": "IRON CORE"
+    },
+    "coreSub": {
+     "at": "pct85__5+0.25",
+     "text": "85% OF THE RADIUS"
+    }
+   },
+   "dissolveIn": 0.5,
+   "sky": {
+    "u": 0.4,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": -12,
+    "opacity": 0.135,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "start": "s05-0.40"
+  },
+  {
+   "id": "P4 rocky shell [v8 #6]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -9
+    }
+   },
+   "view": {
+    "cx": {
+     "from": 820,
+     "to": 640,
+     "ease": "inOutQuad"
+    },
+    "cy": {
+     "from": 560,
+     "to": 780,
+     "ease": "inOutQuad"
+    },
+    "radiusPx": {
+     "from": 420,
+     "to": 700,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "from": -22,
+     "to": -30
+    },
+    "tilt": 12,
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "ruler": {
+    "draw": {
+     "from": 0,
+     "to": 1,
+     "t0": "km400__6-1.5",
+     "t1": "km400__6-0.8",
+     "ease": "snap"
+    },
+    "shell": {
+     "at": "km400__6-0.8",
+     "text": "ROCKY SHELL ~400 KM"
+    }
+   },
+   "dissolveIn": 0.38,
+   "sky": {
+    "u": 0.55,
+    "v": 0.47,
+    "zoom": 2.6,
+    "roll": 8,
+    "opacity": 0.113,
+    "dx": {
+     "rate": -8
+    }
+   },
+   "vignette": 0.5,
+   "start": "s06-0.38"
+  },
+  {
+   "id": "P5 LA to Vegas [v8 #7]",
+   "type": "map",
+   "center": [
+    -116.6,
+    35.05
+   ],
+   "pxPerDeg": 300,
+   "outlines": "us-southwest",
+   "highlight": [
+    "US-CA",
+    "US-NV"
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "regions": [
+    {
+     "text": "CALIFORNIA",
+     "lonlat": [
+      -119.4,
+      35.6
+     ]
+    },
+    {
+     "text": "NEVADA",
+     "lonlat": [
+      -115.6,
+      36.55
+     ]
+    },
+    {
+     "text": "ARIZONA",
+     "lonlat": [
+      -113.6,
+      34.4
+     ]
+    },
+    {
+     "text": "PACIFIC OCEAN",
+     "lonlat": [
+      -119.3,
+      33.45
+     ],
+     "kind": "sea"
+    }
+   ],
+   "route": {
+    "points": [
+     [
+      -118.24,
+      34.05
+     ],
+     [
+      -117.65,
+      34.06
+     ],
+     [
+      -117.45,
+      34.32
+     ],
+     [
+      -117.29,
+      34.54
+     ],
+     [
+      -117.02,
+      34.9
+     ],
+     [
+      -116.07,
+      35.27
+     ],
+     [
+      -115.39,
+      35.61
+     ],
+     [
+      -115.14,
+      36.17
+     ]
+    ],
+    "draw": {
+     "from": 0,
+     "to": 1,
+     "t0": "@start+0.1",
+     "t1": "vegas__7-0.1",
+     "ease": "smooth"
+    },
+    "label": {
+     "text": "~400 KM",
+     "dx": 120,
+     "dy": 96,
+     "size": 50,
+     "at": "@start+0.8"
+    }
+   },
+   "cities": [
+    {
+     "lonlat": [
+      -118.24,
+      34.05
+     ],
+     "text": "LOS ANGELES",
+     "dx": -24,
+     "dy": 62,
+     "size": 40,
+     "anchor": "middle",
+     "at": "@start-0.4"
+    },
+    {
+     "lonlat": [
+      -115.14,
+      36.17
+     ],
+     "text": "LAS VEGAS",
+     "dx": 34,
+     "dy": -30,
+     "size": 40,
+     "at": "vegas__7-0.15",
+     "dotAt": "vegas__7-0.05"
+    }
+   ],
+   "dissolveIn": 0.3,
+   "start": "s07-0.22"
+  },
+  {
+   "id": "P6 Earth vs Mercury sections [v8 #8]",
+   "type": "sections",
+   "stars": {
+    "dx": {
+     "rate": -4
+    },
+    "fade": 0.5
+   },
+   "cy": 500,
+   "r": 290,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08,
+    "ease": "linear"
+   },
+   "discs": [
+    {
+     "look": "earth",
+     "cx": 560,
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 80,
+       "size": 44
+      },
+      {
+       "text": "CORE: 55% OF THE WAY OUT",
+       "dy": 128,
+       "size": 30,
+       "at": "earths__8+0.4"
+      }
+     ]
+    },
+    {
+     "look": "mercury",
+     "cx": 1360,
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 80,
+       "size": 44
+      },
+      {
+       "text": "CORE: 85% OF THE WAY OUT",
+       "dy": 128,
+       "size": 30,
+       "at": "@start-0.4"
+      }
+     ]
+    }
+   ],
+   "note": "Shown at the same size",
+   "dissolveIn": 0.26,
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "pan": {
+    "from": 0,
+    "to": 36,
+    "ease": "inOutQuad"
+   },
+   "start": "s08+0.25"
+  },
+  {
+   "id": "P7 cannonball [v8 #9]",
+   "type": "globe",
+   "dissolveIn": 0.34,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": 10
+    }
+   },
+   "view": {
+    "cx": 960,
+    "cy": 575,
+    "radiusPx": {
+     "from": 360,
+     "to": 430,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -12,
+     "to": 30,
+     "ease": "linear"
+    },
+    "tilt": {
+     "from": 26,
+     "to": 14
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "close-at",
+    "at": "cannonball__9-0.1",
+    "until": "jacket__9.end+0.2"
+   },
+   "sky": {
+    "u": 0.45,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": -20,
+    "opacity": 0.158,
+    "dx": {
+     "rate": 6
+    }
+   },
+   "vignette": 0.5,
+   "start": "s09-0.46"
+  },
+  {
+   "id": "Y1 why is Mercury built like this? [v8 #10]",
+   "type": "still",
+   "dissolveIn": 0.6,
+   "src": "spacerace_assets/dc02_mercury/usgs_mdis_global_color_665m_4k.jpg",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 2.4,
+    "to": 2.6,
+    "ease": "linear"
+   },
+   "focus": [
+    0.774,
+    0.77
+   ],
+   "filter": "saturate(1.7) contrast(1.15)",
+   "credit": "Image: NASA/JHUAPL/CIW, USGS",
+   "title": {
+    "text": "WHY SO MUCH METAL?",
+    "at": "@start-0.4"
+   },
+   "labels": [
+    {
+     "text": "PLANETS AREN'T SUPPOSED TO COME OUT THIS WAY",
+     "x": 960,
+     "y": 990,
+     "size": 40,
+     "at": "planets_y1__10",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s10-0.46"
+  },
+  {
+   "id": "P8 a giant impact? [v8 #11]",
+   "type": "scenarioImpact",
+   "look": "hot",
+   "stars": {
+    "fade": 0.5
+   },
+   "cx": 960,
+   "cy": 600,
+   "r": 400,
+   "coreR": 225,
+   "hit": "slammed__11+0.1",
+   "blast": "blasted__11",
+   "impactor": {
+    "from": [
+     2150,
+     -180
+    ],
+    "r": 175,
+    "aim": [
+     0.62,
+     -0.55
+    ]
+   },
+   "chunks": 180,
+   "spray": [
+    -0.9,
+    1.9
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.12
+   },
+   "shake": 16,
+   "labels": [
+    {
+     "text": "YOUNG MERCURY",
+     "x": 960,
+     "y": 1045,
+     "size": 36,
+     "at": "@start-0.4",
+     "anchor": "middle",
+     "box": true,
+     "outAt": "blasted__11"
+    },
+    {
+     "text": "MOSTLY IRON LEFT",
+     "x": 960,
+     "y": 1045,
+     "size": 36,
+     "at": "blasted__11+0.1",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "title": {
+    "text": "A GIANT IMPACT?",
+    "at": "@start-0.4"
+   },
+   "debrisLife": 1.3,
+   "start": "s11-0.13"
+  },
+  {
+   "id": "Y2 hit-and-run? [v8 #12]",
+   "type": "scenarioImpact",
+   "look": "hot",
+   "stars": {
+    "fade": 0.5,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "cx": 820,
+   "cy": 560,
+   "r": 330,
+   "coreR": 245,
+   "hit": "hit__12+0.05",
+   "blast": "collisions__12",
+   "impactor": {
+    "from": [
+     2300,
+     1250
+    ],
+    "r": 430,
+    "aim": [
+     0.566,
+     -0.824
+    ]
+   },
+   "run": {
+    "to": [
+     -520,
+     -700
+    ],
+    "r": 420,
+    "dur": 2.2
+   },
+   "chunks": 150,
+   "spray": [
+    2.1,
+    3.0
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   },
+   "shake": 10,
+   "labels": [
+    {
+     "text": "YOUNG MERCURY",
+     "x": 820,
+     "y": 1000,
+     "size": 36,
+     "at": "@start-0.4",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "A BIGGER YOUNG PLANET",
+     "x": 1500,
+     "y": 1000,
+     "size": 36,
+     "at": "clips__12",
+     "anchor": "middle",
+     "box": true,
+     "outAt": "hit__12+1.2"
+    },
+    {
+     "text": "ONCE OR TWICE: MOSTLY METAL",
+     "x": 820,
+     "y": 160,
+     "size": 40,
+     "at": "once__12",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "title": {
+    "text": "HIT-AND-RUN?",
+    "at": "@start-0.4"
+   },
+   "debrisLife": 1.3,
+   "start": "s12-0.17"
+  },
+  {
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1
+   },
+   "planets": [
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/venus_mariner10_pia23791_disc.png",
+     "cx": 620,
+     "cy": 500,
+     "r": 230,
+     "labels": [
+      {
+       "text": "VENUS?",
+       "dy": 300,
+       "size": 44,
+       "box": true,
+       "at": "venus__13"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_dscovr_epic_2015_disc.png",
+     "cx": 1300,
+     "cy": 500,
+     "r": 240,
+     "labels": [
+      {
+       "text": "EARTH?",
+       "dy": 310,
+       "size": 44,
+       "box": true,
+       "at": "earth__13"
+      }
+     ]
+    }
+   ],
+   "title": {
+    "text": "THE MISSING ROCK",
+    "at": "@start"
+   },
+   "credit": "NASA/JPL-Caltech \u00b7 NASA DSCOVR",
+   "id": "new #13",
+   "start": "s13-0.30"
+  },
+  {
+   "id": "H3 long push in, tight [v8 #14]",
+   "type": "globe",
+   "dissolveIn": 1.5,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -8
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 600,
+    "radiusPx": {
+     "from": 560,
+     "to": 960,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 40,
+     "rate": 4
+    },
+    "tilt": 6,
+    "roll": 4,
+    "sun": [
+     -0.78,
+     0.28,
+     0.56
+    ],
+    "halo": 0.3
+   },
+   "start": "s14+0.20"
+  },
+  {
+   "id": "W4a you can't drill into a planet, but you can orbit it: MESSENGER's night liftoff [v8 #15]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/ksc_04pd1628_messenger_liftoff.jpg",
+   "size": [
+    2185,
+    3000
+   ],
+   "fit": "height",
+   "push": {
+    "from": 2.636,
+    "to": 3.565,
+    "ease": "inQuad"
+   },
+   "focus": [
+    0.5,
+    0.86
+   ],
+   "credit": "Image courtesy of NASA",
+   "filter": "contrast(1.18) brightness(1.04)",
+   "labels": [
+    {
+     "text": "MESSENGER, 2004",
+     "x": 80,
+     "y": 990,
+     "size": 40,
+     "at": "drill__15",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.8,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 90,
+     "ease": "inQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s15-0.12"
+  },
+  {
+   "id": "W4b MESSENGER circles Mercury [v8 #16]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_hero/hero_messenger_orbit.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "title": {
+    "text": "MESSENGER",
+    "at": "messenger2__16"
+   },
+   "dissolveIn": 0.5,
+   "start": "s16-0.17"
+  },
+  {
+   "id": "W6 add up the tiny tugs: MESSENGER's gravity map [v8 #17]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/svs4258_mercury_gravity_mascons.jpg",
+   "size": [
+    2400,
+    3000
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.08,
+    "to": 1.255,
+    "ease": "linear"
+   },
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "filter": "contrast(1.18) brightness(1.04)",
+   "credit": "Image courtesy of NASA's Scientific Visualization Studio",
+   "labels": [
+    {
+     "text": "GRAVITY MAP",
+     "x": 1460,
+     "y": 540,
+     "size": 44,
+     "at": "map1__17",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s17-0.20"
+  },
+  {
+   "type": "spinOrbit",
+   "period": 1.6,
+   "drawAt": "@start",
+   "counter": {
+    "at": "@start+0.5"
+   },
+   "labels": [
+    {
+     "text": "SPINS ONCE EVERY 59 DAYS",
+     "x": 960,
+     "y": 110,
+     "size": 40,
+     "at": "@start+0.3",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "id": "new #18",
+   "start": "s18-0.10"
+  },
+  {
+   "type": "dayYear",
+   "heading": {
+    "text": "ONE DAY, TWO YEARS",
+    "at": "@start+0.1"
+   },
+   "rows": [
+    {
+     "text": "ONE MERCURY YEAR",
+     "days": 88,
+     "at": "@start+0.3"
+    },
+    {
+     "text": "ONE MERCURY DAY (SUNRISE TO SUNRISE)",
+     "days": 176,
+     "at": "@start+1.0",
+     "highlight": true,
+     "value": "176 EARTH DAYS"
+    }
+   ],
+   "bracket": {
+    "at": "two__19",
+    "row": 1,
+    "every": 88,
+    "text": "= 2 MERCURY YEARS"
+   },
+   "id": "new #19",
+   "start": "s19-0.30"
+  },
+  {
+   "id": "H4 sunrise over the limb [v8 #20]",
+   "type": "clip",
+   "dissolveIn": 0.9,
+   "src": "spacerace_assets/dc02_hero/hero_sunrise_limb.mp4",
+   "startFromS": 1.85,
+   "playbackRate": 1.0,
+   "filter": "brightness(0.78) saturate(0.55) contrast(1.12)",
+   "start": "s20-0.38"
+  },
+  {
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 560,
+    "radiusPx": {
+     "from": 520,
+     "to": 600,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": 80,
+     "rate": 14
+    },
+    "tilt": 6,
+    "sun": [
+     -0.7,
+     0.3,
+     0.6
+    ],
+    "halo": 0.3
+   },
+   "dissolveIn": 0.5,
+   "labels": [
+    {
+     "text": "LIQUID INSIDE?",
+     "x": 960,
+     "y": 980,
+     "size": 44,
+     "at": "liquid__21",
+     "box": true,
+     "anchor": "middle"
+    },
+    {
+     "text": "LIKE A RAW EGG: WATCH IT SPIN",
+     "x": 960,
+     "y": 150,
+     "size": 40,
+     "at": "egg__21",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "id": "new #21",
+   "start": "s21-0.30"
+  },
+  {
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 1330,
+    "radiusPx": 1150,
+    "yaw": {
+     "keys": [
+      [
+       "@start",
+       0
+      ],
+      [
+       "@start+1.3",
+       9
+      ],
+      [
+       "@start+2.6",
+       0
+      ],
+      [
+       "@start+3.9",
+       9
+      ],
+      [
+       "@start+5.2",
+       0
+      ],
+      [
+       "@start+6.5",
+       9
+      ],
+      [
+       "@start+7.8",
+       0
+      ],
+      [
+       "@start+9.1",
+       9
+      ],
+      [
+       "@start+10.4",
+       0
+      ],
+      [
+       "@start+11.7",
+       9
+      ]
+     ],
+     "ease": "inOutQuad"
+    },
+    "tilt": 4,
+    "sun": [
+     -0.6,
+     0.3,
+     0.7
+    ],
+    "halo": 0.3
+   },
+   "dissolveIn": 0.5,
+   "labels": [
+    {
+     "text": "SPEEDS UP, SLOWS DOWN (EXAGGERATED)",
+     "x": 960,
+     "y": 150,
+     "size": 40,
+     "at": "@start+0.4",
+     "box": true,
+     "anchor": "middle"
+    },
+    {
+     "text": "~420 M EITHER WAY AT THE EQUATOR",
+     "x": 960,
+     "y": 1000,
+     "size": 44,
+     "at": "meters__22",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "id": "new #22",
+   "start": "s22-0.30"
+  },
+  {
+   "type": "radarWobble",
+   "dish": {
+    "src": "spacerace_assets/dc02_mercury/pia26150_goldstone_gssr_sunset.jpg"
+   },
+   "beamAt": "radar__23",
+   "planet": {
+    "ampDeg": 16,
+    "period": 2.6,
+    "since": "@start+0.5"
+   },
+   "chart": {
+    "at": "twice__23",
+    "solidText": "SOLID PLANET",
+    "measuredText": "MEASURED: ABOUT 2x"
+   },
+   "title": {
+    "text": "RADAR, 2007",
+    "at": "@start+0.2"
+   },
+   "credit": "Goldstone dish: NASA/JPL-Caltech",
+   "id": "new #23",
+   "start": "s23-0.30"
+  },
+  {
+   "id": "F6b still molten, still moving [v8 #24]",
+   "type": "globe",
+   "dissolveIn": 0.28,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": {
+     "from": 1040,
+     "to": 980,
+     "ease": "linear"
+    },
+    "cy": {
+     "from": 980,
+     "to": 1060,
+     "ease": "linear"
+    },
+    "radiusPx": {
+     "from": 760,
+     "to": 1000,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": -42,
+     "rate": 2.5
+    },
+    "tilt": 12,
+    "sun": [
+     -0.38,
+     0.42,
+     0.82
+    ],
+    "halo": 0.3
+   },
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": 6,
+    "opacity": 0.113,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.55,
+   "cutaway": {
+    "mode": "open"
+   },
+   "innerCore": {
+    "frac": 0.5,
+    "glow": {
+     "keys": [
+      [
+       "@start",
+       0.2
+      ],
+      [
+       "@end",
+       0.6
+      ]
+     ]
+    }
+   },
+   "labels": [
+    {
+     "text": "LIQUID OUTER CORE",
+     "x": 960,
+     "y": 150,
+     "size": 44,
+     "at": "liquid__24",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "start": "s24-0.18"
+  },
+  {
+   "id": "HT1 that cannonball has layers? tracking data and spin wobbles [v8 #25]",
+   "type": "globe",
+   "dissolveIn": 0.6,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": 960,
+    "cy": 640,
+    "radiusPx": {
+     "from": 600,
+     "to": 650,
+     "ease": "linear"
+    },
+    "yaw": {
+     "base": 20,
+     "rate": 1.2
+    },
+    "tilt": 8,
+    "sun": [
+     -0.7,
+     0.3,
+     0.65
+    ],
+    "halo": 0.3
+   },
+   "sky": {
+    "u": 0.4,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": -12,
+    "opacity": 0.135,
+    "dx": {
+     "rate": -5
+    }
+   },
+   "vignette": 0.5,
+   "libration": {
+    "amp": 12,
+    "period": 2.4,
+    "since": "y2019__25"
+   },
+   "labels": [
+    {
+     "text": "SPIN WOBBLES (EXAGGERATED)",
+     "x": 960,
+     "y": 1000,
+     "size": 40,
+     "at": "tiny2__25-0.4",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "start": "s25"
+  },
+  {
+   "id": "HT2 something solid in the very middle: NASA's 2019 cutaway [v8 #26]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/gsfc2019_mercury_interior_sliced.png",
+   "size": [
+    1600,
+    1610
+   ],
+   "fit": "height",
+   "push": {
+    "from": 1.1,
+    "to": 1.38,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.46,
+    0.55
+   ],
+   "credit": "Image courtesy of NASA/GSFC",
+   "labels": [
+    {
+     "text": "~2,000 KM ACROSS",
+     "x": 1840,
+     "y": 990,
+     "size": 44,
+     "at": "k2000__26",
+     "anchor": "end",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.5,
+     "to": -0.6,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": -22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s26-0.02"
+  },
+  {
+   "id": "HT3 nearly the size of Earth's solid core, in a planet a third as wide [v8 #27]",
+   "type": "chart",
+   "kind": "bars",
+   "theme": "blueprint",
+   "area": [
+    420,
+    300,
+    1080,
+    500
+   ],
+   "max": 5000,
+   "ticks": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "heading": "SOLID INNER CORES, KM ACROSS",
+   "headingAt": "@start-0.4",
+   "source": "NASA; Genova et al. 2019",
+   "bars": [
+    {
+     "name": "MERCURY'S",
+     "sub": "SOLID CORE",
+     "value": 2000,
+     "valueText": "~2,000",
+     "highlight": true,
+     "marker": {
+      "kind": "disc",
+      "color": "#ffb347",
+      "r": 34
+     },
+     "at": "@start-0.7"
+    },
+    {
+     "name": "EARTH'S",
+     "sub": "SOLID CORE",
+     "value": 2440,
+     "valueText": "~2,400",
+     "marker": {
+      "kind": "disc",
+      "color": "#ffb347",
+      "r": 40
+     },
+     "at": "@start-0.7"
+    },
+    {
+     "name": "MERCURY",
+     "sub": "WHOLE PLANET",
+     "value": 4880,
+     "valueText": "4,880",
+     "marker": {
+      "kind": "disc",
+      "color": "#9b9a98",
+      "r": 44
+     },
+     "at": "@start-0.7"
+    }
+   ],
+   "settle": 0.85,
+   "sweep": true,
+   "dissolveIn": 0.5,
+   "start": "s27-0.30"
+  },
+  {
+   "id": "HT4 solid iron heart, molten metal, thin skin of rock [v8 #28]",
+   "type": "sections",
+   "dissolveIn": 0.4,
+   "stars": {
+    "dx": {
+     "rate": -4
+    },
+    "fade": 0.5
+   },
+   "cy": 540,
+   "r": 440,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   },
+   "discs": [
+    {
+     "look": "mercury",
+     "cx": 1260
+    }
+   ],
+   "tag": true,
+   "labels": [
+    {
+     "text": "SOLID IRON HEART",
+     "x": 90,
+     "y": 300,
+     "size": 44,
+     "at": "solid2__28",
+     "box": true,
+     "pointer": {
+      "from": [
+       560,
+       292
+      ],
+      "to": [
+       1260,
+       540
+      ]
+     }
+    },
+    {
+     "text": "WRAPPED IN MOLTEN METAL",
+     "x": 90,
+     "y": 560,
+     "size": 40,
+     "at": "wrapped1__28",
+     "box": true,
+     "pointer": {
+      "from": [
+       690,
+       552
+      ],
+      "to": [
+       1060,
+       736
+      ]
+     }
+    },
+    {
+     "text": "THIN SKIN OF ROCK",
+     "x": 90,
+     "y": 820,
+     "size": 40,
+     "at": "wrapped2__28",
+     "box": true,
+     "pointer": {
+      "from": [
+       530,
+       812
+      ],
+      "to": [
+       944,
+       856
+      ]
+     }
+    }
+   ],
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "pan": {
+    "from": 0,
+    "to": -36,
+    "ease": "inOutQuad"
+   },
+   "start": "s28-0.20"
+  },
+  {
+   "id": "S1a heat leaking away, insides cooled [v8 #29]",
+   "type": "still",
+   "dissolveIn": 0.8,
+   "src": "spacerace_assets/dc02_mercury/usgs_mdis_global_665m_4k_grey.jpg",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 2.2,
+    "to": 2.45,
+    "ease": "linear"
+   },
+   "focus": [
+    0.5,
+    0.8
+   ],
+   "filter": "contrast(1.3) brightness(1.06)",
+   "credit": "Image: NASA/JHU APL/Carnegie Institution of Washington, ASU, USGS",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.8,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s29-0.68"
+  },
+  {
+   "id": "S1b the whole planet tightens: Mariner 10's Mercury, pulling back [v8 #30]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/pia03104_mariner10_mercury_outbound_mosaic.jpg",
+   "size": [
+    2209,
+    3303
+   ],
+   "fit": "height",
+   "push": {
+    "from": 0.96,
+    "to": 0.82,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.5,
+    0.95
+   ],
+   "credit": "Image courtesy of NASA/JPL",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s30-0.14"
+  },
+  {
+   "id": "S2 cliffs up to a mile high; scientists still argue [v8 #31]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/pia18151_incredible_shrinking_mercury.png",
+   "size": [
+    1100,
+    703
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.45,
+    "to": 1.6,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.5,
+    0.1
+   ],
+   "credit": "Image courtesy of NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "filter": "invert(1) hue-rotate(180deg) saturate(1.7) contrast(1.15)",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.5,
+     "to": -0.6,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": -22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s31-0.25"
+  },
+  {
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/pia19243_enterprise_rupes.jpg",
+   "size": [
+    1800,
+    1461
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.05,
+    "to": 1.22,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "ENTERPRISE RUPES",
+     "x": 110,
+     "y": 150,
+     "size": 52,
+     "at": "@start+0.2",
+     "box": true
+    },
+    {
+     "text": "OVER 800 KM LONG",
+     "x": 110,
+     "y": 225,
+     "size": 40,
+     "at": "eight__32",
+     "box": true
+    },
+    {
+     "text": "OVER 3 KM TALL",
+     "x": 110,
+     "y": 290,
+     "size": 40,
+     "at": "three__32",
+     "box": true
+    }
+   ],
+   "credit": "Image courtesy of NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.5,
+     "to": -0.5,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -20,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 30
+   },
+   "dissolveIn": 0.5,
+   "id": "new #32",
+   "start": "s32-0.30"
+  },
+  {
+   "type": "chart",
+   "kind": "bars",
+   "theme": "blueprint",
+   "area": [
+    520,
+    300,
+    880,
+    500
+   ],
+   "max": 4,
+   "ticks": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "axisLabel": "KM",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "heading": "NEARLY TWICE AS TALL",
+   "headingAt": "@start-0.4",
+   "source": "NASA PIA19243 \u00b7 National Park Service",
+   "bars": [
+    {
+     "name": "ENTERPRISE RUPES",
+     "sub": "HEIGHT",
+     "value": 3,
+     "valueText": "OVER 3 KM",
+     "highlight": true,
+     "at": "@start-0.7"
+    },
+    {
+     "name": "GRAND CANYON",
+     "sub": "DEPTH",
+     "value": 1.6,
+     "valueText": "ABOUT A MILE",
+     "at": "@start-0.7"
+    }
+   ],
+   "settle": 0.85,
+   "sweep": true,
+   "dissolveIn": 0.5,
+   "id": "new #33",
+   "start": "s33-0.20"
+  },
+  {
+   "id": "S5a small young cliffs, still contracting [v8 #34]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/nasa2016_mercury_small_fault_scarps.jpg",
+   "size": [
+    1500,
+    1500
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 2.5,
+    "to": 2.56,
+    "ease": "linear"
+   },
+   "focus": [
+    0.95,
+    -0.293
+   ],
+   "labels": [
+    {
+     "text": "SMALL, YOUNG CLIFFS (2016)",
+     "x": 90,
+     "y": 905,
+     "size": 44,
+     "at": "small2__34",
+     "box": true
+    },
+    {
+     "text": "STILL CONTRACTING TODAY?",
+     "x": 90,
+     "y": 970,
+     "size": 36,
+     "at": "suggest__34",
+     "box": true
+    }
+   ],
+   "credit": "Image courtesy of NASA/JHUAPL/Carnegie Institution of Washington/Smithsonian Institution",
+   "filter": "contrast(1.25) brightness(1.04)",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.8,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s34-0.18"
+  },
+  {
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 580,
+    "radiusPx": {
+     "from": 620,
+     "to": 545,
+     "t0": "frozen__35",
+     "t1": "@end-0.3",
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": 150,
+     "rate": 3
+    },
+    "tilt": 8,
+    "sun": [
+     -0.7,
+     0.3,
+     0.6
+    ],
+    "halo": 0.3
+   },
+   "dissolveIn": 0.5,
+   "labels": [
+    {
+     "text": "IF THE CORE FROZE SOLID",
+     "x": 960,
+     "y": 130,
+     "size": 44,
+     "at": "frozen__35",
+     "box": true,
+     "anchor": "middle"
+    },
+    {
+     "text": "~17 KM SMALLER IN RADIUS",
+     "x": 960,
+     "y": 1000,
+     "size": 44,
+     "at": "seventeen__35",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "note": "Shrinking exaggerated",
+   "id": "new #35",
+   "start": "s35-0.30"
+  },
+  {
+   "id": "S5b like Earth, a surface still on the move [v8 #36]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/usgs_mercury_dem_665m_v2_4k_16bit_lon0center.png",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.7,
+    "to": 1.9,
+    "ease": "linear"
+   },
+   "focus": [
+    0.62,
+    0.72
+   ],
+   "filter": "contrast(1.45) brightness(0.92) sepia(0.25)",
+   "credit": "Elevation: USGS Astrogeology; NASA/JHU APL/Carnegie",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s36-0.19"
+  },
+  {
+   "id": "HT5 a magnetic field grows out of Mercury [v8 #37]",
+   "type": "fieldLines",
+   "dissolveIn": 0.32,
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 960,
+     "cy": 540,
+     "r": 330,
+     "view": {
+      "yaw": {
+       "base": 60,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "field": {
+      "lines": 5,
+      "inner": 1.4,
+      "reach": 3.0,
+      "planes": 3,
+      "opacity": 1.0,
+      "drawAt": "@start-0.4",
+      "drawDur": 1.8,
+      "width": 3.4
+     }
+    }
+   ],
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "start": "s37-0.30"
+  },
+  {
+   "id": "F1 only two make their own field: Mercury's magnetosphere [v8 #38]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_mercury/svs4954_mercury_magnetosphere_solar_wind_noulf.mp4",
+   "startFromS": 22.0,
+   "playbackRate": 1.0,
+   "credit": "Video courtesy of NASA's Scientific Visualization Studio",
+   "grade": "space",
+   "filter": "brightness(1.6) contrast(1.05)",
+   "start": "s38-0.22"
+  },
+  {
+   "id": "F2 powered by churning molten metal [v8 #39]",
+   "type": "scale",
+   "stars": {
+    "dx": {
+     "rate": -3
+    },
+    "fade": 0.6
+   },
+   "cy": 540,
+   "largestPx": 760,
+   "spin": {
+    "base": 0.5,
+    "rate": 0.12
+   },
+   "tag": true,
+   "bodies": [
+    {
+     "kind": "molten",
+     "radiusKm": 2020,
+     "x": 960,
+     "tiltX": 0.3,
+     "spinMul": 1.5
+    }
+   ],
+   "moltenDetail": true,
+   "dissolveIn": 0.5,
+   "start": "s39-0.21"
+  },
+  {
+   "id": "F3 weak: about 1% of Earth's [v8 #40]",
+   "type": "chart",
+   "kind": "bars",
+   "area": [
+    520,
+    250,
+    880,
+    600
+   ],
+   "max": 160,
+   "ticks": [
+    0,
+    50,
+    100,
+    150
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "axisLabel": "FIELD STRENGTH, % OF EARTH'S",
+   "title": {
+    "text": "A WEAK FIELD",
+    "at": "@start-0.4"
+   },
+   "bars": [
+    {
+     "name": "EARTH",
+     "value": 100,
+     "valueText": "100%",
+     "marker": {
+      "kind": "disc",
+      "color": "#3f7fd8",
+      "r": 56
+     },
+     "at": "@start-0.7"
+    },
+    {
+     "name": "MERCURY",
+     "value": 1,
+     "valueText": "~1%",
+     "highlightAt": "pct1__40",
+     "marker": {
+      "kind": "disc",
+      "color": "#9b9a98",
+      "r": 56
+     },
+     "at": "@start-0.7"
+    }
+   ],
+   "theme": "blueprint",
+   "settle": 0.85,
+   "sweep": true,
+   "dissolveIn": 0.5,
+   "start": "s40-0.06"
+  },
+  {
+   "id": "F4a lopsided: magnetic equator 484 km north [v8 #41]",
+   "type": "fieldLines",
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 700,
+     "cy": 560,
+     "r": 250,
+     "view": {
+      "yaw": {
+       "base": 60,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "field": {
+      "lines": 5,
+      "inner": 1.35,
+      "reach": 2.9,
+      "planes": 3,
+      "opacity": 0.85,
+      "offset": {
+       "from": 0,
+       "to": 0.2,
+       "t0": "k500__41",
+       "t1": "k500__41+1.2"
+      },
+      "equator": {
+       "real": true,
+       "magnetic": true,
+       "at": "equator__41",
+       "span": 2.9
+      }
+     },
+     "labels": [
+      {
+       "text": "484 KM NORTH",
+       "dx": 660,
+       "dy": -126,
+       "size": 40,
+       "anchor": "start",
+       "at": "k500__41+1.3",
+       "box": true
+      },
+      {
+       "text": "ABOUT 1/5 OF THE RADIUS",
+       "dx": 660,
+       "dy": -84,
+       "size": 26,
+       "anchor": "start",
+       "at": "k500__41+1.5",
+       "box": true
+      },
+      {
+       "text": "MAGNETIC EQUATOR",
+       "dx": 660,
+       "dy": -32,
+       "size": 30,
+       "anchor": "start",
+       "at": "k500__41+1.1",
+       "box": true
+      },
+      {
+       "text": "EQUATOR",
+       "dx": 660,
+       "dy": 10,
+       "size": 30,
+       "anchor": "start",
+       "at": "equator__41",
+       "box": true
+      }
+     ]
+    }
+   ],
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.5,
+   "labels": [
+    {
+     "text": "NORTH POLE FIELD: 3.4x THE SOUTH",
+     "x": 1810,
+     "y": 980,
+     "size": 40,
+     "at": "north3__41",
+     "box": true,
+     "anchor": "end"
+    }
+   ],
+   "start": "s41-0.07"
+  },
+  {
+   "id": "F5 old: magnetized crust [v8 #42]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/svs4312_measuring_mercurys_magnetism.png",
+   "size": [
+    2800,
+    3600
+   ],
+   "fit": "height",
+   "push": {
+    "from": 2.469,
+    "to": 2.791,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.5,
+    0.303
+   ],
+   "labels": [
+    {
+     "text": "WEAK, AND HARD TO EXPLAIN",
+     "x": 110,
+     "y": 190,
+     "size": 44,
+     "at": "@start+0.6",
+     "box": true
+    }
+   ],
+   "credit": "Image courtesy of NASA's Scientific Visualization Studio",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.4,
+     "to": 0.7,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0.5,
+   "start": "s42-0.11"
+  },
+  {
+   "id": "E4a the second mission ever to orbit: MESSENGER was the first [v8 #43]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_hero/hero_messenger_flyover.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "labels": [],
+   "dissolveIn": 0.5,
+   "start": "s43-0.28"
+  },
+  {
+   "id": "D0 unusually dark [v8 #44]",
+   "type": "still",
+   "src": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "width",
+   "push": {
+    "from": 2.0,
+    "to": 2.5,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.52,
+    0.8
+   ],
+   "note": "Enhanced color",
+   "credit": "Image courtesy of NASA/JHU APL/Carnegie Institution of Washington",
+   "labels": [
+    {
+     "text": "UNUSUALLY DARK",
+     "x": 90,
+     "y": 980,
+     "size": 44,
+     "at": "unusually_d0__44",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.8,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s44-0.15"
+  },
+  {
+   "id": "D1 MESSENGER's final low passes [v8 #45]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_hero/hero_messenger_lowpass.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "labels": [
+    {
+     "text": "FINAL LOW PASSES, 2015",
+     "x": 90,
+     "y": 980,
+     "size": 40,
+     "at": "@start-0.4",
+     "box": true
+    }
+   ],
+   "dissolveIn": 0.5,
+   "start": "s45-0.18"
+  },
+  {
+   "id": "D3 graphite, the stuff in a pencil; a crust on a magma ocean [v8 #46]",
+   "type": "scale",
+   "stars": {
+    "dx": {
+     "rate": -3
+    },
+    "fade": 0.6
+   },
+   "cy": 1650,
+   "largestPx": 1350,
+   "spin": {
+    "base": 0.5,
+    "rate": 0.06
+   },
+   "tag": true,
+   "bodies": [
+    {
+     "kind": "molten",
+     "radiusKm": 2020,
+     "x": 960,
+     "tiltX": -1.2,
+     "spinMul": 1.0
+    }
+   ],
+   "moltenDetail": true,
+   "title": {
+    "text": "YOUNG MERCURY",
+    "at": "crust2__46-0.3"
+   },
+   "labels": [
+    {
+     "text": "GRAPHITE",
+     "x": 90,
+     "y": 150,
+     "size": 60,
+     "at": "graphite__46",
+     "box": true,
+     "outAt": "crust2__46-0.5"
+    },
+    {
+     "text": "AS IN A PENCIL",
+     "x": 90,
+     "y": 225,
+     "size": 36,
+     "at": "graphite__46+0.4",
+     "box": true,
+     "outAt": "crust2__46-0.5"
+    },
+    {
+     "text": "ANCIENT GRAPHITE CRUST",
+     "x": 90,
+     "y": 150,
+     "size": 40,
+     "at": "crust2__46",
+     "box": true
+    },
+    {
+     "text": "FLOATED ON A MAGMA OCEAN",
+     "x": 90,
+     "y": 215,
+     "size": 36,
+     "at": "ocean__46",
+     "box": true
+    }
+   ],
+   "dissolveIn": 0.16,
+   "start": "s46-0.03"
+  },
+  {
+   "id": "D5a where the rock meets the metal: 50,000x the air pressure, recreated in the lab [v8 #47]",
+   "type": "sections",
+   "stars": {
+    "dx": {
+     "rate": -4
+    },
+    "fade": 0.5
+   },
+   "cy": 1000,
+   "r": 900,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   },
+   "discs": [
+    {
+     "look": "mercury",
+     "cx": 1450
+    }
+   ],
+   "tag": true,
+   "labels": [
+    {
+     "text": "WHERE ROCK MEETS METAL",
+     "x": 90,
+     "y": 220,
+     "size": 40,
+     "at": "right_where__47",
+     "box": true,
+     "pointer": {
+      "from": [
+       690,
+       212
+      ],
+      "to": [
+       909,
+       459
+      ]
+     }
+    },
+    {
+     "text": "OVER 50,000\u00d7 AIR PRESSURE",
+     "x": 90,
+     "y": 880,
+     "size": 44,
+     "at": "k50000__47",
+     "box": true
+    },
+    {
+     "text": "5.4 TO 5.8 GPA",
+     "x": 90,
+     "y": 945,
+     "size": 34,
+     "at": "k50000__47+0.3",
+     "box": true
+    },
+    {
+     "text": "A 2024 STUDY",
+     "x": 1810,
+     "y": 150,
+     "size": 40,
+     "at": "@start+0.3",
+     "box": true,
+     "anchor": "end"
+    },
+    {
+     "text": "LAB EXPERIMENTS, THEN MODELS",
+     "x": 1810,
+     "y": 215,
+     "size": 36,
+     "at": "lab__47",
+     "box": true,
+     "anchor": "end"
+    }
+   ],
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "pan": {
+    "from": 0,
+    "to": 36,
+    "ease": "inOutQuad"
+   },
+   "dissolveIn": 0.5,
+   "start": "s47-0.05"
+  },
+  {
+   "id": "D6 diamond comes out of the metal, then down to the layer [v8 #48]",
+   "type": "globe",
+   "dissolveIn": 0.42,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": {
+     "keys": [
+      [
+       "@start",
+       900
+      ],
+      [
+       "diamond3__48+0.6",
+       880
+      ],
+      [
+       "k15__48-0.3",
+       1000
+      ]
+     ],
+     "ease": "inOutQuad"
+    },
+    "cy": {
+     "keys": [
+      [
+       "@start",
+       560
+      ],
+      [
+       "diamond3__48+0.6",
+       560
+      ],
+      [
+       "k15__48-0.3",
+       1180
+      ]
+     ],
+     "ease": "inOutQuad"
+    },
+    "radiusPx": {
+     "keys": [
+      [
+       "@start",
+       440
+      ],
+      [
+       "diamond3__48+0.6",
+       470
+      ],
+      [
+       "k15__48-0.3",
+       1150
+      ]
+     ],
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "keys": [
+      [
+       "@start",
+       -50
+      ],
+      [
+       "diamond3__48+0.6",
+       -40
+      ],
+      [
+       "k15__48-0.3",
+       -40
+      ]
+     ],
+     "ease": "inOutQuad"
+    },
+    "tilt": 12,
+    "sun": [
+     -0.38,
+     0.42,
+     0.82
+    ],
+    "halo": 0.3
+   },
+   "sky": {
+    "u": 0.6,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": 8,
+    "opacity": 0.113,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "cutaway": {
+    "mode": "open"
+   },
+   "innerCore": {
+    "frac": 0.5,
+    "show": {
+     "from": 0,
+     "to": 1,
+     "t0": "solid3__48",
+     "t1": "grew__48"
+    },
+    "glow": {
+     "keys": [
+      [
+       "solid3__48",
+       0
+      ],
+      [
+       "grew__48",
+       0.9
+      ],
+      [
+       "diamond3__48",
+       0.3
+      ]
+     ]
+    }
+   },
+   "diamondBand": {
+    "width": 0.03,
+    "show": {
+     "from": 0,
+     "to": 1,
+     "t0": "diamond3__48-0.6",
+     "t1": "diamond3__48"
+    },
+    "glow": {
+     "keys": [
+      [
+       "diamond3__48",
+       0
+      ],
+      [
+       "diamond3__48+0.3",
+       0.7
+      ],
+      [
+       "@end",
+       0.35
+      ]
+     ]
+    },
+    "sparkleAt": [
+     "diamond3__48",
+     "k15__48"
+    ]
+   },
+   "labels": [
+    {
+     "text": "SOLID HEART GROWS",
+     "x": 1380,
+     "y": 650,
+     "size": 40,
+     "at": "grew__48",
+     "box": true,
+     "outAt": "diamond3__48-0.4",
+     "pointer": {
+      "from": [
+       1370,
+       628
+      ],
+      "to": [
+       963,
+       515
+      ]
+     }
+    },
+    {
+     "text": "DIAMOND LAYER?",
+     "x": 1380,
+     "y": 205,
+     "size": 40,
+     "at": "diamond3__48+0.2",
+     "box": true,
+     "pointer": {
+      "from": [
+       1370,
+       215
+      ],
+      "to": [
+       1022,
+       272
+      ]
+     },
+     "outAt": "k15__48-1.0"
+    },
+    {
+     "text": "~15 TO 18 KM THICK",
+     "x": 90,
+     "y": 130,
+     "size": 46,
+     "at": "k15__48",
+     "box": true
+    },
+    {
+     "text": "(\u00b1 10.6 KM)",
+     "x": 90,
+     "y": 195,
+     "size": 34,
+     "at": "k15__48+0.3",
+     "box": true
+    }
+   ],
+   "note": "Layer thickness exaggerated",
+   "start": "s48-0.40"
+  },
+  {
+   "id": "D9 thicker than the ocean is deep: Everest and the Challenger Deep beside the layer [v8 #49]",
+   "type": "chart",
+   "kind": "bars",
+   "theme": "blueprint",
+   "area": [
+    420,
+    300,
+    1080,
+    500
+   ],
+   "max": 20,
+   "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20
+   ],
+   "axisLabel": "KM",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "heading": "THICKER THAN THE OCEAN IS DEEP",
+   "headingAt": "@start-0.4",
+   "source": "Diamond layer: Xu et al. 2024 \u00b7 ocean depth: NOAA \u00b7 Everest: 8,849 m",
+   "bars": [
+    {
+     "name": "DIAMOND LAYER",
+     "sub": "MODEL A",
+     "value": 14.9,
+     "highlight": true,
+     "valueText": "~15 KM",
+     "at": "@start-0.7"
+    },
+    {
+     "name": "DIAMOND LAYER",
+     "sub": "MODEL B",
+     "value": 18.3,
+     "highlight": true,
+     "valueText": "~18 KM",
+     "at": "@start-0.7"
+    },
+    {
+     "name": "DEEPEST OCEAN",
+     "sub": "CHALLENGER DEEP",
+     "value": 10.935,
+     "valueText": "10.9 KM",
+     "marker": {
+      "kind": "trench",
+      "color": "#9fd0ff",
+      "r": 34
+     },
+     "at": "@start-0.7"
+    },
+    {
+     "name": "EVEREST",
+     "sub": "HEIGHT",
+     "value": 8.849,
+     "valueText": "8.8 KM",
+     "marker": {
+      "kind": "mountain",
+      "color": "#c9c3d8",
+      "r": 34
+     },
+     "at": "@start-0.7"
+    }
+   ],
+   "settle": 0.85,
+   "sweep": true,
+   "dissolveIn": 0.5,
+   "start": "s49-0.10"
+  },
+  {
+   "id": "D10 buried 400 km down, on the planet closest to the Sun [v8 #50]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": 960,
+    "cy": 1650,
+    "radiusPx": {
+     "from": 1350,
+     "to": 1458.0,
+     "ease": "linear"
+    },
+    "yaw": {
+     "base": 120,
+     "rate": 1.2
+    },
+    "tilt": 10,
+    "roll": -2,
+    "sun": [
+     0.35,
+     0.55,
+     0.75
+    ],
+    "relief": 5,
+    "expo": 0.95,
+    "halo": 0.3
+   },
+   "sky": {
+    "u": 0.52,
+    "v": 0.47,
+    "zoom": 2.4,
+    "roll": 10,
+    "opacity": 0.158,
+    "dx": {
+     "rate": -5
+    }
+   },
+   "vignette": 0.45,
+   "glare": {
+    "from": 0.0,
+    "to": 0.4,
+    "t0": "planet_closest__50",
+    "t1": "sun2__50+0.6"
+   },
+   "flare": {
+    "x": 1640,
+    "y": 170,
+    "size": 70,
+    "strength": {
+     "from": 0.25,
+     "to": 0.95,
+     "t0": "planet_closest__50",
+     "t1": "sun2__50+0.6"
+    }
+   },
+   "labels": [
+    {
+     "text": "BURIED ~400 KM DOWN",
+     "x": 110,
+     "y": 150,
+     "size": 44,
+     "at": "k400b__50",
+     "box": true
+    },
+    {
+     "text": "UNDER SOLID ROCK",
+     "x": 110,
+     "y": 215,
+     "size": 40,
+     "at": "rock__50-0.7",
+     "box": true
+    }
+   ],
+   "dissolveIn": 0.5,
+   "start": "s50-0.12"
+  },
+  {
+   "id": "I1 by day 430 C: Mercury crosses the Sun [v8 #51]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_hmi_visible.mp4",
+   "startFromS": 1.0,
+   "playbackRate": 1.0,
+   "width": 1600,
+   "height": 1600,
+   "credit": "Video courtesy of NASA/SDO",
+   "labels": [
+    {
+     "text": "THE DIAMONDS ARE SAFE",
+     "x": 110,
+     "y": 560,
+     "size": 48,
+     "at": "safe__51",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "filter": "brightness(0.72) contrast(1.15) saturate(1.1)",
+   "start": "s51"
+  },
+  {
+   "id": "D12 diamond carries heat; could affect the magnetic field [v8 #52]",
+   "type": "fieldLines",
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 170,
+     "cy": 600,
+     "r": 560,
+     "view": {
+      "yaw": {
+       "base": 150,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "field": {
+      "lines": 6,
+      "inner": 1.25,
+      "reach": 2.6,
+      "planes": 1,
+      "offset": 0.2,
+      "drawAt": "@start-2.5",
+      "drawDur": 1.2,
+      "opacity": 0.95,
+      "width": 3.6
+     }
+    }
+   ],
+   "labels": [
+    {
+     "text": "DIAMOND CARRIES HEAT VERY WELL",
+     "x": 1840,
+     "y": 150,
+     "size": 40,
+     "at": "carries__52-0.3",
+     "anchor": "end",
+     "box": true
+    },
+    {
+     "text": "COULD AFFECT THE MAGNETIC FIELD",
+     "x": 1840,
+     "y": 990,
+     "size": 40,
+     "at": "affect__52-0.4",
+     "anchor": "end",
+     "box": true
+    }
+   ],
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.5,
+   "start": "s52-0.20"
+  },
+  {
+   "id": "S4 rough terrain hides some of it [v8 #53]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/svs30820_mercury_global_topography_color.png",
+   "size": [
+    3840,
+    2160
+   ],
+   "fit": "width",
+   "push": {
+    "from": 1.3,
+    "to": 1.45,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "credit": "Image courtesy of NASA/JHUAPL/CIW",
+   "labels": [
+    {
+     "text": "A PROBLEM ON THE SURFACE",
+     "x": 960,
+     "y": 980,
+     "size": 44,
+     "at": "surface__53",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.4,
+     "to": 0.7,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "title": {
+    "text": "THE VIOLENT STORIES",
+    "at": "@start+0.2"
+   },
+   "start": "s53-0.02"
+  },
+  {
+   "id": "Ho1 the hollows, house-sized to over a mile [v8 #54]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/pia16426_hollowed_hills.png",
+   "size": [
+    1020,
+    1024
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.08,
+    "to": 1.274,
+    "ease": "linear"
+   },
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "filter": "contrast(1.22) brightness(1.08)",
+   "credit": "Image courtesy of NASA/JHU APL/Carnegie Institution of Washington",
+   "labels": [
+    {
+     "text": "HOLLOWS",
+     "x": 60,
+     "y": 520,
+     "size": 60,
+     "at": "hollows__54",
+     "box": true,
+     "pointer": {
+      "from": [
+       330,
+       540
+      ],
+      "to": [
+       814,
+       829
+      ],
+      "ring": 46
+     }
+    },
+    {
+     "text": "~60 FT ACROSS",
+     "x": 1500,
+     "y": 330,
+     "size": 40,
+     "at": "some1__54",
+     "box": true
+    },
+    {
+     "text": "OVER 1 MILE ACROSS",
+     "x": 1500,
+     "y": 400,
+     "size": 34,
+     "at": "some2__54-0.25",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.5,
+     "to": -0.6,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": -22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s54-0.23"
+  },
+  {
+   "id": "Ho3 not seen on any other world visited [v8 #55]",
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1
+   },
+   "planets": [
+    {
+     "kind": "textured",
+     "map": "spacerace_assets/textures/nasa_lroc_color_2k.jpg",
+     "cx": 400,
+     "cy": 460,
+     "r": 200,
+     "spin": {
+      "base": 0.4,
+      "rate": 0.06
+     },
+     "labels": [
+      {
+       "text": "THE MOON",
+       "dy": 278,
+       "size": 40,
+       "box": true
+      },
+      {
+       "text": "NO HOLLOWS SEEN",
+       "dy": 330,
+       "size": 28,
+       "at": "seen__55",
+       "box": true
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/mars_viking_pia00407_disc.png",
+     "cx": {
+      "from": 960,
+      "to": 984,
+      "ease": "inOutQuad"
+     },
+     "cy": 460,
+     "r": 200,
+     "labels": [
+      {
+       "text": "MARS",
+       "dy": 278,
+       "size": 40,
+       "box": true
+      },
+      {
+       "text": "NO HOLLOWS SEEN",
+       "dy": 330,
+       "size": 28,
+       "at": "seen__55+0.2",
+       "box": true
+      }
+     ]
+    },
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 1520,
+     "cy": 460,
+     "r": 200,
+     "view": {
+      "yaw": {
+       "base": 20,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 278,
+       "size": 40,
+       "box": true
+      },
+      {
+       "text": "HOLLOWS",
+       "dy": 330,
+       "size": 28,
+       "box": true
+      }
+     ]
+    }
+   ],
+   "note": "Not to scale",
+   "grid": true,
+   "dissolveIn": 0.5,
+   "start": "s55-0.17"
+  },
+  {
+   "id": "Ho4 among the youngest features [v8 #56]",
+   "type": "still",
+   "src": "spacerace_assets/dc02_mercury/usgs_mdis_global_color_665m_8k.jpg",
+   "size": [
+    8192,
+    4096
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 2.2,
+    "to": 2.6,
+    "ease": "linear"
+   },
+   "focus": [
+    0.3,
+    0.75
+   ],
+   "filter": "contrast(1.15) saturate(1.35)",
+   "credit": "Image: NASA/JHU APL/Carnegie Institution of Washington, ASU, USGS",
+   "labels": [
+    {
+     "text": "AMONG THE YOUNGEST FEATURES",
+     "x": 90,
+     "y": 180,
+     "size": 40,
+     "at": "youngest__56",
+     "box": true,
+     "outAt": "something_ev__56-0.4"
+    },
+    {
+     "text": "ROCK SLOWLY EVAPORATING?",
+     "x": 90,
+     "y": 180,
+     "size": 40,
+     "at": "something_ev__56",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.4,
+     "to": 0.7,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s56-0.19"
+  },
+  {
+   "id": "Ho5 that's odd: the Sun's heat, close by [v8 #57]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_aia193.mp4",
+   "startFromS": 0.15,
+   "playbackRate": 1.0,
+   "width": 1700,
+   "height": 1700,
+   "credit": "Video courtesy of NASA/SDO",
+   "filter": "brightness(1.9) contrast(1.1) saturate(1.15)",
+   "labels": [
+    {
+     "text": "?",
+     "x": 1730,
+     "y": 300,
+     "size": 190,
+     "at": "odd__57",
+     "anchor": "middle"
+    }
+   ],
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "start": "s57-0.21"
+  },
+  {
+   "id": "Y6 potassium against thorium: a mix like the other rocky planets [v8 #58]",
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1
+   },
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 420,
+     "cy": 520,
+     "r": 230,
+     "view": {
+      "yaw": {
+       "base": 30,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.35,
+       0.3,
+       0.88
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 300,
+       "size": 40,
+       "at": "@start-0.4",
+       "box": true
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+     "cx": {
+      "from": 960,
+      "to": 984,
+      "ease": "inOutQuad"
+     },
+     "cy": 520,
+     "r": 230,
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 300,
+       "size": 40,
+       "at": "@start-0.4",
+       "box": true
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/mars_viking_pia00407_disc.png",
+     "cx": {
+      "from": 1500,
+      "to": 1476,
+      "ease": "inOutQuad"
+     },
+     "cy": 520,
+     "r": 230,
+     "labels": [
+      {
+       "text": "MARS",
+       "dy": 300,
+       "size": 40,
+       "at": "@start-0.4",
+       "box": true
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "POTASSIUM VS THORIUM",
+     "x": 960,
+     "y": 130,
+     "size": 56,
+     "at": "potassium__58",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "NOT HIGHLY DEPLETED",
+     "x": 960,
+     "y": 960,
+     "size": 44,
+     "at": "mix__58",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "NOT TO SCALE",
+     "x": 1840,
+     "y": 1040,
+     "size": 24,
+     "at": "@start-0.4",
+     "anchor": "end",
+     "box": true
+    }
+   ],
+   "grid": true,
+   "dissolveIn": 0.5,
+   "start": "s58-0.19"
+  },
+  {
+   "id": "Y7 rules out some of the hottest, most violent stories [v8 #59]",
+   "type": "scenarioImpact",
+   "look": "hot",
+   "stars": {
+    "fade": 0.5,
+    "dx": {
+     "rate": 5
+    }
+   },
+   "cx": 1240,
+   "cy": 560,
+   "r": 360,
+   "coreR": 220,
+   "hit": "held__59+0.3",
+   "blast": "rules__59-1.0",
+   "impactor": {
+    "from": [
+     140,
+     1160
+    ],
+    "r": 150,
+    "aim": [
+     -0.72,
+     0.5
+    ]
+   },
+   "chunks": 170,
+   "spray": [
+    3.0,
+    4.5
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.22
+   },
+   "shake": 12,
+   "labels": [
+    {
+     "text": "SOME HOT, VIOLENT IDEAS",
+     "x": 90,
+     "y": 150,
+     "size": 44,
+     "at": "rules__59-0.6",
+     "box": true
+    },
+    {
+     "text": "RULED OUT",
+     "x": 90,
+     "y": 225,
+     "size": 60,
+     "at": "rules__59",
+     "box": true
+    }
+   ],
+   "debrisLife": 1.6,
+   "start": "s59-0.19"
+  },
+  {
+   "id": "Y2 hit-and-run? [v8 #60]",
+   "type": "scenarioImpact",
+   "look": "hot",
+   "stars": {
+    "fade": 0.5,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "cx": 820,
+   "cy": 560,
+   "r": 330,
+   "coreR": 245,
+   "hit": "hit__60+0.05",
+   "blast": "collisions__60",
+   "impactor": {
+    "from": [
+     2243,
+     1137
+    ],
+    "r": 320,
+    "aim": [
+     0.566,
+     -0.824
+    ]
+   },
+   "run": {
+    "to": [
+     -300,
+     -420
+    ],
+    "r": 300,
+    "dur": 11.0
+   },
+   "chunks": 150,
+   "spray": [
+    2.1,
+    3.0
+   ],
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   },
+   "shake": 10,
+   "labels": [
+    {
+     "text": "YOUNG MERCURY",
+     "x": 820,
+     "y": 1000,
+     "size": 36,
+     "at": "@start-0.4",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "MIGHT AVOID AN INTENSE SHOCK",
+     "x": 960,
+     "y": 160,
+     "size": 40,
+     "at": "shock__60",
+     "anchor": "middle",
+     "box": true,
+     "outAt": "match__60"
+    },
+    {
+     "text": "SIMULATIONS: A CLOSE MATCH",
+     "x": 960,
+     "y": 160,
+     "size": 40,
+     "at": "match__60",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "title": {
+    "text": "A GLANCING HIT?",
+    "at": "@start-0.4"
+   },
+   "debrisLife": 1.3,
+   "start": "s60-0.17"
+  },
+  {
+   "id": "Y3a never about violence: the Sun, calm [v8 #61]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_aia304.mp4",
+   "startFromS": 1.0,
+   "playbackRate": 1.0,
+   "width": 1700,
+   "height": 1700,
+   "credit": "Video courtesy of NASA/SDO",
+   "filter": "brightness(2.6) contrast(1.15) saturate(1.2)",
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.5,
+   "start": "s61-0.19"
+  },
+  {
+   "id": "Y3b iron sorted by magnetism [v8 #62]",
+   "type": "scenarioMigrate",
+   "stars": {
+    "fade": 0.5,
+    "dx": {
+     "rate": -3
+    }
+   },
+   "sun": [
+    300,
+    560
+   ],
+   "inner": [
+    400,
+    140
+   ],
+   "outer": [
+    1180,
+    380
+   ],
+   "knock": "pulled2__62",
+   "settle": "@end-0.3",
+   "phase": {
+    "base": -0.5,
+    "rate": 0.2
+   },
+   "innerPhaseOffset": 0.4,
+   "planetR": 13,
+   "planetColor": "#E2EA2C",
+   "tag": true,
+   "labels": [
+    {
+     "text": "YOUNG SUN",
+     "x": 300,
+     "y": 900,
+     "size": 32,
+     "at": "@start-0.4",
+     "anchor": "middle"
+    },
+    {
+     "text": "IRON GRAINS PULLED INWARD",
+     "x": 760,
+     "y": 200,
+     "size": 36,
+     "at": "pulled2__62",
+     "box": true
+    },
+    {
+     "text": "MORE METAL CLOSE TO THE SUN",
+     "x": 760,
+     "y": 1000,
+     "size": 36,
+     "at": "closest2__62",
+     "box": true
+    }
+   ],
+   "title": {
+    "text": "MAGNETIC SORTING?",
+    "at": "@start-0.4"
+   },
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "grid": true,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.5,
+   "start": "s62-0.13"
+  },
+  {
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   },
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 330,
+     "cy": 520,
+     "r": 120,
+     "view": {
+      "yaw": {
+       "base": 60,
+       "rate": 8
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.2,
+       0.8
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 200,
+       "size": 40,
+       "box": true,
+       "at": "@start"
+      },
+      {
+       "text": "THE EXTREME END?",
+       "dy": 252,
+       "size": 36,
+       "box": true,
+       "at": "extreme__63"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/venus_mariner10_pia23791_disc.png",
+     "cx": 760,
+     "cy": 520,
+     "r": 170
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_dscovr_epic_2015_disc.png",
+     "cx": 1240,
+     "cy": 520,
+     "r": 175,
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 255,
+       "size": 40,
+       "box": true,
+       "at": "earthcore__63"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/mars_viking_pia00407_disc.png",
+     "cx": 1650,
+     "cy": 520,
+     "r": 100
+    }
+   ],
+   "title": {
+    "text": "A PATTERN?",
+    "at": "@start-0.2"
+   },
+   "note": "Not to scale; in order from the Sun",
+   "credit": "NASA/JPL-Caltech \u00b7 NASA DSCOVR \u00b7 NASA/USGS",
+   "id": "new #63",
+   "start": "s63-0.30"
+  },
+  {
+   "type": "still",
+   "src": "spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.35,
+    "to": 1.55,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "labels": [
+    {
+     "text": "AROUND OTHER STARS",
+     "x": 110,
+     "y": 980,
+     "size": 44,
+     "at": "stars__64",
+     "box": true
+    }
+   ],
+   "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": -0.4,
+     "to": 0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": -24,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 20
+   },
+   "dissolveIn": 0.5,
+   "id": "new #64",
+   "start": "s64-0.30"
+  },
+  {
+   "type": "exoplanetCutaway",
+   "cutaway": {
+    "mode": "open-at",
+    "at": "scaled__65"
+   },
+   "labels": [
+    {
+     "text": "MERCURY-LIKE, SCALED UP",
+     "x": 1180,
+     "y": 1000,
+     "size": 40,
+     "at": "scaled__65",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "id": "new #65",
+   "start": "s65-0.20"
+  },
+  {
+   "type": "exoplanetCutaway",
+   "mode": "lineup",
+   "lineup": {
+    "planetKm": 7420,
+    "earthSrc": "spacerace_assets/textures/earth_dscovr_epic_2015_disc.png",
+    "planetText": "K2-229 b",
+    "at": "@start+0.4"
+   },
+   "labels": [
+    {
+     "text": "MOSTLY METAL?",
+     "x": 960,
+     "y": 150,
+     "size": 44,
+     "at": "metal__66",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "credit": "Santerne et al. 2018",
+   "id": "new #66",
+   "start": "s66-0.30"
+  },
+  {
+   "type": "chart",
+   "kind": "bars",
+   "theme": "blueprint",
+   "area": [
+    520,
+    300,
+    880,
+    500
+   ],
+   "max": 15,
+   "ticks": [
+    0,
+    5,
+    10,
+    15
+   ],
+   "axisLabel": "DENSITY, G PER CM3",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "heading": "SAME SIZE, OVER TWICE AS DENSE",
+   "headingAt": "@start-0.4",
+   "source": "Kepler-107, Bonomo et al. 2019",
+   "bars": [
+    {
+     "name": "KEPLER-107 b",
+     "value": 5.3,
+     "valueText": "~5.3",
+     "at": "@start-0.7"
+    },
+    {
+     "name": "KEPLER-107 c",
+     "value": 12.6,
+     "valueText": "~12.6",
+     "at": "onemore__67",
+     "highlightAt": "dense__67"
+    }
+   ],
+   "settle": 0.85,
+   "sweep": true,
+   "dissolveIn": 0.5,
+   "id": "new #67",
+   "start": "s67-0.30"
+  },
+  {
+   "type": "exoplanetCutaway",
+   "cutaway": {
+    "mode": "open-at",
+    "at": "@start+0.8"
+   },
+   "star": {
+    "x": 1640,
+    "y": 250,
+    "r": 80
+   },
+   "planet": {
+    "cx": 760,
+    "cy": 600,
+    "r": 380
+   },
+   "labels": [
+    {
+     "text": "A GIANT COLLISION?",
+     "x": 760,
+     "y": 980,
+     "size": 44,
+     "at": "collision__68",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "id": "new #68",
+   "start": "s68-0.30"
+  },
+  {
+   "id": "H6 two spacecraft slip into orbit: BepiColombo's two orbiters draw their orbits [v8 #69]",
+   "type": "orbits",
+   "dissolveIn": 1.5,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -5
+    }
+   },
+   "planet": {
+    "cx": 950,
+    "cy": 560,
+    "radiusPx": {
+     "from": 470,
+     "to": 410,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": 200,
+     "rate": 6
+    },
+    "tilt": 8,
+    "sun": [
+     -0.5,
+     0.35,
+     0.8
+    ],
+    "expo": 1.05,
+    "halo": 0.3
+   },
+   "rot": -24,
+   "orbits": [
+    {
+     "a": 1.3,
+     "flat": 0.4,
+     "c": 0,
+     "phase": {
+      "base": 0.6,
+      "rate": 1.4
+     },
+     "glow": "#9fd0ff",
+     "drawAt": "two__69+0.35"
+    },
+    {
+     "a": 1.85,
+     "flat": 0.4,
+     "c": 0.7,
+     "phase": {
+      "base": 2.2,
+      "rate": 0.32
+     },
+     "glow": "#ffd59a",
+     "drawAt": "two__69+1.15"
+    }
+   ],
+   "tag": false,
+   "labels": [
+    {
+     "text": "FIRST ORBITERS SINCE 2015",
+     "x": 110,
+     "y": 980,
+     "size": 44,
+     "at": "eleven__69",
+     "box": true
+    },
+    {
+     "text": "BEPICOLOMBO: ESA AND JAXA",
+     "x": 110,
+     "y": 200,
+     "size": 44,
+     "at": "bepi__69",
+     "box": true
+    },
+    {
+     "text": "ARRIVED 2026",
+     "x": 110,
+     "y": 265,
+     "size": 44,
+     "at": "arrived__69",
+     "box": true
+    }
+   ],
+   "start": "s69-0.26"
+  },
+  {
+   "id": "E3 in orbit 21 Nov, split in two 9 Dec [v8 #70]",
+   "type": "orbits",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -5
+    }
+   },
+   "planet": {
+    "cx": 800,
+    "cy": 560,
+    "radiusPx": {
+     "from": 390,
+     "to": 421.2
+    },
+    "yaw": {
+     "base": 60,
+     "rate": 6
+    },
+    "tilt": 8,
+    "sun": [
+     -0.35,
+     0.35,
+     0.87
+    ],
+    "expo": 1.15,
+    "halo": 0.3
+   },
+   "rot": -32,
+   "orbits": [
+    {
+     "a": 1.3,
+     "flat": 0.42,
+     "c": 0,
+     "phase": {
+      "base": 1.2,
+      "rate": 1.4
+     },
+     "glow": "#9fd0ff",
+     "drawAt": "slipped__70"
+    },
+    {
+     "a": 1.85,
+     "flat": 0.42,
+     "c": 0.7,
+     "phase": {
+      "base": 2.6,
+      "rate": 0.32
+     },
+     "glow": "#ffd59a",
+     "drawAt": "split__70"
+    }
+   ],
+   "labels": [
+    {
+     "text": "SCIENCE FROM APRIL 2027",
+     "x": 110,
+     "y": 980,
+     "size": 44,
+     "at": "@start+0.3",
+     "box": true
+    }
+   ],
+   "dissolveIn": 0.5,
+   "start": "s70-0.24"
+  },
+  {
+   "id": "E5b MPO maps the gravity in far more detail, and the wobble in its spin [v8 #71]",
+   "type": "orbits",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -4
+    }
+   },
+   "planet": {
+    "cx": 900,
+    "cy": 560,
+    "radiusPx": {
+     "from": 420,
+     "to": 453.6
+    },
+    "yaw": {
+     "base": 300,
+     "rate": 4
+    },
+    "tilt": 10,
+    "sun": [
+     -0.45,
+     0.35,
+     0.82
+    ],
+    "expo": 1.1,
+    "halo": 0.3
+   },
+   "rot": -20,
+   "orbits": [
+    {
+     "a": 1.5,
+     "flat": 0.42,
+     "c": 0.1,
+     "phase": {
+      "base": 4.6,
+      "rate": 0.9
+     },
+     "glow": "#9fd0ff",
+     "drawAt": "@start+0.2"
+    }
+   ],
+   "tugs": {
+    "orbit": 0,
+    "phases": [
+     5.6,
+     6.1,
+     0.3,
+     0.8,
+     1.3,
+     1.8,
+     2.3
+    ],
+    "at": "radio__71",
+    "every": 0.3,
+    "hold": 2.0,
+    "len": 40
+   },
+   "gravity": {
+    "t0": "map2__71",
+    "t1": "underneath__71",
+    "detail": 2.5,
+    "sweep": "east",
+    "lon0": 200,
+    "seed": 2
+   },
+   "labels": [
+    {
+     "text": "WEIGHS THE CORE",
+     "x": 1810,
+     "y": 200,
+     "size": 40,
+     "at": "weigh__71",
+     "box": true,
+     "anchor": "end"
+    },
+    {
+     "text": "TIMES THE ROCKING",
+     "x": 1810,
+     "y": 265,
+     "size": 40,
+     "at": "rock__71",
+     "box": true,
+     "anchor": "end"
+    },
+    {
+     "text": "MAPS THE FIELD FROM TWO ORBITS",
+     "x": 1810,
+     "y": 330,
+     "size": 40,
+     "at": "field__71",
+     "box": true,
+     "anchor": "end"
+    }
+   ],
+   "dissolveIn": 0.5,
+   "start": "s71-0.40"
+  },
+  {
+   "type": "instrumentCards",
+   "heading": {
+    "text": "WHAT THE SURFACE IS MADE OF",
+    "at": "@start+0.1"
+   },
+   "layout": "grid",
+   "cards": [
+    {
+     "icon": "xray",
+     "title": "MIXS (X-RAYS)",
+     "line": "rock-forming elements",
+     "at": "@start+0.5"
+    },
+    {
+     "icon": "xray",
+     "title": "MGNS (GAMMA RAYS)",
+     "line": "potassium against thorium",
+     "at": "kth__72",
+     "highlight": true
+    }
+   ],
+   "credit": "Instruments: ESA BepiColombo",
+   "id": "new #72",
+   "start": "s72-0.30"
+  },
+  {
+   "id": "E9 which story is true? [v8 #73]",
+   "type": "clip",
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_aia171.mp4",
+   "startFromS": 1.0,
+   "playbackRate": 0.95,
+   "width": 1300,
+   "height": 1300,
+   "credit": "Video courtesy of NASA/SDO",
+   "labels": [
+    {
+     "text": "STRIPPED BY VIOLENCE?",
+     "x": 110,
+     "y": 420,
+     "size": 38,
+     "at": "stripped__73",
+     "box": true
+    },
+    {
+     "text": "BORN RICH IN IRON?",
+     "x": 1810,
+     "y": 420,
+     "size": 38,
+     "at": "born__73",
+     "box": true,
+     "anchor": "end"
+    }
+   ],
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.5,
+   "filter": "brightness(1.7) contrast(1.1)",
+   "start": "s73-0.19"
+  },
+  {
+   "id": "E10 bookend: back to the crescent [v8 #74]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.42,
+    "v": 0.5,
+    "zoom": 2.6,
+    "roll": -18,
+    "opacity": 0.158,
+    "dx": {
+     "rate": -5
+    }
+   },
+   "vignette": 0.55,
+   "flare": {
+    "x": -90,
+    "y": 330,
+    "strength": {
+     "from": 0.35,
+     "to": 0.6
+    },
+    "size": 60
+   },
+   "view": {
+    "cx": 1090,
+    "cy": 560,
+    "radiusPx": {
+     "from": 660,
+     "to": 580,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "base": 120,
+     "rate": 2.2
+    },
+    "tilt": 8,
+    "roll": -8,
+    "sun": [
+     -0.8,
+     0.3,
+     0.2
+    ],
+    "expo": 1,
+    "halo": 0.3
+   },
+   "dissolveIn": 0.3,
+   "start": "s74"
+  },
+  {
+   "type": "fieldLines",
+   "background": "radial-gradient(ellipse at 50% 45%, #0b1830 0%, #050c1a 60%, #02060e 100%)",
+   "zoom": {
+    "from": 1.0,
+    "to": 1.12,
+    "ease": "inOutQuad"
+   },
+   "planets": [
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+     "cx": 960,
+     "cy": 540,
+     "r": 380
+    }
+   ],
+   "credit": "Earth: NASA, Apollo 17",
+   "dissolveIn": 0.6,
+   "id": "new #75",
+   "start": "s75-0.10"
+  },
+  {
+   "id": "end: fade to black [v8 #76]",
+   "type": "black",
+   "dissolveIn": 1.4,
+   "start": "s76+1.30"
+  }
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "_about": "DC-02 v7 new pieces (2026-12-18): hook, bridge, Earth line, verdict, back to back; composition DC-Episode; built by studio/scripts/build_dc02_v7_newshots.py. Ranges in dc02_v7_new.pieces.json.",
+ "_colab_assets": [
+  "spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg"
+ ],
+ "_colab_assets_why": "The NASA starmap is named only in code (Cinematic.tsx); listed here so the Colab packer includes it.",
+ "textHandoff": true,
+ "durationS": 47.45833,
+ "cues": {
+  "hook_mercury": [
+   1.5,
+   1.78
+  ],
+  "hook_looks": [
+   1.78,
+   2.1
+  ],
+  "hook_like": [
+   2.1,
+   2.34
+  ],
+  "hook_a": [
+   2.34,
+   2.42
+  ],
+  "hook_ball": [
+   2.42,
+   2.7
+  ],
+  "hook_of": [
+   2.7,
+   2.9
+  ],
+  "hook_rock": [
+   2.9,
+   3.14
+  ],
+  "hook_but": [
+   3.52,
+   3.72
+  ],
+  "hook_its": [
+   3.72,
+   4.08
+  ],
+  "hook_mostly": [
+   4.08,
+   4.38
+  ],
+  "hook_metal": [
+   4.38,
+   4.72
+  ],
+  "hook_its2": [
+   5.24,
+   5.26
+  ],
+  "hook_iron": [
+   5.26,
+   5.58
+  ],
+  "hook_core": [
+   5.58,
+   5.88
+  ],
+  "hook_is": [
+   5.88,
+   6.16
+  ],
+  "hook_bigger": [
+   6.16,
+   6.46
+  ],
+  "hook_than": [
+   6.46,
+   6.72
+  ],
+  "hook_our": [
+   6.72,
+   6.88
+  ],
+  "hook_entire": [
+   6.88,
+   7.04
+  ],
+  "hook_moon": [
+   7.04,
+   7.76
+  ],
+  "hook_wrapped": [
+   8.12,
+   8.32
+  ],
+  "hook_in": [
+   8.32,
+   8.58
+  ],
+  "hook_a2": [
+   8.58,
+   8.66
+  ],
+  "hook_thin": [
+   8.66,
+   8.94
+  ],
+  "hook_shell": [
+   8.94,
+   9.28
+  ],
+  "hook_of2": [
+   9.28,
+   9.5
+  ],
+  "hook_rock2": [
+   9.5,
+   9.7
+  ],
+  "hook_no": [
+   10.26,
+   10.32
+  ],
+  "hook_other": [
+   10.32,
+   10.5
+  ],
+  "hook_planet": [
+   10.5,
+   10.82
+  ],
+  "hook_in2": [
+   10.82,
+   11.06
+  ],
+  "hook_our2": [
+   11.06,
+   11.16
+  ],
+  "hook_solar": [
+   11.16,
+   11.4
+  ],
+  "hook_system": [
+   11.4,
+   11.84
+  ],
+  "hook_is2": [
+   11.84,
+   11.96
+  ],
+  "hook_built": [
+   11.96,
+   12.18
+  ],
+  "hook_like2": [
+   12.18,
+   12.4
+  ],
+  "hook_this": [
+   12.4,
+   12.6
+  ],
+  "hook_and": [
+   13.2,
+   13.3
+  ],
+  "hook_nobody": [
+   13.3,
+   13.58
+  ],
+  "hook_knows": [
+   13.58,
+   13.9
+  ],
+  "hook_why": [
+   13.9,
+   14.24
+  ],
+  "hook_whatever": [
+   14.78,
+   14.78
+  ],
+  "hook_happened": [
+   14.78,
+   15.18
+  ],
+  "hook_to": [
+   15.18,
+   15.36
+  ],
+  "hook_mercury2": [
+   15.36,
+   15.74
+  ],
+  "hook_could": [
+   15.74,
+   16.08
+  ],
+  "hook_tell": [
+   16.08,
+   16.28
+  ],
+  "hook_us": [
+   16.28,
+   16.44
+  ],
+  "hook_how": [
+   16.44,
+   16.58
+  ],
+  "hook_earth": [
+   16.58,
+   16.84
+  ],
+  "hook_got": [
+   16.84,
+   17.06
+  ],
+  "hook_its3": [
+   17.06,
+   17.18
+  ],
+  "hook_iron2": [
+   17.18,
+   17.44
+  ],
+  "hook_core2": [
+   17.44,
+   17.7
+  ],
+  "hook_too": [
+   17.84,
+   17.98
+  ],
+  "that": [
+   5.58,
+   5.88
+  ],
+  "bigger": [
+   6.16,
+   6.46
+  ],
+  "test_so": [
+   19.808,
+   20.148
+  ],
+  "test_which": [
+   20.148,
+   20.308
+  ],
+  "test_is": [
+   20.308,
+   20.568
+  ],
+  "test_it": [
+   20.568,
+   20.728
+  ],
+  "test_to": [
+   21.368,
+   21.508
+  ],
+  "test_test": [
+   21.508,
+   21.728
+  ],
+  "test_those": [
+   21.728,
+   21.948
+  ],
+  "test_stories": [
+   21.948,
+   22.348
+  ],
+  "test_scientists": [
+   22.808,
+   23.228
+  ],
+  "test_had": [
+   23.228,
+   23.528
+  ],
+  "test_to2": [
+   23.528,
+   23.648
+  ],
+  "test_look": [
+   23.648,
+   23.848
+  ],
+  "test_inside": [
+   23.848,
+   24.148
+  ],
+  "bridge_but": [
+   25.675,
+   25.855
+  ],
+  "bridge_the": [
+   25.855,
+   25.955
+  ],
+  "bridge_most": [
+   25.955,
+   26.175
+  ],
+  "bridge_violent": [
+   26.175,
+   26.615
+  ],
+  "bridge_versions": [
+   26.615,
+   27.075
+  ],
+  "bridge_have": [
+   27.075,
+   27.395
+  ],
+  "bridge_a": [
+   27.395,
+   27.475
+  ],
+  "bridge_problem": [
+   27.475,
+   27.935
+  ],
+  "bridge_and": [
+   28.435,
+   28.555
+  ],
+  "bridge_its": [
+   28.555,
+   28.735
+  ],
+  "bridge_sitting": [
+   28.735,
+   28.915
+  ],
+  "bridge_right": [
+   28.915,
+   29.335
+  ],
+  "bridge_on": [
+   29.335,
+   29.555
+  ],
+  "bridge_the2": [
+   29.555,
+   29.655
+  ],
+  "bridge_surface": [
+   29.655,
+   29.975
+  ],
+  "earth_if": [
+   31.608,
+   31.848
+  ],
+  "earth_thats": [
+   31.848,
+   32.168
+  ],
+  "earth_right": [
+   32.168,
+   32.488
+  ],
+  "earth_mercury": [
+   33.228,
+   33.228
+  ],
+  "earth_isnt": [
+   33.228,
+   33.688
+  ],
+  "earth_a": [
+   33.688,
+   33.768
+  ],
+  "earth_fluke": [
+   33.768,
+   34.168
+  ],
+  "earth_its": [
+   34.808,
+   34.888
+  ],
+  "earth_the": [
+   34.888,
+   34.988
+  ],
+  "earth_extreme": [
+   34.988,
+   35.148
+  ],
+  "earth_end": [
+   35.148,
+   35.768
+  ],
+  "earth_of": [
+   35.768,
+   35.888
+  ],
+  "earth_a2": [
+   35.888,
+   35.948
+  ],
+  "earth_pattern": [
+   35.948,
+   36.288
+  ],
+  "earth_that": [
+   36.288,
+   36.488
+  ],
+  "earth_also": [
+   36.488,
+   36.748
+  ],
+  "earth_shaped": [
+   36.748,
+   37.188
+  ],
+  "earth_the2": [
+   37.188,
+   37.368
+  ],
+  "earth_size": [
+   37.368,
+   37.648
+  ],
+  "earth_of2": [
+   37.648,
+   37.788
+  ],
+  "earth_earths": [
+   37.788,
+   38.168
+  ],
+  "earth_core": [
+   38.168,
+   38.348
+  ],
+  "verdict_their": [
+   39.95,
+   40.19
+  ],
+  "verdict_data": [
+   40.19,
+   40.43
+  ],
+  "verdict_could": [
+   40.43,
+   40.69
+  ],
+  "verdict_show": [
+   40.69,
+   40.95
+  ],
+  "verdict_whether": [
+   40.95,
+   41.19
+  ],
+  "verdict_mercury": [
+   41.19,
+   41.57
+  ],
+  "verdict_was": [
+   41.57,
+   41.91
+  ],
+  "verdict_stripped": [
+   41.91,
+   42.15
+  ],
+  "verdict_by": [
+   42.15,
+   42.45
+  ],
+  "verdict_violence": [
+   42.45,
+   42.89
+  ],
+  "verdict_or": [
+   42.89,
+   43.37
+  ],
+  "verdict_born": [
+   43.37,
+   43.59
+  ],
+  "verdict_rich": [
+   43.59,
+   43.95
+  ],
+  "verdict_in": [
+   43.95,
+   44.11
+  ],
+  "verdict_iron": [
+   44.11,
+   44.39
+  ],
+  "verdict_or2": [
+   44.95,
+   45.21
+  ],
+  "verdict_that": [
+   45.21,
+   45.57
+  ],
+  "verdict_its": [
+   45.57,
+   45.77
+  ],
+  "verdict_stranger": [
+   45.77,
+   46.03
+  ],
+  "verdict_than": [
+   46.03,
+   46.35
+  ],
+  "verdict_either": [
+   46.35,
+   46.65
+  ]
+ },
+ "shots": [
+  {
+   "id": "N1 crescent rises (hero): Mercury looks like a ball of rock",
+   "type": "clip",
+   "start": 0.0,
+   "src": "spacerace_assets/dc02_hero/hero_crescent_rise.mp4",
+   "startFromS": 0.0,
+   "playbackRate": 1.0,
+   "filter": "brightness(0.78) saturate(0.55) contrast(1.12)"
+  },
+  {
+   "id": "N2 but it's mostly metal: the planet opens",
+   "type": "globe",
+   "start": "hook_but-0.15",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.62,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": 10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 990,
+     "to": 950,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 430,
+     "to": 470,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -56,
+     "to": -30,
+     "ease": "inOutQuad"
+    },
+    "tilt": {
+     "from": 4,
+     "to": 10
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open-at",
+    "at": "hook_mostly+0.1"
+   },
+   "tag": false,
+   "dissolveIn": 0.8
+  },
+  {
+   "id": "N3 its iron core is bigger than our entire Moon, in a thin shell of rock",
+   "type": "scale",
+   "start": "hook_its-0.25",
+   "stars": {
+    "dx": {
+     "rate": -5
+    },
+    "fade": 0.6
+   },
+   "cy": 520,
+   "largestPx": 300,
+   "spin": {
+    "base": 0.6,
+    "rate": 0.08
+   },
+   "bodies": [
+    {
+     "kind": "molten",
+     "radiusKm": 2074,
+     "x": {
+      "from": 960,
+      "to": 640,
+      "t1": "@start+1.0",
+      "ease": "snap"
+     },
+     "tiltX": 0.0,
+     "spinMul": 1.6,
+     "labels": [
+      {
+       "text": "MERCURY'S IRON CORE",
+       "dy": 80,
+       "size": 38,
+       "at": "that+0.3"
+      },
+      {
+       "text": "RADIUS ~2,070 KM",
+       "dy": 128,
+       "size": 30,
+       "at": "bigger-0.2"
+      }
+     ]
+    },
+    {
+     "kind": "textured",
+     "texture": "spacerace_assets/textures/nasa_lroc_color_2k.jpg",
+     "radiusKm": 1740,
+     "x": {
+      "from": 2350,
+      "to": 1300,
+      "t0": "bigger-0.7",
+      "t1": "bigger+0.1",
+      "ease": "snap"
+     },
+     "tiltX": 0.1,
+     "spinMul": 1,
+     "labels": [
+      {
+       "text": "THE MOON",
+       "dy": 80,
+       "size": 38,
+       "at": "bigger-0.1"
+      },
+      {
+       "text": "RADIUS ~1,740 KM",
+       "dy": 128,
+       "size": 30,
+       "at": "bigger+0.1"
+      }
+     ]
+    }
+   ],
+   "dissolveIn": 0.5,
+   "moltenDetail": true
+  },
+  {
+   "id": "N4 no other planet is built like this, and nobody knows why",
+   "type": "globe",
+   "start": "hook_no-0.3",
+   "dissolveIn": 1.0,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -8
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": 960,
+    "cy": 600,
+    "radiusPx": {
+     "from": 560,
+     "to": 960,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 40,
+     "rate": 4
+    },
+    "tilt": 6,
+    "roll": 4,
+    "sun": [
+     -0.78,
+     0.28,
+     0.56
+    ],
+    "halo": 0.3
+   }
+  },
+  {
+   "id": "N5 how Earth got its iron core too: Earth, Apollo 17 (NASA AS17-148-22727)",
+   "type": "still",
+   "start": "hook_whatever-0.2",
+   "dissolveIn": 0.8,
+   "src": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "fit": "contain",
+   "push": {
+    "from": 0.62,
+    "to": 0.74,
+    "ease": "inOutQuad"
+   },
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "background": "#050c1a",
+   "grade": "space"
+  },
+  {
+   "id": "T1 so which is it? scientists had to look inside: the planet opens on 'inside'",
+   "type": "globe",
+   "start": 19.20833,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.62,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": 10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 990,
+     "to": 950,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 470,
+     "to": 540,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "from": 20,
+     "to": 48,
+     "ease": "inOutQuad"
+    },
+    "tilt": {
+     "from": 4,
+     "to": 10
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open-at",
+    "at": "test_inside-0.1"
+   },
+   "tag": false,
+   "dissolveIn": 0
+  },
+  {
+   "id": "B1 the most violent versions have a problem, sitting right on the surface (PIA16426, no labels)",
+   "type": "still",
+   "start": 24.875,
+   "src": "spacerace_assets/dc02_mercury/pia16426_hollowed_hills.png",
+   "size": [
+    1020,
+    1024
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 1.0,
+    "to": 1.08,
+    "ease": "linear"
+   },
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "filter": "contrast(1.22) brightness(1.08)",
+   "credit": "Image courtesy of NASA/JHU APL/Carnegie Institution of Washington",
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.5,
+     "to": -0.6,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": -22,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "dissolveIn": 0
+  },
+  {
+   "id": "X1 the pattern: Mercury, Earth, Mars in order from the Sun, to scale, easing in on Earth (Apollo 17 AS17-148-22727, Viking PIA00407)",
+   "type": "fieldLines",
+   "start": 30.70833,
+   "background": "radial-gradient(ellipse at 45% 40%, #10284a 0%, #0a1a33 50%, #050c1a 100%)",
+   "zoom": {
+    "keys": [
+     [
+      30.70833,
+      1.0
+     ],
+     [
+      "earth_earths",
+      1.04
+     ],
+     [
+      39.25,
+      1.3
+     ]
+    ],
+    "ease": "inOutQuad"
+   },
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 330,
+     "cy": 600,
+     "r": 153.2,
+     "view": {
+      "yaw": {
+       "base": 40,
+       "rate": 10
+      },
+      "tilt": 0,
+      "sun": [
+       -0.3,
+       0.25,
+       0.92
+      ],
+      "halo": 0.3
+     },
+     "labels": []
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/earth_apollo17_as17-148-22727_disc.png",
+     "cx": 900,
+     "cy": 560,
+     "r": 400,
+     "labels": []
+    },
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/mars_viking_pia00407_disc.png",
+     "cx": 1560,
+     "cy": 600,
+     "r": 213,
+     "labels": []
+    }
+   ],
+   "labels": [
+    {
+     "text": "MERCURY",
+     "x": 330,
+     "y": 830,
+     "size": 34,
+     "at": "@start+0.3",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "EARTH",
+     "x": 900,
+     "y": 1010,
+     "size": 34,
+     "at": "@start+0.5",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "MARS",
+     "x": 1560,
+     "y": 880,
+     "size": 34,
+     "at": "@start+0.7",
+     "anchor": "middle",
+     "box": true
+    },
+    {
+     "text": "CLOSER TO THE SUN: MORE METAL",
+     "x": 960,
+     "y": 90,
+     "size": 36,
+     "at": "earth_pattern",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "grid": true,
+   "dissolveIn": 0
+  },
+  {
+   "id": "V1 stripped by violence or born rich in iron, or stranger than either (SDO 2019 AIA 171)",
+   "type": "clip",
+   "start": 39.25,
+   "src": "spacerace_assets/dc02_mercury/sdo_mercury_transit_2019_svs4763_aia171.mp4",
+   "startFromS": 1.0,
+   "playbackRate": 0.95,
+   "width": 1300,
+   "height": 1300,
+   "credit": "Video courtesy of NASA/SDO",
+   "labels": [
+    {
+     "text": "STRIPPED BY AN IMPACT?",
+     "x": 40,
+     "y": 420,
+     "size": 34,
+     "at": "verdict_violence",
+     "box": true
+    },
+    {
+     "text": "BORN RICH IN IRON?",
+     "x": 1530,
+     "y": 420,
+     "size": 34,
+     "at": "verdict_iron",
+     "box": true
+    },
+    {
+     "text": "OR STRANGER?",
+     "x": 960,
+     "y": 990,
+     "size": 34,
+     "at": "verdict_stranger",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "push": {
+    "from": 1.0,
+    "to": 1.1,
+    "ease": "linear"
+   },
+   "dissolveIn": 0
+  }
+ ]
+}

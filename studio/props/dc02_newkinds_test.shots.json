@@ -1,0 +1,598 @@
+{
+ "_about": "Test of the four new kinds of picture for the full DC-02 episode (2026-12-17): the cutaway's solid inner core and diamond band (fade in, glow, sparkle), libration wobble, tug arrows and a gravity map on the orbits shot, the fieldLines shot, and the chart shot (bars and range). Plain seconds plus two word cues. Stills only.",
+ "durationS": 62,
+ "cues": {
+  "two": [
+   2.5,
+   2.9
+  ],
+  "diamond": [
+   4.2,
+   4.7
+  ]
+ },
+ "shots": [
+  {
+   "id": "A inner core and diamond band",
+   "type": "globe",
+   "start": 0,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.6,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": 8,
+    "opacity": 0.25,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 900,
+     "to": 870,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 400,
+     "to": 440,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -50,
+     "to": -36,
+     "ease": "inOutQuad"
+    },
+    "tilt": 12,
+    "sun": [
+     -0.38,
+     0.42,
+     0.82
+    ]
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "innerCore": {
+    "frac": 0.5,
+    "show": {
+     "from": 0,
+     "to": 1,
+     "t0": 0.8,
+     "t1": 1.6
+    },
+    "glow": {
+     "keys": [
+      [
+       "two",
+       0
+      ],
+      [
+       "two+0.4",
+       1
+      ],
+      [
+       "two+1.6",
+       0.3
+      ]
+     ]
+    },
+    "sparkleAt": "two"
+   },
+   "diamondBand": {
+    "width": 0.03,
+    "show": {
+     "from": 0,
+     "to": 1,
+     "t0": 3.6,
+     "t1": 4.1
+    },
+    "glow": {
+     "keys": [
+      [
+       "diamond",
+       0
+      ],
+      [
+       "diamond+0.3",
+       0.7
+      ],
+      [
+       "@end",
+       0.35
+      ]
+     ]
+    },
+    "sparkleAt": "diamond"
+   },
+   "labels": [
+    {
+     "text": "SOLID INNER CORE",
+     "x": 1380,
+     "y": 650,
+     "size": 40,
+     "box": true,
+     "at": "two-0.3",
+     "pointer": {
+      "from": [
+       1370,
+       628
+      ],
+      "to": [
+       963,
+       515
+      ]
+     }
+    },
+    {
+     "text": "DIAMOND LAYER?",
+     "x": 1380,
+     "y": 205,
+     "size": 40,
+     "box": true,
+     "at": "diamond+0.2",
+     "pointer": {
+      "from": [
+       1370,
+       215
+      ],
+      "to": [
+       1022,
+       272
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B dive to the core boundary",
+   "type": "globe",
+   "start": 7.5,
+   "dissolveIn": 0.6,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.62,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": 8,
+    "opacity": 0.25,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": {
+     "from": 1100,
+     "to": 1000,
+     "ease": "linear"
+    },
+    "cy": {
+     "from": 1100,
+     "to": 1180,
+     "ease": "linear"
+    },
+    "radiusPx": {
+     "from": 950,
+     "to": 1150,
+     "ease": "inOutQuad"
+    },
+    "yaw": -40,
+    "tilt": 12,
+    "sun": [
+     -0.38,
+     0.42,
+     0.82
+    ]
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "innerCore": {
+    "frac": 0.5
+   },
+   "diamondBand": {
+    "width": 0.03,
+    "glow": 0.35,
+    "sparkleAt": [
+     9.2,
+     11.6
+    ]
+   }
+  },
+  {
+   "id": "C libration wobble",
+   "type": "globe",
+   "start": 14,
+   "dissolveIn": 0.6,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.4,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": -12,
+    "opacity": 0.3,
+    "dx": {
+     "rate": -5
+    }
+   },
+   "vignette": 0.5,
+   "view": {
+    "cx": 960,
+    "cy": 520,
+    "radiusPx": {
+     "from": 360,
+     "to": 380,
+     "ease": "linear"
+    },
+    "yaw": 30,
+    "tilt": 8,
+    "sun": [
+     -0.7,
+     0.3,
+     0.65
+    ]
+   },
+   "libration": {
+    "amp": 12,
+    "period": 2.4,
+    "since": "@start+0.6"
+   },
+   "labels": [
+    {
+     "text": "SPIN WOBBLES (EXAGGERATED)",
+     "x": 960,
+     "y": 960,
+     "size": 40,
+     "anchor": "middle",
+     "at": "@start+1.0"
+    }
+   ]
+  },
+  {
+   "id": "D tugs and gravity map",
+   "type": "orbits",
+   "start": 21,
+   "dissolveIn": 0.6,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -4
+    }
+   },
+   "planet": {
+    "cx": 820,
+    "cy": 580,
+    "radiusPx": 230,
+    "yaw": {
+     "base": 40,
+     "rate": 5
+    },
+    "tilt": 8,
+    "sun": [
+     -0.45,
+     0.35,
+     0.82
+    ]
+   },
+   "rot": -24,
+   "orbits": [
+    {
+     "a": 2.2,
+     "flat": 0.45,
+     "c": 0.95,
+     "phase": {
+      "base": 5.2,
+      "rate": 0.5
+     },
+     "glow": "#9fd0ff",
+     "drawAt": "@start+0.2"
+    }
+   ],
+   "tugs": {
+    "orbit": 0,
+    "phases": [
+     5.75,
+     0.2,
+     0.75,
+     1.3,
+     1.85
+    ],
+    "at": "@start+1.6",
+    "every": 0.35,
+    "hold": 2.5,
+    "len": 44
+   },
+   "gravity": {
+    "t0": "@start+2.4",
+    "t1": "@start+6.2",
+    "detail": 1
+   },
+   "title": {
+    "text": "MESSENGER",
+    "at": "@start+0.3"
+   },
+   "labels": [
+    {
+     "text": "TINY TUGS",
+     "x": 1540,
+     "y": 480,
+     "size": 40,
+     "box": true,
+     "at": "@start+1.8"
+    }
+   ]
+  },
+  {
+   "id": "E1 two fields",
+   "type": "fieldLines",
+   "start": 29,
+   "dissolveIn": 0.6,
+   "planets": [
+    {
+     "kind": "image",
+     "map": "spacerace_assets/textures/planet_t1_earth.png",
+     "cx": 590,
+     "cy": 520,
+     "r": 170,
+     "field": {
+      "lines": 5,
+      "inner": 1.35,
+      "reach": 2.5,
+      "planes": 3,
+      "opacity": 0.95,
+      "drawAt": "@start+0.5",
+      "axisTilt": 11
+     },
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 255,
+       "size": 44,
+       "at": "@start+0.3"
+      }
+     ]
+    },
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 1400,
+     "cy": 520,
+     "r": 110,
+     "view": {
+      "yaw": {
+       "base": 30,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ]
+     },
+     "field": {
+      "lines": 3,
+      "inner": 1.4,
+      "reach": 2.3,
+      "planes": 3,
+      "opacity": 0.45,
+      "width": 2.2,
+      "offset": 0.2,
+      "drawAt": "@start+1.4"
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 255,
+       "size": 44,
+       "at": "@start+0.3"
+      },
+      {
+       "text": "ABOUT 1% AS STRONG",
+       "dy": 305,
+       "size": 32,
+       "at": "@start+3.0"
+      }
+     ]
+    }
+   ],
+   "note": "Not to scale"
+  },
+  {
+   "id": "E2 lopsided field",
+   "type": "fieldLines",
+   "start": 37,
+   "dissolveIn": 0.6,
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "cx": 760,
+     "cy": 560,
+     "r": 210,
+     "view": {
+      "yaw": {
+       "base": 60,
+       "rate": 4
+      },
+      "tilt": 0,
+      "sun": [
+       -0.6,
+       0.3,
+       0.75
+      ]
+     },
+     "field": {
+      "lines": 5,
+      "inner": 1.35,
+      "reach": 2.9,
+      "planes": 3,
+      "opacity": 0.85,
+      "offset": {
+       "from": 0,
+       "to": 0.2,
+       "t0": "@start+1.6",
+       "t1": "@start+2.8"
+      },
+      "equator": {
+       "real": true,
+       "magnetic": true,
+       "at": "@start+0.8",
+       "span": 2.9
+      },
+      "poles": {
+       "north": 8,
+       "south": 3,
+       "at": "@start+3.6"
+      }
+     },
+     "labels": [
+      {
+       "text": "484 KM NORTH",
+       "dx": 640,
+       "dy": -100,
+       "size": 40,
+       "anchor": "start",
+       "at": "@start+3.1"
+      },
+      {
+       "text": "MAGNETIC EQUATOR",
+       "dx": 640,
+       "dy": -32,
+       "size": 30,
+       "anchor": "start",
+       "at": "@start+2.9"
+      },
+      {
+       "text": "EQUATOR",
+       "dx": 640,
+       "dy": 10,
+       "size": 30,
+       "anchor": "start",
+       "at": "@start+0.9"
+      },
+      {
+       "text": "NORTH 3.4× SOUTH",
+       "dx": 640,
+       "dy": 230,
+       "size": 40,
+       "anchor": "start",
+       "at": "@start+4.6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F density bars",
+   "type": "chart",
+   "start": 45,
+   "dissolveIn": 0.6,
+   "kind": "bars",
+   "axisLabel": "KG/M³",
+   "title": {
+    "text": "DENSITY",
+    "at": "@start+0.2"
+   },
+   "bars": [
+    {
+     "name": "MERCURY",
+     "value": 5429,
+     "at": "@start+0.5",
+     "highlight": true
+    },
+    {
+     "name": "VENUS",
+     "value": 5243,
+     "at": "@start+0.8"
+    },
+    {
+     "name": "EARTH",
+     "value": 5513,
+     "at": "@start+1.1",
+     "highlight": true
+    },
+    {
+     "name": "MARS",
+     "value": 3934,
+     "at": "@start+1.4"
+    },
+    {
+     "name": "JUPITER",
+     "value": 1326,
+     "at": "@start+1.7"
+    },
+    {
+     "name": "SATURN",
+     "value": 687,
+     "at": "@start+2.0"
+    },
+    {
+     "name": "URANUS",
+     "value": 1270,
+     "at": "@start+2.3"
+    },
+    {
+     "name": "NEPTUNE",
+     "value": 1638,
+     "at": "@start+2.6"
+    }
+   ]
+  },
+  {
+   "id": "G contraction estimates",
+   "type": "chart",
+   "start": 53,
+   "dissolveIn": 0.6,
+   "kind": "range",
+   "unit": " KM",
+   "axisLabel": "HOW MUCH MERCURY'S RADIUS SHRANK (KM)",
+   "title": {
+    "text": "HOW MUCH SMALLER?",
+    "at": "@start+0.2"
+   },
+   "bars": [
+    {
+     "name": "WATTERS 2021",
+     "min": 1,
+     "max": 2,
+     "at": "@start+0.6"
+    },
+    {
+     "name": "LOVELESS AND KLIMCZAK 2025",
+     "min": 2.7,
+     "max": 5.6,
+     "at": "@start+1.3"
+    },
+    {
+     "name": "BYRNE ET AL. 2014 (AS CITED BY WATTERS)",
+     "min": 4,
+     "max": 7,
+     "at": "@start+2.0"
+    },
+    {
+     "name": "NISHIYAMA ET AL. 2026",
+     "value": 11.6,
+     "was": 8.3,
+     "at": "@start+3.0",
+     "highlight": true,
+     "valueText": "11.6 KM"
+    }
+   ],
+   "note": "Ranges as published; the 2026 estimate was raised from 8.3 km"
+  },
+  {
+   "id": "end",
+   "type": "black",
+   "start": 61.4,
+   "dissolveIn": 0.4
+  }
+ ]
+}

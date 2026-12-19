@@ -24,6 +24,29 @@ One model's scroll is an opinion, not a test with viewers; the owner picks (kich
 - "Mercury is metal" simplifies "mostly metal"; prefer B or A's words if accuracy comments matter.
 - The map is enhanced colour; if a thumbnail frame appears in the episode, label it "enhanced colour".
 
+## Market check on the Mercury topic (2026-12-17, after the owner asked for a data-backed check against the market)
+
+Until this check, Gate A rested on niche-wide packaging rules (5 winners, 408 titles; thumbnails of the same 5) and one Gemini scroll. Nothing had looked at the Mercury topic's own market. NexLev's free plan was at its weekly limit (50 of 50 calls, resets 2026-12-18 23:28 UTC), so the data came from yt-dlp: 10 Mercury searches, 254 long videos, 194 about the planet, each scored against its own channel's median of recent long videos (outlier = views / median). Data: `Videos/spacerace_study/gate_a_market/mercury_videos_planet.json`.
+
+What real viewers did (MEASURED):
+
+| Video | Views | vs its channel |
+|---|---|---|
+| Geographics, "Mercury: The Impossible Planet" | 409K | 32.7x |
+| Insane Curiosity, "BepiColombo Just Reached Mercury and Found the Impossible" | 500K | 11.5x |
+| Space Matters, "Scientists Found Something Strange On Planet Mercury" | 258K | 5.1x |
+| Astrum, "What They Didn't Teach You at School about Planet Mercury" | 4.1M | 4.1x |
+| KLT, "Why Is Mercury Shrinking?" | 669K | 1.9x |
+| KLT, "Mercury's Iron Core" | 330K | 0.96x |
+| Astrum, "What Did ESA See Around Mercury? BepiColombo" | 420K | 0.42x |
+| The Space Race, "Why Mercury is the hardest planet to reach" | 336K | 0.34x |
+
+Reading: a mystery about Mercury ("impossible", "strange", what you weren't told) beats a plain topic label. The iron core named plainly is only average (0.96x). The BepiColombo news hook is mixed (11.5x for one channel, 0.42x for Astrum), and the fresh arrival videos in the wider pull ran 15x to 87x on small channels.
+
+Blind click test (`skills/skill-niche-validator/tools/feed_click_test.py`, 12 fresh Gemini runs, each candidate alone in a feed of the 8 real videos above, names and views hidden): A, B and C each came 2nd of 9 (median); D ("Two Spacecraft Just Reached Mercury. It Makes No Sense", thumbnail B) came 3rd. **The test failed its own validity check:** the judges put The Space Race's 0.34x video first in every run and Astrum's 4.1x video near last (Spearman of judge rank against real outlier +0.10, no agreement). So model clicks do not predict real clicks here; the click test cannot choose between A, B and C, and the earlier one-judge scroll is weaker evidence than it looked.
+
+**Data-backed pick: B** ("Nobody Knows Why Mercury Is Built Like This" + IRON INSIDE cutaway). It is the only candidate in the winning mystery pattern; A ("What's Really Inside Mercury") sits in the plain-topic pattern that ran about 1x. The BepiColombo news belongs in the first line of the description and the hook (it already is), not the title, because the news angle was mixed and dates fast.
+
 ## Not tried yet
 
 A title with a number (numbers ran at 1.17x in the title study), and a non-cutaway thumbnail (a scale comparison) for variety.

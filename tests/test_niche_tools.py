@@ -71,3 +71,20 @@ def test_peak_and_valley_ignore_the_opening_and_use_the_local_trend():
     ip, iv, _ = an.peak_and_valley(times, values, duration=600)
     assert times[ip] == times[50]
     assert times[iv] == times[70]
+
+
+# ---------- feed_click_test.py (Gate A blind click test) ----------
+import feed_click_test as fct  # noqa: E402
+
+
+def test_spearman_perfect_and_reverse_order():
+    assert fct.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert fct.spearman([1, 2, 3, 4], [40, 30, 20, 10]) == pytest.approx(-1.0)
+    assert fct.spearman([1, 2], [1, 2]) is None  # too few points to mean anything
+
+
+def test_parse_ranking_needs_every_card_once():
+    assert fct.parse("RANKING: 3, 1, 2\n#3 because", 3) == [3, 1, 2]
+    assert fct.parse("RANKING: 3,1\n", 3) is None  # a card missing
+    assert fct.parse("RANKING: 3,3,1,2", 3) == [3, 1, 2]  # repeats ignored, all present
+    assert fct.parse("I like card 2 best", 3) is None  # no ranking line

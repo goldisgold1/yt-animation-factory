@@ -1,0 +1,32 @@
+{
+  "episode": "DC-03",
+  "sop_version": 4,
+  "_about": "Gate record for scripts/episode_gates.py, SOP v3 (2026-12-19): look pilot before the body voice, no waiver.",
+  "gate_a": {
+    "title": null,
+    "thumbnail": null,
+    "evidence": "00A-GATE-A-DC-03.md",
+    "note": "10 titles and 3 thumbnail concepts drafted 2026-12-19; feed test and owner's pick pending"
+  },
+  "research": {},
+  "gate0": {
+    "evidence": "00B-STORY-SPINE-DC-03.md",
+    "channels": [
+      "The Space Race",
+      "Astrum",
+      "Kurzgesagt",
+      "Cosmic Lens"
+    ],
+    "transcripts": "C:/Users/Administrator/Videos/spacerace_study/market_transcripts/dc03"
+  },
+  "gate1": {},
+  "gate2": {},
+  "gate3": {},
+  "look_pilot": {},
+  "shot_list": {},
+  "render": {},
+  "audit": {},
+  "gate4": {},
+  "owner_yes": null,
+  "style_lock": "../../LOCKED_WORK_ORDER_v7.md"
+}

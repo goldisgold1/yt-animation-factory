@@ -1,0 +1,1499 @@
+{
+ "_about": "DC-02 hook look pilot (SOP v2 Gate 4a): the first 45.4 s of dc02_episode_v8.shots.json, 2026-12-18",
+ "_colab_assets": [
+  "spacerace_assets/textures/nasa_svs4851_starmap_2020_4k_gal.jpg"
+ ],
+ "_colab_assets_why": "The NASA starmap is named only in code (Cinematic.tsx); listed here so the Colab packer includes it.",
+ "_kinds": [
+  "hero 3D clip",
+  "NASA image or visualisation",
+  "close globe",
+  "hero 3D clip",
+  "cutaway",
+  "orbit diagram (whole globe)",
+  "surface view",
+  "real footage",
+  "real footage",
+  "photo of people or hardware",
+  "archival inset",
+  "photo of people or hardware",
+  "photo of people or hardware",
+  "planet lineup",
+  "dark chart",
+  "photo of people or hardware",
+  "hero 3D clip",
+  "NASA image or visualisation",
+  "cutaway",
+  "scale comparison",
+  "cutaway",
+  "map",
+  "cross-sections",
+  "cutaway",
+  "close globe",
+  "NASA image or visualisation",
+  "dark chart",
+  "cross-sections",
+  "field-line diagram",
+  "real footage",
+  "molten metal",
+  "dark chart",
+  "field-line diagram",
+  "dark chart",
+  "NASA image or visualisation",
+  "cross-sections",
+  "cutaway",
+  "MESSENGER or Mariner mosaic",
+  "MESSENGER or Mariner mosaic",
+  "NASA image or visualisation",
+  "dark chart",
+  "NASA image or visualisation",
+  "NASA image or visualisation",
+  "MESSENGER or Mariner mosaic",
+  "NASA image or visualisation",
+  "planet lineup",
+  "MESSENGER or Mariner mosaic",
+  "real footage",
+  "MESSENGER or Mariner mosaic",
+  "hero 3D clip",
+  "molten metal",
+  "dark card",
+  "cross-sections",
+  "dark card",
+  "cutaway",
+  "dark chart",
+  "dark chart",
+  "surface view",
+  "field-line diagram",
+  "dark card",
+  "MESSENGER or Mariner mosaic",
+  "impact simulation",
+  "orbit-shift simulation",
+  "impact simulation",
+  "real footage",
+  "orbit-shift simulation",
+  "photo of people or hardware",
+  "planet lineup",
+  "impact simulation",
+  "real footage",
+  "photo of people or hardware",
+  "dark chart",
+  "orbit diagram (whole globe)",
+  "hero 3D clip",
+  "orbit diagram (whole globe)",
+  "photo of people or hardware",
+  "orbit diagram (whole globe)",
+  "cross-sections",
+  "real footage",
+  "close globe",
+  "black"
+ ],
+ "textHandoff": true,
+ "durationS": 45.4,
+ "cues": {
+  "metal__0": [
+   3.1,
+   3.8
+  ],
+  "s00": [
+   0.0,
+   0.0
+  ],
+  "core__1": [
+   4.52,
+   5.2
+  ],
+  "moon__1": [
+   5.46,
+   6.98
+  ],
+  "s01": [
+   4.52,
+   5.7
+  ],
+  "s02": [
+   9.58,
+   11.24
+  ],
+  "earthcore__3": [
+   16.66,
+   18.12
+  ],
+  "s03": [
+   14.76,
+   16.66
+  ],
+  "slice__4": [
+   19.74,
+   20.76
+  ],
+  "core2__4": [
+   20.22,
+   21.06
+  ],
+  "pct85__4": [
+   21.06,
+   22.12
+  ],
+  "s04": [
+   19.74,
+   22.12
+  ],
+  "km400__5": [
+   29.64,
+   30.6
+  ],
+  "drive__5": [
+   31.8,
+   32.38
+  ],
+  "s05": [
+   24.26,
+   25.62
+  ],
+  "half__6": [
+   36.52,
+   37.9
+  ],
+  "s06": [
+   34.42,
+   35.48
+  ],
+  "cannonball__7": [
+   40.36,
+   41.4
+  ],
+  "jacket__7": [
+   41.92,
+   42.32
+  ],
+  "s07": [
+   38.46,
+   40.12
+  ],
+  "planets_y1__8": [
+   42.86,
+   43.92
+  ],
+  "s08": [
+   42.86,
+   44.54
+  ],
+  "slammed__9": [
+   46.56,
+   47.7
+  ],
+  "blasted__9": [
+   48.32,
+   49.22
+  ],
+  "s09": [
+   45.6,
+   47.1
+  ],
+  "hit__10": [
+   57.18,
+   58.36
+  ],
+  "collisions__10": [
+   58.7,
+   59.64
+  ],
+  "clips__10": [
+   54.12,
+   55.12
+  ],
+  "once__10": [
+   61.86,
+   62.72
+  ],
+  "s10": [
+   51.64,
+   53.22
+  ],
+  "venus__11": [
+   67.84,
+   69.14
+  ],
+  "earth__11": [
+   68.54,
+   69.5
+  ],
+  "s11": [
+   65.32,
+   65.94
+  ],
+  "s12": [
+   70.2,
+   71.12
+  ],
+  "drill__13": [
+   78.06,
+   78.88
+  ],
+  "s13": [
+   77.72,
+   79.14
+  ],
+  "messenger2__14": [
+   81.28,
+   82.38
+  ],
+  "s14": [
+   81.28,
+   83.18
+  ],
+  "map1__15": [
+   87.2,
+   87.96
+  ],
+  "s15": [
+   86.5,
+   88.28
+  ],
+  "s16": [
+   88.96,
+   89.98
+  ],
+  "two__17": [
+   95.0,
+   96.3
+  ],
+  "s17": [
+   92.3,
+   94.54
+  ],
+  "s18": [
+   97.06,
+   97.72
+  ],
+  "liquid__19": [
+   103.0,
+   103.7
+  ],
+  "egg__19": [
+   106.22,
+   106.8
+  ],
+  "s19": [
+   100.56,
+   102.26
+  ],
+  "meters__20": [
+   118.9,
+   119.98
+  ],
+  "s20": [
+   109.34,
+   110.44
+  ],
+  "radar__21": [
+   123.66,
+   124.52
+  ],
+  "twice__21": [
+   128.66,
+   129.72
+  ],
+  "s21": [
+   121.26,
+   122.64
+  ],
+  "liquid__22": [
+   131.76,
+   132.8
+  ],
+  "s22": [
+   131.58,
+   133.2
+  ],
+  "y2019__23": [
+   138.22,
+   138.74
+  ],
+  "tiny2__23": [
+   141.66,
+   142.76
+  ],
+  "s23": [
+   135.6,
+   137.52
+  ],
+  "k2000__24": [
+   148.5,
+   149.62
+  ],
+  "s24": [
+   143.46,
+   145.54
+  ],
+  "s25": [
+   150.7,
+   152.06
+  ],
+  "solid2__26": [
+   159.44,
+   160.6
+  ],
+  "wrapped1__26": [
+   161.14,
+   161.8
+  ],
+  "wrapped2__26": [
+   162.72,
+   163.2
+  ],
+  "s26": [
+   157.62,
+   158.22
+  ],
+  "s27": [
+   165.48,
+   167.54
+  ],
+  "s28": [
+   168.78,
+   171.74
+  ],
+  "s29": [
+   172.26,
+   173.96
+  ],
+  "eight__30": [
+   180.66,
+   181.32
+  ],
+  "three__30": [
+   182.74,
+   183.74
+  ],
+  "s30": [
+   178.32,
+   179.86
+  ],
+  "s31": [
+   184.66,
+   186.42
+  ],
+  "small2__32": [
+   191.66,
+   192.82
+  ],
+  "suggest__32": [
+   193.22,
+   194.22
+  ],
+  "s32": [
+   187.38,
+   188.32
+  ],
+  "frozen__33": [
+   197.68,
+   198.46
+  ],
+  "seventeen__33": [
+   200.74,
+   201.62
+  ],
+  "s33": [
+   195.94,
+   197.32
+  ],
+  "s34": [
+   204.16,
+   206.04
+  ],
+  "s35": [
+   210.42,
+   212.68
+  ],
+  "s36": [
+   217.4,
+   218.48
+  ],
+  "s37": [
+   224.1,
+   225.84
+  ],
+  "pct1__38": [
+   230.54,
+   231.26
+  ],
+  "s38": [
+   227.72,
+   229.12
+  ],
+  "k500__39": [
+   237.22,
+   238.26
+  ],
+  "equator__39": [
+   235.68,
+   236.68
+  ],
+  "north3__39": [
+   241.56,
+   242.92
+  ],
+  "s39": [
+   232.48,
+   233.62
+  ],
+  "s40": [
+   244.3,
+   245.72
+  ],
+  "s41": [
+   250.24,
+   251.4
+  ],
+  "unusually_d0__42": [
+   253.58,
+   254.28
+  ],
+  "s42": [
+   253.58,
+   255.66
+  ],
+  "s43": [
+   256.16,
+   257.5
+  ],
+  "crust2__44": [
+   266.72,
+   267.76
+  ],
+  "graphite__44": [
+   262.82,
+   263.72
+  ],
+  "ocean__44": [
+   268.16,
+   269.1
+  ],
+  "s44": [
+   261.54,
+   262.36
+  ],
+  "right_where__45": [
+   277.6,
+   278.08
+  ],
+  "k50000__45": [
+   280.5,
+   281.84
+  ],
+  "lab__45": [
+   284.52,
+   285.66
+  ],
+  "s45": [
+   272.94,
+   274.6
+  ],
+  "diamond3__46": [
+   293.06,
+   294.1
+  ],
+  "k15__46": [
+   297.68,
+   299.14
+  ],
+  "solid3__46": [
+   289.36,
+   290.3
+  ],
+  "grew__46": [
+   290.3,
+   291.62
+  ],
+  "s46": [
+   287.74,
+   290.3
+  ],
+  "s47": [
+   301.94,
+   302.96
+  ],
+  "planet_closest__48": [
+   310.12,
+   311.68
+  ],
+  "sun2__48": [
+   311.3,
+   312.38
+  ],
+  "k400b__48": [
+   309.66,
+   311.3
+  ],
+  "rock__48": [
+   311.3,
+   312.38
+  ],
+  "s48": [
+   306.66,
+   307.62
+  ],
+  "safe__49": [
+   314.66,
+   315.66
+  ],
+  "s49": [
+   312.38,
+   315.0
+  ],
+  "carries__50": [
+   317.52,
+   318.8
+  ],
+  "affect__50": [
+   324.46,
+   325.06
+  ],
+  "s50": [
+   316.9,
+   318.34
+  ],
+  "surface__51": [
+   331.76,
+   332.56
+  ],
+  "s51": [
+   327.04,
+   328.82
+  ],
+  "hollows__52": [
+   335.64,
+   336.94
+  ],
+  "some1__52": [
+   340.54,
+   341.24
+  ],
+  "some2__52": [
+   342.56,
+   343.26
+  ],
+  "s52": [
+   334.98,
+   336.94
+  ],
+  "seen__53": [
+   345.28,
+   346.24
+  ],
+  "s53": [
+   344.96,
+   346.76
+  ],
+  "youngest__54": [
+   349.52,
+   350.46
+  ],
+  "something_ev__54": [
+   352.4,
+   353.02
+  ],
+  "s54": [
+   349.0,
+   350.16
+  ],
+  "odd__55": [
+   357.8,
+   358.92
+  ],
+  "s55": [
+   357.6,
+   359.38
+  ],
+  "potassium__56": [
+   367.64,
+   368.14
+  ],
+  "mix__56": [
+   370.78,
+   371.72
+  ],
+  "s56": [
+   364.94,
+   366.26
+  ],
+  "held__57": [
+   374.86,
+   375.72
+  ],
+  "rules__57": [
+   377.72,
+   378.44
+  ],
+  "s57": [
+   373.46,
+   375.52
+  ],
+  "hit__58": [
+   381.02,
+   381.9
+  ],
+  "collisions__58": [
+   384.34,
+   385.78
+  ],
+  "shock__58": [
+   384.82,
+   385.78
+  ],
+  "match__58": [
+   392.56,
+   393.96
+  ],
+  "s58": [
+   381.02,
+   382.52
+  ],
+  "s59": [
+   396.7,
+   398.56
+  ],
+  "pulled2__60": [
+   404.1,
+   405.1
+  ],
+  "closest2__60": [
+   407.32,
+   408.04
+  ],
+  "s60": [
+   403.3,
+   404.84
+  ],
+  "extreme__61": [
+   420.4,
+   421.22
+  ],
+  "earthcore__61": [
+   421.38,
+   422.24
+  ],
+  "s61": [
+   415.56,
+   416.96
+  ],
+  "stars__62": [
+   426.38,
+   427.24
+  ],
+  "s62": [
+   423.74,
+   425.8
+  ],
+  "scaled__63": [
+   429.04,
+   429.76
+  ],
+  "s63": [
+   428.44,
+   430.72
+  ],
+  "metal__64": [
+   433.48,
+   434.12
+  ],
+  "s64": [
+   431.26,
+   433.0
+  ],
+  "onemore__65": [
+   439.72,
+   440.48
+  ],
+  "dense__65": [
+   440.62,
+   441.44
+  ],
+  "s65": [
+   436.46,
+   438.0
+  ],
+  "collision__66": [
+   443.96,
+   444.76
+  ],
+  "s66": [
+   442.08,
+   443.44
+  ],
+  "two__67": [
+   454.98,
+   456.18
+  ],
+  "eleven__67": [
+   453.08,
+   454.52
+  ],
+  "bepi__67": [
+   457.76,
+   459.42
+  ],
+  "arrived__67": [
+   460.58,
+   462.0
+  ],
+  "s67": [
+   450.68,
+   454.52
+  ],
+  "slipped__68": [
+   464.24,
+   465.1
+  ],
+  "split__68": [
+   465.1,
+   465.84
+  ],
+  "s68": [
+   462.56,
+   463.9
+  ],
+  "radio__69": [
+   468.1,
+   468.38
+  ],
+  "map2__69": [
+   470.38,
+   470.56
+  ],
+  "underneath__69": [
+   473.82,
+   474.06
+  ],
+  "weigh__69": [
+   467.96,
+   468.64
+  ],
+  "rock__69": [
+   469.06,
+   470.02
+  ],
+  "field__69": [
+   470.88,
+   471.7
+  ],
+  "s69": [
+   467.96,
+   468.64
+  ],
+  "kth__70": [
+   478.38,
+   479.7
+  ],
+  "s70": [
+   475.38,
+   476.4
+  ],
+  "stripped__71": [
+   485.86,
+   486.8
+  ],
+  "born__71": [
+   486.8,
+   487.82
+  ],
+  "s71": [
+   483.5,
+   484.94
+  ],
+  "s72": [
+   488.88,
+   489.7
+  ],
+  "s73": [
+   493.04,
+   494.12
+  ],
+  "s74": [
+   495.32,
+   495.32
+  ]
+ },
+ "shots": [
+  {
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "sky": {
+    "u": 0.58,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -10,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.55,
+   "view": {
+    "cx": {
+     "from": 960,
+     "to": 950,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 380,
+     "to": 470,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -95,
+     "to": -32,
+     "ease": "inOutQuad"
+    },
+    "tilt": {
+     "from": 2,
+     "to": 10
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3,
+    "expo": 1.08
+   },
+   "dissolveIn": 0.0,
+   "cutaway": {
+    "mode": "open-at",
+    "at": "metal__0"
+   },
+   "tag": false,
+   "id": "H1 sunlit Mercury opens on 'metal'",
+   "start": 0
+  },
+  {
+   "id": "P3 the open planet slides aside for a 3D Moon",
+   "type": "fieldLines",
+   "background": "#000",
+   "stars": {
+    "dx": {
+     "rate": -5
+    }
+   },
+   "zoom": {
+    "from": 1.0,
+    "to": 1.05,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.25,
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "section": "mercury",
+     "cutaway": {
+      "mode": "open"
+     },
+     "cx": {
+      "from": 950,
+      "to": 640,
+      "t0": "core__1",
+      "t1": "moon__1+0.3",
+      "ease": "inOutQuad"
+     },
+     "cy": {
+      "from": 560,
+      "to": 520,
+      "t0": "core__1",
+      "t1": "moon__1+0.3",
+      "ease": "inOutQuad"
+     },
+     "r": {
+      "from": 470,
+      "to": 380,
+      "t0": "core__1",
+      "t1": "moon__1+0.3",
+      "ease": "inOutQuad"
+     },
+     "view": {
+      "yaw": {
+       "from": -32,
+       "to": -22,
+       "ease": "linear"
+      },
+      "tilt": 10,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY'S IRON CORE",
+       "dy": 440,
+       "size": 38,
+       "box": true,
+       "at": "core__1+0.5"
+      }
+     ]
+    },
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/nasa_lroc_color_2k.jpg",
+     "cx": {
+      "from": 2300,
+      "to": 1380,
+      "t0": "moon__1-0.7",
+      "t1": "moon__1+0.2",
+      "ease": "outCubic"
+     },
+     "cy": 520,
+     "r": 271,
+     "view": {
+      "yaw": {
+       "from": 20,
+       "to": 32,
+       "ease": "linear"
+      },
+      "tilt": 6,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "halo": 0.2
+     },
+     "labels": [
+      {
+       "text": "THE WHOLE MOON",
+       "dy": 340,
+       "size": 38,
+       "box": true,
+       "at": "moon__1+0.1"
+      }
+     ]
+    }
+   ],
+   "start": "s01-0.10"
+  },
+  {
+   "id": "T1 tease: down toward the core, a glint where the rock meets the metal [v8 #2]",
+   "type": "globe",
+   "dissolveIn": 1.0,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "view": {
+    "cx": 960,
+    "cy": {
+     "from": 1560,
+     "to": 2700,
+     "ease": "inQuad"
+    },
+    "radiusPx": {
+     "from": 1150,
+     "to": 2550,
+     "ease": "inQuad"
+    },
+    "yaw": {
+     "base": 330,
+     "rate": 1.5
+    },
+    "tilt": 14,
+    "roll": {
+     "from": -3,
+     "to": 2
+    },
+    "sun": [
+     0.55,
+     0.45,
+     0.7
+    ],
+    "relief": 4,
+    "expo": 0.95,
+    "halo": 0.15
+   },
+   "sky": {
+    "u": 0.5,
+    "v": 0.48,
+    "zoom": 2.4,
+    "roll": -6,
+    "opacity": 0.08,
+    "dx": {
+     "rate": -4
+    }
+   },
+   "vignette": 0.5,
+   "start": "s02-1.10"
+  },
+  {
+   "id": "W1 Earth, a real 3D globe, opens to its own iron core",
+   "type": "fieldLines",
+   "background": "#000",
+   "stars": {
+    "dx": {
+     "rate": -6
+    }
+   },
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08,
+    "ease": "inOutQuad"
+   },
+   "dissolveIn": 0.5,
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/earth_bluemarble_nasa_4k.jpg",
+     "section": "earth",
+     "cutaway": {
+      "mode": "open-at",
+      "at": "earthcore__3"
+     },
+     "cx": {
+      "from": 720,
+      "to": 690,
+      "ease": "linear"
+     },
+     "cy": 540,
+     "r": 400,
+     "view": {
+      "yaw": {
+       "from": -62,
+       "to": -40,
+       "ease": "linear"
+      },
+      "tilt": 18,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "sat": 0.9,
+      "relief": 0,
+      "halo": 0.7
+     },
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 455,
+       "size": 40,
+       "box": true,
+       "at": "@start+0.3"
+      }
+     ]
+    },
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "section": "mercury",
+     "cutaway": {
+      "mode": "open"
+     },
+     "cx": {
+      "from": 1520,
+      "to": 1460,
+      "ease": "linear"
+     },
+     "cy": 600,
+     "r": 153,
+     "view": {
+      "yaw": {
+       "from": -40,
+       "to": -20,
+       "ease": "linear"
+      },
+      "tilt": 10,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 200,
+       "size": 36,
+       "box": true,
+       "at": "@start+0.3"
+      }
+     ]
+    }
+   ],
+   "credit": "Earth: NASA Earth Observatory (Blue Marble)",
+   "start": "s03-0.30"
+  },
+  {
+   "id": "P1 slice and ruler [v8 #4]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -7
+    }
+   },
+   "view": {
+    "cx": {
+     "from": 930,
+     "to": 900,
+     "ease": "linear"
+    },
+    "cy": 560,
+    "radiusPx": {
+     "from": 330,
+     "to": 400,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "from": -54,
+     "to": -26,
+     "ease": "inOutQuad"
+    },
+    "tilt": 12,
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open-at",
+    "at": "slice__4+0.15"
+   },
+   "ruler": {
+    "draw": {
+     "from": 0,
+     "to": 1,
+     "t0": "core2__4",
+     "t1": "pct85__4+0.2",
+     "ease": "snap"
+    },
+    "core": {
+     "at": "pct85__4",
+     "text": "IRON CORE"
+    },
+    "coreSub": {
+     "at": "pct85__4+0.25",
+     "text": "85% OF THE RADIUS"
+    }
+   },
+   "dissolveIn": 0.5,
+   "sky": {
+    "u": 0.4,
+    "v": 0.5,
+    "zoom": 2.4,
+    "roll": -12,
+    "opacity": 0.135,
+    "dx": {
+     "rate": -6
+    }
+   },
+   "vignette": 0.5,
+   "start": "s04-0.40"
+  },
+  {
+   "id": "P4 rocky shell [v8 #5]",
+   "type": "globe",
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": -9
+    }
+   },
+   "view": {
+    "cx": {
+     "from": 820,
+     "to": 640,
+     "ease": "inOutQuad"
+    },
+    "cy": {
+     "from": 560,
+     "to": 780,
+     "ease": "inOutQuad"
+    },
+    "radiusPx": {
+     "from": 420,
+     "to": 700,
+     "ease": "inOutQuad"
+    },
+    "yaw": {
+     "from": -22,
+     "to": -30
+    },
+    "tilt": 12,
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "open"
+   },
+   "ruler": {
+    "draw": {
+     "from": 0,
+     "to": 1,
+     "t0": "km400__5-1.5",
+     "t1": "km400__5-0.8",
+     "ease": "snap"
+    },
+    "shell": {
+     "at": "km400__5-0.8",
+     "text": "ROCKY SHELL ~400 KM"
+    }
+   },
+   "dissolveIn": 0.38,
+   "sky": {
+    "u": 0.55,
+    "v": 0.47,
+    "zoom": 2.6,
+    "roll": 8,
+    "opacity": 0.113,
+    "dx": {
+     "rate": -8
+    }
+   },
+   "vignette": 0.5,
+   "labels": [
+    {
+     "text": "ABOUT THE DRIVE FROM LOS ANGELES TO LAS VEGAS",
+     "x": 960,
+     "y": 1000,
+     "size": 40,
+     "at": "drive__5-0.2",
+     "box": true,
+     "anchor": "middle"
+    }
+   ],
+   "start": "s05-0.38"
+  },
+  {
+   "id": "P6 Earth and Mercury cut open at the same size",
+   "type": "fieldLines",
+   "background": "#000",
+   "stars": {
+    "dx": {
+     "rate": -4
+    }
+   },
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06,
+    "ease": "linear"
+   },
+   "dissolveIn": 0.35,
+   "planets": [
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/earth_bluemarble_nasa_4k.jpg",
+     "section": "earth",
+     "cutaway": {
+      "mode": "open"
+     },
+     "cx": 580,
+     "cy": 500,
+     "r": 300,
+     "view": {
+      "yaw": {
+       "from": -52,
+       "to": -40,
+       "ease": "linear"
+      },
+      "tilt": 18,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "sat": 0.9,
+      "relief": 0,
+      "halo": 0.7
+     },
+     "labels": [
+      {
+       "text": "EARTH",
+       "dy": 360,
+       "size": 44,
+       "box": true,
+       "at": "@start"
+      },
+      {
+       "text": "CORE: 55% OF THE WAY OUT",
+       "dy": 420,
+       "size": 32,
+       "box": true,
+       "at": "half__6-0.4"
+      }
+     ]
+    },
+    {
+     "kind": "globe",
+     "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+     "section": "mercury",
+     "cutaway": {
+      "mode": "open"
+     },
+     "cx": 1340,
+     "cy": 500,
+     "r": 300,
+     "view": {
+      "yaw": {
+       "from": -52,
+       "to": -40,
+       "ease": "linear"
+      },
+      "tilt": 18,
+      "sun": [
+       -0.5,
+       0.42,
+       0.75
+      ],
+      "halo": 0.3
+     },
+     "labels": [
+      {
+       "text": "MERCURY",
+       "dy": 360,
+       "size": 44,
+       "box": true,
+       "at": "@start"
+      },
+      {
+       "text": "CORE: 85% OF THE WAY OUT",
+       "dy": 420,
+       "size": 32,
+       "box": true,
+       "at": "@start+0.3"
+      }
+     ]
+    }
+   ],
+   "title": {
+    "text": "SHOWN AT THE SAME SIZE",
+    "at": "@start"
+   },
+   "credit": "Earth: NASA Earth Observatory (Blue Marble)",
+   "start": "s06+0.25"
+  },
+  {
+   "id": "P7 cannonball [v8 #7]",
+   "type": "globe",
+   "dissolveIn": 0.34,
+   "map": "spacerace_assets/textures/mercury_messenger_pia17386_orig.jpg",
+   "section": "mercury",
+   "stars": {
+    "dx": {
+     "rate": 10
+    }
+   },
+   "view": {
+    "cx": 960,
+    "cy": 575,
+    "radiusPx": {
+     "from": 360,
+     "to": 430,
+     "ease": "linear"
+    },
+    "yaw": {
+     "from": -12,
+     "to": 30,
+     "ease": "linear"
+    },
+    "tilt": {
+     "from": 26,
+     "to": 14
+    },
+    "roll": 0,
+    "sun": [
+     -0.5,
+     0.42,
+     0.75
+    ],
+    "halo": 0.3
+   },
+   "cutaway": {
+    "mode": "close-at",
+    "at": "cannonball__7-0.1",
+    "until": "jacket__7.end+0.2"
+   },
+   "sky": {
+    "u": 0.45,
+    "v": 0.52,
+    "zoom": 2.4,
+    "roll": -20,
+    "opacity": 0.158,
+    "dx": {
+     "rate": 6
+    }
+   },
+   "vignette": 0.5,
+   "start": "s07-0.46"
+  },
+  {
+   "id": "Y1 why is Mercury built like this? [v8 #8]",
+   "type": "still",
+   "dissolveIn": 0.6,
+   "src": "spacerace_assets/dc02_mercury/usgs_mdis_global_color_665m_4k.jpg",
+   "size": [
+    4096,
+    2048
+   ],
+   "fit": "cover",
+   "push": {
+    "from": 2.4,
+    "to": 2.6,
+    "ease": "linear"
+   },
+   "focus": [
+    0.774,
+    0.77
+   ],
+   "filter": "saturate(1.7) contrast(1.15)",
+   "credit": "Image: NASA/JHUAPL/CIW, USGS",
+   "title": {
+    "text": "WHY SO MUCH METAL?",
+    "at": "@start-0.4"
+   },
+   "labels": [
+    {
+     "text": "PLANETS AREN'T SUPPOSED TO COME OUT THIS WAY",
+     "x": 960,
+     "y": 990,
+     "size": 40,
+     "at": "planets_y1__8",
+     "anchor": "middle",
+     "box": true
+    }
+   ],
+   "grade": "space",
+   "motion": {
+    "rotate": {
+     "from": 0.7,
+     "to": -0.4,
+     "ease": "inOutQuad"
+    },
+    "dx": {
+     "from": 0,
+     "to": 28,
+     "ease": "inOutQuad"
+    },
+    "dy": {
+     "from": 0,
+     "to": 0,
+     "ease": "inOutQuad"
+    },
+    "dust": 34
+   },
+   "start": "s08-0.46"
+  }
+ ]
+}

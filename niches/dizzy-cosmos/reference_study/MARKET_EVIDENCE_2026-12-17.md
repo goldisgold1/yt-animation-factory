@@ -23,4 +23,4 @@ Question from the owner: if the aim is viewers loving the quality, where does ex
 
 ## Owner decision on the voice (2026-12-17)
 
-The AI voice stays until the channel proves it can earn: "Human vocie will be iut of equation until the channle prove it can make 2-3k then sure". Read as: about $2,000 to 3,000 (the owner did not say per month or in total). Until then, the script carries the warmth: humour written to work deadpan (see the humour study), and no delivery tags that fake a laugh.
+The AI voice stays until the channel proves it can earn: a human voice only after about $2,000 to 3,000 (the owner did not say per month or in total). Until then, the script carries the warmth: humour written to work deadpan (see the humour study), and no delivery tags that fake a laugh.

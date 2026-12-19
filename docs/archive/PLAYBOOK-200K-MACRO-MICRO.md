@@ -1,3 +1,5 @@
+> **ARCHIVED 2026-12-19. History only, do not follow.** The current operating manual is `YOUTUBE_OS.md` at the repo root (its decisions log lists what replaced the rules and numbers in this file).
+
 # The `$200,000/Month` Pure-AdSense YouTube Factory: Macro & Micro Playbook
 
 > **Superseded in part by v6 (2026-12-16).** For style recreation, checking and approval, `skills/recreate-animation-style/` and each channel's `STYLE_SHEET.md` win over this file. No model score or script is a pass gate; the owner approves match tests, the pilot and every episode by watching ours and the reference back to back with sound. Business, niche and topic methods here still apply where they don't conflict.

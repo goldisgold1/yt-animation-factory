@@ -1,3 +1,5 @@
+> **ARCHIVED 2026-12-19. History only, do not follow.** The current operating manual is `YOUTUBE_OS.md` at the repo root (its decisions log lists what replaced the rules and numbers in this file).
+
 # Changelog — 2026-12-11 (Root Anti-Slop, 4-Track R&D Router & 10-Subsystem `$200K/Mo` Pure-AdSense Upgrade)
 
 > **History only (v6, 2026-12-16).** This records what was done at the time. Do not follow it as current instructions: see `skills/recreate-animation-style/SKILL.md` and the channel `STYLE_SHEET.md`.

@@ -1,0 +1,195 @@
+{
+ "_about": "DC-02 v7 sound effects (2026-12-18): the v3.3 events on the v7 clock (numeric seconds, from Videos/spacerace_study/dc02_v7/rebuild_v7.py), dropped where their span was cut, plus the new hook's.",
+ "sfx_dir": "C:/Users/Administrator/.gemini/antigravity/scratch/yt-animation-factory/studio/public/spacerace_assets/audio_library/sfx",
+ "events": [
+  {
+   "at": 4.18,
+   "file": "caliper_snap_soft.wav",
+   "why": "the planet is cut open (new hook) (v7 clarity: turned down)",
+   "rel_db": -14
+  },
+  {
+   "at": 4.33,
+   "file": "rock_thud_low.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the slice lifts out (new hook) (v7 clarity: turned down)",
+   "rel_db": -11,
+   "lowpass": 600
+  },
+  {
+   "at": 19.165,
+   "file": "caliper_snap_soft.wav",
+   "why": "the cut opens (v6 119.54 s) (v7 clarity: turned down)",
+   "rel_db": -17
+  },
+  {
+   "at": 19.315,
+   "file": "rock_thud_low.wav",
+   "max_len": 1.6,
+   "fade_out": 0.5,
+   "why": "the slice lifts out (v6 119.69 s) (v7 clarity: turned down)",
+   "rel_db": -15,
+   "lowpass": 600
+  },
+  {
+   "at": 23.545,
+   "file": "ui_analog_tick.wav",
+   "why": "IRON CORE label (v6 123.92 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 35.708,
+   "file": "ui_analog_tick.wav",
+   "why": "ROCKY SHELL label (v6 136.20 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 38.008,
+   "file": "highlighter_marker_sweep.wav",
+   "max_len": 2.6,
+   "fade_out": 0.6,
+   "why": "the route draws across the map (v6 138.50 s)",
+   "rel_db": -15
+  },
+  {
+   "at": 49.038,
+   "file": "rock_thud_low.wav",
+   "max_len": 1.4,
+   "fade_out": 0.5,
+   "why": "the slice locks back in (v6 149.53 s)",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": 53.232,
+   "file": "rock_thud_low.wav",
+   "max_len": 2.4,
+   "fade_out": 0.8,
+   "why": "the giant impact (v6 413.44 s)",
+   "rel_db": -4,
+   "lowpass": 600
+  },
+  {
+   "at": 53.232,
+   "file": "sub_boom_soft.wav",
+   "max_len": 3.5,
+   "fade_out": 1.5,
+   "why": "impact weight (v6 413.44 s)",
+   "rel_db": -4,
+   "lowpass": 250
+  },
+  {
+   "at": 62.212,
+   "file": "caliper_snap_soft.wav",
+   "why": "the planet is knocked inward (v6 422.42 s)",
+   "rel_db": -11
+  },
+  {
+   "at": 71.48,
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.2,
+   "why": "from the launch to MESSENGER in orbit (v6 102.98 s)",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": 81.7,
+   "file": "ui_analog_tick.wav",
+   "why": "GRAVITY MAP label (v6 113.20 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 93.462,
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.0,
+   "why": "the push into NASA's solid inner core (v6 160.22 s)",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": 110.332,
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into the magnetic field growing out of Mercury (v6 177.09 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 123.582,
+   "file": "lunar_thruster_rumble.wav",
+   "max_len": 3.0,
+   "fade_out": 1.5,
+   "why": "low churn under the full-frame molten metal (v6 190.34 s)",
+   "rel_db": -10,
+   "lowpass": 200
+  },
+  {
+   "at": 139.548,
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the north-south card slides in (v6 208.19 s)",
+   "rel_db": -15
+  },
+  {
+   "at": 154.99,
+   "file": "ui_analog_tick.wav",
+   "why": "the glint on the dive toward the core (v6 42.69 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 157.583,
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into MESSENGER's final low passes (v6 313.75 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 175.973,
+   "file": "paper_slide_warm.wav",
+   "max_len": 1.2,
+   "fade_out": 0.4,
+   "why": "the 2024 study card slides in (v6 332.14 s)",
+   "rel_db": -15
+  },
+  {
+   "at": 195.093,
+   "file": "orbital_riser_1_5s.wav",
+   "why": "rises into diamond coming out of the metal (v6 351.26 s)",
+   "rel_db": -13
+  },
+  {
+   "at": 265.868,
+   "file": "rock_thud_low.wav",
+   "max_len": 1.8,
+   "fade_out": 0.6,
+   "why": "v3.1: the violent story shown once more, then ruled out (v6 454.76 s)",
+   "rel_db": -7,
+   "lowpass": 600
+  },
+  {
+   "at": 300.727,
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.5,
+   "fade_out": 1.0,
+   "why": "BepiColombo slips into orbit (v6 481.76 s)",
+   "rel_db": -6,
+   "lowpass": 250
+  },
+  {
+   "at": 303.927,
+   "file": "caliper_snap_soft.wav",
+   "why": "the spacecraft splits in two (v6 484.96 s)",
+   "rel_db": -11
+  },
+  {
+   "at": 308.517,
+   "file": "sub_boom_soft.wav",
+   "max_len": 2.0,
+   "fade_out": 1.0,
+   "why": "cut to MESSENGER flying over (v6 489.55 s)",
+   "rel_db": -6,
+   "lowpass": 250
+  }
+ ]
+}

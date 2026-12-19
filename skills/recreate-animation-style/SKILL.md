@@ -25,6 +25,12 @@ This file holds no channel numbers. A channel's palette, voice, cut counts, runt
 
 Why: every past failure on this repo started with a confident claim nobody had checked.
 
+## Step 0: the style lock checklist (owner, 2026-12-19)
+
+Before any study or match test work, copy `templates/STYLE_LOCK_TEMPLATE.md` into the channel folder (Dizzy Cosmos: `niches/dizzy-cosmos/LOCKED_WORK_ORDER_v7.md`). It is the PDF page 3 order as one checklist, with the sources to reread at each stage (the owner's newest words, the PDF, our method changes) and a map of every PDF step to the more detailed version our system runs. Work one stage at a time; tick a box only with a file as proof; never relabel a step to make it look done.
+
+Run `python tools/style_lock_status.py <lock file>` at the start of every work block and paste its first line at the top of every update to the owner, so you both see the same step. `scripts/episode_gates.py` (sop_version 4) refuses hook, voice, render and upload until stages 1 to 4 are ticked. Why: on 2026-12-19 four stills were called match tests while the study, the movement test and the 1:1 rebuild were missing, and an unchecked motion number became a wrong rule.
+
 ## Work order (PDF section 2, with the addendum's additions in brackets)
 
 Study → style sheet → match tests → **user approves the match** → [pilot → **user approves the pilot**] → story → script → key pictures → voice → timing plan → build → preview and fix → separate checkers (section 15) → final render → check the final file → [side-by-side with the reference, sound on → **user approves**] → deliver.
@@ -33,20 +39,22 @@ If a problem comes back, change the method, not the setting (PDF sections 2 and 
 
 ## Steps
 
-1. **Study the reference with sound (PDF section 3, addendum A1).** Study the whole channel: at least 20 full videos (addendum A1), not only the first 36 seconds of one. Do the four passes: viewer, picture, movement, sound. Write the shot table (start, end, what we see, camera, action, text, sound, story job). Why: a study that never listened produces a video that looks close and sounds wrong.
-2. **Fill the style sheet (PDF section 3 table, `templates/STYLE_SHEET_TEMPLATE.md`).** Ten rows: Basics, Look, Light, Characters, Camera, Cuts, Movement, Text, Sound, Story. Save the reference frames you used next to it. Write the five things that matter most. Why: a style sheet you can compare a still against beats a list of pixel statistics.
-3. **Work out how each part was made (PDF section 3 "Work out how it was made", section 6).** Pick the simplest tool that really produces that part. Never swap the style for something easier (end of PDF section 3).
-4. **Match tests, one per part (PDF section 3 steps 1 to 5, addendum A2).** For each part (for documentaries at least: hook sound, 3D, 2D, archival): three test frames, one finished still, side by side at the same size, fix the three biggest differences, a 3 to 5 second movement test, then a 5 to 10 second private 1:1 rebuild of one real reference moment. Send each side by side to the user and ask: "Does this match the original? Tell me anything that looks different." Never post a match test or use it in a video.
+1. **Study (PDF section 3 pages 4 to 6, the four passes, the shot table and "Measure it"; addendum A1).** Adds: at least 20 full videos in two tiers, and the picture mix and sound design across whole episodes into the style sheet's section 2b. Why: a study that never listened, or only studied the look, produces the right look with the wrong sound or mix.
+2. **Style sheet (PDF section 3 table; `templates/STYLE_SHEET_TEMPLATE.md`).** Adds: label every value MEASURED, OBSERVED or GUESS.
+3. **How each part was made (PDF section 3 "Work out how it was made", section 6).**
+4. **Match tests, one per part (PDF section 3 steps 1 to 5, addendum A2).** For each part (for documentaries at least: hook sound, 3D, 2D, archival): three test frames, one finished still, side by side at the same size, fix the three biggest differences, a 3 to 5 second movement test, then a 5 to 10 second private 1:1 rebuild of one real reference moment. Send each side by side to the user and ask: "Does this match the original? Tell me anything that looks different." Stills compared side by side are PDF steps 2 and 3 only; they are never called a match test. The 1:1 rebuild is required even when the channel's look is only inspired by the reference: it is private and proves we can reach the craft. Never post a match test or use it in a video.
 5. **Wait for the user's yes on every match test.** No model score replaces this. Why: the PDF makes the user the judge of the match, and model judges tend to approve their own side's work.
 6. **Pilot (addendum A3, documentaries only).** A 60 to 90 second piece on our own topic, built with the approved parts, sound on. Send it to the user beside the closest reference moment. Wait for a yes before any full episode.
-7. **Save the settings (PDF section 3 step 6).** Colours, light, line sizes, camera, movement timings, text style, voice and music choices go in the channel's `STYLE_SHEET.md`. One place only.
-8. **Story and script (PDF section 5, section 4).** First line starts with the problem, question or surprise. Write numbers as they're spoken, explain why each number matters, say "about" for estimates. Use common formats, never the reference's exact lines, titles or catchphrases.
-9. **Key pictures, voice, timing plan (PDF sections 5, 12).** Plan every line: Line, Key word, What we see, Action, Camera, Sound. Voice in one go, same settings, never two takes joined in one sentence, never sped up.
-10. **Build, preview and fix (PDF sections 6 to 14).** Follow the section for each part: characters 8, places and light 9, movement 10, on-screen text 11, sound 13, starter rules 14 (video time only, no live timers or unseeded random).
-11. **Separate checkers (PDF section 15, checks 1 to 6; addendum A4).** One checker per row of the check 6 table. Each gets only its job, the style sheet, the reference frames or clips, and the draft. Never your notes. Each returns problems with times. "Looks good" is not an answer. Fix, re-run the changed checker, stop when no clear mistakes or after three rounds, then tell the user what is still not right.
+7. **Save the settings (PDF section 3 step 6)** in the channel's `STYLE_SHEET.md`, one place only.
+8. **Story and script (PDF sections 4 and 5).** For documentaries the detailed version is the channel's script skill (see the map in the style lock).
+9. **Key pictures, voice, timing plan (PDF sections 5 and 12).** Adds: never speed the voice up; regenerate instead.
+9b. **Check the plan against the market before the full build (addendum A8).** Planned minutes per kind of picture against the market's measured mix, every real picture and clip fetched and licence-checked before shots are written, and a stills sheet next to reference frames. Why: the side-by-side comes after the most expensive step; on the first full documentary the plan's thin real footage was only found after the shot list existed.
+10. **Build, preview and fix (PDF sections 6 to 14).**
+11. **Separate checkers (PDF section 15 checks 1 to 6; addendum A4).** One checker per PDF row, only its own job. Adds: stop after three rounds and tell the user what is still not right.
 12. **Final file (PDF section 17, addendum A5).** Check the real file, not the preview. Mechanical checks (format, loudness, length, first and last frame) are run by script. They are never a verdict on style or feel. Someone listens on a phone and on headphones; if nobody can, say it still needs doing (PDF section 15 check 3).
 13. **Side-by-side with sound before any upload (PDF section 15 check 4, addendum A4).** Every episode, not only the first. Matching moments of ours and the reference, back to back with sound, reviewed by a checker that can really hear, then by the user.
-14. **Deliver (PDF section 17).** The file, where it is, sources and licences, what was checked, what wasn't, and what the user should watch or listen to.
+14. **Deliver (PDF section 17).** The file, where it is, sources and licences, what was checked, what wasn't, and what the user should watch or listen to. Three final thumbnails (finished renders checked at phone size), not drafts.
+15. **Learn after upload (addendum A9).** Thumbnail Test & Compare; at 48 hours and 7 days read click-through, the 0:30 hold, the retention drops, average view duration, earnings per 1,000 views and the top comments; write the next episode's one or two changes into its build log before its script starts. Why: real viewer numbers are the only judge that outranks the user's own eye.
 
 ## Never
 

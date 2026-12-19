@@ -5,6 +5,8 @@ description: Shared 4-Source YouTube Topic & Outlier Hunting Skill (Subsystem 2 
 
 # `skill-topic-hunter` - Săn Chủ Đề Có Nhu Cầu Thật Từ 4 Nguồn (Subsystem 2)
 
+> **Read first (2026-12-18, owner): rank by reach, hunt the top 1% by measurement.** Every queue is built with `references/TOP-1-PERCENT-SCAN.md`: five tests (5x outlier, repeated on a second channel, small channels too, alive in the last 6 months, an open angle from comments), proven big topics for 70% of episodes and cheap bets for 30%, never gap-picking (worlds nobody covered usually mean few people care).
+
 > ### **LAW #0 - CONTINUOUS DUAL-STREAM LEARNING (`Market + Own Data` Mãi Mãi Song Hành)**
 > **Station 1 của dây chuyền 5 Agent:** Trước mỗi phiên săn đề tài, BẮT BUỘC đọc **`niches/<slug>/dna.json`** + **`niches/<slug>/experiments.json`** + **`genome/winning_genes.json`**. Kết hợp song song **Stream A (Thị trường sống trên NexLev)** và **Stream B (Số Studio thật của kênh mình)**:
 > - **70% lịch đăng = Reproduction (Nhân bản DNA đã thắng):** Đánh tiếp các khung chủ đề & góc cảm xúc đang có `Watch Minutes / Impression` + `RPM` cao nhất.
