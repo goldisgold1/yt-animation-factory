@@ -44,6 +44,20 @@ Our scene: the NASA New Horizons model (NASA VTAD, licence-logged) in Blender on
 - Three biggest differences: (1) dark parts on our craft's right side (shadowed power unit, black parts) merge into the background and read as holes; theirs always keep an edge light; (2) their dust streaks are denser and brighter; (3) our foil reads more yellow in motion than in the round 3 still (the finishing step did not darken it).
 - Next round: rim light from the right side as well, a dust layer in Blender or a denser streak layer, the same colour correction as the still. Then Gemini watches the pair.
 
+## Step 1 for the second look (Ivy Bells), 2026-12-19
+
+### Part: Mission maps (red-orange map on a charcoal grid)
+1. **Main look: `ivy_tf_254.png`** (the 1974 to 1979 map). Works because: one flat red-orange land colour on charcoal, no shading, a thin white route that draws itself, one white dot per place, a big grey year in condensed caps that counts up; the map is cropped tight so the shape of the coast becomes graphic.
+2. **Hardest picture: `ivy_tf_40.png`** (push from a real wall map in a 3D office into the flat map). Hardest because two worlds meet: a lit 3D room with a physical map that becomes the flat graphic map without a cut.
+3. **Main object: `ivy_20.png`** (dot plus "NUCLEAR BASE" label). Works because: one white dot, one condensed caps label about 5.8% of the height, nothing else on the map.
+
+### Part: Tinted 3D scene with figures
+1. **Main look: `ivy_tf_437.png`** (the handshake under a green desk lamp). Works because: one warm practical light in a dark room, faces half lit, figures still, a prop (the lamp) gives the colour accent, shallow depth of field.
+2. **Hardest picture: `ivy_tf_482.png`** (crowd of white mannequins with one man in colour). Hardest because: dozens of walking figures, a daylight square, the one coloured figure must stay readable while the camera tracks.
+3. **Main object: `ivy_tf_160.png`** (teal underwater pod under light shafts). Works because: monochrome teal fog, soft shafts from above, one object, no hard shadows.
+
+For space history these become: a mission map (for Pluto: Lowell Observatory, Flagstaff, 1930; New Horizons' route); a dim room with figures (Clyde Tombaugh at the blink comparator in 1930, or mission control in 2015); a tinted 3D scene (the observatory dome at night).
+
 ## 3D and the remaining steps
 
  Order per part: one still in our own scene (Pluto and New Horizons), matched in order (shapes and depth, light, main colours, surfaces and edges, small details, finishing effects), then the side by side in colour and black and white, then a 3 to 5 s movement test, then the private 1:1 rebuild of one reference moment, sent to the owner with "Does this match the original? Tell me anything that looks different."

@@ -38,9 +38,9 @@ Reread: 2026-12-19, PDF pages 3 to 7, addendum A1 to A9, MARKET-GATES, SOP v3 an
 - [x] How it was made (PDF section 3 table), one row per part. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md 'How it was made' table (Blender proven by their own screen)
 - [x] Five things that matter most. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md 'The five things that matter most'
 
-- [ ] Second look (owner, 2026-12-19): shot table for "How The CIA Hacked Russia" (CsyQa8_9tlw), whole video. Proof:
-- [ ] Second look: movement frame sheets on its 3D and map moves. Proof:
-- [ ] Second look: colour, light and proportions measured; how it was made; what it adds to the five things. Proof:
+- [x] Second look (owner, 2026-12-19): shot table for "How The CIA Hacked Russia" (CsyQa8_9tlw), whole video. Proof: reference_study/SHOT_TABLE_PRIMAL_IVYBELLS.md (79 shots, picture mix)
+- [x] Second look: movement frame sheets on its 3D and map moves. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 9 (10 shots)
+- [x] Second look: colour, light and proportions measured; how it was made; what it adds to the five things. Proof: reference_study/PRIMAL_SPACE_STYLE_STUDY_2026-12-19.md round 9
 
 ## Stage 2: Style sheet (PDF section 3; `templates/STYLE_SHEET_TEMPLATE.md`)
 Read: PDF page 4 (the ten rows); addendum A1 point 6, A5 (labels; no statistic becomes a gate).
@@ -48,7 +48,7 @@ Read: PDF page 4 (the ten rows); addendum A1 point 6, A5 (labels; no statistic b
 - [x] Ten rows filled from Stage 1 proof, each value MEASURED, OBSERVED or GUESS. Proof: STYLE_SHEET_v7_DRAFT.md 'Ten rows' (each row labelled)
 - [x] Reference frames saved next to the sheet. Proof: Videos/spacerace_study/primal_space_study/reference_frames_v7/ (8 frames, private, outside git)
 - [x] Five things that matter most copied in, the first still will be checked against them. Proof: STYLE_SHEET_v7_DRAFT.md 'The five things that matter most'
-- [ ] Second look folded into the ten rows (maps, tinted 3D, figures). Proof:
+- [x] Second look folded into the ten rows (maps, tinted 3D, figures). Proof: STYLE_SHEET_v7_DRAFT.md 'Two looks, one channel' and the Characters, Text, Story rows
 
 ## Stage 3: Match tests (PDF section 3 "Rebuild the style in this order" steps 1 to 5; addendum A2). Repeat the block for each part.
 Read: PDF pages 6 and 7; addendum A2, A2b (hook sound), A7 (scale zooms); runbook lessons for the tool used (Blender on Colab, Remotion).
@@ -75,14 +75,14 @@ Read: PDF pages 6 and 7; addendum A2, A2b (hook sound), A7 (scale zooms); runboo
 - [ ] Step 5, match test: private 5 to 10 second 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
 
 ### Part: Mission maps (second look: red-orange map on a dark grid)
-- [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
+- [x] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof: reference_study/MATCH_TESTS_v7.md 'Step 1 for the second look'
 - [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
 - [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
 - [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:
 - [ ] Step 5, match test: private 5 to 10 s 1:1 rebuild of one reference moment, side by side at the same times, sent with "Does this match the original? Tell me anything that looks different." Proof:
 
 ### Part: Tinted 3D scene with figures (second look)
-- [ ] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof:
+- [x] Step 1, three test frames: main look, hardest picture, main object, each with what makes it work. Proof: reference_study/MATCH_TESTS_v7.md 'Step 1 for the second look'
 - [ ] Step 2, one still in our own scene, matched in order: shapes and depth, light, main colours, surfaces and edges, small details, finishing effects. Proof:
 - [ ] Step 3, side by side at the same size, in colour and in black and white; three biggest differences fixed; compared again. Proof:
 - [ ] Step 4, 3 to 5 second movement test: one main action, one camera move, one scene change; speed, pauses, blur, settle matched. Proof:

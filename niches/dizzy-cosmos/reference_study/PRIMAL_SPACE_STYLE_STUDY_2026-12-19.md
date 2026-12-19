@@ -232,3 +232,25 @@ MEASURED: k-means (10 clusters, Lab) on every saved frame (one per 5 s) of the 6
 5. **Real proof shown as objects.** NASA photos as framed cards on dark blue with thin diagonal light lines (about 12%), short archival film (about 5%), and flat 2D diagrams for insides and orbits (about 18%) (picture mix).
 
 Our signature on top (owner, 2026-12-19, inspired, not a copy): the cut-open world, a cutaway of the topic's object in the hook and the thumbnail.
+
+## Round 9: the second look, "How The CIA Hacked Russia" (Ivy Bells), chosen by the owner 2026-12-19
+
+Evidence: `reference_study/SHOT_TABLE_PRIMAL_IVYBELLS.md` (79 shots), movement sheets `Videos/spacerace_study/primal_space_study/match4/ref/ivybells_move_sheets.jpg` (10 shots), reference frames `reference_frames_v7/ivy_*.png`. Picture only.
+
+**Picture mix** (MEASURED from the shot table, story part, sponsor excluded): 3D rooms with human figures 26%, red-orange maps 23%, teal underwater 3D 15%, real portrait photos 9%, archival film 7%, title and date cards 7%, surveillance images 4%, documents 3%, mannequin crowd 3%, Earth 2%.
+
+**Movement** (OBSERVED, 8 frames across each shot):
+- Maps: slow drift or push while the map builds: a path draws itself, dots and labels pop in, years count up (1974 to 1979), a dashed route carries an icon. One shot pushes from a real wall map inside a 3D office into the flat map (a transition inside the world).
+- Underwater: slow drift while parts light up (a cyan pulse along the cable, a red dot, a screen turning on).
+- Rooms: slow push or arc around figures that barely move (a held handshake, a turned head); one number pops in ("+$35,000" in green). The crowd shot tracks forward with one walking man in colour among white mannequins.
+- Same rule as the space look: slow camera, the action is inside the frame.
+
+**Colour** (MEASURED, k-means on 113 saved frames): charcoal teal `#1A1F21` 26%, warm near-black `#0A0907` 19%, off-white `#E2E0D7` 12% (paper, labels), teal `#2F474F` 9%, olive grey `#5E6558` 9%, warm brown `#412E1E` 7%, red-orange `#C04122` 7% (the maps), cyan `#4CD4D8` 2% (glows). Saturated pixels 11%: about 79% red-orange, 20% cyan. Light split: 48% dark, 36% mid, 16% bright.
+
+**Light** (OBSERVED): underwater: soft light shafts from above, teal fog, no hard shadows. Rooms: one warm practical light (desk lamp, green banker's lamp) in a dark room, faces half lit; the red wall map often lit behind the figures.
+
+**Proportions**: map place label (condensed stencil-like caps, white) about 5.8% of frame height, MEASURED; person name card, two lines of big condensed caps, about 17% of the height, OBSERVED estimate; map dots about 2%.
+
+**How it was made** (clues, not proof): maps are 2D motion graphics (flat shapes, line draws, counters); underwater and rooms are 3D with volumetric light; the human figures look like posed stock 3D characters (GUESS: Blender or a game engine; their Blender screen in the Voyager video makes Blender likely); the crowd is many copies of one mannequin with a walk cycle.
+
+**What it adds to the five things**: (a) red-orange maps on charcoal with a grid are the "where and when" device; (b) people in dim 3D rooms carry the human story; (c) real portraits with big condensed caps names. For space history: mission maps (launch sites, routes, ground tracks) in this grammar; dim 3D rooms (mission control, an office, a lab) with figures; NASA archival and portraits with names.
